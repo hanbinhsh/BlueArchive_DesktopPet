@@ -259,11 +259,6 @@
       "audio": [
         {
           "time": 3.572,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 3.572,
           "clip": "SFX_Emoticon_Motion_Surprise.ogg",
           "volume": 0.7
         }
@@ -274,8 +269,16 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/ch0144_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0144_cafe_monolog_1.ogg",
+          "voice/ch0144_cafe_monolog_2.ogg",
+          "voice/ch0144_cafe_monolog_3.ogg",
+          "voice/ch0144_cafe_monolog_4.ogg",
+          "voice/ch0144_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -283,6 +286,24 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0144_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0144_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0144_formation_in_1.ogg",
+          "voice/ch0144_formation_in_2.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
@@ -290,6 +311,16 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch0144_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0144_formation_in_1.ogg",
+          "voice/ch0144_formation_in_2.ogg"
+        ]
       }
     ]
   }

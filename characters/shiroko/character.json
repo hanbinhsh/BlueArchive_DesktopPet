@@ -449,32 +449,12 @@
       "audio": [
         {
           "time": 3.067,
-          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 3.067,
           "clip": "SFX_Emoticon_Motion_Sweat.ogg",
           "volume": 0.7
         },
         {
           "time": 10.3,
-          "clip": "SFX_Emoticon_Motion_Chat.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 10.3,
           "clip": "SFX_Emoticon_Motion_Dot.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 10.3,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 10.3,
-          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
           "volume": 0.7
         }
       ]
@@ -484,8 +464,27 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/shiroko_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shiroko_cafe_act_1.ogg",
+          "voice/shiroko_cafe_act_2.ogg",
+          "voice/shiroko_cafe_act_4.ogg",
+          "voice/shiroko_cafe_act_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/shiroko_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shiroko_battle_victory_1.ogg",
+          "voice/shiroko_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -500,6 +499,24 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/shiroko_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/shiroko_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shiroko_formation_in_1.ogg",
+          "voice/shiroko_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs": [
@@ -507,6 +524,17 @@
         "time": 0.033,
         "clip": "SFX_Skill_Shiroko_Ex.ogg",
         "volume": 0.9
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/shiroko_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shiroko_exskill_1.ogg",
+          "voice/shiroko_exskill_2.ogg",
+          "voice/shiroko_exskill_3.ogg"
+        ]
       }
     ],
     "original_public01": [
@@ -514,9 +542,21 @@
         "time": 0.0,
         "clip": "SFX_Common_Public.ogg",
         "volume": 0.85
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/shiroko_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/shiroko_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -528,6 +568,14 @@
         "time": 0.1,
         "clip": "SFX_Common_AR_Reload_01.ogg",
         "volume": 0.75
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/shiroko_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal_attack_ing": [

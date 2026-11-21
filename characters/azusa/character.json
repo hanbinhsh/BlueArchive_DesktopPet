@@ -366,8 +366,28 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/azusa_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/azusa_cafe_act_1.ogg",
+          "voice/azusa_cafe_act_2.ogg",
+          "voice/azusa_cafe_act_3.ogg",
+          "voice/azusa_cafe_act_4.ogg",
+          "voice/azusa_cafe_act_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/azusa_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/azusa_battle_victory_1.ogg",
+          "voice/azusa_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -382,9 +402,29 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/azusa_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/azusa_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/azusa_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -405,6 +445,18 @@
         "volume": 0.75
       }
     ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/azusa_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/azusa_formation_in_1.ogg",
+          "voice/azusa_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_normal_attack_ing": [
       {
         "time": 0.1,
@@ -420,6 +472,12 @@
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/azusa_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 1.3,
         "clip": "SFX_Common_AR_One_01.ogg",

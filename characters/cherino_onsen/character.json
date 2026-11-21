@@ -485,14 +485,7 @@
       "yaw": 3.926991,
       "sourceTimeline": "My_hotsprings_01_hotstorage",
       "sourceGroup": "RequiredTrack_20009",
-      "sourceStudentTrack": "20009",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sourceStudentTrack": "20009"
     }
   ],
   "aliases": [
@@ -502,8 +495,16 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/ch0164_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0164_cafe_monolog_1.ogg",
+          "voice/ch0164_cafe_monolog_2.ogg",
+          "voice/ch0164_cafe_monolog_3.ogg",
+          "voice/ch0164_cafe_monolog_4.ogg",
+          "voice/ch0164_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -511,9 +512,21 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0164_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0164_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.674,
         "clip": "SFX_Talk_Beep.ogg",
@@ -565,6 +578,18 @@
         "volume": 0.3
       }
     ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0164_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0164_formation_in_1.ogg",
+          "voice/ch0164_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_normal_attack_ing": [
       {
         "time": 0.1,
@@ -608,6 +633,16 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch0164_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0164_formation_in_1.ogg",
+          "voice/ch0164_formation_in_2.ogg"
+        ]
       }
     ]
   }

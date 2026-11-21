@@ -484,15 +484,28 @@
       "sourceStudentTrack": "20038",
       "audio": [
         {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
+          "time": 11.5,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
         }
       ]
     }
   ],
   "audio": {
     "interact": [
+      {
+        "time": 0.05,
+        "clip": "voice/ch0271_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_cafe_monolog_1.ogg",
+          "voice/ch0271_cafe_monolog_2.ogg",
+          "voice/ch0271_cafe_monolog_3.ogg",
+          "voice/ch0271_cafe_monolog_4.ogg",
+          "voice/ch0271_cafe_monolog_5.ogg"
+        ]
+      },
       {
         "time": 0.233,
         "clip": "SFX_Emoticon_Motion_Dot.ogg",
@@ -504,6 +517,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0271_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs_interaction_random": [
@@ -511,6 +530,17 @@
         "time": 0.0,
         "clip": "SFX_CH0271_Ex_Appear.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_1.ogg",
+          "voice/ch0271_exskill_2.ogg",
+          "voice/ch0271_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.7,
@@ -533,13 +563,46 @@
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_level_1.ogg",
+          "voice/ch0271_exskill_level_2.ogg",
+          "voice/ch0271_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0271_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_formation_in_1.ogg",
+          "voice/ch0271_formation_in_2.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
       {
-        "time": 0.033,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch0271_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_formation_in_1.ogg",
+          "voice/ch0271_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin_01": [
@@ -547,6 +610,17 @@
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_level_1.ogg",
+          "voice/ch0271_exskill_level_2.ogg",
+          "voice/ch0271_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_interaction": [
@@ -554,6 +628,17 @@
         "time": 0.0,
         "clip": "SFX_CH0271_Ex_Appear.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_1.ogg",
+          "voice/ch0271_exskill_2.ogg",
+          "voice/ch0271_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.7,
@@ -576,6 +661,17 @@
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_level_1.ogg",
+          "voice/ch0271_exskill_level_2.ogg",
+          "voice/ch0271_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_idle": [
@@ -583,6 +679,17 @@
         "time": 0.0,
         "clip": "SFX_CH0271_Ex_Appear.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_1.ogg",
+          "voice/ch0271_exskill_2.ogg",
+          "voice/ch0271_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.7,
@@ -605,6 +712,17 @@
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_level_1.ogg",
+          "voice/ch0271_exskill_level_2.ogg",
+          "voice/ch0271_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_spawn": [
@@ -619,6 +737,17 @@
         "volume": 0.75
       },
       {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_1.ogg",
+          "voice/ch0271_exskill_2.ogg",
+          "voice/ch0271_exskill_3.ogg"
+        ]
+      },
+      {
         "time": 0.7,
         "clip": "SFX_CH0271_Ex_Spawn_Effect_01.ogg",
         "volume": 0.8
@@ -630,6 +759,17 @@
       }
     ],
     "original_exs_destory": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0271_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0271_exskill_1.ogg",
+          "voice/ch0271_exskill_2.ogg",
+          "voice/ch0271_exskill_3.ogg"
+        ]
+      },
       {
         "time": 1.8,
         "clip": "SFX_CH0271_Ex_Disappear.ogg",

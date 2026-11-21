@@ -197,8 +197,13 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/yoshimi_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yoshimi_cafe_act_1.ogg",
+          "voice/yoshimi_cafe_act_2.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -206,6 +211,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/yoshimi_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_tactical_start": [
@@ -213,6 +224,28 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/yoshimi_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yoshimi_formation_in_1.ogg",
+          "voice/yoshimi_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/yoshimi_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yoshimi_formation_in_1.ogg",
+          "voice/yoshimi_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin": [
@@ -220,6 +253,17 @@
         "time": 0.0,
         "clip": "SFX_Skill_Yoshimi_Ex_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/yoshimi_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yoshimi_exskill_level_1.ogg",
+          "voice/yoshimi_exskill_level_2.ogg",
+          "voice/yoshimi_exskill_level_3.ogg"
+        ]
       }
     ]
   }

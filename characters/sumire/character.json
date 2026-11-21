@@ -496,15 +496,25 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/sumire_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sumire_cafe_act_1.ogg",
+          "voice/sumire_cafe_act_2.ogg"
+        ]
       }
     ],
     "victory": [
       {
-        "time": 1.933,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.15,
+        "clip": "voice/sumire_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sumire_battle_victory_1.ogg",
+          "voice/sumire_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -519,6 +529,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/sumire_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal_attack_ing": [
@@ -535,6 +551,12 @@
         "volume": 1.0
       },
       {
+        "time": 0.1,
+        "clip": "voice/sumire_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.3,
         "clip": "SFX_Ping_JSD_Simple.ogg",
         "volume": 0.1
@@ -545,11 +567,42 @@
         "volume": 0.3
       }
     ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/sumire_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/sumire_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sumire_formation_in_1.ogg",
+          "voice/sumire_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_exs": [
       {
         "time": 0.133,
         "clip": "SFX_Ping_JSD_Simple.ogg",
         "volume": 0.1
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/sumire_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sumire_exskill_1.ogg",
+          "voice/sumire_exskill_2.ogg",
+          "voice/sumire_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.2,
@@ -644,6 +697,17 @@
         "volume": 0.1
       },
       {
+        "time": 0.15,
+        "clip": "voice/sumire_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sumire_exskill_1.ogg",
+          "voice/sumire_exskill_2.ogg",
+          "voice/sumire_exskill_3.ogg"
+        ]
+      },
+      {
         "time": 0.2,
         "clip": "SFX_JSD_Jump.ogg",
         "volume": 0.5
@@ -731,6 +795,12 @@
     ],
     "original_vital_death": [
       {
+        "time": 0.1,
+        "clip": "voice/sumire_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
         "volume": 0.65
@@ -741,6 +811,17 @@
         "time": 0.033,
         "clip": "SFX_Skill_Sumire_Ex_Cut_in.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/sumire_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sumire_exskill_level_1.ogg",
+          "voice/sumire_exskill_level_2.ogg",
+          "voice/sumire_exskill_level_3.ogg"
+        ]
       }
     ]
   }

@@ -114,8 +114,25 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/fuuka_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/fuuka_cafe_act_1.ogg",
+          "voice/fuuka_cafe_act_2.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/fuuka_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/fuuka_formation_in_1.ogg",
+          "voice/fuuka_formation_in_2.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
@@ -123,6 +140,16 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/fuuka_battle_tsa_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/fuuka_battle_tsa_1.ogg",
+          "voice/fuuka_battle_tsa_2.ogg"
+        ]
       }
     ],
     "original_exs": [
@@ -140,6 +167,17 @@
         "time": 0.133,
         "clip": "SFX_Serina_Support_Ex.ogg",
         "volume": 0.35
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/fuuka_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/fuuka_exskill_1.ogg",
+          "voice/fuuka_exskill_2.ogg",
+          "voice/fuuka_exskill_3.ogg"
+        ]
       },
       {
         "time": 1.167,

@@ -190,8 +190,16 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/juri_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/juri_cafe_act_1.ogg",
+          "voice/juri_cafe_act_2.ogg",
+          "voice/juri_cafe_act_3.ogg",
+          "voice/juri_cafe_act_4.ogg",
+          "voice/juri_cafe_act_5.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
@@ -199,6 +207,16 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/juri_battle_tsa_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/juri_battle_tsa_1.ogg",
+          "voice/juri_battle_tsa_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin": [
@@ -206,6 +224,29 @@
         "time": 0.033,
         "clip": "SFX_Skill_Juri_Ex_Cut_in.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/juri_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/juri_exskill_level_1.ogg",
+          "voice/juri_exskill_level_2.ogg",
+          "voice/juri_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/juri_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/juri_formation_in_1.ogg",
+          "voice/juri_formation_in_2.ogg"
+        ]
       }
     ]
   }

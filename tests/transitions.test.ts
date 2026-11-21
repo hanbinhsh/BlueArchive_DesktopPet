@@ -33,3 +33,15 @@ test('prop transitions do not multiply reciprocal parent and child scales during
   mixer.update(.09); parent.updateMatrixWorld(true); props.update(a.time, .09);
   assert.ok(Math.abs(chair.matrixWorld.elements[0] - 1) < 1e-5);
 });
+
+test('headgear hats are excluded from prop matrix blending so they follow head rotations rigidly', () => {
+  const parent = new THREE.Group(), root = new THREE.Group(); parent.add(root);
+  const head = new THREE.Bone(), hat = new THREE.Bone();
+  head.name = 'Bip001 Head'; hat.name = 'bone_hat';
+  root.add(head); head.add(hat);
+  const hatMesh = new THREE.SkinnedMesh(); hatMesh.name = 'CH0304_Hat'; hatMesh.bind(new THREE.Skeleton([hat])); root.add(hatMesh);
+  const body = new THREE.SkinnedMesh(); body.name = 'CH0304_Body'; body.bind(new THREE.Skeleton([head])); root.add(body);
+  const props = new PropTransitions(root);
+  assert.deepEqual(props.meshes, []);
+  assert.deepEqual(props.bones, []);
+});

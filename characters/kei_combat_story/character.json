@@ -249,6 +249,19 @@
   "audio": {
     "interact": [
       {
+        "time": 0.05,
+        "clip": "voice/ch0335_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0335_cafe_monolog_1.ogg",
+          "voice/ch0335_cafe_monolog_2.ogg",
+          "voice/ch0335_cafe_monolog_3.ogg",
+          "voice/ch0335_cafe_monolog_4.ogg",
+          "voice/ch0335_cafe_monolog_5.ogg"
+        ]
+      },
+      {
         "time": 0.1,
         "clip": "SFX_Common_RG_CH0335_Reload.ogg",
         "volume": 0.75
@@ -262,6 +275,12 @@
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0335_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -278,6 +297,17 @@
         "time": 0.133,
         "clip": "SFX_Common_RG_CH0335_Start.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0335_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0335_exskill_1.ogg",
+          "voice/ch0335_exskill_2.ogg",
+          "voice/ch0335_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.167,

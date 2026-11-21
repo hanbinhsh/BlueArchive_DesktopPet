@@ -522,8 +522,25 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/yuuka_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuuka_cafe_act_1.ogg",
+          "voice/yuuka_cafe_act_2.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/yuuka_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuuka_battle_victory_1.ogg",
+          "voice/yuuka_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -538,6 +555,20 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/yuuka_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/yuuka_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_kneel_reload": [
@@ -556,6 +587,12 @@
     ],
     "original_vital_death": [
       {
+        "time": 0.1,
+        "clip": "voice/yuuka_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
         "volume": 0.65
@@ -566,6 +603,18 @@
         "time": 0.1,
         "clip": "SFX_Common_SMG_01.ogg",
         "volume": 0.7
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/yuuka_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuuka_formation_in_1.ogg",
+          "voice/yuuka_formation_in_2.ogg"
+        ]
       }
     ],
     "original_stand_reload": [
@@ -587,6 +636,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Public.ogg",
         "volume": 0.85
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/yuuka_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ]
   }

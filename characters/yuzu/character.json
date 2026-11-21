@@ -501,6 +501,11 @@
           "volume": 0.7
         },
         {
+          "time": 14.567,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
           "time": 16.933,
           "clip": "SFX_Emoticon_Motion_Shy.ogg",
           "volume": 0.7
@@ -512,8 +517,25 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/yuzu_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuzu_cafe_act_1.ogg",
+          "voice/yuzu_cafe_act_2.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/yuzu_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuzu_battle_victory_1.ogg",
+          "voice/yuzu_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -528,6 +550,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/yuzu_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs": [
@@ -535,6 +563,25 @@
         "time": 0.033,
         "clip": "SFX_Skill_Yuzu_Aura.ogg",
         "volume": 0.9
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/yuzu_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuzu_exskill_1.ogg",
+          "voice/yuzu_exskill_2.ogg",
+          "voice/yuzu_exskill_3.ogg"
+        ]
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/yuzu_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal_attack_ing": [
@@ -542,6 +589,18 @@
         "time": 0.1,
         "clip": "SFX_Common_GL_01.ogg",
         "volume": 0.7
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/yuzu_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuzu_formation_in_1.ogg",
+          "voice/yuzu_formation_in_2.ogg"
+        ]
       }
     ],
     "original_kneel_attack_ing": [
@@ -565,12 +624,24 @@
         "volume": 0.85
       },
       {
+        "time": 0.1,
+        "clip": "voice/yuzu_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.4,
         "clip": "SFX_Skill_Yuzu_Public_Hit.ogg",
         "volume": 0.9
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/yuzu_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -582,6 +653,17 @@
         "time": 0.0,
         "clip": "SFX_Skill_Yuzu_Ex_Cut_in.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/yuzu_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/yuzu_exskill_level_1.ogg",
+          "voice/yuzu_exskill_level_2.ogg",
+          "voice/yuzu_exskill_level_3.ogg"
+        ]
       }
     ]
   }

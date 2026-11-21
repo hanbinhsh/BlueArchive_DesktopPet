@@ -126,6 +126,16 @@
   "audio": {
     "interact": [
       {
+        "time": 0.05,
+        "clip": "voice/momoi_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/momoi_cafe_act_1.ogg",
+          "voice/momoi_cafe_act_2.ogg"
+        ]
+      },
+      {
         "time": 0.7,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75

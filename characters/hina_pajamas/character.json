@@ -124,14 +124,7 @@
       ],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sceneId": "bedroom_bed"
     },
     {
       "id": "bedroom_bed_day01_ing",
@@ -142,14 +135,7 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sceneId": "bedroom_bed"
     },
     {
       "id": "bedroom_bed_day02_ing",
@@ -160,14 +146,7 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sceneId": "bedroom_bed"
     },
     {
       "id": "bedroom_bed_day03_ing",
@@ -178,14 +157,7 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sceneId": "bedroom_bed"
     },
     {
       "id": "bedroom_windowsofa_start",
@@ -196,14 +168,7 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sceneId": "bedroom_windowsofa"
     },
     {
       "id": "bedroom_windowsofa_ing",
@@ -214,14 +179,7 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sceneId": "bedroom_windowsofa"
     },
     {
       "id": "bedroom_windowsofa_end",
@@ -232,22 +190,23 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sceneId": "bedroom_windowsofa"
     }
   ],
   "audio": {
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/hina_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hina_cafe_act_1.ogg",
+          "voice/hina_cafe_act_2.ogg",
+          "voice/hina_cafe_act_3.ogg",
+          "voice/hina_cafe_act_4.ogg",
+          "voice/hina_cafe_act_5.ogg"
+        ]
       }
     ]
   }

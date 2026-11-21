@@ -244,27 +244,7 @@
       "audio": [
         {
           "time": 7.533,
-          "clip": "SFX_Emoticon_Motion_Chat.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 7.533,
           "clip": "SFX_Emoticon_Motion_Heart.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 7.533,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 7.533,
-          "clip": "SFX_Emoticon_Motion_Shy.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 8.567,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
           "volume": 0.7
         }
       ]
@@ -274,8 +254,16 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/hiyori_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hiyori_cafe_monolog_1.ogg",
+          "voice/hiyori_cafe_monolog_2.ogg",
+          "voice/hiyori_cafe_monolog_3.ogg",
+          "voice/hiyori_cafe_monolog_4.ogg",
+          "voice/hiyori_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -283,6 +271,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/hiyori_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_tactical_start": [
@@ -290,6 +284,16 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/hiyori_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hiyori_formation_in_1.ogg",
+          "voice/hiyori_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin": [
@@ -297,6 +301,17 @@
         "time": 0.033,
         "clip": "SFX_Hiyori_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/hiyori_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hiyori_exskill_level_1.ogg",
+          "voice/hiyori_exskill_level_2.ogg",
+          "voice/hiyori_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs": [
@@ -304,6 +319,17 @@
         "time": 0.1,
         "clip": "SFX_Hiyori_Ex_Foley_01.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/hiyori_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hiyori_exskill_1.ogg",
+          "voice/hiyori_exskill_2.ogg",
+          "voice/hiyori_exskill_3.ogg"
+        ]
       },
       {
         "time": 1.433,
@@ -324,6 +350,18 @@
         "time": 7.433,
         "clip": "SFX_Hiyori_Poof.ogg",
         "volume": 1.0
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/hiyori_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hiyori_formation_in_1.ogg",
+          "voice/hiyori_formation_in_2.ogg"
+        ]
       }
     ]
   }

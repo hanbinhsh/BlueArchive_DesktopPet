@@ -76,14 +76,5 @@
         "centerY": 0.5905492806500227
       }
     }
-  },
-  "audio": {
-    "interact": [
-      {
-        "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
-      }
-    ]
   }
 }

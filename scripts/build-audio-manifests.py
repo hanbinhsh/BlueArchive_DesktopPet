@@ -28,8 +28,9 @@ EMOTION_PATTERNS = [
     ('SFX_Emoticon_Motion_Upset', [r'upset', r'helix', r'dizzy', r'confus', r'panic']),
     ('SFX_Emoticon_Motion_Surprise', [r'surprise', r'shock', r'eye_motion_16', r'ghost']),
     ('SFX_Emoticon_Motion_Twinkle', [r'twinkle', r'star', r'shine', r'spark', r'open_01', r'emo_01', r'cam_flare', r'bokeh', r'bokhe']),
-    ('SFX_Emoticon_Motion_Respond', [r'respond', r'emo', r'imotion', r'reaction']),
+    ('SFX_Emoticon_Motion_Respond', [r'\brespond\b']),
 ]
+EMO_PRIORITY = {name: i for i, (name, _) in enumerate(EMOTION_PATTERNS)}
 
 WEAPON_SHOT_FALLBACK = {
     'AR': 'SFX_Common_AR_01',
@@ -115,6 +116,8 @@ def main():
     clip_index = json.loads((W / 'audio-clip-index.json').read_text('utf8'))
     by_cab = clip_index['byCab']
     by_name = clip_index['byName']
+    voc_index_path = W / 'r97' / 'voc-jp-index.json'
+    voc_index = json.loads(voc_index_path.read_text('utf8')) if voc_index_path.exists() else {}
 
     students_en = json.loads((W / 'students-2026-10-28-en.json').read_text('utf8'))
     weapon_by_path = {}
@@ -435,8 +438,6 @@ def main():
                     ])
                     clip_name = shot_clips[0] if shot_clips else WEAPON_SHOT_FALLBACK.get(wt, 'SFX_Common_AR_01')
                     evs.append((0.1, clip_name, 0.7))
-                elif aid == 'interact':
-                    evs.append((0.05, 'SFX_Emoticon_Motion_Respond', 0.75))
                 elif aid == 'pickup':
                     evs.append((0.0, 'SFX_Common_Cloth_01', 0.7))
                 elif ('victory_start' in aid or aid == 'original_victory') and 'end' not in aid:
@@ -446,20 +447,64 @@ def main():
                 elif 'tactical_start' in aid or 'st_formation' in aid:
                     evs.append((0.05, 'SFX_Common_Cloth_01', 0.65))
 
+            out_events = []
             if evs:
                 dedup = []
-                for t, cn, vol in sorted(evs, key=lambda x: (x[0], x[1])):
+                for t, cn, vol in sorted(evs, key=lambda x: (x[0], EMO_PRIORITY.get(x[1], 99), x[1])):
                     if cn.lower() not in by_name:
                         continue
-                    real_name = by_name[cn.lower()]['name'] + '.ogg'
+                    stem_real = by_name[cn.lower()]['name']
+                    real_name = stem_real + '.ogg'
                     if any(abs(t - dt) < 0.05 and real_name == dcn for dt, dcn, _ in dedup):
                         continue
+                    if stem_real.startswith('SFX_Emoticon_Motion_') and any(
+                        abs(t - dt) < 0.3 and dcn.startswith('SFX_Emoticon_Motion_') for dt, dcn, _ in dedup
+                    ):
+                        continue
                     dedup.append((t, real_name, round(max(0.05, min(1.0, vol)), 3)))
-                if dedup:
-                    action_audio[aid] = [{'time': t, 'clip': cn, 'volume': v} for t, cn, v in dedup]
-                    for _, cn, _ in dedup:
-                        referenced_clips.add(cn[:-4])
-                    total_action_audio += 1
+                for t, cn, v in dedup:
+                    out_events.append({'time': t, 'clip': cn, 'volume': v})
+                    referenced_clips.add(cn[:-4])
+
+            # Attach official JP voice (VOC_JP) with random non-repeating variants
+            vmap = voc_index.get(cid, {})
+            v_clips = None
+            v_time = 0.08
+            if aid == 'interact' and (vmap.get('cafe_act') or vmap.get('cafe_monolog')):
+                v_clips = vmap.get('cafe_act') or vmap.get('cafe_monolog')
+                v_time = 0.05
+            elif aid == 'pickup' and vmap.get('formation_select'):
+                v_clips = vmap['formation_select']
+                v_time = 0.05
+            elif ('cutin' in aid or 'cutin' in src) and (vmap.get('exskill_level') or vmap.get('exskill')):
+                v_clips = vmap.get('exskill_level') or vmap.get('exskill')
+                v_time = 0.15
+            elif (aid.startswith('original_exs') or '_exs' in src) and 'end' not in aid and (vmap.get('exskill') or vmap.get('exskill_level')):
+                v_clips = vmap.get('exskill') or vmap.get('exskill_level')
+                v_time = 0.15
+            elif ('public' in aid or 'public' in src) and vmap.get('commonskill'):
+                v_clips = vmap['commonskill']
+                v_time = 0.1
+            elif (aid == 'victory' or 'victory_start' in aid or aid == 'original_victory') and 'end' not in aid:
+                v_clips = vmap.get('battle_victory') or vmap.get('growup')
+                v_time = 0.15
+            elif ('tactical_start' in aid or 'st_formation' in aid or aid == 'original_formation_idle') and (vmap.get('formation_in') or vmap.get('battle_tactical')):
+                v_clips = vmap.get('battle_tactical') if 'tactical' in aid and vmap.get('battle_tactical') else (vmap.get('formation_in') or vmap.get('battle_tactical'))
+                v_time = 0.1
+            elif ('death' in aid or 'retreat' in aid) and vmap.get('battle_retire'):
+                v_clips = vmap['battle_retire']
+                v_time = 0.1
+
+            if v_clips:
+                vev = {'time': v_time, 'clip': v_clips[0], 'volume': 0.95, 'category': 'voice'}
+                if len(v_clips) > 1:
+                    vev['variants'] = v_clips
+                out_events.append(vev)
+
+            if out_events:
+                out_events.sort(key=lambda e: (e['time'], e.get('category', 'sfx'), e['clip']))
+                action_audio[aid] = out_events
+                total_action_audio += 1
 
         # 4. Map furniture interactions to BGM + BA_cafeParticle emotion SFX + anim_event_audio
         for f in c.get('furniture', []):
@@ -488,27 +533,29 @@ def main():
                     sn = cp_spec.get('sourceName', '')
                     tn = cp_spec.get('texture', {}).get('name', '')
                     combined = (sn + ' ' + tn).lower()
-                    if any(k in combined for k in ['emo', 'reaction', 'sweat', 'shy', 'heart', 'music', 'zzz', 'sigh', 'angry', 'sad', 'surprise', 'exclaim', 'question', 'think', 'twinkle', 'bulb', 'chat', 'steam', 'tear', 'upset', 'mark', 'note', 'rhythm', 'shine', 'flare', 'bokeh', 'bokhe']):
+                    if any(k in combined for k in ['sweat', 'shy', 'heart', 'music', 'zzz', 'sigh', 'angry', 'sad', 'surprise', 'exclaim', 'question', 'think', 'twinkle', 'bulb', 'chat', 'steam', 'tear', 'upset', 'mark', 'note', 'rhythm', 'shine', 'flare', 'bokeh', 'bokhe', 'respond', 'helix', 'dot', 'shock', 'ghost']):
                         emo = classify_emotion([sn, tn])
                         if emo and emo.lower() in by_name:
                             fevs.append((start, by_name[emo.lower()]['name'], 0.7, False))
                     elif 'swing' in combined:
                         fevs.append((start, 'SFX_Swing_01', 0.55, False))
 
-            if not fevs:
-                fevs.append((0.1, 'SFX_Emoticon_Motion_Respond', 0.65, False))
-
             dedup_f = []
-            for t, cn, vol, loop in sorted(fevs, key=lambda x: (x[0], x[1])):
+            for t, cn, vol, loop in sorted(fevs, key=lambda x: (x[0], 0 if x[3] else 1, EMO_PRIORITY.get(x[1], 99), x[1])):
                 if cn.lower() not in by_name:
                     continue
-                real_name = by_name[cn.lower()]['name'] + '.ogg'
+                stem_real = by_name[cn.lower()]['name']
+                real_name = stem_real + '.ogg'
                 if any(abs(t - dt) < 0.15 and real_name == dcn for dt, dcn, _, _ in dedup_f):
+                    continue
+                if stem_real.startswith('SFX_Emoticon_Motion_') and any(
+                    abs(t - dt) < 0.35 and dcn.startswith('SFX_Emoticon_Motion_') for dt, dcn, _, _ in dedup_f
+                ):
                     continue
                 dedup_f.append((t, real_name, round(max(0.05, min(1.0, vol)), 3), loop))
             if dedup_f:
                 f['audio'] = [
-                    {'time': t, 'clip': cn, 'volume': v, **({'loop': True} if lp else {})}
+                    {'time': t, 'clip': cn, 'volume': v, **({'loop': True, 'category': 'bgm'} if lp else {})}
                     for t, cn, v, lp in dedup_f
                 ]
                 total_furniture_audio += 1

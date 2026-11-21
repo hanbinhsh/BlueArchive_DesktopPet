@@ -521,22 +521,40 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_seahouse_01_table_04",
       "sourceGroup": "RequiredTrack_10055",
-      "sourceStudentTrack": "10055",
-      "audio": [
-        {
-          "time": 9.333,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "10055"
     }
   ],
   "audio": {
     "interact": [
       {
+        "time": 0.05,
+        "clip": "voice/shigure_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shigure_cafe_monolog_1.ogg",
+          "voice/shigure_cafe_monolog_2.ogg",
+          "voice/shigure_cafe_monolog_3.ogg",
+          "voice/shigure_cafe_monolog_4.ogg",
+          "voice/shigure_cafe_monolog_5.ogg"
+        ]
+      },
+      {
         "time": 4.0,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/shigure_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shigure_battle_victory_1.ogg",
+          "voice/shigure_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -551,6 +569,20 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/shigure_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/shigure_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal_attack_ing": [
@@ -565,6 +597,17 @@
         "time": 0.033,
         "clip": "SFX_Shigure_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/shigure_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shigure_exskill_level_1.ogg",
+          "voice/shigure_exskill_level_2.ogg",
+          "voice/shigure_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs": [
@@ -577,6 +620,17 @@
         "time": 0.0,
         "clip": "SFX_JSD_Laser_03.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/shigure_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shigure_exskill_1.ogg",
+          "voice/shigure_exskill_2.ogg",
+          "voice/shigure_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.56,
@@ -610,9 +664,27 @@
     ],
     "original_vital_death": [
       {
+        "time": 0.1,
+        "clip": "voice/shigure_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
         "volume": 0.65
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/shigure_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shigure_formation_in_1.ogg",
+          "voice/shigure_formation_in_2.ogg"
+        ]
       }
     ],
     "original_public01": [
@@ -620,6 +692,12 @@
         "time": 0.017,
         "clip": "SFX_Laser_Aura.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/shigure_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ]
   }

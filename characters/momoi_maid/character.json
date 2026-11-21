@@ -502,14 +502,7 @@
           "tile": 404
         }
       ],
-      "yaw": 2.5132741228718345,
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "yaw": 2.5132741228718345
     },
     {
       "id": "f210341_1",
@@ -552,14 +545,7 @@
         }
       ],
       "note": "与小绿 · 女仆同步互动。",
-      "yaw": 5.497787143782138,
-      "audio": [
-        {
-          "time": 15.467,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "yaw": 5.497787143782138
     },
     {
       "id": "f210341_2",
@@ -602,14 +588,7 @@
         }
       ],
       "note": "与小绿 · 女仆同步互动。",
-      "yaw": 0.7853981633974483,
-      "audio": [
-        {
-          "time": 15.467,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "yaw": 0.7853981633974483
     }
   ],
   "audio": {
@@ -618,6 +597,19 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Dot.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0201_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0201_cafe_monolog_1.ogg",
+          "voice/ch0201_cafe_monolog_2.ogg",
+          "voice/ch0201_cafe_monolog_3.ogg",
+          "voice/ch0201_cafe_monolog_4.ogg",
+          "voice/ch0201_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "victory": [
@@ -625,6 +617,16 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Surprise.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0201_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0201_battle_victory_1.ogg",
+          "voice/ch0201_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -639,9 +641,29 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0201_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0201_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0201_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -660,12 +682,29 @@
         "volume": 0.5
       },
       {
+        "time": 0.15,
+        "clip": "voice/ch0201_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0201_exskill_1.ogg",
+          "voice/ch0201_exskill_2.ogg",
+          "voice/ch0201_exskill_3.ogg"
+        ]
+      },
+      {
         "time": 0.55,
         "clip": "SFX_BiFrost_01.ogg",
         "volume": 0.9
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0201_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.233,
         "clip": "SFX_CH0201_Public_01.ogg",
@@ -689,6 +728,18 @@
         "time": 0.1,
         "clip": "SFX_CH0201_Ex_Shot.ogg",
         "volume": 0.7
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0201_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0201_formation_in_1.ogg",
+          "voice/ch0201_formation_in_2.ogg"
+        ]
       }
     ],
     "original_kneel_reload": [

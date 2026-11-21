@@ -601,8 +601,28 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/tsurugi_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsurugi_cafe_act_1.ogg",
+          "voice/tsurugi_cafe_act_2.ogg",
+          "voice/tsurugi_cafe_act_3.ogg",
+          "voice/tsurugi_cafe_act_4.ogg",
+          "voice/tsurugi_cafe_act_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/tsurugi_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsurugi_battle_victory_1.ogg",
+          "voice/tsurugi_battle_victory_2.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -610,6 +630,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/tsurugi_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal02_attack_ing": [
@@ -621,9 +647,32 @@
     ],
     "original_exs": [
       {
+        "time": 0.15,
+        "clip": "voice/tsurugi_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsurugi_exskill_1.ogg",
+          "voice/tsurugi_exskill_2.ogg",
+          "voice/tsurugi_exskill_3.ogg"
+        ]
+      },
+      {
         "time": 0.167,
         "clip": "SFX_Skill_Tsurugi_EX.ogg",
         "volume": 0.9
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsurugi_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsurugi_formation_in_1.ogg",
+          "voice/tsurugi_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin": [
@@ -631,9 +680,34 @@
         "time": 0.033,
         "clip": "SFX_Skill_Tsurugi_EX_Cut_in.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/tsurugi_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsurugi_exskill_level_1.ogg",
+          "voice/tsurugi_exskill_level_2.ogg",
+          "voice/tsurugi_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsurugi_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsurugi_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.333,
         "clip": "SFX_Public_Tsurugi.ogg",
@@ -648,6 +722,12 @@
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsurugi_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -669,6 +749,12 @@
       }
     ],
     "original_public01_32": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsurugi_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.333,
         "clip": "SFX_Public_Tsurugi.ogg",

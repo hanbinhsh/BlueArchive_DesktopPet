@@ -699,14 +699,7 @@
           "tile": 303
         }
       ],
-      "yaw": 1.2566370614359172,
-      "audio": [
-        {
-          "time": 7.109,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        }
-      ]
+      "yaw": 1.2566370614359172
     }
   ],
   "framing": {
@@ -737,8 +730,28 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/izuna_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/izuna_cafe_monolog_1.ogg",
+          "voice/izuna_cafe_monolog_2.ogg",
+          "voice/izuna_cafe_monolog_3.ogg",
+          "voice/izuna_cafe_monolog_4.ogg",
+          "voice/izuna_cafe_monolog_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/izuna_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/izuna_battle_victory_1.ogg",
+          "voice/izuna_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -753,6 +766,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/izuna_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_stand_attack_ing": [
@@ -777,6 +796,12 @@
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/izuna_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -804,6 +829,12 @@
         "volume": 1.0
       },
       {
+        "time": 0.1,
+        "clip": "voice/izuna_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.166,
         "clip": "SFX_Public_Feather_Swirl.ogg",
         "volume": 1.0
@@ -816,9 +847,40 @@
     ],
     "original_exs": [
       {
+        "time": 0.15,
+        "clip": "voice/izuna_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/izuna_exskill_1.ogg",
+          "voice/izuna_exskill_2.ogg",
+          "voice/izuna_exskill_3.ogg"
+        ]
+      },
+      {
         "time": 1.267,
         "clip": "SFX_Skill_Izuna_Smoke.ogg",
         "volume": 0.4
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/izuna_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/izuna_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/izuna_formation_in_1.ogg",
+          "voice/izuna_formation_in_2.ogg"
+        ]
       }
     ]
   }

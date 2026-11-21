@@ -190,7 +190,11 @@ export class CafeParticle{
   const integrated=(table:number[][])=>table[frame].map((v,a)=>THREE.MathUtils.lerp(v,table[next][a],weight));
   const v=integrated(this.velocity),a=integrated(this.angles);
   this.mesh.position.copy(this.origin).add(new THREE.Vector3(...v));this.mesh.position.x*=-1;
-  this.mesh.rotation.set((i.rotation3D?this.sample(i.startRotationX,this.initialTime):0)+a[0],-((i.rotation3D?this.sample(i.startRotationY,this.initialTime):0)+a[1]),-(this.sample(i.startRotation,this.initialTime)+a[2]),'YXZ');
+  // Unity billboard Z-rotation is clockwise around +Z; conjugating across X into
+  // glTF right-handed space yields +Z for Local/World billboards (which have no
+  // camera view half-turn), while View/Facing/Mesh keep -Z.
+  const zSign=s.renderer?.m_RenderMode===0&&(s.renderer.m_RenderAlignment===1||s.renderer.m_RenderAlignment===2)?1:-1;
+  this.mesh.rotation.set((i.rotation3D?this.sample(i.startRotationX,this.initialTime):0)+a[0],-((i.rotation3D?this.sample(i.startRotationY,this.initialTime):0)+a[1]),zSign*(this.sample(i.startRotation,this.initialTime)+a[2]),'YXZ');
   if(this.inheritedRotation){this.mesh.rotation.x+=this.inheritedRotation.x;this.mesh.rotation.y+=this.inheritedRotation.y;this.mesh.rotation.z+=this.inheritedRotation.z;}
   let relative:THREE.Matrix4|undefined;
   if(s.simulationSpace===1){

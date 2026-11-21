@@ -607,19 +607,29 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/haruna_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/haruna_cafe_act_1.ogg",
+          "voice/haruna_cafe_act_2.ogg"
+        ]
       }
     ],
     "victory": [
       {
-        "time": 0.9,
-        "clip": "SFX_Emoticon_Motion_Heart.ogg",
-        "volume": 0.75
+        "time": 0.15,
+        "clip": "voice/haruna_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/haruna_battle_victory_1.ogg",
+          "voice/haruna_battle_victory_2.ogg"
+        ]
       },
       {
         "time": 0.9,
-        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "clip": "SFX_Emoticon_Motion_Heart.ogg",
         "volume": 0.75
       }
     ],
@@ -635,6 +645,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/haruna_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal_attack_ing": [
@@ -644,7 +660,33 @@
         "volume": 0.7
       }
     ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/haruna_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/haruna_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/haruna_formation_in_1.ogg",
+          "voice/haruna_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/haruna_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -656,6 +698,17 @@
         "time": 0.033,
         "clip": "SFX_Skill_Haruna_Ex_Cut_in.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/haruna_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/haruna_exskill_level_1.ogg",
+          "voice/haruna_exskill_level_2.ogg",
+          "voice/haruna_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_kneel_attack_ing": [
@@ -677,6 +730,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Public.ogg",
         "volume": 0.85
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/haruna_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs": [
@@ -684,6 +743,17 @@
         "time": 0.033,
         "clip": "SFX_Haruna_Skill_EX_0a.ogg",
         "volume": 0.9
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/haruna_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/haruna_exskill_1.ogg",
+          "voice/haruna_exskill_2.ogg",
+          "voice/haruna_exskill_3.ogg"
+        ]
       }
     ]
   }

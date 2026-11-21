@@ -1228,18 +1228,8 @@
           "volume": 0.7
         },
         {
-          "time": 5.967,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 14.933,
           "clip": "SFX_Emoticon_Motion_Heart.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 14.933,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
           "volume": 0.7
         }
       ]
@@ -1248,12 +1238,30 @@
   "audio": {
     "interact": [
       {
-        "time": 0.0,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.05,
+        "clip": "voice/ibuki_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_cafe_monolog_1.ogg",
+          "voice/ibuki_cafe_monolog_2.ogg",
+          "voice/ibuki_cafe_monolog_3.ogg",
+          "voice/ibuki_cafe_monolog_4.ogg",
+          "voice/ibuki_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/ibuki_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_battle_victory_1.ogg",
+          "voice/ibuki_battle_victory_2.ogg"
+        ]
+      },
       {
         "time": 1.133,
         "clip": "SFX_Emoticon_Motion_Dot.ogg",
@@ -1272,6 +1280,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ibuki_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_ridingex01_cutin": [
@@ -1279,6 +1293,17 @@
         "time": 0.017,
         "clip": "SFX_Ibuki_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ibuki_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_exskill_level_1.ogg",
+          "voice/ibuki_exskill_level_2.ogg",
+          "voice/ibuki_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_riding_attack_ing": [
@@ -1288,11 +1313,42 @@
         "volume": 0.7
       }
     ],
+    "original_riding_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/ibuki_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
     "original_exs_cutin": [
       {
         "time": 0.017,
         "clip": "SFX_Ibuki_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ibuki_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_exskill_level_1.ogg",
+          "voice/ibuki_exskill_level_2.ogg",
+          "voice/ibuki_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ibuki_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_formation_in_1.ogg",
+          "voice/ibuki_formation_in_2.ogg"
+        ]
       }
     ],
     "original_kneel_attack_ing": [
@@ -1304,6 +1360,12 @@
     ],
     "original_public01": [
       {
+        "time": 0.1,
+        "clip": "voice/ibuki_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.767,
         "clip": "SFX_Ibuki_Public_Cast.ogg",
         "volume": 0.7
@@ -1314,23 +1376,39 @@
         "time": 0.033,
         "clip": "SFX_Ibuki_Ex_Cast.ogg",
         "volume": 0.9
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ibuki_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_exskill_1.ogg",
+          "voice/ibuki_exskill_2.ogg",
+          "voice/ibuki_exskill_3.ogg"
+        ]
       }
     ],
     "original_public01_24": [
+      {
+        "time": 0.1,
+        "clip": "voice/ibuki_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.767,
         "clip": "SFX_Ibuki_Public_Cast.ogg",
         "volume": 0.7
       }
     ],
-    "original_normal_callsign_random": [
-      {
-        "time": 0.4,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
-      }
-    ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/ibuki_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -1349,13 +1427,16 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Dot.ogg",
         "volume": 0.75
-      }
-    ],
-    "original_normal_callsign": [
+      },
       {
-        "time": 0.4,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.15,
+        "clip": "voice/ibuki_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_battle_victory_1.ogg",
+          "voice/ibuki_battle_victory_2.ogg"
+        ]
       }
     ],
     "original_kneel_reload": [
@@ -1372,11 +1453,30 @@
         "volume": 0.7
       }
     ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/ibuki_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
     "original_ridingex01_cutin_scope": [
       {
         "time": 0.017,
         "clip": "SFX_Ibuki_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ibuki_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ibuki_exskill_level_1.ogg",
+          "voice/ibuki_exskill_level_2.ogg",
+          "voice/ibuki_exskill_level_3.ogg"
+        ]
       }
     ]
   }

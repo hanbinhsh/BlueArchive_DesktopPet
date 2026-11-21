@@ -567,8 +567,28 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/aru_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/aru_cafe_act_1.ogg",
+          "voice/aru_cafe_act_2.ogg",
+          "voice/aru_cafe_act_3.ogg",
+          "voice/aru_cafe_act_4.ogg",
+          "voice/aru_cafe_act_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/aru_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/aru_battle_victory_1.ogg",
+          "voice/aru_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -583,9 +603,21 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/aru_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/aru_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.134,
         "clip": "SFX_Swing_02.ogg",
@@ -617,6 +649,18 @@
         "volume": 1.0
       }
     ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/aru_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/aru_formation_in_1.ogg",
+          "voice/aru_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_kneel_attack_ing": [
       {
         "time": 0.1,
@@ -625,6 +669,12 @@
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/aru_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -647,6 +697,17 @@
     ],
     "original_exs": [
       {
+        "time": 0.15,
+        "clip": "voice/aru_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/aru_exskill_1.ogg",
+          "voice/aru_exskill_2.ogg",
+          "voice/aru_exskill_3.ogg"
+        ]
+      },
+      {
         "time": 0.5,
         "clip": "SFX_Aru_Skill_EX_2.ogg",
         "volume": 0.91
@@ -655,6 +716,14 @@
         "time": 0.633,
         "clip": "SFX_Aru_Skill_EX_1.ogg",
         "volume": 0.8
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/aru_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ]
   }

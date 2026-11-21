@@ -546,23 +546,8 @@
           "volume": 0.7
         },
         {
-          "time": 3.367,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 12.7,
           "clip": "SFX_Emoticon_Motion_Heart.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 12.7,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 12.7,
-          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
           "volume": 0.7
         }
       ]
@@ -570,6 +555,19 @@
   ],
   "audio": {
     "interact": [
+      {
+        "time": 0.05,
+        "clip": "voice/momiji_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/momiji_cafe_monolog_1.ogg",
+          "voice/momiji_cafe_monolog_2.ogg",
+          "voice/momiji_cafe_monolog_3.ogg",
+          "voice/momiji_cafe_monolog_4.ogg",
+          "voice/momiji_cafe_monolog_5.ogg"
+        ]
+      },
       {
         "time": 2.433,
         "clip": "SFX_Emoticon_Motion_Heart.ogg",
@@ -579,6 +577,18 @@
         "time": 4.9,
         "clip": "SFX_Emoticon_Motion_Shy.ogg",
         "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/momiji_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/momiji_battle_victory_1.ogg",
+          "voice/momiji_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -593,6 +603,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/momiji_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs": [
@@ -605,6 +621,17 @@
         "time": 0.133,
         "clip": "SFX_Common_CH0126_Reload_01.ogg",
         "volume": 0.6
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/momiji_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/momiji_exskill_1.ogg",
+          "voice/momiji_exskill_2.ogg",
+          "voice/momiji_exskill_3.ogg"
+        ]
       },
       {
         "time": 1.2,
@@ -622,9 +649,26 @@
         "time": 0.0,
         "clip": "SFX_CH0126_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/momiji_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/momiji_exskill_level_1.ogg",
+          "voice/momiji_exskill_level_2.ogg",
+          "voice/momiji_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/momiji_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -652,9 +696,23 @@
         "volume": 1.0
       },
       {
+        "time": 0.1,
+        "clip": "voice/momiji_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 1.0,
         "clip": "SFX_CH0126_Public_Buff_Book.ogg",
         "volume": 1.0
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/momiji_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_kneel_reload": [
@@ -662,6 +720,18 @@
         "time": 0.1,
         "clip": "SFX_Common_RL_Reload_01.ogg",
         "volume": 0.75
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/momiji_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/momiji_formation_in_1.ogg",
+          "voice/momiji_formation_in_2.ogg"
+        ]
       }
     ],
     "original_kneel_attack_ing": [

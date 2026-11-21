@@ -244,17 +244,7 @@
         },
         {
           "time": 12.333,
-          "clip": "SFX_Emoticon_Motion_Dot.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 12.333,
           "clip": "SFX_Emoticon_Motion_Heart.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 12.333,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
           "volume": 0.7
         }
       ]
@@ -262,6 +252,19 @@
   ],
   "audio": {
     "interact": [
+      {
+        "time": 0.05,
+        "clip": "voice/ch9996_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch9996_cafe_monolog_1.ogg",
+          "voice/ch9996_cafe_monolog_2.ogg",
+          "voice/ch9996_cafe_monolog_3.ogg",
+          "voice/ch9996_cafe_monolog_4.ogg",
+          "voice/ch9996_cafe_monolog_5.ogg"
+        ]
+      },
       {
         "time": 0.267,
         "clip": "SFX_Emoticon_Motion_Dot.ogg",
@@ -271,11 +274,6 @@
         "time": 3.867,
         "clip": "SFX_Emoticon_Motion_Shy.ogg",
         "volume": 0.75
-      },
-      {
-        "time": 3.867,
-        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
-        "volume": 0.75
       }
     ],
     "original_exs_cutin": [
@@ -283,6 +281,17 @@
         "time": 0.0,
         "clip": "SFX_CH9996_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch9996_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch9996_exskill_level_1.ogg",
+          "voice/ch9996_exskill_level_2.ogg",
+          "voice/ch9996_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs": [
@@ -295,6 +304,17 @@
         "time": 0.0,
         "clip": "SFX_CH9996_Ex_Drone_Incoming.ogg",
         "volume": 0.6
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch9996_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch9996_exskill_1.ogg",
+          "voice/ch9996_exskill_2.ogg",
+          "voice/ch9996_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.767,
@@ -317,9 +337,29 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch9996_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch9996_formation_in_1.ogg",
+          "voice/ch9996_formation_in_2.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch9996_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch9996_formation_in_1.ogg",
+          "voice/ch9996_formation_in_2.ogg"
+        ]
+      },
       {
         "time": 1.0,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",

@@ -507,8 +507,26 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/akane_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/akane_cafe_act_1.ogg",
+          "voice/akane_cafe_act_2.ogg",
+          "voice/akane_cafe_act_3.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/akane_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/akane_battle_victory_1.ogg",
+          "voice/akane_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -523,9 +541,21 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/akane_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/akane_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.7,
         "clip": "SFX_Common_HG_Suppressed_01.ogg",
@@ -558,7 +588,21 @@
         "volume": 0.7
       }
     ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/akane_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/akane_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -573,6 +617,17 @@
       }
     ],
     "original_exs": [
+      {
+        "time": 0.15,
+        "clip": "voice/akane_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/akane_exskill_1.ogg",
+          "voice/akane_exskill_2.ogg",
+          "voice/akane_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.433,
         "clip": "SFX_Skill_Akane_Ex_Gun.ogg",
@@ -609,6 +664,18 @@
         "time": 0.1,
         "clip": "SFX_Common_HG_01.ogg",
         "volume": 0.7
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/akane_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/akane_formation_in_1.ogg",
+          "voice/akane_formation_in_2.ogg"
+        ]
       }
     ]
   }

@@ -677,22 +677,7 @@
       "audio": [
         {
           "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 0.0,
           "clip": "SFX_Emoticon_Motion_Sigh.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
           "volume": 0.7
         }
       ]
@@ -704,6 +689,31 @@
         "time": 0.033,
         "clip": "SFX_Emoticon_Motion_Sweat.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0303_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_cafe_monolog_1.ogg",
+          "voice/ch0303_cafe_monolog_2.ogg",
+          "voice/ch0303_cafe_monolog_3.ogg",
+          "voice/ch0303_cafe_monolog_4.ogg",
+          "voice/ch0303_cafe_monolog_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_battle_victory_1.ogg",
+          "voice/ch0303_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -718,6 +728,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0303_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs_cutin_sukebanswim_mg_02": [
@@ -725,6 +741,17 @@
         "time": 0.033,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_sukebanswim_smg_03": [
@@ -732,6 +759,17 @@
         "time": 0.033,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_sukebanswim_mg_03": [
@@ -739,6 +777,17 @@
         "time": 0.033,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_sukebanswim_smg_01": [
@@ -746,6 +795,17 @@
         "time": 0.033,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_sukebanswim_smg_02": [
@@ -753,6 +813,17 @@
         "time": 0.033,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_sukebanswim_mg_01": [
@@ -760,6 +831,17 @@
         "time": 0.033,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_01": [
@@ -767,6 +849,17 @@
         "time": 0.033,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_victory_start_random": [
@@ -774,6 +867,16 @@
         "time": 0.15,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_battle_victory_1.ogg",
+          "voice/ch0303_battle_victory_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin_02": [
@@ -781,6 +884,17 @@
         "time": 0.0,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_normal_attack_ing": [
@@ -795,20 +909,42 @@
         "time": 0.067,
         "clip": "SFX_CH0303_Ex_Buff.ogg",
         "volume": 0.9
-      }
-    ],
-    "original_normal_callsign_random": [
+      },
       {
-        "time": 0.0,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_1.ogg",
+          "voice/ch0303_exskill_2.ogg",
+          "voice/ch0303_exskill_3.ogg"
+        ]
       }
     ],
     "original_vital_death": [
       {
+        "time": 0.1,
+        "clip": "voice/ch0303_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
         "volume": 0.65
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0303_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_formation_in_1.ogg",
+          "voice/ch0303_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin_03": [
@@ -816,6 +952,25 @@
         "time": 0.0,
         "clip": "SFX_CH0303_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0303_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0303_exskill_level_1.ogg",
+          "voice/ch0303_exskill_level_2.ogg",
+          "voice/ch0303_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0303_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_public01": [
@@ -823,6 +978,12 @@
         "time": 0.0,
         "clip": "SFX_CH0303_Public_Shot.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch0303_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ]
   }

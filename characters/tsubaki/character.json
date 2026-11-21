@@ -289,8 +289,28 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/tsubaki_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsubaki_cafe_act_1.ogg",
+          "voice/tsubaki_cafe_act_2.ogg",
+          "voice/tsubaki_cafe_act_3.ogg",
+          "voice/tsubaki_cafe_act_4.ogg",
+          "voice/tsubaki_cafe_act_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/tsubaki_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsubaki_battle_victory_1.ogg",
+          "voice/tsubaki_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -305,6 +325,32 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/tsubaki_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsubaki_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsubaki_formation_in_1.ogg",
+          "voice/tsubaki_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsubaki_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs": [
@@ -312,9 +358,26 @@
         "time": 0.033,
         "clip": "SFX_Skill_Tsubaki_Ex.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/tsubaki_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsubaki_exskill_1.ogg",
+          "voice/tsubaki_exskill_2.ogg",
+          "voice/tsubaki_exskill_3.ogg"
+        ]
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsubaki_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -333,9 +396,26 @@
         "time": 0.033,
         "clip": "SFX_Skill_Tsubaki_Ex_Cut_in.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/tsubaki_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/tsubaki_exskill_level_1.ogg",
+          "voice/tsubaki_exskill_level_2.ogg",
+          "voice/tsubaki_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/tsubaki_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 2.366,
         "clip": "SFX_Grenade_Catch.ogg",

@@ -495,11 +495,6 @@
       "sourceStudentTrack": "10061",
       "audio": [
         {
-          "time": 12.394,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 15.8,
           "clip": "SFX_Emoticon_Motion_Music.ogg",
           "volume": 0.7
@@ -513,6 +508,31 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/sakurako_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sakurako_cafe_monolog_1.ogg",
+          "voice/sakurako_cafe_monolog_2.ogg",
+          "voice/sakurako_cafe_monolog_3.ogg",
+          "voice/sakurako_cafe_monolog_4.ogg",
+          "voice/sakurako_cafe_monolog_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/sakurako_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sakurako_battle_victory_1.ogg",
+          "voice/sakurako_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -527,6 +547,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/sakurako_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal_attack_ing": [
@@ -537,6 +563,17 @@
       }
     ],
     "original_exs": [
+      {
+        "time": 0.15,
+        "clip": "voice/sakurako_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sakurako_exskill_1.ogg",
+          "voice/sakurako_exskill_2.ogg",
+          "voice/sakurako_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.167,
         "clip": "SFX_Sakurako_Ex01_Body.ogg",
@@ -550,12 +587,24 @@
     ],
     "original_vital_death": [
       {
+        "time": 0.1,
+        "clip": "voice/sakurako_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
         "volume": 0.65
       }
     ],
     "original_public": [
+      {
+        "time": 0.1,
+        "clip": "voice/sakurako_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.567,
         "clip": "SFX_Sakurako_Public_Buff_01.ogg",
@@ -567,6 +616,17 @@
         "time": 0.0,
         "clip": "SFX_Sakurako_Ex_CutIn.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/sakurako_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sakurako_exskill_level_1.ogg",
+          "voice/sakurako_exskill_level_2.ogg",
+          "voice/sakurako_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_kneel_attack_ing": [
@@ -576,11 +636,31 @@
         "volume": 0.7
       }
     ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/sakurako_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sakurako_formation_in_1.ogg",
+          "voice/sakurako_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_kneel_reload": [
       {
         "time": 0.1,
         "clip": "SFX_Common_AR_Reload_01.ogg",
         "volume": 0.75
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/sakurako_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ]
   }

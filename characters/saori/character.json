@@ -355,14 +355,7 @@
       "yaw": 1.570796,
       "sourceTimeline": "my_cafe_01_b_wall_04",
       "sourceGroup": "MakeTrack_10048",
-      "sourceStudentTrack": "10048",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sourceStudentTrack": "10048"
     },
     {
       "id": "f1108_1",
@@ -375,14 +368,7 @@
       "yaw": 1.570796,
       "sourceTimeline": "my_cafe_01_b_wall_04",
       "sourceGroup": "MakeTrack_10041_10048",
-      "sourceStudentTrack": "10048",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sourceStudentTrack": "10048"
     }
   ],
   "framing": {
@@ -405,8 +391,28 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/saori_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/saori_cafe_monolog_1.ogg",
+          "voice/saori_cafe_monolog_2.ogg",
+          "voice/saori_cafe_monolog_3.ogg",
+          "voice/saori_cafe_monolog_4.ogg",
+          "voice/saori_cafe_monolog_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/saori_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/saori_battle_victory_1.ogg",
+          "voice/saori_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -421,6 +427,20 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/saori_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/saori_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_kneel_reload": [
@@ -445,6 +465,17 @@
         "time": 0.033,
         "clip": "SFX_Obstacles_prop_Electronic_Explosion_02.ogg",
         "volume": 0.5
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/saori_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/saori_exskill_1.ogg",
+          "voice/saori_exskill_2.ogg",
+          "voice/saori_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.6,
@@ -522,13 +553,42 @@
         "time": 0.1,
         "clip": "SFX_Saori_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/saori_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/saori_exskill_level_1.ogg",
+          "voice/saori_exskill_level_2.ogg",
+          "voice/saori_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_vital_death": [
       {
+        "time": 0.1,
+        "clip": "voice/saori_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
         "volume": 0.65
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/saori_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/saori_formation_in_1.ogg",
+          "voice/saori_formation_in_2.ogg"
+        ]
       }
     ],
     "original_public01": [
@@ -536,6 +596,12 @@
         "time": 0.1,
         "clip": "SFX_CH0066_Public_Aim.ogg",
         "volume": 0.6
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/saori_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       },
       {
         "time": 0.733,
@@ -570,6 +636,17 @@
         "time": 0.1,
         "clip": "SFX_Saori_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/saori_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/saori_exskill_level_1.ogg",
+          "voice/saori_exskill_level_2.ogg",
+          "voice/saori_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_normal_attack_ing": [
@@ -594,6 +671,17 @@
         "time": 0.033,
         "clip": "SFX_Obstacles_prop_Electronic_Explosion_02.ogg",
         "volume": 0.5
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/saori_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/saori_exskill_1.ogg",
+          "voice/saori_exskill_2.ogg",
+          "voice/saori_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.6,

@@ -154,12 +154,31 @@
   "audio": {
     "interact": [
       {
+        "time": 0.05,
+        "clip": "voice/ch0333_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0333_cafe_monolog_1.ogg",
+          "voice/ch0333_cafe_monolog_2.ogg",
+          "voice/ch0333_cafe_monolog_3.ogg",
+          "voice/ch0333_cafe_monolog_4.ogg",
+          "voice/ch0333_cafe_monolog_5.ogg"
+        ]
+      },
+      {
         "time": 0.1,
         "clip": "SFX_Common_HG_CH0333_KneelReload_01.ogg",
         "volume": 0.75
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0333_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -191,6 +210,17 @@
         "time": 0.033,
         "clip": "SFX_CH0333_Scenario_Exs2_Start.ogg",
         "volume": 0.8
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0333_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0333_exskill_1.ogg",
+          "voice/ch0333_exskill_2.ogg",
+          "voice/ch0333_exskill_3.ogg"
+        ]
       },
       {
         "time": 1.433,
@@ -250,6 +280,17 @@
         "time": 0.033,
         "clip": "SFX_CH0333_Scenario_Exs2_Start.ogg",
         "volume": 0.8
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0333_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0333_exskill_1.ogg",
+          "voice/ch0333_exskill_2.ogg",
+          "voice/ch0333_exskill_3.ogg"
+        ]
       },
       {
         "time": 1.433,

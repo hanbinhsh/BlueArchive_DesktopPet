@@ -4,10 +4,11 @@ import { normalizeProfile, speed, type ActionProfile, type SpeedOverride, type P
 export type Point = { x: number; y: number };
 export type Rect = Point & { width: number; height: number };
 export type MouthEvent = { time: number; tile: number; flipped?: boolean; reset?: boolean };
-export type AudioEvent = { time: number; clip: string; volume?: number; loop?: boolean };
+export type AudioCategory = 'sfx' | 'voice' | 'bgm';
+export type AudioEvent = { time: number; clip: string; volume?: number; loop?: boolean; category?: AudioCategory; variants?: string[] };
 export interface Furniture { id: string; name: string; model: string; clip: string; duration: number; yaw?: number; note?: string; mouthEvents: MouthEvent[]; audio?: AudioEvent[]; sceneId?: string; }
 export interface Settings {
-  version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; soundEnabled: boolean; soundVolume: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
+  version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; soundEnabled: boolean; soundVolume: number; voiceVolume: number; bgmVolume: number; fpsLimit: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
   playbackSpeed: number; transitionSpeed: number; speedOverrides: Record<string, SpeedOverride>; profiles: Record<string, ActionProfile>;
   character: string; position: Point | null; size: number; yaw: number; pitch: number; roll: number; contextMenu: MenuConfig; alwaysOnTop: boolean;
   eyeFollow: boolean; randomIdle: boolean; randomInterval: number; roaming: boolean; roamRadius: number; roamSpeed: number; favorites: string[]; favoriteCharacters: string[]; actionSort: ActionSort;
@@ -25,14 +26,15 @@ export interface Character {
   furniture?: Furniture[];
   mouth?: { material: string; defaultTile: number; columns?: number; rows?: number; baseUV?: [number,number]; events: Record<string, MouthEvent[]> };
 }
-export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,soundEnabled:true,soundVolume:80,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
+export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
 export const clampSize = (n: number) => Math.round(Math.max(160, Math.min(480, n)));
+const validFps = (value: unknown) => value === 0 || value === 20 || value === 30 || value === 60 ? value : 30;
 export function normalizeSettings(raw: Partial<Settings>): Settings {
   const profiles: Record<string,ActionProfile>={}, speedOverrides: Record<string,SpeedOverride>={};
   for(const [key,v] of Object.entries(raw.profiles||{})) if(/^[a-z0-9_-]+$/.test(key)){try{profiles[key]=normalizeProfile(v);}catch{/* Preserve valid independent profiles. */}}
   for(const [key,v] of Object.entries(raw.speedOverrides||{})) if(/^[a-z0-9_-]+$/.test(key)&&v&&typeof v==='object')speedOverrides[key]={...(v.playback!==undefined?{playback:speed(v.playback)}:{}),...(v.transition!==undefined?{transition:speed(v.transition)}:{})};
   return {
-    version:2,theme:raw.theme==='light'||raw.theme==='dark'?raw.theme:'system',allowOffscreen:raw.allowOffscreen===true,wheelPassThrough:raw.wheelPassThrough===true,outline:raw.outline===true,outlineWidth:typeof raw.outlineWidth==='number'&&Number.isFinite(raw.outlineWidth)?Math.max(0,Math.min(400,Math.round(raw.outlineWidth))):38,soundEnabled:typeof raw.soundEnabled==='boolean'?raw.soundEnabled:true,soundVolume:bounded(raw.soundVolume,0,100,80),startupEnabled:raw.startupEnabled===true,startupPath:typeof raw.startupPath==='string'?raw.startupPath:'',displayLayout:typeof raw.displayLayout==='string'?raw.displayLayout:'',playbackSpeed:speed(raw.playbackSpeed),transitionSpeed:speed(raw.transitionSpeed),profiles,speedOverrides,
+    version:2,theme:raw.theme==='light'||raw.theme==='dark'?raw.theme:'system',allowOffscreen:raw.allowOffscreen===true,wheelPassThrough:raw.wheelPassThrough===true,outline:raw.outline===true,outlineWidth:typeof raw.outlineWidth==='number'&&Number.isFinite(raw.outlineWidth)?Math.max(0,Math.min(400,Math.round(raw.outlineWidth))):38,soundEnabled:typeof raw.soundEnabled==='boolean'?raw.soundEnabled:true,soundVolume:bounded(raw.soundVolume,0,100,80),voiceVolume:bounded(raw.voiceVolume,0,100,90),bgmVolume:bounded(raw.bgmVolume,0,100,70),fpsLimit:validFps(raw.fpsLimit),startupEnabled:raw.startupEnabled===true,startupPath:typeof raw.startupPath==='string'?raw.startupPath:'',displayLayout:typeof raw.displayLayout==='string'?raw.displayLayout:'',playbackSpeed:speed(raw.playbackSpeed),transitionSpeed:speed(raw.transitionSpeed),profiles,speedOverrides,
     character: typeof raw.character === 'string' ? raw.character : '',
     position: raw.position && Number.isFinite(raw.position.x) && Number.isFinite(raw.position.y) ? raw.position : null,
     size: Number.isFinite(raw.size) ? clampSize(raw.size!) : defaults.size,
@@ -87,8 +89,11 @@ export function validateCharacter(value: unknown): Character {
   if (c.audio !== undefined && (!c.audio || typeof c.audio !== 'object' || Array.isArray(c.audio) || Object.entries(c.audio).some(([id, evs]) => !/^[a-z0-9_-]+$/.test(id) || !validAudioEvents(evs)))) throw new Error('动作音效配置无效');
   return c;
 }
+function validAudioClip(clip: unknown): clip is string {
+  return typeof clip === 'string' && /^(?:voice\/)?[a-z0-9_ .-]+\.(?:ogg|wav)$/i.test(clip) && !clip.includes('..');
+}
 function validAudioEvents(events: unknown): events is AudioEvent[] {
-  return Array.isArray(events) && events.length <= 128 && events.every((e, i) => !!e && typeof e === 'object' && Number.isFinite(e.time) && e.time >= 0 && typeof e.clip === 'string' && /^[a-z0-9_ .-]+\.(?:ogg|wav)$/i.test(e.clip) && !e.clip.includes('..') && (e.volume === undefined || (Number.isFinite(e.volume) && e.volume > 0 && e.volume <= 2)) && (e.loop === undefined || typeof e.loop === 'boolean') && (i === 0 || e.time >= events[i - 1].time));
+  return Array.isArray(events) && events.length <= 128 && events.every((e, i) => !!e && typeof e === 'object' && Number.isFinite(e.time) && e.time >= 0 && validAudioClip(e.clip) && (e.volume === undefined || (Number.isFinite(e.volume) && e.volume > 0 && e.volume <= 2)) && (e.loop === undefined || typeof e.loop === 'boolean') && (e.category === undefined || e.category === 'sfx' || e.category === 'voice' || e.category === 'bgm') && (e.variants === undefined || (Array.isArray(e.variants) && e.variants.length > 0 && e.variants.length <= 16 && e.variants.every(validAudioClip))) && (i === 0 || e.time >= events[i - 1].time));
 }
 export function validMouthTile(tile: number): boolean { return Number.isInteger(tile) && tile >= 0 && Math.floor(tile / 100) < 8 && tile % 100 < 8; }
 export function mouthTileAt(events: { time: number; tile: number }[], time: number, fallback: number): number {

@@ -239,11 +239,6 @@
       "yaw": 5.026548245743669,
       "audio": [
         {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 5.483,
           "clip": "SFX_Emoticon_Motion_Surprise.ogg",
           "volume": 0.7
@@ -254,9 +249,17 @@
   "audio": {
     "interact": [
       {
-        "time": 0.0,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.05,
+        "clip": "voice/serika_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/serika_cafe_act_1.ogg",
+          "voice/serika_cafe_act_2.ogg",
+          "voice/serika_cafe_act_3.ogg",
+          "voice/serika_cafe_act_4.ogg",
+          "voice/serika_cafe_act_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -264,6 +267,24 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/serika_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/serika_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/serika_formation_in_1.ogg",
+          "voice/serika_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs": [
@@ -271,6 +292,17 @@
         "time": 0.033,
         "clip": "SFX_Serika Newyear_Ex_Blue.ogg",
         "volume": 0.9
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/serika_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/serika_exskill_1.ogg",
+          "voice/serika_exskill_2.ogg",
+          "voice/serika_exskill_3.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
@@ -278,6 +310,17 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/serika_battle_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/serika_battle_in_1.ogg",
+          "voice/serika_battle_in_2.ogg",
+          "voice/serika_battle_tacticalaction_1.ogg"
+        ]
       }
     ]
   }

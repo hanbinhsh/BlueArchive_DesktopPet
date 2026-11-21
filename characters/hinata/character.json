@@ -618,14 +618,7 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_gamecenter_01_p_sofa_01",
       "sourceGroup": "RequiredTrack_10036",
-      "sourceStudentTrack": "10036",
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "10036"
     },
     {
       "id": "f207314_1",
@@ -637,22 +630,35 @@
       "yaw": 2.199114857512855,
       "sourceTimeline": "my_event20_prayerchair",
       "sourceGroup": "AddTrack_10036",
-      "sourceStudentTrack": "10036",
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "10036"
     }
   ],
   "audio": {
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/hinata_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hinata_cafe_monolog_1.ogg",
+          "voice/hinata_cafe_monolog_2.ogg",
+          "voice/hinata_cafe_monolog_3.ogg",
+          "voice/hinata_cafe_monolog_4.ogg",
+          "voice/hinata_cafe_monolog_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/hinata_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hinata_battle_victory_1.ogg",
+          "voice/hinata_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -667,9 +673,41 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/hinata_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/hinata_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hinata_formation_in_1.ogg",
+          "voice/hinata_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/hinata_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/hinata_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -681,6 +719,12 @@
         "time": 0.05,
         "clip": "SFX_Hinata_Public.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/hinata_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       },
       {
         "time": 1.15,
@@ -722,6 +766,17 @@
         "time": 0.0,
         "clip": "SFX_Hinata_Ex_01.ogg",
         "volume": 0.9
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/hinata_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hinata_exskill_1.ogg",
+          "voice/hinata_exskill_2.ogg",
+          "voice/hinata_exskill_3.ogg"
+        ]
       },
       {
         "time": 3.834,

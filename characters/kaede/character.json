@@ -226,11 +226,6 @@
           "time": 2.825,
           "clip": "SFX_Emoticon_Motion_Music.ogg",
           "volume": 0.7
-        },
-        {
-          "time": 5.6,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
         }
       ]
     }
@@ -239,8 +234,16 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/kaede_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/kaede_cafe_monolog_1.ogg",
+          "voice/kaede_cafe_monolog_2.ogg",
+          "voice/kaede_cafe_monolog_3.ogg",
+          "voice/kaede_cafe_monolog_4.ogg",
+          "voice/kaede_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
@@ -248,6 +251,28 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/kaede_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/kaede_formation_in_1.ogg",
+          "voice/kaede_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/kaede_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/kaede_formation_in_1.ogg",
+          "voice/kaede_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin": [
@@ -255,6 +280,17 @@
         "time": 0.033,
         "clip": "SFX_Kaede_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/kaede_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/kaede_exskill_level_1.ogg",
+          "voice/kaede_exskill_level_2.ogg",
+          "voice/kaede_exskill_level_3.ogg"
+        ]
       }
     ]
   }

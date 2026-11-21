@@ -369,19 +369,7 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event091_accstand",
       "sourceGroup": "RequiredTrack_20058",
-      "sourceStudentTrack": "20058",
-      "audio": [
-        {
-          "time": 10.667,
-          "clip": "SFX_Emoticon_Motion_Exclaim.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 10.667,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "20058"
     }
   ],
   "audio": {
@@ -392,9 +380,17 @@
         "volume": 0.75
       },
       {
-        "time": 1.733,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.05,
+        "clip": "voice/erika_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/erika_cafe_monolog_1.ogg",
+          "voice/erika_cafe_monolog_2.ogg",
+          "voice/erika_cafe_monolog_3.ogg",
+          "voice/erika_cafe_monolog_4.ogg",
+          "voice/erika_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -402,6 +398,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/erika_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs_cutin_02": [
@@ -409,6 +411,29 @@
         "time": 0.0,
         "clip": "SFX_CH0076_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/erika_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/erika_exskill_level_1.ogg",
+          "voice/erika_exskill_level_2.ogg",
+          "voice/erika_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/erika_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/erika_formation_in_1.ogg",
+          "voice/erika_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin_01": [
@@ -416,9 +441,30 @@
         "time": 0.033,
         "clip": "SFX_CH0076_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/erika_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/erika_exskill_level_1.ogg",
+          "voice/erika_exskill_level_2.ogg",
+          "voice/erika_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
+      {
+        "time": 0.1,
+        "clip": "voice/erika_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/erika_formation_in_1.ogg",
+          "voice/erika_formation_in_2.ogg"
+        ]
+      },
       {
         "time": 0.6,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
@@ -426,6 +472,12 @@
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/erika_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.5,
         "clip": "SFX_CH0076_Public_Cast_Soda.ogg",
@@ -443,6 +495,16 @@
       }
     ],
     "original_victory_start_interaction": [
+      {
+        "time": 0.15,
+        "clip": "voice/erika_growup_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/erika_growup_1.ogg",
+          "voice/erika_growup_2.ogg"
+        ]
+      },
       {
         "time": 0.167,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",

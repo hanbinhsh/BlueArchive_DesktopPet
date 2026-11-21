@@ -319,14 +319,7 @@
       "yaw": -2.199114857512855,
       "sourceTimeline": "my_event081_pool",
       "sourceGroup": "RequiredTrack_20047",
-      "sourceStudentTrack": "20047",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sourceStudentTrack": "20047"
     }
   ],
   "audio": {
@@ -335,6 +328,19 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Surprise.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0300_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0300_cafe_monolog_1.ogg",
+          "voice/ch0300_cafe_monolog_2.ogg",
+          "voice/ch0300_cafe_monolog_3.ogg",
+          "voice/ch0300_cafe_monolog_4.ogg",
+          "voice/ch0300_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -342,6 +348,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0300_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_vital_death": [
@@ -356,6 +368,17 @@
         "time": 0.0,
         "clip": "SFX_CH0300_Cutin.ogg",
         "volume": 0.8
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0300_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0300_exskill_level_1.ogg",
+          "voice/ch0300_exskill_level_2.ogg",
+          "voice/ch0300_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
@@ -363,6 +386,28 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch0300_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0300_formation_in_1.ogg",
+          "voice/ch0300_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0300_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0300_formation_in_1.ogg",
+          "voice/ch0300_formation_in_2.ogg"
+        ]
       }
     ]
   }

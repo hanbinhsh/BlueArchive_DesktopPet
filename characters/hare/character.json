@@ -172,8 +172,13 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/hare_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hare_cafe_act_1.ogg",
+          "voice/hare_cafe_act_2.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -181,6 +186,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/hare_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_tactical_start": [
@@ -188,6 +199,16 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/hare_battle_tsa_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hare_battle_tsa_1.ogg",
+          "voice/hare_battle_tsa_2.ogg"
+        ]
       }
     ],
     "original_cutin": [
@@ -195,6 +216,29 @@
         "time": 0.033,
         "clip": "SFX_Skill_Hare_Ex_Cut_in.ogg",
         "volume": 0.9
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/hare_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hare_exskill_level_1.ogg",
+          "voice/hare_exskill_level_2.ogg",
+          "voice/hare_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/hare_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hare_formation_in_1.ogg",
+          "voice/hare_formation_in_2.ogg"
+        ]
       }
     ]
   }

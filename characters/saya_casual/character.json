@@ -251,8 +251,13 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/sayacasual_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sayacasual_cafe_act_1.ogg",
+          "voice/sayacasual_cafe_act_2.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -260,6 +265,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/sayacasual_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_tactical_start": [
@@ -267,9 +278,30 @@
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/sayacasual_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sayacasual_formation_in_1.ogg",
+          "voice/sayacasual_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs": [
+      {
+        "time": 0.15,
+        "clip": "voice/sayacasual_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sayacasual_exskill_1.ogg",
+          "voice/sayacasual_exskill_2.ogg",
+          "voice/sayacasual_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.3,
         "clip": "SFX_Saya_Casual_Ex.ogg",
@@ -281,6 +313,29 @@
         "time": 0.033,
         "clip": "SFX_Saya_Casual_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/sayacasual_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sayacasual_exskill_level_1.ogg",
+          "voice/sayacasual_exskill_level_2.ogg",
+          "voice/sayacasual_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/sayacasual_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/sayacasual_formation_in_1.ogg",
+          "voice/sayacasual_formation_in_2.ogg"
+        ]
       }
     ]
   }

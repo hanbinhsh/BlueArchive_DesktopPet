@@ -1,7 +1,12 @@
 import * as THREE from 'three';
 
-// Props have their own skin; never override joints also used by the body/face.
-const bodyJoint = /Bip\d+[ _](?:Head|Neck|Pelvis|Spine|[LR][ _](?:Thigh|Calf|Foot|Hand|Finger|Forearm|UpperArm|Clavicle))|(?:^|[_ ])(?:eye|brow|blow|mouth|hair|skirt)/i;
+// Props have their own skin; never override joints also used by the body/face/headgear.
+const bodyJoint = /Bip\d+[ _](?:Head|Neck|Pelvis|Spine|[LR][ _](?:Thigh|Calf|Foot|Hand|Finger|Forearm|UpperArm|Clavicle))|(?:^|[_ ])(?:eye|brow|blow|mouth|hair|skirt|hat)/i;
+function axisScales(m: THREE.Matrix4): [number, number] {
+  const e = m.elements;
+  const x = Math.hypot(e[0], e[1], e[2]), y = Math.hypot(e[4], e[5], e[6]), z = Math.hypot(e[8], e[9], e[10]);
+  return [Math.min(x, y, z), Math.max(x, y, z)];
+}
 export function propBones(root: THREE.Object3D) {
   const props = new Set<THREE.Bone>(), body = new Set<THREE.Bone>();
   const meshes: string[] = [];
@@ -65,7 +70,17 @@ export class PropTransitions {
     this.action.paused = false;
     this.mixer.setTime(time);
     this.sampleRoot.updateMatrixWorld(true);
+    this.inverse.copy(this.root.parent!.matrixWorld).invert();
     for (const pair of this.pairs) {
+      this.blended.multiplyMatrices(this.inverse, pair.bone.matrixWorld);
+      const [curMin, curMax] = axisScales(this.blended);
+      const [fromMin, fromMax] = axisScales(pair.from);
+      const [toMin, toMax] = axisScales(pair.sample.matrixWorld);
+      const endMin = Math.min(fromMin, toMin), endMax = Math.max(fromMax, toMax);
+      // Only override when local TRS blending actually distorts scale (e.g.
+      // reciprocal 0.001/1000 scale collapse). Rigidly attached accessories
+      // keep hierarchical SLERP so they follow parent rotations without clipping.
+      if (endMin > 0.05 && curMax <= endMax + 1e-5 && curMin >= endMin - 1e-5) continue;
       const a = pair.from.elements, b = pair.sample.matrixWorld.elements, c = this.blended.elements;
       for (let i = 0; i < 16; i++) c[i] = a[i] + (b[i] - a[i]) * alpha;
       pair.bone.matrixWorld.multiplyMatrices(this.root.parent!.matrixWorld, this.blended);

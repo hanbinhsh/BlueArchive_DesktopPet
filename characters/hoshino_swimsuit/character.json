@@ -507,23 +507,8 @@
       "yaw": 1.2566370614359172,
       "audio": [
         {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 6.967,
           "clip": "SFX_Emoticon_Motion_Music.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 12.3,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 12.3,
-          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
           "volume": 0.7
         }
       ]
@@ -532,14 +517,34 @@
   "audio": {
     "interact": [
       {
+        "time": 0.05,
+        "clip": "voice/hoshinoswimsuit_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hoshinoswimsuit_cafe_monolog_1.ogg",
+          "voice/hoshinoswimsuit_cafe_monolog_2.ogg",
+          "voice/hoshinoswimsuit_cafe_monolog_3.ogg",
+          "voice/hoshinoswimsuit_cafe_monolog_4.ogg",
+          "voice/hoshinoswimsuit_cafe_monolog_5.ogg"
+        ]
+      },
+      {
         "time": 0.167,
         "clip": "SFX_Emoticon_Motion_Shy.ogg",
         "volume": 0.75
-      },
+      }
+    ],
+    "victory": [
       {
-        "time": 3.667,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.15,
+        "clip": "voice/hoshinoswimsuit_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hoshinoswimsuit_battle_victory_1.ogg",
+          "voice/hoshinoswimsuit_battle_victory_2.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -547,6 +552,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/hoshinoswimsuit_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs": [
@@ -554,6 +565,17 @@
         "time": 0.1,
         "clip": "SFX_HoshinoSwimsuit_EX.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/hoshinoswimsuit_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hoshinoswimsuit_exskill_1.ogg",
+          "voice/hoshinoswimsuit_exskill_2.ogg",
+          "voice/hoshinoswimsuit_exskill_3.ogg"
+        ]
       },
       {
         "time": 1.133,
@@ -573,9 +595,23 @@
         "volume": 0.85
       },
       {
+        "time": 0.1,
+        "clip": "voice/hoshinoswimsuit_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.4,
         "clip": "SFX_Hoshino_Swimsuit_Public_Hit.ogg",
         "volume": 0.9
+      }
+    ],
+    "original_vital_retreat01": [
+      {
+        "time": 0.1,
+        "clip": "voice/hoshinoswimsuit_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_normal_reload01": [
@@ -587,9 +623,27 @@
     ],
     "original_vital_death01": [
       {
+        "time": 0.1,
+        "clip": "voice/hoshinoswimsuit_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
         "volume": 0.65
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/hoshinoswimsuit_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hoshinoswimsuit_formation_in_1.ogg",
+          "voice/hoshinoswimsuit_formation_in_2.ogg"
+        ]
       }
     ],
     "original_victory_start_random": [
@@ -597,6 +651,16 @@
         "time": 0.15,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/hoshinoswimsuit_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/hoshinoswimsuit_battle_victory_1.ogg",
+          "voice/hoshinoswimsuit_battle_victory_2.ogg"
+        ]
       }
     ]
   }

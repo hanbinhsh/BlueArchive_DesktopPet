@@ -286,14 +286,7 @@
         }
       ],
       "yaw": 5.497787,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
     },
     {
       "id": "field_cat_ing",
@@ -308,14 +301,7 @@
         }
       ],
       "yaw": 5.497787,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
     },
     {
       "id": "field_cat_end",
@@ -338,14 +324,7 @@
         }
       ],
       "yaw": 5.497787,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
     },
     {
       "id": "field_bench_start",
@@ -380,14 +359,7 @@
         }
       ],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
     },
     {
       "id": "field_bench_ing",
@@ -458,14 +430,7 @@
         }
       ],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
     },
     {
       "id": "field_bench_end",
@@ -480,24 +445,8 @@
         }
       ],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
     }
   ],
-  "note": "探索模式角色外观。猫咪互动与长椅互动的六段原版拆分动作在下方“家具互动”中播放。",
-  "audio": {
-    "interact": [
-      {
-        "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
-      }
-    ]
-  }
+  "note": "探索模式角色外观。猫咪互动与长椅互动的六段原版拆分动作在下方“家具互动”中播放。"
 }

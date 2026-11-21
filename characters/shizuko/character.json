@@ -238,23 +238,8 @@
       "sourceStudentTrack": "23006",
       "audio": [
         {
-          "time": 0.939,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 0.939,
-          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 4.033,
           "clip": "SFX_Emoticon_Motion_Music.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 7.067,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
           "volume": 0.7
         },
         {
@@ -277,8 +262,16 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/shizuko_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shizuko_cafe_monolog_1.ogg",
+          "voice/shizuko_cafe_monolog_2.ogg",
+          "voice/shizuko_cafe_monolog_3.ogg",
+          "voice/shizuko_cafe_monolog_4.ogg",
+          "voice/shizuko_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "original_tactical_start": [
@@ -286,6 +279,16 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/shizuko_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shizuko_formation_in_1.ogg",
+          "voice/shizuko_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin": [
@@ -293,6 +296,29 @@
         "time": 0.033,
         "clip": "SFX_Skill_Shizuko_Ex_Cut_in.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/shizuko_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shizuko_exskill_level_1.ogg",
+          "voice/shizuko_exskill_level_2.ogg",
+          "voice/shizuko_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/shizuko_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/shizuko_formation_in_1.ogg",
+          "voice/shizuko_formation_in_2.ogg"
+        ]
       }
     ]
   }

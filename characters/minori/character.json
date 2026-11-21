@@ -444,11 +444,6 @@
       "sourceStudentTrack": "20026",
       "audio": [
         {
-          "time": 20.233,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 20.633,
           "clip": "SFX_Emoticon_Motion_Chat.ogg",
           "volume": 0.7
@@ -464,9 +459,17 @@
   "audio": {
     "interact": [
       {
-        "time": 1.767,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.05,
+        "clip": "voice/ch0214_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_cafe_monolog_1.ogg",
+          "voice/ch0214_cafe_monolog_2.ogg",
+          "voice/ch0214_cafe_monolog_3.ogg",
+          "voice/ch0214_cafe_monolog_4.ogg",
+          "voice/ch0214_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -474,6 +477,24 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0214_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0214_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_formation_in_1.ogg",
+          "voice/ch0214_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin_skillprop": [
@@ -481,6 +502,17 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_redwinteryoheki_04": [
@@ -488,9 +520,31 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_redwinteryoheki_01": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_1.ogg",
+          "voice/ch0214_exskill_2.ogg",
+          "voice/ch0214_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.5,
         "clip": "SFX_CH0214_Ex_Start.ogg",
@@ -512,9 +566,31 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_redwinteryoheki_02": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_1.ogg",
+          "voice/ch0214_exskill_2.ogg",
+          "voice/ch0214_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.5,
         "clip": "SFX_CH0214_Ex_Start.ogg",
@@ -533,9 +609,19 @@
     ],
     "original_tactical_start": [
       {
-        "time": 1.0,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch0214_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_formation_in_1.ogg",
+          "voice/ch0214_formation_in_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin_redwinteryoheki_03": [
@@ -543,6 +629,17 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin": [
@@ -550,9 +647,31 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_1.ogg",
+          "voice/ch0214_exskill_2.ogg",
+          "voice/ch0214_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.5,
         "clip": "SFX_CH0214_Ex_Start.ogg",
@@ -574,6 +693,17 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutinprop": [
@@ -581,6 +711,17 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_redwinteryoheki_02": [
@@ -588,6 +729,17 @@
         "time": 0.033,
         "clip": "SFX_CH0214_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0214_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0214_exskill_level_1.ogg",
+          "voice/ch0214_exskill_level_2.ogg",
+          "voice/ch0214_exskill_level_3.ogg"
+        ]
       }
     ]
   }

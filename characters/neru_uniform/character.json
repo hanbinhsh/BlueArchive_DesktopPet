@@ -938,14 +938,7 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_millenniumlounge_01_escalator_01",
       "sourceGroup": "RequiredTrack_10111",
-      "sourceStudentTrack": "10111",
-      "audio": [
-        {
-          "time": 12.467,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "10111"
     }
   ],
   "audio": {
@@ -954,6 +947,19 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Sweat.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0280_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0280_cafe_monolog_1.ogg",
+          "voice/ch0280_cafe_monolog_2.ogg",
+          "voice/ch0280_cafe_monolog_3.ogg",
+          "voice/ch0280_cafe_monolog_4.ogg",
+          "voice/ch0280_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "victory": [
@@ -961,6 +967,16 @@
         "time": 0.0,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0280_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0280_battle_victory_1.ogg",
+          "voice/ch0280_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -975,6 +991,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ch0280_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_victory_start_interaction": [
@@ -982,6 +1004,16 @@
         "time": 0.15,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0280_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0280_battle_victory_1.ogg",
+          "voice/ch0280_battle_victory_2.ogg"
+        ]
       }
     ],
     "original_exs_cutin01_01": [
@@ -1003,6 +1035,16 @@
         "time": 0.15,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0280_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0280_battle_victory_1.ogg",
+          "voice/ch0280_battle_victory_2.ogg"
+        ]
       }
     ],
     "original_kneel_attack_ing": [
@@ -1017,6 +1059,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Public.ogg",
         "volume": 0.85
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ch0280_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
       },
       {
         "time": 0.4,
@@ -1036,6 +1084,14 @@
         "time": 0.067,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0280_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs_cutin01_02": [
@@ -1059,7 +1115,25 @@
         "volume": 0.75
       }
     ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0280_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0280_formation_in_1.ogg",
+          "voice/ch0280_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0280_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",

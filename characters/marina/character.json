@@ -819,18 +819,8 @@
       "sourceStudentTrack": "10037",
       "audio": [
         {
-          "time": 4.033,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.7
-        },
-        {
           "time": 14.033,
           "clip": "SFX_Emoticon_Motion_Surprise.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 33.233,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
           "volume": 0.7
         },
         {
@@ -849,8 +839,28 @@
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/marina_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_cafe_act_1.ogg",
+          "voice/marina_cafe_act_2.ogg",
+          "voice/marina_cafe_act_3.ogg",
+          "voice/marina_cafe_act_4.ogg",
+          "voice/marina_cafe_act_5.ogg"
+        ]
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.15,
+        "clip": "voice/marina_battle_victory_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_battle_victory_1.ogg",
+          "voice/marina_battle_victory_2.ogg"
+        ]
       }
     ],
     "reload": [
@@ -865,9 +875,26 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/marina_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs_root": [
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_1.ogg",
+          "voice/marina_exskill_2.ogg",
+          "voice/marina_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.267,
         "clip": "SFX_Marina_Ex_Soldier_Start_1.ogg",
@@ -899,9 +926,34 @@
         "time": 0.033,
         "clip": "SFX_Marina_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_level_1.ogg",
+          "voice/marina_exskill_level_2.ogg",
+          "voice/marina_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "original_vital_retreat": [
+      {
+        "time": 0.1,
+        "clip": "voice/marina_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_vital_death": [
+      {
+        "time": 0.1,
+        "clip": "voice/marina_battle_retire.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.2,
         "clip": "SFX_Common_Cloth_02.ogg",
@@ -920,6 +972,17 @@
         "time": 0.033,
         "clip": "SFX_Marina_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_level_1.ogg",
+          "voice/marina_exskill_level_2.ogg",
+          "voice/marina_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_redwinter_run_01": [
@@ -927,6 +990,17 @@
         "time": 0.033,
         "clip": "SFX_Marina_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_level_1.ogg",
+          "voice/marina_exskill_level_2.ogg",
+          "voice/marina_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_cutin_redwinter_run_02": [
@@ -934,6 +1008,17 @@
         "time": 0.033,
         "clip": "SFX_Marina_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_level_1.ogg",
+          "voice/marina_exskill_level_2.ogg",
+          "voice/marina_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_stand_reload": [
@@ -944,6 +1029,17 @@
       }
     ],
     "original_exs": [
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_1.ogg",
+          "voice/marina_exskill_2.ogg",
+          "voice/marina_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.267,
         "clip": "SFX_Marina_Ex_Soldier_Start_1.ogg",
@@ -982,9 +1078,26 @@
         "time": 0.033,
         "clip": "SFX_Marina_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_level_1.ogg",
+          "voice/marina_exskill_level_2.ogg",
+          "voice/marina_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "voice/marina_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
       {
         "time": 0.49,
         "clip": "SFX_Marina_Public_Step_1.ogg",
@@ -998,6 +1111,12 @@
     ],
     "original_public": [
       {
+        "time": 0.1,
+        "clip": "voice/marina_commonskill.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      },
+      {
         "time": 0.29,
         "clip": "SFX_Marina_Public_Step_1.ogg",
         "volume": 1.0
@@ -1006,6 +1125,18 @@
         "time": 0.68,
         "clip": "SFX_Marina_Public_Step_2.ogg",
         "volume": 1.0
+      }
+    ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/marina_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_formation_in_1.ogg",
+          "voice/marina_formation_in_2.ogg"
+        ]
       }
     ],
     "original_normal_attack_ing": [
@@ -1023,6 +1154,17 @@
       }
     ],
     "original_exs_redwinter": [
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_1.ogg",
+          "voice/marina_exskill_2.ogg",
+          "voice/marina_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.267,
         "clip": "SFX_Marina_Ex_Soldier_Start_1.ogg",
@@ -1054,9 +1196,31 @@
         "time": 0.033,
         "clip": "SFX_Marina_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_level_1.ogg",
+          "voice/marina_exskill_level_2.ogg",
+          "voice/marina_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_root_46": [
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_1.ogg",
+          "voice/marina_exskill_2.ogg",
+          "voice/marina_exskill_3.ogg"
+        ]
+      },
       {
         "time": 0.267,
         "clip": "SFX_Marina_Ex_Soldier_Start_1.ogg",
@@ -1088,6 +1252,17 @@
         "time": 0.033,
         "clip": "SFX_Marina_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/marina_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/marina_exskill_level_1.ogg",
+          "voice/marina_exskill_level_2.ogg",
+          "voice/marina_exskill_level_3.ogg"
+        ]
       }
     ]
   }

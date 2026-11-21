@@ -117,6 +117,16 @@
   "audio": {
     "interact": [
       {
+        "time": 0.05,
+        "clip": "voice/midori_cafe_act_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/midori_cafe_act_1.ogg",
+          "voice/midori_cafe_act_2.ogg"
+        ]
+      },
+      {
         "time": 8.933,
         "clip": "SFX_Emoticon_Motion_Angry.ogg",
         "volume": 0.75

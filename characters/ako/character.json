@@ -223,22 +223,23 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_cafe_01_b_chair_01",
       "sourceGroup": "RequiredTrack_20008",
-      "sourceStudentTrack": "20008",
-      "audio": [
-        {
-          "time": 0.1,
-          "clip": "SFX_Emoticon_Motion_Respond.ogg",
-          "volume": 0.65
-        }
-      ]
+      "sourceStudentTrack": "20008"
     }
   ],
   "audio": {
     "interact": [
       {
         "time": 0.05,
-        "clip": "SFX_Emoticon_Motion_Respond.ogg",
-        "volume": 0.75
+        "clip": "voice/ako_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ako_cafe_monolog_1.ogg",
+          "voice/ako_cafe_monolog_2.ogg",
+          "voice/ako_cafe_monolog_3.ogg",
+          "voice/ako_cafe_monolog_4.ogg",
+          "voice/ako_cafe_monolog_5.ogg"
+        ]
       }
     ],
     "pickup": [
@@ -246,6 +247,12 @@
         "time": 0.0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/ako_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_exs": [
@@ -258,6 +265,17 @@
         "time": 0.0,
         "clip": "SFX_Holo_JSD_OFF.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ako_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ako_exskill_1.ogg",
+          "voice/ako_exskill_2.ogg",
+          "voice/ako_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.48,
@@ -280,6 +298,17 @@
         "time": 0.017,
         "clip": "SFX_Ako_Cutin.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ako_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ako_exskill_level_1.ogg",
+          "voice/ako_exskill_level_2.ogg",
+          "voice/ako_exskill_level_3.ogg"
+        ]
       }
     ],
     "original_exs_6": [
@@ -292,6 +321,17 @@
         "time": 0.0,
         "clip": "SFX_Holo_JSD_OFF.ogg",
         "volume": 1.0
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ako_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ako_exskill_1.ogg",
+          "voice/ako_exskill_2.ogg",
+          "voice/ako_exskill_3.ogg"
+        ]
       },
       {
         "time": 0.48,
@@ -309,11 +349,33 @@
         "volume": 1.0
       }
     ],
+    "original_formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ako_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ako_formation_in_1.ogg",
+          "voice/ako_formation_in_2.ogg"
+        ]
+      }
+    ],
     "original_tactical_start": [
       {
         "time": 0.05,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.65
+      },
+      {
+        "time": 0.1,
+        "clip": "voice/ako_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ako_formation_in_1.ogg",
+          "voice/ako_formation_in_2.ogg"
+        ]
       }
     ]
   }

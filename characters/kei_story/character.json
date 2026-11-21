@@ -244,6 +244,19 @@
   "audio": {
     "interact": [
       {
+        "time": 0.05,
+        "clip": "voice/ch0335_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0335_cafe_monolog_1.ogg",
+          "voice/ch0335_cafe_monolog_2.ogg",
+          "voice/ch0335_cafe_monolog_3.ogg",
+          "voice/ch0335_cafe_monolog_4.ogg",
+          "voice/ch0335_cafe_monolog_5.ogg"
+        ]
+      },
+      {
         "time": 0.1,
         "clip": "SFX_Common_RG_CH0335_Reload.ogg",
         "volume": 0.75

@@ -16,10 +16,12 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
   for (const action of manifest.actions || []) if (!animations.some(a => a.name === action.clip && a.channels > 0)) throw new Error(`Missing menu action ${action.id}`);
   for (const events of [...Object.values(manifest.audio || {}), ...(manifest.furniture || []).map(f => f.audio || [])]) {
     for (const e of events) {
-      const localPath = path.join(root, dir.name, 'audio', e.clip);
-      const sharedPath = path.join(audioRoot, e.clip);
-      const found = existsSync(localPath) ? localPath : existsSync(sharedPath) ? sharedPath : null;
-      if (!found || statSync(found).size <= 0) throw new Error(`Missing audio clip ${e.clip} for ${manifest.id}`);
+      for (const clip of [e.clip, ...(e.variants || [])]) {
+        const localPath = path.join(root, dir.name, 'audio', clip);
+        const sharedPath = path.join(audioRoot, clip);
+        const found = existsSync(localPath) ? localPath : existsSync(sharedPath) ? sharedPath : null;
+        if (!found || statSync(found).size <= 0) throw new Error(`Missing audio clip ${clip} for ${manifest.id}`);
+      }
     }
   }
   if (manifest.mouth) {
