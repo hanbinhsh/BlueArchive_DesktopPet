@@ -121,6 +121,29 @@ function renderFurniture() {
   el<HTMLButtonElement>('closeFurniture').disabled = !state.furniture || (!state.ready && !state.error);
 }
 el('closeFurniture').onclick = () => { void command('furniture', ''); };
+el('locateCharacter').onclick = () => {
+  if (!state?.settings?.character) return;
+  const selector = `[data-character="${CSS.escape(state.settings.character)}"]`;
+  let card = el('roster').querySelector<HTMLButtonElement>(selector);
+  if (!card) {
+    el<HTMLInputElement>('search').value = '';
+    onlyFavoriteCharacters = false;
+    renderRoster();
+    card = el('roster').querySelector<HTMLButtonElement>(selector);
+  }
+  if (!card) return;
+  const wardrobe = el('wardrobe');
+  const head = wardrobe.querySelector<HTMLElement>('.wardrobe-head');
+  const headH = head ? head.getBoundingClientRect().height : 0;
+  const wr = wardrobe.getBoundingClientRect();
+  const cr = card.getBoundingClientRect();
+  const target = wardrobe.scrollTop + (cr.top - wr.top) - headH - (wr.height - headH - cr.height) / 2;
+  wardrobe.scrollTop = Math.max(0, target);
+  card.classList.remove('locate-flash');
+  void card.offsetWidth;
+  card.classList.add('locate-flash');
+  card.focus({ preventScroll: true });
+};
 el('search').addEventListener('input', renderRoster);
 el('allCharacters').onclick=()=>{onlyFavoriteCharacters=false;renderRoster();};
 el('favoriteCharacters').onclick=()=>{onlyFavoriteCharacters=true;renderRoster();};

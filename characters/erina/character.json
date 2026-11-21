@@ -89,18 +89,18 @@
   ],
   "mouth": {
     "material": "CH0321_Mouth",
-    "defaultTile": 103,
+    "defaultTile": 404,
     "columns": 8,
     "rows": 8,
     "baseUV": [
-      0.375,
-      0.125
+      0.5,
+      0.5
     ],
     "events": {
       "CH0321_Cafe_Idle--5eb02c23952af5e7": [
         {
           "time": 0,
-          "tile": 103,
+          "tile": 404,
           "reset": true
         }
       ],
@@ -179,7 +179,7 @@
       "CH0321_Cafe_Walk--d8da991e0c1dcf32": [
         {
           "time": 0,
-          "tile": 103,
+          "tile": 404,
           "reset": true
         }
       ],

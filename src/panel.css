@@ -5,13 +5,15 @@
 
 .character-layout{overflow:hidden;grid-template-rows:minmax(0,1fr)}#wardrobe,aside{height:100%;min-height:0;overflow-y:auto;scrollbar-width:thin}aside{position:static;max-height:none}
 
-/* Quiet scroll surfaces: no permanent Windows rails or arrow buttons. */
+/* Always-visible, slim custom scrollbars without Windows arrow buttons. */
 .page,#wardrobe,aside,#batchActions{scrollbar-width:auto;scrollbar-gutter:stable;scrollbar-color:auto}
-.page::-webkit-scrollbar,#wardrobe::-webkit-scrollbar,aside::-webkit-scrollbar,#batchActions::-webkit-scrollbar{width:5px;height:5px}
+.page::-webkit-scrollbar,#wardrobe::-webkit-scrollbar,aside::-webkit-scrollbar,#batchActions::-webkit-scrollbar{width:8px;height:8px}
 .page::-webkit-scrollbar-track,#wardrobe::-webkit-scrollbar-track,aside::-webkit-scrollbar-track,#batchActions::-webkit-scrollbar-track{background:transparent}
-.page::-webkit-scrollbar-thumb,#wardrobe::-webkit-scrollbar-thumb,aside::-webkit-scrollbar-thumb,#batchActions::-webkit-scrollbar-thumb{background:transparent;border-radius:8px}
-.page:hover::-webkit-scrollbar-thumb,.page:focus-within::-webkit-scrollbar-thumb,#wardrobe:hover::-webkit-scrollbar-thumb,#wardrobe:focus-visible::-webkit-scrollbar-thumb,aside:hover::-webkit-scrollbar-thumb,aside:focus-visible::-webkit-scrollbar-thumb,#batchActions:hover::-webkit-scrollbar-thumb{background:var(--line)}
+.page::-webkit-scrollbar-thumb,#wardrobe::-webkit-scrollbar-thumb,aside::-webkit-scrollbar-thumb,#batchActions::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 38%,transparent);border-radius:8px;border:1px solid transparent;background-clip:padding-box}
+.page::-webkit-scrollbar-thumb:hover,#wardrobe::-webkit-scrollbar-thumb:hover,aside::-webkit-scrollbar-thumb:hover,#batchActions::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--muted) 68%,transparent);background-clip:padding-box}
+.page::-webkit-scrollbar-thumb:active,#wardrobe::-webkit-scrollbar-thumb:active,aside::-webkit-scrollbar-thumb:active,#batchActions::-webkit-scrollbar-thumb:active{background:var(--accent);background-clip:padding-box}
 ::-webkit-scrollbar-button{display:none;width:0;height:0}
+.wardrobe-head{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:6px}.toolbar-right{display:flex;align-items:center;gap:8px}.locate-btn{padding:4px 9px;font-size:12px;color:var(--accent);background:var(--accent-bg);border-color:transparent}.locate-btn:hover{border-color:var(--accent)}@keyframes locateFlash{0%{box-shadow:0 0 0 0 var(--accent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 45%,transparent)}100%{box-shadow:inset 0 0 0 1px var(--accent)}}.card.locate-flash{animation:locateFlash .7s ease-out}
 #wardrobe{padding-right:14px}aside{padding-right:6px}.character-layout{gap:24px}#wardrobe:focus-visible,aside:focus-visible{outline:1px solid var(--accent);outline-offset:-1px;border-radius:12px}
 .card{border-color:transparent;background:var(--surface);border-radius:12px;padding:10px 6px;box-shadow:0 1px 2px #17385905}.card[aria-pressed=true]{border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 aside h2{font-size:17px}aside .section{box-shadow:none;border-radius:14px}aside .action{gap:3px;border-radius:9px;background:var(--subtle);margin:5px 0}.action .play,.action .star{border-color:transparent;background:transparent}.action .play{padding:10px 11px}.action .star{padding:6px;color:var(--muted)}.action .play:hover,.action .star:hover{background:var(--accent-bg)}
