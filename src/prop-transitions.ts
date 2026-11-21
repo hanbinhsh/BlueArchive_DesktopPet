@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 
 // Props have their own skin; never override joints also used by the body/face/headgear.
-const bodyJoint = /Bip\d+[ _](?:Head|Neck|Pelvis|Spine|[LR][ _](?:Thigh|Calf|Foot|Hand|Finger|Forearm|UpperArm|Clavicle))|(?:^|[_ ])(?:eye|brow|blow|mouth|hair|skirt|hat)/i;
+const bodyJoint = /Bip\d+[ _](?:Head|Neck|Pelvis|Spine|[LR][ _](?:Thigh|Calf|Foot|Hand|Finger|Forearm|UpperArm|Clavicle))|(?:^|[_ ])(?:eye|brow|blow|mouth|hair|skirt|hat|headglass|goggle|helmet|beret|crown)/i;
 function axisScales(m: THREE.Matrix4): [number, number] {
   const e = m.elements;
   const x = Math.hypot(e[0], e[1], e[2]), y = Math.hypot(e[4], e[5], e[6]), z = Math.hypot(e[8], e[9], e[10]);

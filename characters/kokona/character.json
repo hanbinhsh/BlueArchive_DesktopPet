@@ -534,7 +534,7 @@
       "yaw": 3.9269908169872414,
       "audio": [
         {
-          "time": 4.0,
+          "time": 4,
           "clip": "SFX_Emoticon_Motion_Music.ogg",
           "volume": 0.7
         },
@@ -542,11 +542,6 @@
           "time": 15.733,
           "clip": "SFX_Emoticon_Motion_Sweat.ogg",
           "volume": 0.7
-        },
-        {
-          "time": 15.733,
-          "clip": "SFX_Swing_01.ogg",
-          "volume": 0.55
         }
       ]
     }
@@ -588,7 +583,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },
@@ -665,9 +660,9 @@
     ],
     "original_exs": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "UI_Bubble.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -688,7 +683,7 @@
       {
         "time": 0.53,
         "clip": "SFX_CH0137_LightBulb.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.75,
@@ -698,7 +693,7 @@
       {
         "time": 1.5,
         "clip": "SFX_Ray_Laser_Ex.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_vital_retreat": [

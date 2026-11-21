@@ -619,7 +619,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },
@@ -673,11 +673,6 @@
         "time": 1.2,
         "clip": "SFX_CH0285_Ex_Emotion_Happy.ogg",
         "volume": 0.8
-      },
-      {
-        "time": 1.2,
-        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
-        "volume": 0.75
       }
     ],
     "original_public01": [
@@ -690,7 +685,7 @@
       {
         "time": 0.467,
         "clip": "SFX_CH0285_Public_Buff.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_exs_01": [
@@ -714,11 +709,6 @@
         "time": 1.2,
         "clip": "SFX_CH0285_Ex_Emotion_Happy.ogg",
         "volume": 0.8
-      },
-      {
-        "time": 1.2,
-        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
-        "volume": 0.75
       }
     ],
     "original_formation_idle": [
@@ -756,7 +746,7 @@
       {
         "time": 0.367,
         "clip": "SFX_CH0285_Public_Buff.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_kneel_reload": [
@@ -768,9 +758,9 @@
     ],
     "original_exs_cutin_02": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0285_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -786,9 +776,9 @@
     ],
     "original_exs_cutin_01": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0285_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,

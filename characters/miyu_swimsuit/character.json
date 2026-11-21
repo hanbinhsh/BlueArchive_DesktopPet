@@ -258,14 +258,9 @@
       "yaw": 5.811946409141117,
       "audio": [
         {
-          "time": 11.0,
+          "time": 11,
           "clip": "SFX_Emoticon_Motion_Surprise.ogg",
           "volume": 0.7
-        },
-        {
-          "time": 11.0,
-          "clip": "SFX_Swing_01.ogg",
-          "volume": 0.55
         },
         {
           "time": 12.333,
@@ -294,7 +289,7 @@
   "audio": {
     "interact": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Emoticon_Motion_Shy.ogg",
         "volume": 0.75
       },
@@ -314,7 +309,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },
@@ -327,12 +322,12 @@
     ],
     "original_exs": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0218_Ex_Wings.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Hiyori_Poof.ogg",
         "volume": 0.6
       },
@@ -350,7 +345,7 @@
       {
         "time": 1.8,
         "clip": "SFX_CH0218_Down_Swirl.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_formation_idle": [

@@ -93,8 +93,14 @@ export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:an
  }
  // DSFX AlphaBlend_Add* shaders do not multiply RGB by vertex alpha; startColor.a==0
  // selects pure additive glow mode (Blend One OneMinusSrcAlpha with A=0 -> One One).
+ // Also covers explicit One/One additive channel/distort1 and non-vertex-alpha step HUD/glow FX.
  const sc=material.userData.BA_cafeParticle?.particle?.InitialModule?.startColor;
- const pureAdditive=['blend','mask','distort','distortSoft'].includes(spec.kind)&&!!sc&&((sc.minMaxState===0&&(sc.maxColor?.a??1)<.01)||(sc.minMaxState===2&&(sc.maxColor?.a??1)<.01&&(sc.minColor?.a??1)<.01));
+ const zeroStartAlpha=!!sc&&((sc.minMaxState===0&&(sc.maxColor?.a??1)<.01)||(sc.minMaxState===2&&(sc.maxColor?.a??1)<.01&&(sc.minColor?.a??1)<.01));
+ const pureAdditive=zeroStartAlpha&&(
+  ['blend','mask','distort','distortSoft'].includes(spec.kind)
+  ||(spec.kind==='step'&&!(spec.floats._Step_Scroll_Use&&spec.floats._Step_Custom_DataVertex_color_Use))
+  ||(['channel','distort1'].includes(spec.kind)&&spec.floats._SrcBlend===1&&spec.floats._DstBlend===1)
+ );
  material.blending=THREE.CustomBlending;material.blendSrc=['cloud','blend','mask','distort','distortSoft','step','add'].includes(spec.kind)?THREE.OneFactor:THREE.SrcAlphaFactor;material.blendDst=pureAdditive?THREE.OneFactor:THREE.OneMinusSrcAlphaFactor;
  if(['channel','classic','distort1','step1','doubleSoft','doubleDistort','cloudNoDepth'].includes(spec.kind)){material.blendSrc=spec.floats._SrcBlend===1?THREE.OneFactor:THREE.SrcAlphaFactor;material.blendDst=spec.floats._DstBlend===1?THREE.OneFactor:THREE.OneMinusSrcAlphaFactor;}
  if(spec.kind==='add')material.blendDst=THREE.OneFactor;

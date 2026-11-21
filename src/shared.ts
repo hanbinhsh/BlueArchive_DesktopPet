@@ -28,14 +28,15 @@ export interface Character {
 }
 export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,pickupAudioRepeat:false,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
 export const clampSize = (n: number) => Math.round(Math.max(160, Math.min(480, n)));
-const validFps = (value: unknown) => value === 0 || value === 20 || value === 30 || value === 60 ? value : 30;
+const validFps = (value: unknown) => typeof value === 'number' && [0, 20, 30, 60, 90, 120, 144, 160, 240].includes(value) ? value : 30;
+const migratedCharacter = (id: string) => id === 'midori_battle' ? 'midori_coat' : id === 'momoi_battle' ? 'momoi_coat' : id;
 export function normalizeSettings(raw: Partial<Settings>): Settings {
   const profiles: Record<string,ActionProfile>={}, speedOverrides: Record<string,SpeedOverride>={};
-  for(const [key,v] of Object.entries(raw.profiles||{})) if(/^[a-z0-9_-]+$/.test(key)){try{profiles[key]=normalizeProfile(v);}catch{/* Preserve valid independent profiles. */}}
-  for(const [key,v] of Object.entries(raw.speedOverrides||{})) if(/^[a-z0-9_-]+$/.test(key)&&v&&typeof v==='object')speedOverrides[key]={...(v.playback!==undefined?{playback:speed(v.playback)}:{}),...(v.transition!==undefined?{transition:speed(v.transition)}:{})};
+  for(const [rawKey,v] of Object.entries(raw.profiles||{})) if(/^[a-z0-9_-]+$/.test(rawKey)){const key=migratedCharacter(rawKey);if(key!==rawKey&&profiles[key])continue;try{profiles[key]=normalizeProfile(v);}catch{/* Preserve valid independent profiles. */}}
+  for(const [rawKey,v] of Object.entries(raw.speedOverrides||{})) if(/^[a-z0-9_-]+$/.test(rawKey)&&v&&typeof v==='object'){const key=migratedCharacter(rawKey);if(key!==rawKey&&speedOverrides[key])continue;speedOverrides[key]={...(v.playback!==undefined?{playback:speed(v.playback)}:{}),...(v.transition!==undefined?{transition:speed(v.transition)}:{})};}
   return {
     version:2,theme:raw.theme==='light'||raw.theme==='dark'?raw.theme:'system',allowOffscreen:raw.allowOffscreen===true,wheelPassThrough:raw.wheelPassThrough===true,outline:raw.outline===true,outlineWidth:typeof raw.outlineWidth==='number'&&Number.isFinite(raw.outlineWidth)?Math.max(0,Math.min(400,Math.round(raw.outlineWidth))):38,soundEnabled:typeof raw.soundEnabled==='boolean'?raw.soundEnabled:true,soundVolume:bounded(raw.soundVolume,0,100,80),voiceVolume:bounded(raw.voiceVolume,0,100,90),bgmVolume:bounded(raw.bgmVolume,0,100,70),pickupAudioRepeat:raw.pickupAudioRepeat===true,fpsLimit:validFps(raw.fpsLimit),startupEnabled:raw.startupEnabled===true,startupPath:typeof raw.startupPath==='string'?raw.startupPath:'',displayLayout:typeof raw.displayLayout==='string'?raw.displayLayout:'',playbackSpeed:speed(raw.playbackSpeed),transitionSpeed:speed(raw.transitionSpeed),profiles,speedOverrides,
-    character: typeof raw.character === 'string' ? raw.character : '',
+    character: typeof raw.character === 'string' ? migratedCharacter(raw.character) : '',
     position: raw.position && Number.isFinite(raw.position.x) && Number.isFinite(raw.position.y) ? raw.position : null,
     size: Number.isFinite(raw.size) ? clampSize(raw.size!) : defaults.size,
     yaw: Number.isFinite(raw.yaw) ? raw.yaw! : 0,
@@ -47,7 +48,7 @@ export function normalizeSettings(raw: Partial<Settings>): Settings {
     roaming: raw.roaming === true, roamRadius: bounded(raw.roamRadius, 40, 4000, 160), roamSpeed: bounded(raw.roamSpeed, 10, 80, 35),
     actionSort:raw.actionSort==='name'||raw.actionSort==='source'?raw.actionSort:'category',
     favoriteCharacters:Array.isArray(raw.favoriteCharacters)?[...new Set(raw.favoriteCharacters.filter((v):v is string=>typeof v==='string'&&v.trim().length>0&&v.length<=80&&!/[\x00-\x1f]/.test(v)).map(v=>v.trim()))].slice(0,200):[],
-    favorites: Array.isArray(raw.favorites) ? [...new Set(raw.favorites.filter(v => typeof v === 'string' && /^[a-z0-9_-]+:[a-z0-9_-]+$/.test(v)))].slice(0, 200) : []
+    favorites: Array.isArray(raw.favorites) ? [...new Set(raw.favorites.filter(v => typeof v === 'string' && /^[a-z0-9_-]+:[a-z0-9_-]+$/.test(v)).map(v => { const [c, a] = v.split(':'); return `${migratedCharacter(c)}:${a}`; }))].slice(0, 200) : []
   };
 }
 function bounded(value: unknown, min: number, max: number, fallback: number) { return typeof value === 'number' && Number.isFinite(value) ? Math.round(Math.max(min, Math.min(max, value))) : fallback; }

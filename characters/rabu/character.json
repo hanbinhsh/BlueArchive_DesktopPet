@@ -529,7 +529,7 @@
       "duration": 33.333333333333336,
       "mouthEvents": [
         {
-          "time": 0.0,
+          "time": 0,
           "tile": 500
         },
         {
@@ -604,14 +604,9 @@
           "volume": 0.7
         },
         {
-          "time": 1.0,
+          "time": 1,
           "clip": "SFX_Emoticon_Motion_Surprise.ogg",
           "volume": 0.7
-        },
-        {
-          "time": 1.0,
-          "clip": "SFX_Swing_01.ogg",
-          "volume": 0.55
         }
       ]
     }
@@ -653,7 +648,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },
@@ -678,36 +673,36 @@
     ],
     "original_exs": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0166_Ex01_Bomb_Flare.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.017,
         "clip": "SFX_CH0166_Ex01_Start.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.367,
         "clip": "SFX_CH0166_Ex01_Throw.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.9,
         "clip": "SFX_CH0166_Ex01_Swing.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 1.4,
         "clip": "SFX_CH0166_Ex01_Shot.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_exs2": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0166_Ex02.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_vital_retreat": [
@@ -733,7 +728,7 @@
     ],
     "original_summonedsg_appearance": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0166_Ex02_Summoned_Appear.ogg",
         "volume": 0.8
       }
@@ -748,14 +743,14 @@
     ],
     "original_summonedar_appearance": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0166_Ex02_Summoned_Appear.ogg",
         "volume": 0.8
       }
     ],
     "original_summonedsr_appearance": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0166_Ex02_Summoned_Appear.ogg",
         "volume": 0.8
       }
@@ -764,7 +759,7 @@
       {
         "time": 0.033,
         "clip": "SFX_CH0166_Ex01_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_vital_death_24": [
@@ -795,9 +790,9 @@
     ],
     "original_public01": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0166_Public.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.1,
@@ -816,7 +811,7 @@
     ],
     "original_normal_callsign": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
         "volume": 0.75
       }

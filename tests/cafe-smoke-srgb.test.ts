@@ -84,3 +84,26 @@ test('attachCafeSmoke renders pure-additive AlphaBlend_Add_Distort (startColor.a
  assert.ok(!compiled.fragmentShader.includes('diffuseColor.rgb*=particleColor.a*particleColor.a;'), 'pure-additive AlphaBlend_Add must not zero RGB by startColor.a');
  assert.ok(compiled.fragmentShader.includes('baAddA'), 'pure-additive AlphaBlend_Add must emit luminance alpha for transparent desktop canvas');
 });
+
+test('attachCafeSmoke renders pure-additive step, channel, and distort1 (startColor.a == 0) with luminance alpha', async () => {
+ const shared = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+ const parser = {async getDependency() { return shared; }};
+ const depth = {texture: {value: null}, size: {value: new THREE.Vector2(1, 1)}, range: {value: new THREE.Vector2(0.1, 10)}, scale: {value: 1}, required: false};
+ for (const cfg of [
+  {kind: 'step', floats: {_Step_Scroll_Use: 1, _Step_Custom_DataVertex_color_Use: 0, _Vertex_Alpha_Use: 0, _Multiply: 1, _RGBRGBA: 0}},
+  {kind: 'channel', floats: {_SrcBlend: 1, _DstBlend: 1, _RGBRGBA: 0, _Main_Multiply: 1}},
+  {kind: 'distort1', floats: {_SrcBlend: 1, _DstBlend: 1, _Alphaclip_Value: 0, _Multiply: 1, _RGBRGBA: 0}},
+ ]) {
+  const mat = new THREE.MeshBasicMaterial();
+  mat.userData.BA_smokeFx = {kind: cfg.kind, floats: cfg.floats, colors: {_Color: [1, 1, 1, 1], _Main_Color: [1, 1, 1, 1], _Add_Color: [0, 0, 0, 0]}};
+  mat.userData.BA_cafeParticle = {particle: {InitialModule: {startColor: {minMaxState: 0, maxColor: {r: 0.4, g: 0.8, b: 1, a: 0}}}}};
+  await attachCafeSmoke(mat, parser, new Set<THREE.Texture>(), depth);
+  assert.equal(mat.blendSrc, THREE.OneFactor, `${cfg.kind} blendSrc`);
+  assert.equal(mat.blendDst, THREE.OneFactor, `${cfg.kind} blendDst`);
+  const compiled: any = {uniforms: {}, vertexShader: '#include <uv_vertex>\n#include <project_vertex>', fragmentShader: '#include <map_fragment>\n#include <color_fragment>\n#include <premultiplied_alpha_fragment>\n#include <colorspace_fragment>'};
+  mat.onBeforeCompile(compiled, {} as any);
+  assert.ok(!compiled.fragmentShader.includes('diffuseColor.rgb*=particleColor.a;'), `${cfg.kind} must not zero RGB`);
+  assert.ok(!compiled.fragmentShader.includes('diffuseColor.rgb*=(_Vertex_Alpha_Use!=0.?1.:particleColor.a);'), `${cfg.kind} must not zero step RGB`);
+  assert.ok(compiled.fragmentShader.includes('baAddA'), `${cfg.kind} must emit luminance alpha`);
+ }
+});

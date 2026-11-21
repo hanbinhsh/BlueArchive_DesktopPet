@@ -167,14 +167,7 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_defaultroom_table",
       "sourceGroup": "RequiredTrack_20012",
-      "sourceStudentTrack": "20012",
-      "audio": [
-        {
-          "time": 6.667,
-          "clip": "SFX_Swing_01.ogg",
-          "volume": 0.55
-        }
-      ]
+      "sourceStudentTrack": "20012"
     }
   ],
   "audio": {
@@ -195,7 +188,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },

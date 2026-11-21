@@ -537,8 +537,6 @@ def main():
                         emo = classify_emotion([sn, tn])
                         if emo and emo.lower() in by_name:
                             fevs.append((start, by_name[emo.lower()]['name'], 0.7, False))
-                    elif 'swing' in combined:
-                        fevs.append((start, 'SFX_Swing_01', 0.55, False))
 
             dedup_f = []
             for t, cn, vol, loop in sorted(fevs, key=lambda x: (x[0], 0 if x[3] else 1, EMO_PRIORITY.get(x[1], 99), x[1])):

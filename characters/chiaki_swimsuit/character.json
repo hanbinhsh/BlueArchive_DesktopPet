@@ -391,7 +391,7 @@
       "duration": 22.233333333333334,
       "mouthEvents": [
         {
-          "time": 0.0,
+          "time": 0,
           "tile": 404,
           "flipped": true
         },
@@ -467,14 +467,9 @@
       "sourceStudentTrack": "26016",
       "audio": [
         {
-          "time": 6.0,
+          "time": 6,
           "clip": "SFX_Emoticon_Motion_Surprise.ogg",
           "volume": 0.7
-        },
-        {
-          "time": 6.0,
-          "clip": "SFX_Swing_01.ogg",
-          "volume": 0.55
         }
       ]
     }
@@ -502,7 +497,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },
@@ -532,9 +527,9 @@
     ],
     "original_exs_cutin_03": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0348_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -580,9 +575,9 @@
     ],
     "original_exs_cutin_02": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0348_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -600,7 +595,7 @@
       {
         "time": 0.033,
         "clip": "SFX_CH0348_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -616,9 +611,9 @@
     ],
     "original_exs_cutin_05": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0348_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -634,9 +629,9 @@
     ],
     "original_exs_cutin_04": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0348_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,

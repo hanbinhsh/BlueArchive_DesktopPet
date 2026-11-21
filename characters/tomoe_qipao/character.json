@@ -362,7 +362,7 @@
       "duration": 23.366666666666667,
       "mouthEvents": [
         {
-          "time": 0.0,
+          "time": 0,
           "tile": 704
         },
         {
@@ -386,7 +386,7 @@
           "tile": 704
         },
         {
-          "time": 8.0,
+          "time": 8,
           "tile": 704
         },
         {
@@ -514,7 +514,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },
@@ -527,9 +527,9 @@
     ],
     "original_exs_interaction_random": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0271_Ex_Appear.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -562,7 +562,7 @@
       {
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -609,7 +609,7 @@
       {
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -625,9 +625,9 @@
     ],
     "original_exs_interaction": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0271_Ex_Appear.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -660,7 +660,7 @@
       {
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -676,9 +676,9 @@
     ],
     "original_exs_idle": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0271_Ex_Appear.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -711,7 +711,7 @@
       {
         "time": 0.033,
         "clip": "SFX_CH0271_Cutin.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 0.15,
@@ -727,14 +727,9 @@
     ],
     "original_exs_spawn": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_CH0271_Ex_Appear.ogg",
-        "volume": 1.0
-      },
-      {
-        "time": 0.0,
-        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
-        "volume": 0.75
+        "volume": 1
       },
       {
         "time": 0.15,

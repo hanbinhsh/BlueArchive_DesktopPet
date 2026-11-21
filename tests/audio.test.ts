@@ -23,7 +23,18 @@ test('sound and fps settings normalize with defaults and bounds', () => {
 
   assert.equal(normalizeSettings({ fpsLimit: 0 }).fpsLimit, 0);
   assert.equal(normalizeSettings({ fpsLimit: 20 }).fpsLimit, 20);
+  for (const fps of [60, 90, 120, 144, 160, 240]) {
+    assert.equal(normalizeSettings({ fpsLimit: fps }).fpsLimit, fps);
+  }
   assert.equal(normalizeSettings({ fpsLimit: 999 }).fpsLimit, 30);
+
+  // Deprecated duplicate Midori/Momoi entries migrate seamlessly to their recentered coat costumes
+  const migratedMidori = normalizeSettings({ character: 'midori_battle', favorites: ['midori_battle:interact'] });
+  assert.equal(migratedMidori.character, 'midori_coat');
+  assert.deepEqual(migratedMidori.favorites, ['midori_coat:interact']);
+  const migratedMomoi = normalizeSettings({ character: 'momoi_battle', speedOverrides: { momoi_battle: { playback: 1.5 } } });
+  assert.equal(migratedMomoi.character, 'momoi_coat');
+  assert.deepEqual(migratedMomoi.speedOverrides.momoi_coat, { playback: 1.5 });
 
   const zero = normalizeSettings({ soundVolume: -20 });
   assert.equal(zero.soundVolume, 0);
@@ -52,11 +63,12 @@ test('validateCharacter validates action and furniture audio schedules', () => {
   assert.throws(() => validateCharacter(badAction), /动作音效配置无效/);
 });
 
-test('all 297 character manifests validate and reference valid Ogg Vorbis files without emotion collisions', () => {
+test('all 295 character manifests validate and reference valid Ogg Vorbis files without emotion collisions', () => {
   const root = path.resolve('characters');
   const audioRoot = path.resolve('audio');
   const dirs = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory());
-  assert.ok(dirs.length >= 297);
+  assert.ok(dirs.length >= 295);
+  assert.ok(!dirs.some(d => d.name === 'midori_battle' || d.name === 'momoi_battle'), 'Duplicate Midori/Momoi battle dirs must remain removed');
   const checkedClips = new Set<string>();
   let charsWithVoice = 0;
 
@@ -69,13 +81,26 @@ test('all 297 character manifests validate and reference valid Ogg Vorbis files 
       if (actionId === 'interact') {
         assert.ok(!events.some(e => e.clip === 'SFX_Emoticon_Motion_Respond.ogg'), `${manifest.id} interact must not play synthetic Respond boing`);
       }
+      const sfxs = events.filter(e => (e.category || (e.loop ? 'bgm' : 'sfx')) === 'sfx');
+      for (let i = 0; i < sfxs.length; i++) {
+        if (!sfxs[i].clip.startsWith('SFX_Emoticon_Motion_')) continue;
+        for (let k = 0; k < sfxs.length; k++) {
+          if (i === k) continue;
+          assert.ok(Math.abs(sfxs[i].time - sfxs[k].time) >= 0.3, `${manifest.id}/${actionId} has colliding emotion SFX ${sfxs[i].clip} & ${sfxs[k].clip}`);
+        }
+      }
     }
     if (hasVoice) charsWithVoice++;
 
     for (const f of manifest.furniture || []) {
-      const emoTimes = (f.audio || []).filter(e => e.clip.startsWith('SFX_Emoticon_Motion_')).map(e => e.time);
-      for (let i = 1; i < emoTimes.length; i++) {
-        assert.ok(Math.abs(emoTimes[i] - emoTimes[i - 1]) >= 0.3, `${manifest.id}/${f.id} has simultaneous colliding emotion SFX at ${emoTimes[i]}`);
+      const fSfxs = (f.audio || []).filter(e => (e.category || (e.loop ? 'bgm' : 'sfx')) === 'sfx');
+      assert.ok(!fSfxs.some(e => e.clip === 'SFX_Swing_01.ogg'), `${manifest.id}/${f.id} must not contain spurious SFX_Swing_01.ogg`);
+      for (let i = 0; i < fSfxs.length; i++) {
+        if (!fSfxs[i].clip.startsWith('SFX_Emoticon_Motion_')) continue;
+        for (let k = 0; k < fSfxs.length; k++) {
+          if (i === k) continue;
+          assert.ok(Math.abs(fSfxs[i].time - fSfxs[k].time) >= 0.3, `${manifest.id}/${f.id} has simultaneous colliding emotion SFX at ${fSfxs[i].time}`);
+        }
       }
     }
 

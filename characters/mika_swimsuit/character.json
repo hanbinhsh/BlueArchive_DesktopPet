@@ -724,7 +724,7 @@
       "duration": 25.666666666666668,
       "mouthEvents": [
         {
-          "time": 0.0,
+          "time": 0,
           "tile": 704
         },
         {
@@ -787,14 +787,7 @@
       "yaw": -2.199114857512855,
       "sourceTimeline": "my_event082_beachswing",
       "sourceGroup": "RequiredTrack_10122",
-      "sourceStudentTrack": "10122",
-      "audio": [
-        {
-          "time": 12.1,
-          "clip": "SFX_Swing_01.ogg",
-          "volume": 0.55
-        }
-      ]
+      "sourceStudentTrack": "10122"
     },
     {
       "id": "f210377_1",
@@ -804,7 +797,7 @@
       "duration": 31.333333333333332,
       "mouthEvents": [
         {
-          "time": 0.0,
+          "time": 0,
           "tile": 402
         },
         {
@@ -900,7 +893,7 @@
     ],
     "pickup": [
       {
-        "time": 0.0,
+        "time": 0,
         "clip": "SFX_Common_Cloth_01.ogg",
         "volume": 0.7
       },
@@ -935,12 +928,12 @@
       {
         "time": 0.1,
         "clip": "SFX_CH0294_Ex02_Cast.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 1.667,
         "clip": "SFX_CH0294_Ex02_Muzzle.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_public01": [
@@ -987,12 +980,12 @@
       {
         "time": 0.1,
         "clip": "SFX_CH0294_Ex02_Cast.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 1.667,
         "clip": "SFX_CH0294_Ex02_Muzzle.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_victory_start_random": [
@@ -1016,12 +1009,12 @@
       {
         "time": 0.1,
         "clip": "SFX_CH0294_Ex02_Cast.ogg",
-        "volume": 1.0
+        "volume": 1
       },
       {
         "time": 1.667,
         "clip": "SFX_CH0294_Ex02_Muzzle.ogg",
-        "volume": 1.0
+        "volume": 1
       }
     ],
     "original_kneel_reload": [
