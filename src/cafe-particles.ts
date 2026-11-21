@@ -251,17 +251,18 @@ export class CafeParticle{
    // turned asymmetrical sigh/arrow textures sideways relative to their path.
    const angle=Math.abs(x)+Math.abs(y)>1e-6?Math.atan2(y,x):this.mesh.rotation.z;
    this.mesh.quaternion.copy(this.mesh.parent!.getWorldQuaternion(new THREE.Quaternion()).invert()).multiply(cq).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),angle));
-   const width=this.mesh.scale.x;
-   this.mesh.scale.x=this.mesh.scale.y*s.renderer.m_LengthScale+speed*(s.renderer.m_VelocityScale||0);
+   const width=this.mesh.scale.x,height=this.mesh.scale.y;
+   this.mesh.scale.x=height*s.renderer.m_LengthScale+speed*(s.renderer.m_VelocityScale||0);
    this.mesh.scale.y=width;
    // Unity defines the renderer pivot on its original X/Y sprite axes even
-   // though stretched UV U runs along velocity. Move the longitudinal Y
-   // pivot to our U axis too; otherwise nozzle flames shift across the jet.
+   // though stretched UV U runs along velocity. Native Unity BakeMesh confirms
+   // longitudinal pivot.y shifts by 2*pivot.y*sizeY (independent of m_LengthScale),
+   // not pivot.y*lengthScale*sizeY (which coincided only when m_LengthScale == 2).
    if(!this.mesh.geometry.boundingBox)this.mesh.geometry.computeBoundingBox();
    const pivot=this.mesh.geometry.boundingBox!.getCenter(new THREE.Vector3());
-   this.mesh.position.add(new THREE.Vector3(pivot.y-pivot.x-.5,-pivot.x-pivot.y,-pivot.z).multiply(this.mesh.scale).applyQuaternion(this.mesh.quaternion));
+   this.mesh.position.add(new THREE.Vector3((-pivot.x-.5)*this.mesh.scale.x+2*pivot.y*height,(-pivot.x-pivot.y)*this.mesh.scale.y,-pivot.z*this.mesh.scale.z).applyQuaternion(this.mesh.quaternion));
    // Native BakeMesh: zero pivot anchors U=0 at the particle, U=1 trails it;
-   // Y shifts along length, X across width, and stretched sprites ignore Z.
+   // Y shifts along length by 2*pivot.y*sizeY, X across width, and Z is ignored.
   }
   if(relative)this.mesh.scale.multiply(new THREE.Vector3().setFromMatrixScale(relative));
   const flip=s.renderer?.m_Flip;if(flip){
