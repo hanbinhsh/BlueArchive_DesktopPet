@@ -139,9 +139,9 @@ export class SceneView {
   if(previous&&previous!==next){this.props.begin(next.getClip(),duration);previous.stopFading().setEffectiveWeight(1).crossFadeTo(next,duration,false);this.fading=previous;this.fadeLeft=duration;}
   this.active=next;this.mouth();
   const audioEvents=this.furniture?this.furniture.audio:this.character.audio?.[id];
-  this.audio.begin(audioEvents,s);
+  this.audio.begin(audioEvents,s,this.furniture?'furniture':id);
  }
- hold(){this.active.paused=true;this.audio.stop();}
+ hold(){this.active.paused=true;this.audio.stop(false);}
  update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean){
   this.outline?.apply(s.outline,s.outlineWidth);
   const rate=roaming? s.roamSpeed/35:effectiveSpeed(s).playback;

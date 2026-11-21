@@ -303,7 +303,7 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','theme','wheelPassThrough','outline','outlineWidth','soundEnabled','soundVolume','voiceVolume','bgmVolume','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','theme','wheelPassThrough','outline','outlineWidth','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldSize=settings.size,oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
         if(settings.size!==oldSize||oldOffscreen!==settings.allowOffscreen)recover();win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');persist();deferAutomatic();broadcast();refreshMenu();
       } else if(command==='profile-save'){

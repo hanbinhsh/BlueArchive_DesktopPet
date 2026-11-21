@@ -12,6 +12,7 @@ export class AudioPlayer {
   private master?: GainNode;
   private buses?: Record<AudioCategory, GainNode>;
   private active = new Map<number, { source: AudioBufferSourceNode; gain: GainNode; loop: boolean; category: AudioCategory }>();
+  private activeVoice?: { source: AudioBufferSourceNode; gain: GainNode };
   private events: AudioEvent[] = [];
   private resolvedClips: string[] = [];
   private lastVariant = new Map<string, string>();
@@ -22,6 +23,8 @@ export class AudioPlayer {
   private volume = 80;
   private voiceVolume = 90;
   private bgmVolume = 70;
+  private pickupAudioRepeat = false;
+  private actionId = '';
   private lastClips: string[] = [];
 
   constructor(private loader?: (clip: string) => Promise<ArrayBuffer | null>) {}
@@ -94,7 +97,18 @@ export class AudioPlayer {
     return p;
   }
 
+  private stopVoice() {
+    if (!this.activeVoice) return;
+    const { source, gain } = this.activeVoice;
+    this.activeVoice = undefined;
+    try { source.stop(); source.disconnect(); gain.disconnect(); } catch {}
+  }
+
   private stopCategory(cat: AudioCategory) {
+    if (cat === 'voice') {
+      this.stopVoice();
+      return;
+    }
     for (const [idx, entry] of [...this.active.entries()]) {
       if (entry.category === cat) {
         try { entry.source.stop(); entry.source.disconnect(); entry.gain.disconnect(); } catch {}
@@ -108,6 +122,7 @@ export class AudioPlayer {
     this.volume = Number.isFinite(s.soundVolume) ? Math.max(0, Math.min(100, s.soundVolume)) : 80;
     this.voiceVolume = Number.isFinite(s.voiceVolume) ? Math.max(0, Math.min(100, s.voiceVolume)) : 90;
     this.bgmVolume = Number.isFinite(s.bgmVolume) ? Math.max(0, Math.min(100, s.bgmVolume)) : 70;
+    this.pickupAudioRepeat = s.pickupAudioRepeat === true;
     if (this.master && this.buses && sharedCtx) {
       const now = sharedCtx.currentTime;
       this.master.gain.setValueAtTime(this.enabled ? 1 : 0, now);
@@ -116,7 +131,7 @@ export class AudioPlayer {
       this.buses.bgm.gain.setValueAtTime(this.bgmVolume / 100, now);
     }
     if (!this.enabled) {
-      this.stopActive();
+      this.stopActive(true);
     } else {
       if (this.volume <= 0) this.stopCategory('sfx');
       if (this.voiceVolume <= 0) this.stopCategory('voice');
@@ -124,9 +139,10 @@ export class AudioPlayer {
     }
   }
 
-  begin(events: AudioEvent[] | undefined, s: Settings) {
+  begin(events: AudioEvent[] | undefined, s: Settings, actionId = '', preserveVoice = true) {
     this.generation++;
-    this.stopActive();
+    this.stopActive(!preserveVoice);
+    this.actionId = actionId;
     this.events = events ? [...events] : [];
     this.resolvedClips = this.events.map(ev => this.pickClip(ev));
     this.fired.clear();
@@ -141,15 +157,20 @@ export class AudioPlayer {
   }
 
   onLoop() {
+    if (this.actionId === 'pickup' && !this.pickupAudioRepeat) return;
     for (let i = 0; i < this.events.length; i++) {
       const ev = this.events[i];
-      if (ev && !ev.loop) {
-        this.fired.delete(i);
-        if (ev.variants && ev.variants.length > 1) {
-          this.resolvedClips[i] = this.pickClip(ev);
-          if (this.enabled && this.categoryVolume(categoryOf(ev)) > 0) {
-            void this.ensureBuffer(this.resolvedClips[i]);
-          }
+      if (!ev || ev.loop) continue;
+      const cat = categoryOf(ev);
+      // Do not cut off or spam short-loop audio (e.g. Junko 0.667s pickup loop):
+      // wait until the current voice/SFX finishes before re-arming on the next loop.
+      if (cat === 'voice' && this.activeVoice) continue;
+      if (cat === 'sfx' && (this.active.has(i) || (this.actionId === 'pickup' && this.activeVoice))) continue;
+      this.fired.delete(i);
+      if (ev.variants && ev.variants.length > 1) {
+        this.resolvedClips[i] = this.pickClip(ev);
+        if (this.enabled && this.categoryVolume(cat) > 0) {
+          void this.ensureBuffer(this.resolvedClips[i]);
         }
       }
     }
@@ -188,11 +209,14 @@ export class AudioPlayer {
       const ctx = this.context();
       const bus = this.buses?.[category];
       if (!ctx || !bus) return;
-      if (category === 'voice') this.stopCategory('voice');
-      const prev = this.active.get(index);
-      if (prev) {
-        try { prev.source.stop(); prev.source.disconnect(); prev.gain.disconnect(); } catch {}
-        this.active.delete(index);
+      if (category === 'voice') {
+        this.stopVoice();
+      } else {
+        const prev = this.active.get(index);
+        if (prev) {
+          try { prev.source.stop(); prev.source.disconnect(); prev.gain.disconnect(); } catch {}
+          this.active.delete(index);
+        }
       }
       if (!ev.loop && offset >= buf.duration) return;
       const source = ctx.createBufferSource();
@@ -203,18 +227,32 @@ export class AudioPlayer {
       gain.gain.value = Math.max(0.05, Math.min(2, ev.volume ?? 1));
       source.connect(gain);
       gain.connect(bus);
-      const entry = { source, gain, loop: ev.loop === true, category };
-      this.active.set(index, entry);
       this.lastClips.push(clip);
       if (this.lastClips.length > 12) this.lastClips.shift();
-      source.onended = () => {
-        if (this.active.get(index) === entry) this.active.delete(index);
-        try { source.disconnect(); gain.disconnect(); } catch {}
-      };
-      try {
-        source.start(0, ev.loop ? offset % Math.max(0.01, buf.duration) : Math.max(0, offset));
-      } catch {
-        this.active.delete(index);
+      if (category === 'voice') {
+        const voiceEntry = { source, gain };
+        this.activeVoice = voiceEntry;
+        source.onended = () => {
+          if (this.activeVoice === voiceEntry) this.activeVoice = undefined;
+          try { source.disconnect(); gain.disconnect(); } catch {}
+        };
+        try {
+          source.start(0, Math.max(0, offset));
+        } catch {
+          if (this.activeVoice === voiceEntry) this.activeVoice = undefined;
+        }
+      } else {
+        const entry = { source, gain, loop: ev.loop === true, category };
+        this.active.set(index, entry);
+        source.onended = () => {
+          if (this.active.get(index) === entry) this.active.delete(index);
+          try { source.disconnect(); gain.disconnect(); } catch {}
+        };
+        try {
+          source.start(0, ev.loop ? offset % Math.max(0.01, buf.duration) : Math.max(0, offset));
+        } catch {
+          this.active.delete(index);
+        }
       }
     };
 
@@ -235,17 +273,18 @@ export class AudioPlayer {
     }
   }
 
-  stopActive() {
+  stopActive(includeVoice = true) {
     for (const { source, gain } of this.active.values()) {
       try { source.stop(); source.disconnect(); gain.disconnect(); } catch {}
     }
     this.active.clear();
     this.pending.clear();
+    if (includeVoice) this.stopVoice();
   }
 
-  stop() {
+  stop(includeVoice = true) {
     this.generation++;
-    this.stopActive();
+    this.stopActive(includeVoice);
     this.fired.clear();
   }
 
@@ -255,9 +294,11 @@ export class AudioPlayer {
       volume: this.volume,
       voiceVolume: this.voiceVolume,
       bgmVolume: this.bgmVolume,
+      pickupAudioRepeat: this.pickupAudioRepeat,
       scheduled: this.events.length,
       fired: this.fired.size,
-      playing: this.active.size,
+      playing: this.active.size + (this.activeVoice ? 1 : 0),
+      voicePlaying: !!this.activeVoice,
       loadedBuffers: sharedResolved.size,
       lastClips: [...this.lastClips]
     };

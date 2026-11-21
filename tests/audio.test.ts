@@ -11,6 +11,7 @@ test('sound and fps settings normalize with defaults and bounds', () => {
   assert.equal(d.soundVolume, 80);
   assert.equal(d.voiceVolume, 90);
   assert.equal(d.bgmVolume, 70);
+  assert.equal(d.pickupAudioRepeat, false);
   assert.equal(d.fpsLimit, 30);
 
   const custom = normalizeSettings({ soundEnabled: false, soundVolume: 150, voiceVolume: -10, bgmVolume: 55, fpsLimit: 60 });
@@ -131,4 +132,152 @@ test('AudioPlayer schedules events, exposes 3 independent volume buses, preserve
   player.stop();
   assert.equal(player.diagnostics().fired, 0);
   player.dispose();
+});
+
+test('AudioPlayer lets active JP voice finish after action hold/idle while stopping on mute or new voice', async () => {
+  const stopped: string[] = [];
+  let seq = 0;
+  class FakeGain {
+    gain = { value: 1, setValueAtTime(v: number) { this.value = v; } };
+    connect() {}
+    disconnect() {}
+  }
+  class FakeSource {
+    id = `src-${++seq}`;
+    buffer: any = null;
+    loop = false;
+    playbackRate = { value: 1 };
+    onended: (() => void) | null = null;
+    connect() {}
+    disconnect() {}
+    start() {}
+    stop() { stopped.push(this.id); }
+  }
+  let ctxRef: FakeAudioContext | undefined;
+  class FakeAudioContext {
+    state = 'running';
+    currentTime = 0;
+    destination = {};
+    constructor() { ctxRef = this; }
+    createGain() { return new FakeGain(); }
+    createBufferSource() { return new FakeSource(); }
+    async decodeAudioData() { return { duration: 4.0 }; }
+    async resume() {}
+  }
+  const prevCtx = (globalThis as any).AudioContext;
+  (globalThis as any).AudioContext = FakeAudioContext;
+  try {
+    const player = new AudioPlayer(async () => new ArrayBuffer(16));
+    const s = normalizeSettings({ soundEnabled: true, soundVolume: 80, voiceVolume: 90, bgmVolume: 70 });
+    player.begin([
+      { time: 0, clip: 'SFX_Common_Cloth_01.ogg', volume: 0.7, category: 'sfx' },
+      { time: 0.05, clip: 'voice/ch0195_cafe_monolog_1.ogg', volume: 0.95, category: 'voice' },
+    ], s);
+    player.update(0.1, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(player.diagnostics().voicePlaying, true);
+    assert.equal(player.diagnostics().playing, 2);
+
+    // Action finishes -> hold() calls stop(false), then idle calls begin(undefined, s)
+    player.stop(false);
+    player.begin(undefined, s);
+    assert.equal(player.diagnostics().voicePlaying, true, 'Voice must keep playing after action ends and returns to idle');
+    assert.equal(player.diagnostics().playing, 1, 'SFX stops on hold/idle while voice continues');
+    assert.equal(stopped.length, 1, 'Only SFX source should be stopped');
+
+    // Triggering a new voice replaces the old voice cleanly without overlap
+    player.begin([{ time: 0.05, clip: 'voice/ch0195_cafe_monolog_2.ogg', volume: 0.95, category: 'voice' }], s);
+    player.update(0.1, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(stopped.length, 2, 'Previous voice stops when new voice begins');
+    assert.equal(player.diagnostics().voicePlaying, true);
+
+    // Muting voiceVolume=0 immediately stops active voice
+    player.syncSettings(normalizeSettings({ soundEnabled: true, voiceVolume: 0 }));
+    assert.equal(player.diagnostics().voicePlaying, false);
+    assert.equal(stopped.length, 3);
+    player.dispose();
+  } finally {
+    if (ctxRef) ctxRef.state = 'closed';
+    if (prevCtx === undefined) delete (globalThis as any).AudioContext;
+    else (globalThis as any).AudioContext = prevCtx;
+  }
+});
+
+test('pickupAudioRepeat controls once vs repeat and short pickup loops wait for active voice to finish', async () => {
+  const sources: any[] = [];
+  class FakeGain {
+    gain = { value: 1, setValueAtTime(v: number) { this.value = v; } };
+    connect() {}
+    disconnect() {}
+  }
+  class FakeSource {
+    buffer: any = null;
+    loop = false;
+    playbackRate = { value: 1 };
+    onended: (() => void) | null = null;
+    connect() {}
+    disconnect() {}
+    start() { sources.push(this); }
+    stop() {}
+  }
+  let ctxRef: FakeAudioContext | undefined;
+  class FakeAudioContext {
+    state = 'running';
+    currentTime = 0;
+    destination = {};
+    constructor() { ctxRef = this; }
+    createGain() { return new FakeGain(); }
+    createBufferSource() { return new FakeSource(); }
+    async decodeAudioData() { return { duration: 2.5 }; }
+    async resume() {}
+  }
+  const prevCtx = (globalThis as any).AudioContext;
+  (globalThis as any).AudioContext = FakeAudioContext;
+  try {
+    const events = [
+      { time: 0, clip: 'SFX_Common_Cloth_01.ogg', volume: 0.7, category: 'sfx' as const },
+      { time: 0.05, clip: 'voice/zunko_formation_select.ogg', volume: 0.95, category: 'voice' as const },
+    ];
+    const player = new AudioPlayer(async () => new ArrayBuffer(16));
+    const onceSettings = normalizeSettings({ soundEnabled: true, pickupAudioRepeat: false });
+    assert.equal(onceSettings.pickupAudioRepeat, false);
+
+    // Mode 1: once (default) -> onLoop never re-triggers pickup audio
+    player.begin(events, onceSettings, 'pickup');
+    player.update(0.1, 1, false, onceSettings);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(sources.length, 2);
+    sources[0].onended?.();
+    sources[1].onended?.();
+    player.onLoop();
+    player.update(0.1, 1, false, onceSettings);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(sources.length, 2, 'pickupAudioRepeat=false must not repeat on loop');
+
+    // Mode 2: repeat -> short 0.667s loop must wait until active voice ends before repeating
+    const repeatSettings = normalizeSettings({ soundEnabled: true, pickupAudioRepeat: true });
+    assert.equal(repeatSettings.pickupAudioRepeat, true);
+    player.begin(events, repeatSettings, 'pickup');
+    player.update(0.1, 1, false, repeatSettings);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(sources.length, 4);
+    // SFX finished, voice STILL playing -> next loop must NOT cut off or re-fire!
+    sources[2].onended?.();
+    player.onLoop();
+    player.update(0.1, 1, false, repeatSettings);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(sources.length, 4, 'Short pickup loop must wait for active voice to finish');
+    // Voice finishes -> next animation loop cleanly re-triggers!
+    sources[3].onended?.();
+    player.onLoop();
+    player.update(0.1, 1, false, repeatSettings);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(sources.length, 6, 'Next animation loop after voice finishes should re-trigger');
+    player.dispose();
+  } finally {
+    if (ctxRef) ctxRef.state = 'closed';
+    if (prevCtx === undefined) delete (globalThis as any).AudioContext;
+    else (globalThis as any).AudioContext = prevCtx;
+  }
 });
