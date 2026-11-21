@@ -543,5 +543,107 @@
         "centerY": 1.3491491189111422
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.066,
+        "clip": "SFX_Skill_Izumi_EX_1.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.166,
+        "clip": "SFX_CH0063_Tube_2.ogg",
+        "volume": 0.23
+      },
+      {
+        "time": 1.166,
+        "clip": "SFX_CH0064_Ex.ogg",
+        "volume": 0.45
+      },
+      {
+        "time": 1.166,
+        "clip": "SFX_CH0064_Ex_Shot.ogg",
+        "volume": 0.55
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_reload_01": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01_01": [
+      {
+        "time": 0.133,
+        "clip": "SFX_Skill_Izumi_EX_1.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_CH0063_Tube_2.ogg",
+        "volume": 0.23
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_CH0064_Ex.ogg",
+        "volume": 0.45
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_CH0064_Ex_Shot.ogg",
+        "volume": 0.55
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Izumi_Swimsuit_Ex.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Izumi_Swimsuit_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

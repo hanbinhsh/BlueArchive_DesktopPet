@@ -220,7 +220,42 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_hotsprings_01_gachamachine",
       "sourceGroup": "RequiredTrack_20015",
-      "sourceStudentTrack": "20015"
+      "sourceStudentTrack": "20015",
+      "audio": [
+        {
+          "time": 2.825,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 5.6,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Kaede_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

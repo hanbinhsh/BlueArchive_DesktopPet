@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 const root = path.resolve('characters');
+const audioRoot = path.resolve('audio');
 const results = [];
 for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())) {
   const manifest = JSON.parse(readFileSync(path.join(root, dir.name, 'character.json'), 'utf8'));
@@ -13,6 +14,14 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
   const animations = (gltf.animations || []).map(a => ({ name: a.name, channels: a.channels.length }));
   for (const role of ['idle', 'interact']) if (!animations.some(a => a.name === manifest.animations[role] && a.channels > 0)) throw new Error(`Missing ${role} animation`);
   for (const action of manifest.actions || []) if (!animations.some(a => a.name === action.clip && a.channels > 0)) throw new Error(`Missing menu action ${action.id}`);
+  for (const events of [...Object.values(manifest.audio || {}), ...(manifest.furniture || []).map(f => f.audio || [])]) {
+    for (const e of events) {
+      const localPath = path.join(root, dir.name, 'audio', e.clip);
+      const sharedPath = path.join(audioRoot, e.clip);
+      const found = existsSync(localPath) ? localPath : existsSync(sharedPath) ? sharedPath : null;
+      if (!found || statSync(found).size <= 0) throw new Error(`Missing audio clip ${e.clip} for ${manifest.id}`);
+    }
+  }
   if (manifest.mouth) {
     if (!gltf.materials.some(m => m.name === manifest.mouth.material && m.pbrMetallicRoughness?.baseColorTexture)) throw new Error('Missing mouth atlas');
     const original = gltf.scenes[0].extras.BAAD_unity_animation.clips;

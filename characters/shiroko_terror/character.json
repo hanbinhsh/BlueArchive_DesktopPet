@@ -472,7 +472,14 @@
           "tile": 604
         }
       ],
-      "yaw": 2.356194490192345
+      "yaw": 2.356194490192345,
+      "audio": [
+        {
+          "time": 42.967,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -482,5 +489,151 @@
         "centerY": 1.2231374127357262
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 2.533,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Laser_Aura.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 0.067,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_EN0004_Space_BlackHole_Hit.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_EN0004_Space_Explosion.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_Public_Neru.ogg",
+        "volume": 0.3
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_ch0263_normal01_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0263_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs04": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Public_Neru.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_ch0263_normal01_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0263_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_ch0263_normal01_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs03": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Laser_Aura.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 0.067,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_EN0004_Space_BlackHole_Hit.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_EN0004_Space_Explosion.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_Public_Neru.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_victory_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Laser_Aura.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 0.067,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_EN0004_Space_BlackHole_Hit.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_EN0004_Space_Explosion.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_Public_Neru.ogg",
+        "volume": 0.4
+      }
+    ]
   }
 }

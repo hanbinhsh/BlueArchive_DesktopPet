@@ -690,7 +690,191 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_poolparty_01_b_pool",
       "sourceGroup": "RequiredTrack_16005",
-      "sourceStudentTrack": "16005"
+      "sourceStudentTrack": "16005",
+      "audio": [
+        {
+          "time": 8.56,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01_root": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_CH0060_Public_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_CH0060_Public_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal02_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_CH0060_02_Shot_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal02_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_CH0060_02_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01_21": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_CH0060_Public_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_public01_22": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_CH0060_Public_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_public01_24": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_CH0060_Public_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_public01_root_25": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0060_Public_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_CH0060_Public_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0060_Ex.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0060_Public_Hit_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.333,
+        "clip": "SFX_Azusa_Swimsuit_Shot.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_normal01_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_CH0060_02_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0060_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal01_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_CH0060_02_Shot_01.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

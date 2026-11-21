@@ -237,7 +237,64 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_gamecenter_01_p_vendingmachine_01",
       "sourceGroup": "RequiredTrack_20020",
-      "sourceStudentTrack": "20020"
+      "sourceStudentTrack": "20020",
+      "audio": [
+        {
+          "time": 11.033,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 15.6,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 15.6,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 25.633,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 25.633,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 3.333,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0159_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

@@ -380,5 +380,84 @@
       "Shimiko_Original_Normal_Attack_Start--713ed87ace5638a6": [],
       "Shimiko_Original_Stand_Reload--721b04c5151599fe": []
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_stand_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Skill_Shimiko_Ex_Cut_in.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_stand_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

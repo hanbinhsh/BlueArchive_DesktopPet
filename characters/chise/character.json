@@ -406,5 +406,110 @@
       ],
       "Chise_Original_Normal_Attack_Ing--7ecbcd6c2fc94a66": []
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "SE_Fall_02.ogg",
+        "volume": 0.15
+      },
+      {
+        "time": 0.167,
+        "clip": "SE_Gear_01.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 1.6,
+        "clip": "SFX_Grenade_Catch.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 1.667,
+        "clip": "SFX_Grenade_Throw_Up.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 2.333,
+        "clip": "SFX_Common_GL_01.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 0.4,
+        "clip": "SFX_Grenade_Catch.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 0.467,
+        "clip": "SFX_Grenade_Throw_Up.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 1.133,
+        "clip": "SFX_Common_GL_01.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_01.ogg",
+        "volume": 0.7
+      }
+    ]
   }
 }

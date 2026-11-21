@@ -740,7 +740,234 @@
       "yaw": 5.497787143782138,
       "sourceTimeline": "my_event11_stool02",
       "sourceGroup": "RequiredTrack_10026",
-      "sourceStudentTrack": "10026"
+      "sourceStudentTrack": "10026",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 1.5,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_stand_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.167,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_Common_SMG_Triple_Short_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_Ricochet_Shorter.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.3,
+        "clip": "SFX_CH0101_Ex.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 1.3,
+        "clip": "SFX_Common_SMG_Triple_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.3,
+        "clip": "SFX_Ricochet_Long.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.0,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.45,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.85,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 3.4,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 4.567,
+        "clip": "SFX_Fire_Boom.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 4.567,
+        "clip": "SFX_Public_Neru.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 4.647,
+        "clip": "SFX_CH0101_Ex_Aura.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_stand_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0101_Public.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0101_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_root": [
+      {
+        "time": 0.167,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_Common_SMG_Triple_Short_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_Ricochet_Shorter.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.3,
+        "clip": "SFX_CH0101_Ex.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 1.3,
+        "clip": "SFX_Common_SMG_Triple_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.3,
+        "clip": "SFX_Ricochet_Long.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.0,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.45,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.85,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 3.4,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 4.567,
+        "clip": "SFX_Fire_Boom.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 4.567,
+        "clip": "SFX_Public_Neru.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 4.647,
+        "clip": "SFX_CH0101_Ex_Aura.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

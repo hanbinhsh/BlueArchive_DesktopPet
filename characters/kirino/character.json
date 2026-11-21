@@ -771,7 +771,130 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_event091_gunrange",
       "sourceGroup": "RequiredTrack_13012",
-      "sourceStudentTrack": "13012"
+      "sourceStudentTrack": "13012",
+      "audio": [
+        {
+          "time": 9.6,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.467,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.467,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 22.103,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.3,
+        "clip": "SFX_Grenade_Throw_Up.ogg",
+        "volume": 0.15
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_JSD_Trigger_Add_01.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 0.733,
+        "clip": "SFX_Common_Revolver_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.767,
+        "clip": "SFX_JSD_Laser_03.ogg",
+        "volume": 0.3
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Old_Skill_K_Ex_Cut_in.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_stand_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_stand_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 3.833,
+        "clip": "SFX_Old_Skill_K_Ex_02_Smoke_Grenade.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

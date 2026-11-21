@@ -80,5 +80,21 @@
       "Chinatsu_Original_Tactical_Start--3780da33e2716651": [],
       "Chinatsu_Original_Exs--b2b8ae47e07851f": []
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
   }
 }

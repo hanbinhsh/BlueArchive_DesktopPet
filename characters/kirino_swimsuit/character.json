@@ -671,7 +671,156 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event069_marinewatchover",
       "sourceGroup": "RequiredTrack_26012",
-      "sourceStudentTrack": "26012"
+      "sourceStudentTrack": "26012",
+      "audio": [
+        {
+          "time": 16.133,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 3.1,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_schoolgirl01_sukebanswim_smg_01_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl03_sukebanswim_mg_02_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl03_sukebanswim_mg_01_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl02_sukebanswim_sr_02_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_appear": [
+      {
+        "time": 0.4,
+        "clip": "SFX_CH0262_Ex.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl02_sukebanswim_sr_01_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl03_sukebanswim_mg_01_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_schoolgirl01_sukebanswim_smg_01_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl02_sukebanswim_sr_01_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl01_sukebanswim_smg_02_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_schoolgirl01_sukebanswim_smg_02_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl03_sukebanswim_mg_02_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_schoolgirl02_sukebanswim_sr_02_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0262_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

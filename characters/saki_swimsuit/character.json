@@ -580,7 +580,147 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_event057_scubapack",
       "sourceGroup": "RequiredTrack_10072",
-      "sourceStudentTrack": "10072"
+      "sourceStudentTrack": "10072",
+      "audio": [
+        {
+          "time": 8.467,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.467,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 1.9,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_Reload_CH0217_Normal_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.267,
+        "clip": "SFX_CH0217_Public.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.2,
+        "clip": "SFX_Common_MG_Water_Double_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.9,
+        "clip": "SFX_Common_MG_Water_Double_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.633,
+        "clip": "SFX_Common_MG_Water_Burst_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_callsign_random": [
+      {
+        "time": 0.933,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_Reload_CH0217_Normal_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.133,
+        "clip": "SFX_CH0217_Ex.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.5,
+        "clip": "SFX_Swing_Throw_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.567,
+        "clip": "SFX_CH0178_EX_Water.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.567,
+        "clip": "SFX_Common_AR_Water_01.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 2.7,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.05
+      }
+    ],
+    "original_dicerace_finish": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin_turtle_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0217_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0217_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_turtle_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0217_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

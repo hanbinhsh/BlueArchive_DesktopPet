@@ -480,7 +480,135 @@
           "tile": 303
         }
       ],
-      "yaw": -0.7853981633974483
+      "yaw": -0.7853981633974483,
+      "audio": [
+        {
+          "time": 20.667,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.667,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_CH0198_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0198_Ex_WheelSpin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0198_Ex1_Shot_Spread.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_MG_CH0198_Reload_Ammo_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.733,
+        "clip": "SFX_Common_MG_CH0198_Reload_Chak_01.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 1.2,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.533,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.867,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.2,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.533,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.867,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 3.2,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 3.533,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 3.867,
+        "clip": "SFX_Common_MG_Single_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 4.0,
+        "clip": "SFX_Gear_0.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 4.033,
+        "clip": "SFX_Shot_Impact_Hit_01.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 5.4,
+        "clip": "SFX_Common_MG_CH0198_Reload_Chak_01.ogg",
+        "volume": 0.8
+      }
+    ]
+  }
 }

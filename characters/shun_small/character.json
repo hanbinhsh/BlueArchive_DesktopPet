@@ -553,5 +553,152 @@
       ],
       "CH0066_Public--7627356b8013cf73": []
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 1.067,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 7.367,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 8.667,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0066_Ex_Cast.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.167,
+        "clip": "SFX_CH0066_Public_Start.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.55,
+        "clip": "SFX_CH0066_Ex_Cast.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_CH0066_Foot_Step.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.133,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.7,
+        "clip": "SFX_JSD_Slide_02.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 2.467,
+        "clip": "SFX_CH0066_Public_Aim.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 2.933,
+        "clip": "SFX_CH0066_Foot_Step.ogg",
+        "volume": 0.15
+      },
+      {
+        "time": 3.0,
+        "clip": "SFX_CH0066_Public_Stand.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0066_Ex_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0066_Ex_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0066_Public_Start.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.833,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.833,
+        "clip": "SFX_JSD_Slide_03.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 1.833,
+        "clip": "SFX_CH0066_Public_Aim.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 2.2,
+        "clip": "SFX_JSD_Slide_02.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 2.8,
+        "clip": "SFX_CH0066_Foot_Step.ogg",
+        "volume": 0.15
+      },
+      {
+        "time": 2.833,
+        "clip": "SFX_CH0066_Public_Stand.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

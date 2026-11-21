@@ -770,7 +770,207 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_autumnsports_01_chair_03",
       "sourceGroup": "RequiredTrack_10077",
-      "sourceStudentTrack": "10077"
+      "sourceStudentTrack": "10077",
+      "audio": [
+        {
+          "time": 0.033,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.033,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 3.7,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.367,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.9,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.9,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0071_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_np0144_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0071_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0071_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.867,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_kneel_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0071_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_np0144_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0071_Ex_Appear.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.833,
+        "clip": "SFX_CH0071_Ex_Gunshot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.033,
+        "clip": "SFX_CH0071_Ex_Ground_Ricochet.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0071_Ex_Appear.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.833,
+        "clip": "SFX_CH0071_Ex_Gunshot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.033,
+        "clip": "SFX_CH0071_Ex_Ground_Ricochet.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0071_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0071_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0071_Ex_Gunshot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_np0144_01": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0071_Ex_Appear.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.833,
+        "clip": "SFX_CH0071_Ex_Gunshot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.033,
+        "clip": "SFX_CH0071_Ex_Ground_Ricochet.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_victory_start_random_np0144_01": [
+      {
+        "time": 0.15,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.9,
+        "clip": "SFX_CH0071_Public_Buff_Phone_Emotion.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.14,
+        "clip": "SFX_CH0071_Public_Buff.ogg",
+        "volume": 0.4
+      }
+    ],
+    "original_exs_cutin_np0144_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0071_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0071_Ex_Gunshot.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

@@ -456,7 +456,14 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event078_mirror",
       "sourceGroup": "RequiredTrack_10116",
-      "sourceStudentTrack": "10116"
+      "sourceStudentTrack": "10116",
+      "audio": [
+        {
+          "time": 38.8,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -474,5 +481,82 @@
         "centerY": 0.9968712023837132
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.433,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.633,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0259_Reload_Cart_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_droid_dummy_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0259_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.15,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0259_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0259_Public_Knife.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0259_Ex_Throw.ogg",
+        "volume": 0.8
+      }
+    ]
   }
 }

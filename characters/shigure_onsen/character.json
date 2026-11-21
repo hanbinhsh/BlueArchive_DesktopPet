@@ -295,7 +295,83 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_hotsprings_01_woodenbathtub",
       "sourceGroup": "OnlyTrack_20031",
-      "sourceStudentTrack": "20031"
+      "sourceStudentTrack": "20031",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.367,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.833,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 4.433,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0123_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0123_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0123_Ex_Appear.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0123_Ex_Water.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 29.233,
+        "clip": "SFX_CH0123_Ex_Disappear.ogg",
+        "volume": 0.8
+      }
+    ]
+  }
 }

@@ -240,5 +240,21 @@
         "centerY": 0.9634393868284223
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_RG_CH0335_Reload.ogg",
+        "volume": 0.75
+      }
+    ],
+    "attack": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0335_Public_Shot.ogg",
+        "volume": 0.7
+      }
+    ]
   }
 }

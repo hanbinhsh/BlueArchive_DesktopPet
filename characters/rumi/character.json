@@ -625,7 +625,133 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event23_warmer",
       "sourceGroup": "RequiredTrack_10069",
-      "sourceStudentTrack": "10069"
+      "sourceStudentTrack": "10069",
+      "audio": [
+        {
+          "time": 0.433,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.2,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.2,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_skillprop": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0135_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0135_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_SMG_Reload_Magazine_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.767,
+        "clip": "SFX_Common_SMG_Suppressed_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_Common_SMG_Suppressed_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.7,
+        "clip": "SFX_Common_SMG_Suppressed_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 3.167,
+        "clip": "SFX_Kazusa_Public_Kewt_Add.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 3.2,
+        "clip": "SFX_Gear_0.ogg",
+        "volume": 0.4
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0135_Ex.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.5,
+        "clip": "SFX_Swing_Throw_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

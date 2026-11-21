@@ -439,7 +439,118 @@
           "tile": 602
         }
       ],
-      "yaw": 1.8849555921538759
+      "yaw": 1.8849555921538759,
+      "audio": [
+        {
+          "time": 13.833,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 16.867,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 18.533,
+          "clip": "SFX_Emoticon_Motion_Shy.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_stand_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Azusa_Swimsuit_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Azusa_Swimsuit_Ex.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Azusa_Swimsuit_Shot.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Common_AR_Water_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Skill_Azusa_Ex_1.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_stand_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Azusa_Swimsuit_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.667,
+        "clip": "SFX_Azusa_Swimsuit_Public.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Azusa_Swimsuit_Shot.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

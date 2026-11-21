@@ -257,5 +257,185 @@
         "centerY": 0.7552337939285825
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Aru_Skill_EX_1.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Public_Hina.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 0.833,
+        "clip": "SFX_Grenade_Throw_Up.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 1.267,
+        "clip": "SFX_Aru_Skill_EX_2.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Aru_Skill_EX_1.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Public_Hina.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_JSD_Slide_01.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 1.237,
+        "clip": "SFX_JSD_Slide_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.5,
+        "clip": "SFX_Grenade_Catch.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.867,
+        "clip": "SFX_Aru_Skill_EX_2.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 1.9,
+        "clip": "SFX_JSD_Laser_01.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 1.9,
+        "clip": "SFX_JSD_Trigger_Add_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.233,
+        "clip": "SFX_Grenade_Throw_Away.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 2.367,
+        "clip": "SFX_JSD_Slide_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.867,
+        "clip": "SFX_Swing_03.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 3.4,
+        "clip": "SFX_Aru_Skill_EX_2.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 3.4,
+        "clip": "SFX_JSD_Laser_02.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 3.433,
+        "clip": "SFX_JSD_Trigger_Add_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 4.0,
+        "clip": "SFX_JSD_Slide_04.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.0,
+        "clip": "SFX_Swing_02.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 4.5,
+        "clip": "SFX_Grenade_Throw_Up.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 5.567,
+        "clip": "SFX_Aru_Skill_EX_2.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 5.567,
+        "clip": "SFX_JSD_Laser_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.6,
+        "clip": "SFX_JSD_Trigger_Add_03.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ]
   }
 }

@@ -473,7 +473,14 @@
           "tile": 300
         }
       ],
-      "yaw": 0.47123889803846897
+      "yaw": 0.47123889803846897,
+      "audio": [
+        {
+          "time": 9.733,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f210333_1",
@@ -520,7 +527,124 @@
         }
       ],
       "note": "与爱露 · 礼服同步互动。",
-      "yaw": -2.827433388230814
+      "yaw": -2.827433388230814,
+      "audio": [
+        {
+          "time": 6.733,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.733,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.733,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.733,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.933,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 15.767,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.633,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.633,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 6.4,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 6.4,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0239_Kneel_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0239_Ex01_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0239_Kneel_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.267,
+        "clip": "SFX_CH0239_Public_Buff.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0239_Ex01_Cast.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.167,
+        "clip": "SFX_CH0239_Ex01_Shot.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0239_Ex01_Shot.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

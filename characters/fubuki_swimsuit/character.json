@@ -333,7 +333,138 @@
       "yaw": 3.926991,
       "sourceTimeline": "my_event069_tubepump",
       "sourceGroup": "RequiredTrack_20037",
-      "sourceStudentTrack": "20037"
+      "sourceStudentTrack": "20037",
+      "audio": [
+        {
+          "time": 7.633,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.633,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 17.967,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0261_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0261_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0261_Ex_Appear_Cast.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0261_Ex_Bodyfall_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0261_Ex_Bodyfall_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.6,
+        "clip": "SFX_CH0261_Ex_Cannon_Handling.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.633,
+        "clip": "SFX_CH0261_Ex_Shot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.767,
+        "clip": "SFX_CH0261_Ex_Cannon_Handling.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_CH0261_Ex_Shot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.633,
+        "clip": "SFX_CH0261_Ex_Emotion_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.8,
+        "clip": "SFX_CH0261_Ex_Emotion_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.2,
+        "clip": "SFX_CH0261_Ex_Popsicle.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.367,
+        "clip": "SFX_CH0261_Ex_Popsicle.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.666,
+        "clip": "SFX_CH0261_Ex_Emotion_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.766,
+        "clip": "SFX_CH0261_Ex_Bodyfall_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.833,
+        "clip": "SFX_CH0261_Ex_Emotion_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.933,
+        "clip": "SFX_CH0261_Ex_Bodyfall_02.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

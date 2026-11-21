@@ -255,7 +255,29 @@
           "tile": 305
         }
       ],
-      "yaw": 5.811946409141117
+      "yaw": 5.811946409141117,
+      "audio": [
+        {
+          "time": 11.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.0,
+          "clip": "SFX_Swing_01.ogg",
+          "volume": 0.55
+        },
+        {
+          "time": 12.333,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.0,
+          "clip": "SFX_Emoticon_Motion_Sad.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -273,5 +295,52 @@
         "centerY": 1.071992456604735
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0218_Ex_Wings.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Hiyori_Poof.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.8,
+        "clip": "SFX_CH0218_Down_Swirl.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.667,
+        "clip": "SFX_Emoticon_Motion_Tear.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.833,
+        "clip": "SFX_Emoticon_Motion_Tear.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

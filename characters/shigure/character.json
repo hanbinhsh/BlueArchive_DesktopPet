@@ -521,7 +521,106 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_seahouse_01_table_04",
       "sourceGroup": "RequiredTrack_10055",
-      "sourceStudentTrack": "10055"
+      "sourceStudentTrack": "10055",
+      "audio": [
+        {
+          "time": 9.333,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 4.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Shigure_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_JSD_Laser_02.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_JSD_Laser_03.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.56,
+        "clip": "SFX_Azusa_Swimsuit_Shot.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 0.56,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.433,
+        "clip": "SFX_Common_GL_01.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_GL_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.017,
+        "clip": "SFX_Laser_Aura.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

@@ -628,7 +628,103 @@
       "yaw": 5.497787143782138,
       "sourceTimeline": "my_event077_table_02",
       "sourceGroup": "RequiredTrack_10114",
-      "sourceStudentTrack": "10114"
+      "sourceStudentTrack": "10114",
+      "audio": [
+        {
+          "time": 11.567,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.567,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.567,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_Reload_Cart_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_move_ing_9": [
+      {
+        "time": 0.133,
+        "clip": "SFX_CH0286_Ex_Emit.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0286_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.133,
+        "clip": "SFX_CH0286_Ex_Emit.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0286_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_04": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0286_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0286_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

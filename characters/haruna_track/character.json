@@ -269,7 +269,109 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_event059_benchtable",
       "sourceGroup": "RequiredTrack_20030",
-      "sourceStudentTrack": "20030"
+      "sourceStudentTrack": "20030",
+      "audio": [
+        {
+          "time": 9.733,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 2.7,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0193_Cutin.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.233,
+        "clip": "SFX_CH0193_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_idle": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0193_Ex_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0193_Ex_Interaction.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.867,
+        "clip": "SFX_CH0193_Ex_Appear_Emotion.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_spawn": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0193_Ex_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.867,
+        "clip": "SFX_CH0193_Ex_Appear_Emotion.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_interaction": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0193_Ex_Interaction.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_destory": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0193_Ex_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0193_Ex_Interaction.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.867,
+        "clip": "SFX_CH0193_Ex_Appear_Emotion.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

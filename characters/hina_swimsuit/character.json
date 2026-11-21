@@ -418,7 +418,19 @@
           "tile": 300
         }
       ],
-      "yaw": 1.8849555921538759
+      "yaw": 1.8849555921538759,
+      "audio": [
+        {
+          "time": 5.767,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 5.767,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -428,5 +440,61 @@
         "centerY": 0.8689540146472824
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0063_Ex.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0063_Tube_1.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.917,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.5
+      }
+    ]
   }
 }

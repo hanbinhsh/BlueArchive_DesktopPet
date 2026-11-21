@@ -477,7 +477,124 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event083_weirdcauldron",
       "sourceGroup": "RequiredTrack_10126",
-      "sourceStudentTrack": "10126"
+      "sourceStudentTrack": "10126",
+      "audio": [
+        {
+          "time": 10.2,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_CH0306_Normal_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_03_wildhunt_hg": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0306_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0306_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_CH0306_Normal_Attack_Start_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_02_wildhunt_hg": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0306_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01_wildhunt_hg": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0306_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0306_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.2,
+        "clip": "SFX_CH0306_Public_Boil.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.633,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.333,
+        "clip": "SFX_CH0306_Public_Throw.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0306_Ex_Buff.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0306_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_callsign": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Music.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

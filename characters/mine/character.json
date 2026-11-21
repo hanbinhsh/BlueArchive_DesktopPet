@@ -472,7 +472,118 @@
       "yaw": -0.15707963267948966,
       "sourceTimeline": "my_event14_table",
       "sourceGroup": "RequiredTrack_10058",
-      "sourceStudentTrack": "10058"
+      "sourceStudentTrack": "10058",
+      "audio": [
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 19.5,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 24.5,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_CH0152_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0152_Exs_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public": [
+      {
+        "time": 0.317,
+        "clip": "SFX_CH0152_Ex01_Public.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0152_Ex01_Cast.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.567,
+        "clip": "SFX_CH0152_Ex01_Head_Flare.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_normal_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_CH0152_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_rootmotion": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0152_Ex01_Cast.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.567,
+        "clip": "SFX_CH0152_Ex01_Head_Flare.ogg",
+        "volume": 0.6
+      }
+    ]
+  }
 }

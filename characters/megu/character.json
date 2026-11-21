@@ -625,7 +625,113 @@
       "yaw": 3.926991,
       "sourceTimeline": "my_hotsprings_01_woodenbathtub",
       "sourceGroup": "OnlyTrack_10060",
-      "sourceStudentTrack": "10060"
+      "sourceStudentTrack": "10060",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.3,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.567,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_Flame_T_CH0088_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_onsen_sg": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0088_EX1_Cutin.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_onsen_rl": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0088_EX1_Cutin.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0088_Public1.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.9,
+        "clip": "SFX_CH0088_Public1_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0088_EX01_Fire_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_onsen_gl": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0088_EX1_Cutin.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0088_EX1_Cutin.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0088_EX01_Fire_Body.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0088_EX01_Fire_Ready.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.783,
+        "clip": "SFX_CH0088_EX01_Fire_Shot.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

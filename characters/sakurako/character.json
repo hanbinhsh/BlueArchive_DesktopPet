@@ -492,7 +492,96 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event20_prayerchair",
       "sourceGroup": "RequiredTrack_10061",
-      "sourceStudentTrack": "10061"
+      "sourceStudentTrack": "10061",
+      "audio": [
+        {
+          "time": 12.394,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 15.8,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.167,
+        "clip": "SFX_Sakurako_Ex01_Body.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_Sakurako_Ex01_Motion.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public": [
+      {
+        "time": 0.567,
+        "clip": "SFX_Sakurako_Public_Buff_01.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Sakurako_Ex_CutIn.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

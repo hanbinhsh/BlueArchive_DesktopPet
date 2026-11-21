@@ -355,7 +355,14 @@
       "yaw": 1.570796,
       "sourceTimeline": "my_cafe_01_b_wall_04",
       "sourceGroup": "MakeTrack_10048",
-      "sourceStudentTrack": "10048"
+      "sourceStudentTrack": "10048",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "f1108_1",
@@ -368,7 +375,14 @@
       "yaw": 1.570796,
       "sourceTimeline": "my_cafe_01_b_wall_04",
       "sourceGroup": "MakeTrack_10041_10048",
-      "sourceStudentTrack": "10048"
+      "sourceStudentTrack": "10048",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
   ],
   "framing": {
@@ -386,5 +400,271 @@
         "centerY": 1.0000000006181617
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Electric_JSD_Shock_02.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Laser_Aura.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Obstacles_prop_Electronic_Explosion_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.6,
+        "clip": "SFX_Electric_JSD_Shock_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_Common_AR_One_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_Shot_Laser_Gun_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_Saori_Ex_Add_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.767,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.767,
+        "clip": "SFX_Shot_Laser_Gun_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_Shot_Laser_Gun_03.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Shot_Laser_Gun_03.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.767,
+        "clip": "SFX_Electric_JSD_Shock_03.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.8,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.8,
+        "clip": "SFX_Shot_Laser_Gun_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.833,
+        "clip": "SFX_Saori_Ex_Add_02.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Saori_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0066_Public_Aim.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.733,
+        "clip": "SFX_Swing_03.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_Shot_Laser_Gun_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_CH0066_Public_Start.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_2": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Saori_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_root": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Electric_JSD_Shock_02.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Laser_Aura.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Obstacles_prop_Electronic_Explosion_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.6,
+        "clip": "SFX_Electric_JSD_Shock_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_Common_AR_One_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_Shot_Laser_Gun_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_Saori_Ex_Add_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.767,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.767,
+        "clip": "SFX_Shot_Laser_Gun_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_Shot_Laser_Gun_03.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Shot_Laser_Gun_03.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.767,
+        "clip": "SFX_Electric_JSD_Shock_03.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.8,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.8,
+        "clip": "SFX_Shot_Laser_Gun_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.833,
+        "clip": "SFX_Saori_Ex_Add_02.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

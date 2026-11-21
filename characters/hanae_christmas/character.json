@@ -303,7 +303,64 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event13_fireplace",
       "sourceGroup": "RequiredTrack_20021",
-      "sourceStudentTrack": "20021"
+      "sourceStudentTrack": "20021",
+      "audio": [
+        {
+          "time": 1.767,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 4.933,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 4.933,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 24.833,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0195_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.7,
+        "clip": "SFX_CH0195_Ex_Buff_Start.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

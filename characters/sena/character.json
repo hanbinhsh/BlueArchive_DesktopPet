@@ -167,7 +167,37 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_defaultroom_table",
       "sourceGroup": "RequiredTrack_20012",
-      "sourceStudentTrack": "20012"
+      "sourceStudentTrack": "20012",
+      "audio": [
+        {
+          "time": 6.667,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

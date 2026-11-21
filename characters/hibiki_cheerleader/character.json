@@ -604,7 +604,154 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_autumnsports_01_stand",
       "sourceGroup": "RequiredTrack_16010_10051",
-      "sourceStudentTrack": "16010"
+      "sourceStudentTrack": "16010",
+      "audio": [
+        {
+          "time": 2.6,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.4,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.4,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.5,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.5,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 4.433,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.6,
+        "clip": "SFX_CH0181_Reload_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.133,
+        "clip": "SE_PomPom_01.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.333,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 0.833,
+        "clip": "SE_PomPom_02.ogg",
+        "volume": 0.23
+      },
+      {
+        "time": 1.167,
+        "clip": "SFX_Swing_02.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 2.0,
+        "clip": "SE_PomPom_03.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 2.067,
+        "clip": "SE_PomPom_04.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.167,
+        "clip": "SFX_Swing_02.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 2.2,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 2.267,
+        "clip": "SFX_Ray_Laser_Ex.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.367,
+        "clip": "SE_FireWorks_03b.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0181_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 1.133,
+        "clip": "SFX_Kazusa_Ex_Charge.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 1.933,
+        "clip": "SFX_CH0181_Ex_Shot_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0181_Ex_Shot_01.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

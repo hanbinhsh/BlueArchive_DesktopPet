@@ -485,10 +485,130 @@
       "yaw": 3.926991,
       "sourceTimeline": "My_hotsprings_01_hotstorage",
       "sourceGroup": "RequiredTrack_20009",
-      "sourceStudentTrack": "20009"
+      "sourceStudentTrack": "20009",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
   ],
   "aliases": [
     "洁莉诺"
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.674,
+        "clip": "SFX_Talk_Beep.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.133,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.08
+      },
+      {
+        "time": 1.333,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 1.533,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 1.904,
+        "clip": "SFX_Common_Public.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 2.133,
+        "clip": "SFX_Old_Skill_A_Ex_Pew.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 2.785,
+        "clip": "SFX_Arms_Tank_Crusader_Common_NormalAttack1_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 2.785,
+        "clip": "SFX_JSD_Slide_02.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 2.785,
+        "clip": "SFX_JSD_Slide_03.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 2.785,
+        "clip": "SFX_JSD_Slide_06.ogg",
+        "volume": 0.3
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tank_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tank_appearance": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Arms_Tank_Crusader_Common_Appearance_01.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_JSD_Laser_02.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.3,
+        "clip": "SFX_Skill_Hihumi_EX_Decoy_Start.ogg",
+        "volume": 0.4
+      }
+    ],
+    "original_vital_destroy": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

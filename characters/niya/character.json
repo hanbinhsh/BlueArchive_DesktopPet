@@ -271,7 +271,86 @@
       "yaw": 5.497787,
       "sourceTimeline": "my_event080_workdesk",
       "sourceGroup": "RequiredTrack_20046",
-      "sourceStudentTrack": "20046"
+      "sourceStudentTrack": "20046",
+      "audio": [
+        {
+          "time": 10.5,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.5,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.5,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0109_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0109_Ex_Energy_Start.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 1.333,
+        "clip": "SFX_CH0109_Ex_Cloth_01.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.4,
+        "clip": "SFX_CH0109_Ex_Emotion.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 3.8,
+        "clip": "SFX_CH0109_Ex_Cloth_02.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 4.567,
+        "clip": "SFX_CH0109_Ex_Dust.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 6.2,
+        "clip": "SFX_CH0109_Ex_Energy_End.ogg",
+        "volume": 0.27
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.933,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

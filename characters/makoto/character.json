@@ -390,7 +390,115 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_event064_chairmandesk",
       "sourceGroup": "RequiredTrack_20033",
-      "sourceStudentTrack": "20033"
+      "sourceStudentTrack": "20033",
+      "audio": [
+        {
+          "time": 5.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 5.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 1.967,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.067,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_flak88_03": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0079_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0079_Public_Motion_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_flak88_04": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0079_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_airship": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0079_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0079_EX01_Motion_Emo_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0079_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_flak88_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0079_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.6,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin_flak88_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0079_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

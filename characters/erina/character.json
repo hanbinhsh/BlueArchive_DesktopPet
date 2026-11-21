@@ -472,7 +472,105 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event096_chemicalbench",
       "sourceGroup": "RequiredTrack_20062",
-      "sourceStudentTrack": "20062"
+      "sourceStudentTrack": "20062",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.6,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.6,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.6,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 16.6,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.3,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_ex01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0321_Ex_Aura.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.5,
+        "clip": "SFX_CH0321_Ex_Pudding_Yum.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 5.5,
+        "clip": "SFX_CH0321_Ex_Emotion_Happy.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0321_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_04": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0321_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0321_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

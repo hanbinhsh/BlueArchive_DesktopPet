@@ -447,7 +447,24 @@
         }
       ],
       "note": "与尼禄 · 原版同步互动。",
-      "yaw": 0.7853981633974483
+      "yaw": 0.7853981633974483,
+      "audio": [
+        {
+          "time": 11.433,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.433,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.433,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f12207_1",
@@ -485,7 +502,44 @@
           "tile": 704
         }
       ],
-      "yaw": 1.2566370614359172
+      "yaw": 1.2566370614359172,
+      "audio": [
+        {
+          "time": 0.5,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.5,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.567,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.567,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.233,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.233,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.233,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -498,5 +552,49 @@
   },
   "aliases": [
     "爱莉丝"
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Shot_Laser_Gun_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Skill_Aris_Ex.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

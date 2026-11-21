@@ -391,7 +391,96 @@
       "yaw": 0.3141592653589793,
       "sourceTimeline": "my_event062_icepool",
       "sourceGroup": "RequiredTrack_20032",
-      "sourceStudentTrack": "20032"
+      "sourceStudentTrack": "20032",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Steam.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0219_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_idle": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0219_Ex_Spawn.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 3.167,
+        "clip": "SFX_CH0219_Ex_Disappear.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_exs_destroy": [
+      {
+        "time": 3.167,
+        "clip": "SFX_CH0219_Ex_Disappear.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0219_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_interaction": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0219_Ex_Spawn.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 3.167,
+        "clip": "SFX_CH0219_Ex_Disappear.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_exs_spawn": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0219_Ex_Spawn.ogg",
+        "volume": 0.6
+      }
+    ]
+  }
 }

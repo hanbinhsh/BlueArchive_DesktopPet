@@ -306,5 +306,137 @@
       "Eimi_Original_Stand_Reload--7d305a0aae264cba": []
     }
   },
-  "note": "技能粒子、音效和完整场景演出未移植。"
+  "note": "技能粒子、音效和完整场景演出未移植。",
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_Reload_Cart_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_idle": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_SG_Delay_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_HeavyTank_Cannon_Explosion_01.ogg",
+        "volume": 0.23
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Skill_Eimi_Public.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_BiFrost_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_BiFrost_03.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Skill_Eimi_Ex_1.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Skill_Eimi_Ex_2.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_Skill_Eimi_Ex_2.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.833,
+        "clip": "SFX_BiFrost_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.833,
+        "clip": "SFX_BiFrost_03.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Common_SG_Delay_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.533,
+        "clip": "SFX_Skill_Eimi_Public.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.967,
+        "clip": "SFX_HeavyTank_Cannon_Explosion_01.ogg",
+        "volume": 0.23
+      }
+    ],
+    "original_stand_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_stand_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_Reload_Cart_01.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

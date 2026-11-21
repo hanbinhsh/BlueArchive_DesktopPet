@@ -529,7 +529,153 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event087_ramentable",
       "sourceGroup": "RequiredTrack_20053",
-      "sourceStudentTrack": "20053"
+      "sourceStudentTrack": "20053",
+      "audio": [
+        {
+          "time": 13.65,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.967,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.967,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.967,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 2.5,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.433,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 5.633,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_04": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Ex_Appear.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_skillprop_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_skillprop_04": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin_skillprop_03": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_skillprop_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_skillprop_04_15": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_skillprop_01_16": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_skillprop_02_17": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_skillprop_03_18": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0296_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

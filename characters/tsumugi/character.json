@@ -842,7 +842,174 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event096_metalstage",
       "sourceGroup": "RequiredTrack_10152",
-      "sourceStudentTrack": "10152"
+      "sourceStudentTrack": "10152",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "FurnitureBGM_240722_1.ogg",
+          "volume": 0.85,
+          "loop": true
+        },
+        {
+          "time": 7.733,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Music.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.467,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 1.833,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_CH0252_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0252_Cutin_x1.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_06": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0252_Cutin_x1.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0252_Cutin_x1.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_05": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0252_Cutin_x1.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0252_Cutin_x1.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0252_Ex_Start.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.833,
+        "clip": "SFX_CH0252_Ex_Guitar_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.733,
+        "clip": "SFX_CH0252_Ex_Guitar_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.033,
+        "clip": "SFX_CH0252_Ex_Guitar_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.233,
+        "clip": "SFX_CH0252_Ex_Guitar_04.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 6.167,
+        "clip": "SFX_CH0252_Ex_Start_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 7.233,
+        "clip": "SFX_CH0252_Ex_End.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_04": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0252_Cutin_x1.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0252_Public_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.433,
+        "clip": "SFX_CH0252_Public_02.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_CH0252_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

@@ -550,5 +550,176 @@
         }
       ]
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 2.367,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.533,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_02": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Kotori_Skill_EX_Start_1.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.167,
+        "clip": "SFX_JSD_Trigger_Add_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.4,
+        "clip": "SFX_JSD_Trigger_Add_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_JSD_Laser_01.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_JSD_Trigger_Add_03.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Kotori_Skill_EX_Start_1.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.167,
+        "clip": "SFX_JSD_Trigger_Add_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.4,
+        "clip": "SFX_JSD_Trigger_Add_02.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_JSD_Laser_01.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_JSD_Trigger_Add_03.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_Kotori_Skill_EX_Start_2.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 2.0,
+        "clip": "SFX_Common_HMG_Public_01.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Kotori_Skill_EX_Start_1.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.167,
+        "clip": "SFX_JSD_Trigger_Add_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.4,
+        "clip": "SFX_JSD_Trigger_Add_02.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_JSD_Laser_01.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 0.8,
+        "clip": "SFX_JSD_Trigger_Add_03.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_Kotori_Skill_EX_Start_2.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 2.0,
+        "clip": "SFX_Common_HMG_Public_01.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Skill_Kotori_Ex_Cut_in.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_stand_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_stand_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.7
+      }
+    ]
   }
 }

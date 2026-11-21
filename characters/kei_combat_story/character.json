@@ -245,5 +245,60 @@
         }
       ]
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_RG_CH0335_Reload.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0335_Public_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "UI_Prophet_Symbol.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.133,
+        "clip": "SFX_Common_RG_CH0335_Start.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.167,
+        "clip": "SFX_CH0335_Ex_Cast.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.533,
+        "clip": "SFX_CH0335_Scenario_Ex1_Beam_Collision.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.867,
+        "clip": "SFX_CH0335_Scenario_Ex1_Explosion.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 7.267,
+        "clip": "SFX_CH0335_Public_End_01.ogg",
+        "volume": 0.6
+      }
+    ]
   }
 }

@@ -110,5 +110,70 @@
   },
   "aliases": [
     "卡琳"
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_ConcentratedTargetApply.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Skill_Karin_Ex_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.1,
+        "clip": "SFX_Skill_Karin_Ex_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.34,
+        "clip": "SFX_Skill_Karin_Ex_02.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 1.4,
+        "clip": "SFX_Skill_Karin_Ex_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.833,
+        "clip": "SFX_Skill_Karin_Ex_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.0,
+        "clip": "SFX_Skill_Karin_Ex_03.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 4.1,
+        "clip": "SFX_Explosion_Blue_L_01.ogg",
+        "volume": 0.67
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

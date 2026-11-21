@@ -699,7 +699,109 @@
       "yaw": 1.884955592153876,
       "sourceTimeline": "my_event086_salesdesk",
       "sourceGroup": "OnlyTrack_20052",
-      "sourceStudentTrack": "20052"
+      "sourceStudentTrack": "20052",
+      "audio": [
+        {
+          "time": 12.933,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.933,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.933,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 17.017,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 52.2,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 52.2,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 52.2,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0228_EX01_Idle_Heart_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0228_EX01_Spawn.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0228_EX01_Destroy.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.5,
+        "clip": "SFX_CH0228_EX01_Interaction.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.2,
+        "clip": "SFX_CH0228_EX01_Idle_Heart_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.4,
+        "clip": "SFX_CH0228_EX01_Idle_Heart_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.6,
+        "clip": "SFX_CH0228_EX01_Idle_Heart_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.133,
+        "clip": "SFX_CH0228_EX01_Idle_Book.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

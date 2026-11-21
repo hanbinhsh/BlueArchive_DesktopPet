@@ -362,7 +362,39 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event065_ricecakemakingset",
       "sourceGroup": "RequiredTrack_20034",
-      "sourceStudentTrack": "20034"
+      "sourceStudentTrack": "20034",
+      "audio": [
+        {
+          "time": 4.135,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 17.267,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 17.267,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 28.733,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 28.733,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 33.1,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -372,5 +404,35 @@
         "centerY": 1.5915008749338815
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 2.667,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0196_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
   }
 }

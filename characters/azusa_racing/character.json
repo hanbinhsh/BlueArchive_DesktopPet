@@ -202,7 +202,19 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event097_racinggame",
       "sourceGroup": "MakeTrack_20063",
-      "sourceStudentTrack": "20063"
+      "sourceStudentTrack": "20063",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "fevent097_racinggame_1",
@@ -304,7 +316,64 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event097_racinggame",
       "sourceGroup": "RequiredTrack_10153_20063",
-      "sourceStudentTrack": "20063"
+      "sourceStudentTrack": "20063",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Exclaim.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Question.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sad.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Emoticon_Motion_Heart.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

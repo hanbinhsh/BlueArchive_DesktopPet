@@ -207,7 +207,71 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_newyearpath_01_hanger",
       "sourceGroup": "RequiredTrack_20022",
-      "sourceStudentTrack": "20022"
+      "sourceStudentTrack": "20022",
+      "audio": [
+        {
+          "time": 6.667,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.0,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 15.0,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.3,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0177_EX01_Appear_Landing_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.8,
+        "clip": "SFX_CH0177_EX01_Appear_Smoke_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 4.867,
+        "clip": "SFX_CH0177_EX01_Appear_Headlight_01.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0177_EX1_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_7": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0177_EX1_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

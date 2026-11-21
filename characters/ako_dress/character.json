@@ -733,7 +733,19 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_gehennaparty_01_sofaset_01",
       "sourceGroup": "MakeTrack_10087",
-      "sourceStudentTrack": "10087"
+      "sourceStudentTrack": "10087",
+      "audio": [
+        {
+          "time": 6.933,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.933,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f15306_1",
@@ -783,7 +795,139 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_gehennaparty_01_sofaset_01",
       "sourceGroup": "RequiredTrack_10086_10087",
-      "sourceStudentTrack": "10087"
+      "sourceStudentTrack": "10087",
+      "audio": [
+        {
+          "time": 2.4,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 2.4,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 2.4,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.467,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.267,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.967,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0231_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_victory_start_interaction": [
+      {
+        "time": 0.15,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0231_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.833,
+        "clip": "SFX_CH0231_Public_Cast.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 2.5,
+        "clip": "SFX_CH0231_Public_Shot.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0231_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0231_Public_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0231_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0231_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0231_Public_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 2.0,
+        "clip": "SFX_CH0231_Ex_Buff_01.ogg",
+        "volume": 0.2
+      }
+    ]
+  }
 }

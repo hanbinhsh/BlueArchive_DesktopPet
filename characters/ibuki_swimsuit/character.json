@@ -558,7 +558,24 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_event094_sandbath",
       "sourceGroup": "MakeTrack_20060",
-      "sourceStudentTrack": "20060"
+      "sourceStudentTrack": "20060",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Question.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f211311_1",
@@ -660,7 +677,119 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_event094_sandbath",
       "sourceGroup": "RequiredTrack_10148_20060",
-      "sourceStudentTrack": "20060"
+      "sourceStudentTrack": "20060",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Question.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_victory_start_interaction": [
+      {
+        "time": 0.15,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0347_Ex3_Water_Whoosh.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.3,
+        "clip": "SFX_CH0347_Ex3_Shell_Touch.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 3.761,
+        "clip": "SFX_CH0347_Ex3_Clap.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 4.333,
+        "clip": "SFX_CH0347_Ex3_Disappear.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0347_Ex2_Water_Whoosh.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_CH0347_Ex2_Emotion_Happy.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.667,
+        "clip": "SFX_CH0347_Ex2_Disappear.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_cutin03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0347_Cutin_02.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin03_fx": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0347_Cutin_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0347_Cutin_01.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

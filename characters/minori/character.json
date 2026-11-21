@@ -441,7 +441,154 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event23_workbench",
       "sourceGroup": "RequiredTrack_20026",
-      "sourceStudentTrack": "20026"
+      "sourceStudentTrack": "20026",
+      "audio": [
+        {
+          "time": 20.233,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.633,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 23.167,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 1.767,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_skillprop": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_redwinteryoheki_04": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_redwinteryoheki_01": [
+      {
+        "time": 0.5,
+        "clip": "SFX_CH0214_Ex_Start.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_CH0214_Ex_Throw.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.767,
+        "clip": "SFX_Swing_Throw_02.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_exs_cutin_redwinteryoheki_05": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_redwinteryoheki_02": [
+      {
+        "time": 0.5,
+        "clip": "SFX_CH0214_Ex_Start.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_CH0214_Ex_Throw.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.767,
+        "clip": "SFX_Swing_Throw_02.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 1.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin_redwinteryoheki_03": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.5,
+        "clip": "SFX_CH0214_Ex_Start.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_CH0214_Ex_Throw.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.767,
+        "clip": "SFX_Swing_Throw_02.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_exs_cutin_redwinteryoheki_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutinprop": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_redwinteryoheki_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0214_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

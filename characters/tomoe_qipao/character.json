@@ -481,7 +481,160 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event071_comictable",
       "sourceGroup": "RequiredTrack_20038",
-      "sourceStudentTrack": "20038"
+      "sourceStudentTrack": "20038",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.233,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_interaction_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0271_Ex_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.8,
+        "clip": "SFX_CH0271_Ex_Disappear.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.45,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0271_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0271_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_interaction": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0271_Ex_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.8,
+        "clip": "SFX_CH0271_Ex_Disappear.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.45,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0271_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_idle": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0271_Ex_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.8,
+        "clip": "SFX_CH0271_Ex_Disappear.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.45,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_cutin_04": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0271_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_spawn": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0271_Ex_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.45,
+        "clip": "SFX_CH0271_Ex_Spawn_Effect_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_destory": [
+      {
+        "time": 1.8,
+        "clip": "SFX_CH0271_Ex_Disappear.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

@@ -4,9 +4,10 @@ import { normalizeProfile, speed, type ActionProfile, type SpeedOverride, type P
 export type Point = { x: number; y: number };
 export type Rect = Point & { width: number; height: number };
 export type MouthEvent = { time: number; tile: number; flipped?: boolean; reset?: boolean };
-export interface Furniture { id: string; name: string; model: string; clip: string; duration: number; yaw?: number; note?: string; mouthEvents: MouthEvent[]; sceneId?: string; }
+export type AudioEvent = { time: number; clip: string; volume?: number; loop?: boolean };
+export interface Furniture { id: string; name: string; model: string; clip: string; duration: number; yaw?: number; note?: string; mouthEvents: MouthEvent[]; audio?: AudioEvent[]; sceneId?: string; }
 export interface Settings {
-  version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
+  version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; soundEnabled: boolean; soundVolume: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
   playbackSpeed: number; transitionSpeed: number; speedOverrides: Record<string, SpeedOverride>; profiles: Record<string, ActionProfile>;
   character: string; position: Point | null; size: number; yaw: number; pitch: number; roll: number; contextMenu: MenuConfig; alwaysOnTop: boolean;
   eyeFollow: boolean; randomIdle: boolean; randomInterval: number; roaming: boolean; roamRadius: number; roamSpeed: number; favorites: string[]; favoriteCharacters: string[]; actionSort: ActionSort;
@@ -19,18 +20,19 @@ export interface Character {
   note?: string;
   animations: { idle: string; interact: string };
   actions?: { id: string; label: string; clip: string; category?: string; sourceName?: string }[];
+  audio?: Record<string, AudioEvent[]>;
   idleBlink?: { action: string; interval: number };
   furniture?: Furniture[];
   mouth?: { material: string; defaultTile: number; columns?: number; rows?: number; baseUV?: [number,number]; events: Record<string, MouthEvent[]> };
 }
-export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
+export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,soundEnabled:true,soundVolume:80,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
 export const clampSize = (n: number) => Math.round(Math.max(160, Math.min(480, n)));
 export function normalizeSettings(raw: Partial<Settings>): Settings {
   const profiles: Record<string,ActionProfile>={}, speedOverrides: Record<string,SpeedOverride>={};
   for(const [key,v] of Object.entries(raw.profiles||{})) if(/^[a-z0-9_-]+$/.test(key)){try{profiles[key]=normalizeProfile(v);}catch{/* Preserve valid independent profiles. */}}
   for(const [key,v] of Object.entries(raw.speedOverrides||{})) if(/^[a-z0-9_-]+$/.test(key)&&v&&typeof v==='object')speedOverrides[key]={...(v.playback!==undefined?{playback:speed(v.playback)}:{}),...(v.transition!==undefined?{transition:speed(v.transition)}:{})};
   return {
-    version:2,theme:raw.theme==='light'||raw.theme==='dark'?raw.theme:'system',allowOffscreen:raw.allowOffscreen===true,wheelPassThrough:raw.wheelPassThrough===true,outline:raw.outline===true,outlineWidth:typeof raw.outlineWidth==='number'&&Number.isFinite(raw.outlineWidth)?Math.max(0,Math.min(400,Math.round(raw.outlineWidth))):38,startupEnabled:raw.startupEnabled===true,startupPath:typeof raw.startupPath==='string'?raw.startupPath:'',displayLayout:typeof raw.displayLayout==='string'?raw.displayLayout:'',playbackSpeed:speed(raw.playbackSpeed),transitionSpeed:speed(raw.transitionSpeed),profiles,speedOverrides,
+    version:2,theme:raw.theme==='light'||raw.theme==='dark'?raw.theme:'system',allowOffscreen:raw.allowOffscreen===true,wheelPassThrough:raw.wheelPassThrough===true,outline:raw.outline===true,outlineWidth:typeof raw.outlineWidth==='number'&&Number.isFinite(raw.outlineWidth)?Math.max(0,Math.min(400,Math.round(raw.outlineWidth))):38,soundEnabled:typeof raw.soundEnabled==='boolean'?raw.soundEnabled:true,soundVolume:bounded(raw.soundVolume,0,100,80),startupEnabled:raw.startupEnabled===true,startupPath:typeof raw.startupPath==='string'?raw.startupPath:'',displayLayout:typeof raw.displayLayout==='string'?raw.displayLayout:'',playbackSpeed:speed(raw.playbackSpeed),transitionSpeed:speed(raw.transitionSpeed),profiles,speedOverrides,
     character: typeof raw.character === 'string' ? raw.character : '',
     position: raw.position && Number.isFinite(raw.position.x) && Number.isFinite(raw.position.y) ? raw.position : null,
     size: Number.isFinite(raw.size) ? clampSize(raw.size!) : defaults.size,
@@ -80,9 +82,13 @@ export function validateCharacter(value: unknown): Character {
       if (!Array.isArray(events) || events.some((e, i) => !e || !Number.isFinite(e.time) || e.time < 0 || !validMouthTile(e.tile) || (e.flipped !== undefined && typeof e.flipped !== 'boolean') || (i > 0 && e.time < events[i - 1].time))) throw new Error('口型事件无效');
     }
   }
-  if (c.furniture !== undefined && (!Array.isArray(c.furniture) || c.furniture.length > 30 || new Set(c.furniture.map(f => f.id)).size !== c.furniture.length || c.furniture.some(f => !f || !/^[a-z0-9_-]+$/.test(f.id) || !/^[\w-]+\.glb$/.test(f.model) || !f.name || !f.clip || !Number.isFinite(f.duration) || f.duration <= 0 || !Array.isArray(f.mouthEvents) || f.mouthEvents.some(e => !Number.isFinite(e.time) || e.time < 0 || !validMouthTile(e.tile))))) throw new Error('家具互动配置无效');
+  if (c.furniture !== undefined && (!Array.isArray(c.furniture) || c.furniture.length > 30 || new Set(c.furniture.map(f => f.id)).size !== c.furniture.length || c.furniture.some(f => !f || !/^[a-z0-9_-]+$/.test(f.id) || !/^[\w-]+\.glb$/.test(f.model) || !f.name || !f.clip || !Number.isFinite(f.duration) || f.duration <= 0 || !Array.isArray(f.mouthEvents) || f.mouthEvents.some(e => !Number.isFinite(e.time) || e.time < 0 || !validMouthTile(e.tile)) || (f.audio !== undefined && !validAudioEvents(f.audio))))) throw new Error('家具互动配置无效');
   if (c.furniture?.some(f => f.yaw !== undefined && !Number.isFinite(f.yaw))) throw new Error('家具视角无效');
+  if (c.audio !== undefined && (!c.audio || typeof c.audio !== 'object' || Array.isArray(c.audio) || Object.entries(c.audio).some(([id, evs]) => !/^[a-z0-9_-]+$/.test(id) || !validAudioEvents(evs)))) throw new Error('动作音效配置无效');
   return c;
+}
+function validAudioEvents(events: unknown): events is AudioEvent[] {
+  return Array.isArray(events) && events.length <= 128 && events.every((e, i) => !!e && typeof e === 'object' && Number.isFinite(e.time) && e.time >= 0 && typeof e.clip === 'string' && /^[a-z0-9_ .-]+\.(?:ogg|wav)$/i.test(e.clip) && !e.clip.includes('..') && (e.volume === undefined || (Number.isFinite(e.volume) && e.volume > 0 && e.volume <= 2)) && (e.loop === undefined || typeof e.loop === 'boolean') && (i === 0 || e.time >= events[i - 1].time));
 }
 export function validMouthTile(tile: number): boolean { return Number.isInteger(tile) && tile >= 0 && Math.floor(tile / 100) < 8 && tile % 100 < 8; }
 export function mouthTileAt(events: { time: number; tile: number }[], time: number, fallback: number): number {
@@ -109,6 +115,7 @@ export function mouthTransform(spec:NonNullable<Character['mouth']>,events:Mouth
 }
 export interface PetApi {
   asset(furnitureId?: string): Promise<{character:Character;furniture?:Furniture;model:ArrayBuffer}>;
+  audio(clip: string): Promise<ArrayBuffer | null>;
   onPlayback(cb:(request:PlaybackRequest)=>void):void;
   playbackEvent(token:number,status:'ready'|'gap'|'done'|'error',error?:string):void;
   durations(values:Record<string,number>):void;

@@ -538,7 +538,39 @@
           "flipped": true
         }
       ],
-      "yaw": 2.356194490192345
+      "yaw": 2.356194490192345,
+      "audio": [
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -548,5 +580,63 @@
         "centerY": 1.2331635824009872
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs01": [
+      {
+        "time": 0.4,
+        "clip": "SFX_CH0173_Ex_Shield.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal01_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_CH0173_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0173_Public_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.667,
+        "clip": "SFX_CH0173_Public_Shot.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

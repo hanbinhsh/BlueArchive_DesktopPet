@@ -465,7 +465,99 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_shoppingmall_01_bench_01",
       "sourceGroup": "RequiredTrack_20035",
-      "sourceStudentTrack": "20035"
+      "sourceStudentTrack": "20035",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.567,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 9.4,
+        "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.933,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0255_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.6,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0255_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0255_Ex_Appear.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0255_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_yukata_streetghostes_rl": [
+      {
+        "time": 4.1,
+        "clip": "SFX_Emoji_Depressed.ogg",
+        "volume": 0.4
+      }
+    ]
+  }
 }

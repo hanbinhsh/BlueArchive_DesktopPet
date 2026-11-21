@@ -33,6 +33,9 @@ characters/**/*.bin
 characters/**/*.png
 characters/**/*.jpg
 characters/**/*.webp
+characters/**/*.ogg
+characters/**/*.wav
+audio/
 
 # Logs, archives & temporary files
 *.log

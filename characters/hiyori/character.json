@@ -240,7 +240,91 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_defaultroom_bookshelf",
       "sourceGroup": "RequiredTrack_20017",
-      "sourceStudentTrack": "20017"
+      "sourceStudentTrack": "20017",
+      "audio": [
+        {
+          "time": 7.533,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.533,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.533,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.533,
+          "clip": "SFX_Emoticon_Motion_Shy.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.567,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Hiyori_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Hiyori_Ex_Foley_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.433,
+        "clip": "SFX_Hiyori_Ex_Shot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.933,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 4.607,
+        "clip": "SFX_Hiyori_Ex_Foley_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 7.433,
+        "clip": "SFX_Hiyori_Poof.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

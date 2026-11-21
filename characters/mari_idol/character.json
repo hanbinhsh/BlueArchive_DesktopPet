@@ -517,7 +517,15 @@
         }
       ],
       "note": "与樱子 · 偶像、美祢 · 偶像同步互动。",
-      "yaw": 0.0
+      "yaw": 0.0,
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "FurnituerBGM_241023_1.ogg",
+          "volume": 0.85,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "f210354_1",
@@ -559,7 +567,107 @@
           "tile": 704
         }
       ],
-      "yaw": 0.0
+      "yaw": 0.0,
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "FurnituerBGM_241023_1.ogg",
+          "volume": 0.85,
+          "loop": true
+        },
+        {
+          "time": 19.133,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 50.8,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 82.467,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.467,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 2.267,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_callsign": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0273_Public.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

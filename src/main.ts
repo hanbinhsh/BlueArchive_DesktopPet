@@ -57,6 +57,15 @@ function asset(furnitureId?:string){
  const bytes=readFileSync(path.join(root,settings.character,f?.model||character.model));if(bytes.length<20||bytes.toString('ascii',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length)throw Error('GLB 文件损坏');
  return {character,furniture:f,model:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength) as ArrayBuffer};
 }
+function audioAsset(clip:string):ArrayBuffer|null{
+ if(typeof clip!=='string'||!/^[a-z0-9_ .-]+\.(?:ogg|wav)$/i.test(clip)||clip.includes('..'))return null;
+ const charRoot=process.env.BA_CHARACTERS||(app.isPackaged?path.join(process.resourcesPath,'characters'):path.join(app.getAppPath(),'characters'));
+ const audioRoot=process.env.BA_AUDIO||(app.isPackaged?path.join(process.resourcesPath,'audio'):path.join(app.getAppPath(),'audio'));
+ for(const p of [settings.character?path.join(charRoot,settings.character,'audio',clip):'',path.join(audioRoot,clip)]){
+  if(p&&existsSync(p)){try{const b=readFileSync(p);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength) as ArrayBuffer;}catch{}}
+ }
+ return null;
+}
 function cancelPlayback(restore=true){playbackToken++;sequence=undefined;playback=undefined;if(restore){furniture=undefined;activity='pending';win.webContents.send('pet:playback',{token:playbackToken} satisfies PlaybackRequest);}deferAutomatic();updatePanel();}
 function nextStep(){
  if(!sequence)return;const step=sequence.entry.steps[sequence.index];if(!step){cancelPlayback();return;}
@@ -294,7 +303,7 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','theme','wheelPassThrough','outline','outlineWidth','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','theme','wheelPassThrough','outline','outlineWidth','soundEnabled','soundVolume','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldSize=settings.size,oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
         if(settings.size!==oldSize||oldOffscreen!==settings.allowOffscreen)recover();win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');persist();deferAutomatic();broadcast();refreshMenu();
       } else if(command==='profile-save'){
@@ -326,6 +335,7 @@ else {
     });
     ipcMain.on('pet:activity', (e, id) => { if (trusted(e) && typeof id === 'string' && (['idle','manual','sequence'].includes(id) || character?.actions?.some(a => a.id === id))) {if(id==='manual')cancelPlayback(false);const wasLoading = activity === 'loading'; activity = id; if (wasLoading) { updatePanel(); refreshMenu(); } } });
     ipcMain.handle('pet:asset',(e,id)=>{if(!trusted(e)||(id!==undefined&&typeof id!=='string'))throw Error('Invalid sender or asset');return asset(id);});
+    ipcMain.handle('pet:audio',(e,clip)=>{if(!trusted(e)||typeof clip!=='string')throw Error('Invalid sender or audio');return audioAsset(clip);});
     ipcMain.on('pet:durations',(e,values)=>{if(!trusted(e)||!values||typeof values!=='object')return;for(const [key,v] of Object.entries(values).slice(0,600))if(/^(action|furniture):[a-z0-9_-]+$/.test(key)&&typeof v==='number'&&Number.isFinite(v)&&v>0)durations[key]=v;updatePanel();});
     ipcMain.on('pet:playback-event',(e,token,event,error)=>{
       if(!trusted(e)||token!==playbackToken)return;

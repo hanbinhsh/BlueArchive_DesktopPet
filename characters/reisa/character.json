@@ -370,7 +370,137 @@
           "flipped": true
         }
       ],
-      "yaw": 1.0995574287564276
+      "yaw": 1.0995574287564276,
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.033,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.367,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_Reload_CH0167_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0167_Shot_Add.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.433,
+        "clip": "SFX_CH0167_Shot_Add.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.433,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.467,
+        "clip": "SFX_CH0167_Shot_EFX_Add.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.067,
+        "clip": "SFX_CH0167_Shot_Add.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 1.067,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 1.1,
+        "clip": "SFX_CH0167_Shot_EFX_Add.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_Common_SG_Delay_CH0167_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.233,
+        "clip": "SFX_CH0167_Shot_Add_Last.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 2.233,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.267,
+        "clip": "SFX_CH0167_Shot_EFX_Add.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 3.3,
+        "clip": "SFX_CH0167_Add.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 3.3,
+        "clip": "SFX_CH0167_Ex_Buff.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.333,
+        "clip": "SFX_Firework_Cracker_Shot.ogg",
+        "volume": 0.3
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0167_Public.ogg",
+        "volume": 0.9
+      }
+    ]
+  }
 }

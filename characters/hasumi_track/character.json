@@ -574,7 +574,131 @@
       "yaw": 1.413716694115407,
       "sourceTimeline": "my_autumnsports_01_doughnuts",
       "sourceGroup": "RequiredTrack_16011",
-      "sourceStudentTrack": "16011"
+      "sourceStudentTrack": "16011",
+      "audio": [
+        {
+          "time": 7.033,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.0,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0190_Ex_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0190_Ex_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Rifle_Lift_Foley_Add.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.967,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.967,
+        "clip": "SFX_Firework_Cracker_Shot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.033,
+        "clip": "SFX_Common_SR_Reload_Bolt_Action_01.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0190_Weight_Beep_Count.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.866,
+        "clip": "SFX_Pop_Image.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.367,
+        "clip": "SFX_Rifle_Lift_Foley_Add.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.367,
+        "clip": "SFX_CH0190_Ex_Shot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.367,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 4.3,
+        "clip": "SFX_Common_SR_Reload_Bolt_Action_01.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0190_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

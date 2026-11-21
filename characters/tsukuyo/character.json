@@ -668,7 +668,135 @@
       "yaw": 1.95,
       "sourceTimeline": "my_poolparty_01_b_pot_02",
       "sourceGroup": "RequiredTrack_10040",
-      "sourceStudentTrack": "10040"
+      "sourceStudentTrack": "10040",
+      "audio": [
+        {
+          "time": 5.867,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 5.867,
+          "clip": "SFX_Emoticon_Motion_Shy.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 2.033,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.2,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public": [
+      {
+        "time": 0.167,
+        "clip": "SFX_Kaede_Firework_Add_01.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.917,
+        "clip": "SFX_CH0114_Public_Hit.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.917,
+        "clip": "SFX_Kaede_Firework_Add_01.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 1.083,
+        "clip": "SFX_CH0114_Public_Explosion.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0114_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.6,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0114_Ex.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

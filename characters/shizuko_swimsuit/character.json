@@ -363,7 +363,49 @@
       "yaw": 5.497787,
       "sourceTimeline": "my_seahouse_01_table_05",
       "sourceGroup": "RequiredTrack_26008",
-      "sourceStudentTrack": "26008"
+      "sourceStudentTrack": "26008",
+      "audio": [
+        {
+          "time": 0.433,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.433,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.433,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -377,5 +419,115 @@
         "centerY": 0.8990026382053894
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.133,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0180_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_interaction": [
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0180_EX_Interaction.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_spawn": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0180_EX_Appear.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_bingsu": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0180_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0180_EX_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0180_EX_Interaction.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.633,
+        "clip": "SFX_CH0180_EX_Disappear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.017,
+        "clip": "SFX_CH0180_Public_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.617,
+        "clip": "SFX_CH0180_EX_Eat_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_destory": [
+      {
+        "time": 0.633,
+        "clip": "SFX_CH0180_EX_Disappear.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 1.2,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_idle": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0180_EX_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0180_EX_Interaction.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.633,
+        "clip": "SFX_CH0180_EX_Disappear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.017,
+        "clip": "SFX_CH0180_Public_Appear.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.617,
+        "clip": "SFX_CH0180_EX_Eat_01.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

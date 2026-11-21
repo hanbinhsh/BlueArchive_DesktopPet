@@ -859,7 +859,24 @@
       "yaw": 4.084070449666731,
       "sourceTimeline": "my_event088_gamingspace",
       "sourceGroup": "MakeTrack_10133",
-      "sourceStudentTrack": "10133"
+      "sourceStudentTrack": "10133",
+      "audio": [
+        {
+          "time": 10.267,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.2,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 23.833,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f210391_1",
@@ -957,7 +974,152 @@
       "yaw": 4.084070449666731,
       "sourceTimeline": "my_event088_gamingspace",
       "sourceGroup": "RequiredTrack_16019_10133",
-      "sourceStudentTrack": "10133"
+      "sourceStudentTrack": "10133",
+      "audio": [
+        {
+          "time": 10.267,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.2,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 23.833,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 25.917,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0331_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_victory_start_interaction": [
+      {
+        "time": 0.633,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_interaction03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 1.4,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 9.467,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 19.0,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_interaction02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 9.433,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 19.0,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.333,
+        "clip": "SFX_CH0331_Public_Buff.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0331_Scenario_Ex1_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0331_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0331_Scenario_Ex1_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0331_Ex_Cast.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0331_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

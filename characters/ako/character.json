@@ -223,7 +223,98 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_cafe_01_b_chair_01",
       "sourceGroup": "RequiredTrack_20008",
-      "sourceStudentTrack": "20008"
+      "sourceStudentTrack": "20008",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Electric_JSD_Shock_03.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Holo_JSD_OFF.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.48,
+        "clip": "SFX_Ako_Ex_Rise.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.0,
+        "clip": "SFX_Electric_JSD_Shock_02.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 1.58,
+        "clip": "SFX_Holo_JSD_OFF.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.017,
+        "clip": "SFX_Ako_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_6": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Electric_JSD_Shock_03.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Holo_JSD_OFF.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.48,
+        "clip": "SFX_Ako_Ex_Rise.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.0,
+        "clip": "SFX_Electric_JSD_Shock_02.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 1.58,
+        "clip": "SFX_Holo_JSD_OFF.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

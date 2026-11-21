@@ -235,7 +235,96 @@
       "yaw": -1.884955592153876,
       "sourceTimeline": "my_event061_tarrot_showcase",
       "sourceGroup": "RequiredTrack_26011",
-      "sourceStudentTrack": "26011"
+      "sourceStudentTrack": "26011",
+      "audio": [
+        {
+          "time": 2.267,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.333,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.333,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.333,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.267,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.867,
+        "clip": "SFX_Emoticon_Motion_Shy.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.867,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH9996_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH9996_Ex_Appear.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_CH9996_Ex_Drone_Incoming.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.767,
+        "clip": "SFX_CH9996_Ex_Swing.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.033,
+        "clip": "SFX_CH9996_Ex_Hit_Bat.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.8,
+        "clip": "SFX_CH9996_Disappear.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 1.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

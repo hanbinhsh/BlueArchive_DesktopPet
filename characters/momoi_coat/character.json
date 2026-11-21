@@ -122,5 +122,14 @@
         }
       ]
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.7,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

@@ -318,7 +318,88 @@
       "yaw": 5.497787143782138,
       "sourceTimeline": "my_event082_swingchair",
       "sourceGroup": "RequiredTrack_20048",
-      "sourceStudentTrack": "20048"
+      "sourceStudentTrack": "20048",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.167,
+          "clip": "SFX_Swing_01.ogg",
+          "volume": 0.55
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.3,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.133,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.167,
+        "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.5,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0293_Ex_Buff.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.8,
+        "clip": "SFX_CH0293_Ex_Disappear.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_desk_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0293_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

@@ -572,7 +572,14 @@
           "tile": 401
         }
       ],
-      "yaw": 4.084070449666731
+      "yaw": 4.084070449666731,
+      "audio": [
+        {
+          "time": 25.917,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f210391_1",
@@ -627,7 +634,29 @@
         }
       ],
       "note": "与莉音 · 临战同步互动。",
-      "yaw": 4.084070449666731
+      "yaw": 4.084070449666731,
+      "audio": [
+        {
+          "time": 10.267,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.2,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 23.833,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 25.917,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -640,5 +669,82 @@
   },
   "aliases": [
     "季"
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0333_KneelReload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH0333_KneelReload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0333_Scenario_Ex1_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Public.ogg",
+        "volume": 0.85
+      },
+      {
+        "time": 0.4,
+        "clip": "SFX_CH0333_Public_Buff_Power.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 3.333,
+        "clip": "SFX_CH0333_Ex01_MotionEnd_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0333_Scenario_Ex1_Shot.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

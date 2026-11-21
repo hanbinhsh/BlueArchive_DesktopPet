@@ -167,5 +167,35 @@
       ],
       "HareDron_Original_Formation_Pickup--c19780ec1c17deb3": []
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Skill_Hare_Ex_Cut_in.ogg",
+        "volume": 0.9
+      }
+    ]
   }
 }

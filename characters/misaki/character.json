@@ -289,7 +289,14 @@
       "yaw": 1.570796,
       "sourceTimeline": "my_cafe_01_b_wall_04",
       "sourceGroup": "MakeTrack_10041",
-      "sourceStudentTrack": "10041"
+      "sourceStudentTrack": "10041",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "f1108_1",
@@ -302,7 +309,96 @@
       "yaw": 1.570796,
       "sourceTimeline": "my_cafe_01_b_wall_04",
       "sourceGroup": "MakeTrack_10041_10048",
-      "sourceStudentTrack": "10041"
+      "sourceStudentTrack": "10041",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_RL_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Common_RL_Nomal_Attack_Start_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.867,
+        "clip": "SFX_Misaki_Ex.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_RL_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_RL_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public_01": [
+      {
+        "time": 0.534,
+        "clip": "SFX_Misaki_Public.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.984,
+        "clip": "SFX_Common_RL_Nomal_Attack_Start_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Misaki_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_RL_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

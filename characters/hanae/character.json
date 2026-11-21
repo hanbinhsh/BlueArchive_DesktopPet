@@ -147,5 +147,28 @@
       ],
       "Hanae_Original_Rabbit_Formation_Pickup--96eea6746d882313": []
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Skill_Hanae_Ex_Cut_in.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

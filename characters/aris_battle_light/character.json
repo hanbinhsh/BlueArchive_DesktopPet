@@ -301,5 +301,120 @@
         }
       ]
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_AR_CH0334_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "attack": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0334_Ex01_ShotEnd.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "UI_Prophet_Symbol.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0334_Ex01_Ready.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0334_Ex02_Lv1.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0334_Ex02_Lv2.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0334_Scenario_Exs1_Start.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.633,
+        "clip": "SFX_CH0334_Scenario_Ex1_Cast.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.667,
+        "clip": "SFX_CH0334_Ex01_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_CH0334_Ex01_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.1,
+        "clip": "SFX_CH0334_Ex01_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.267,
+        "clip": "SFX_CH0334_Ex01_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.5,
+        "clip": "SFX_CH0334_Ex01_Lv1.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.5,
+        "clip": "SFX_CH0334_Ex01_Lv2.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.5,
+        "clip": "SFX_CH0334_Ex01_Lv3.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.367,
+        "clip": "SFX_CH0334_Scenario_Ex1_Beam.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.6,
+        "clip": "SFX_CH0334_Scenario_Ex1_Hit_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.8,
+        "clip": "SFX_CH0334_Scenario_Ex1_Hit_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.667,
+        "clip": "SFX_CH0334_Ex01_ShotEnd.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 6.767,
+        "clip": "SFX_CH0334_Scenario_Exs1_End.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ]
   }
 }

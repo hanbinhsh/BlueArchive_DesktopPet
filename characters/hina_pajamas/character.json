@@ -124,7 +124,14 @@
       ],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "bedroom_bed_day01_ing",
@@ -135,7 +142,14 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "bedroom_bed_day02_ing",
@@ -146,7 +160,14 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "bedroom_bed_day03_ing",
@@ -157,7 +178,14 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "bedroom_windowsofa_start",
@@ -168,7 +196,14 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa"
+      "sceneId": "bedroom_windowsofa",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "bedroom_windowsofa_ing",
@@ -179,7 +214,14 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa"
+      "sceneId": "bedroom_windowsofa",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "bedroom_windowsofa_end",
@@ -190,7 +232,23 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa"
+      "sceneId": "bedroom_windowsofa",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

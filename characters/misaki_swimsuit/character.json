@@ -323,7 +323,14 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event083_beachsunbed",
       "sourceGroup": "RequiredTrack_20049",
-      "sourceStudentTrack": "20049"
+      "sourceStudentTrack": "20049",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -333,5 +340,90 @@
         "centerY": 0.5754480946114213
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.067,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 8.167,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_victory_start_interaction": [
+      {
+        "time": 2.033,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0268_Ex_Appear.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.567,
+        "clip": "SFX_CH0268_Ex_RL_Start.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.6,
+        "clip": "SFX_CH0268_Ex_RL_Shot.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.533,
+        "clip": "SFX_CH0268_Ex_RL_End.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 6.067,
+        "clip": "SFX_CH0268_Ex_Disappear.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0268_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0268_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0268_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

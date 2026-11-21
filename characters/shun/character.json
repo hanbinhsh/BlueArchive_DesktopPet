@@ -240,5 +240,63 @@
       "Shun_Original_Vital_Panic--410ca15d09d97aab": [],
       "Shun_Original_Normal01_Attack_Ing--69b0bbd6870140d4": []
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel01_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel01_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_normal01_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Skill_Shun_Ex.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal01_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_01.ogg",
+        "volume": 0.7
+      }
+    ]
   }
 }

@@ -803,7 +803,185 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event090_messydesk",
       "sourceGroup": "RequiredTrack_10137",
-      "sourceStudentTrack": "10137"
+      "sourceStudentTrack": "10137",
+      "audio": [
+        {
+          "time": 6.2,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.2,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.2,
+          "clip": "SFX_Emoticon_Motion_Question.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_CH0264_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_dummy_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_valkirie_sg": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_valkirie_sr": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_rootmotion": [
+      {
+        "time": 0.167,
+        "clip": "SFX_CH0264_Ex_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.567,
+        "clip": "SFX_CH0264_Ex_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.767,
+        "clip": "SFX_CH0264_Ex_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 6.533,
+        "clip": "SFX_CH0264_Ex_Foley.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.167,
+        "clip": "SFX_CH0264_Ex_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.567,
+        "clip": "SFX_CH0264_Ex_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.767,
+        "clip": "SFX_CH0264_Ex_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 6.533,
+        "clip": "SFX_CH0264_Ex_Foley.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin_dummy_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0264_Public_Bag.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.4,
+        "clip": "SFX_CH0264_Public_Book_Throw.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.5,
+        "clip": "SFX_CH0264_Public_Foley.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_06": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0264_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

@@ -115,5 +115,50 @@
         "centerY": -0.0743233348870953
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Skill_Hibiki_EX_Projectile_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Skill_Hibiki_Ex_Guide_01.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.2,
+        "clip": "SFX_Skill_Hibiki_EX_Projectile_01.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 2.0,
+        "clip": "SFX_Explosion_Grenade_L_A_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
   }
 }

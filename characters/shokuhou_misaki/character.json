@@ -695,7 +695,14 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event061_market_table",
       "sourceGroup": "RequiredTrack_10080",
-      "sourceStudentTrack": "10080"
+      "sourceStudentTrack": "10080",
+      "audio": [
+        {
+          "time": 1.133,
+          "clip": "SFX_Emoticon_Motion_Exclaim.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -713,5 +720,148 @@
         "centerY": 1.3157510262376395
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 1.833,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 3.067,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 2.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH9997_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_idle": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH9997_Public_Control.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH9997_Public_Gunshot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH9997_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_redhelmet_sr_dummy_01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH9997_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 1.2,
+        "clip": "SFX_CH9997_Public_Control.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.433,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01_jaco": [
+      {
+        "time": 1.2,
+        "clip": "SFX_CH9997_Public_Control.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH9997_Public_Gunshot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_CH9997_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH9997_EX1_Body_Shining.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_CH9997_Ex_Sygnal.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin_sukeban_smg_dummy_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH9997_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_redhelmet_sr_dummy_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH9997_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_sukeban_hmg_dummy_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH9997_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

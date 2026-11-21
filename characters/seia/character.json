@@ -593,7 +593,14 @@
           "tile": 300
         }
       ],
-      "yaw": 2.670353755551324
+      "yaw": 2.670353755551324,
+      "audio": [
+        {
+          "time": 13.567,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "field_gymball_start",
@@ -612,7 +619,14 @@
         }
       ],
       "yaw": 5.497787,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_gymball_ing",
@@ -627,7 +641,14 @@
         }
       ],
       "yaw": 5.497787,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_gymball_end",
@@ -646,7 +667,14 @@
         }
       ],
       "yaw": 5.497787,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_mic_start",
@@ -673,7 +701,14 @@
         }
       ],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_mic_ing",
@@ -728,7 +763,14 @@
         }
       ],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_mic_end",
@@ -759,7 +801,14 @@
         }
       ],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_cabinet_start",
@@ -774,7 +823,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_cabinet_ing",
@@ -797,7 +853,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_cabinet_end",
@@ -812,7 +875,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_vending01_start",
@@ -835,7 +905,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_vending01_ing",
@@ -878,7 +955,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_vending01_end",
@@ -893,7 +977,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_vending02_start",
@@ -916,7 +1007,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_vending02_ing",
@@ -959,7 +1057,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_vending02_end",
@@ -974,7 +1079,14 @@
         }
       ],
       "yaw": 2.356194,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_riosbot_start",
@@ -1005,7 +1117,14 @@
         }
       ],
       "yaw": 0.942478,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_riosbot_ing",
@@ -1028,7 +1147,14 @@
         }
       ],
       "yaw": 0.942478,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_riosbot_end",
@@ -1055,7 +1181,14 @@
         }
       ],
       "yaw": 0.942478,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
   ],
   "framing": {
@@ -1069,5 +1202,84 @@
         "centerY": 1.5543969553659358
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.4,
+        "clip": "SFX_Emoticon_Motion_Heart.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_CH0070_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_normal_callsign_random": [
+      {
+        "time": 0.733,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0070_Ex_01.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.15,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0070_Public.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_CH0070_01.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

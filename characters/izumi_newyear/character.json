@@ -511,7 +511,19 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_event077_table_01",
       "sourceGroup": "RequiredTrack_20043",
-      "sourceStudentTrack": "20043"
+      "sourceStudentTrack": "20043",
+      "audio": [
+        {
+          "time": 2.267,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 2.267,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -521,5 +533,59 @@
         "centerY": 0.23905750334450626
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 1.1,
+        "clip": "SFX_Emoticon_Motion_Question.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 10.733,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0197_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.767,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.667,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_idle": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0197_Ex.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Foley_Move_01.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

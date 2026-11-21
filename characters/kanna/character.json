@@ -238,7 +238,73 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event15_table",
       "sourceGroup": "RequiredTrack_20023",
-      "sourceStudentTrack": "20023"
+      "sourceStudentTrack": "20023",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_dummy": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0170_Cutin.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0170_Cutin.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0170_Ex01_Appear_Trail.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.3,
+        "clip": "SFX_CH0170_Ex01_Appear_Smoke.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.1,
+        "clip": "SFX_CH0170_Ex01_Shot.ogg",
+        "volume": 0.4
+      },
+      {
+        "time": 4.633,
+        "clip": "SFX_CH0170_Ex01_Disappear.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

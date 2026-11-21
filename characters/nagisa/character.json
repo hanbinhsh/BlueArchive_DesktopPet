@@ -171,7 +171,42 @@
       "yaw": 5.811946409141117,
       "sourceTimeline": "my_event15_teapartytable",
       "sourceGroup": "MakeTrack_20024",
-      "sourceStudentTrack": "20024"
+      "sourceStudentTrack": "20024",
+      "audio": [
+        {
+          "time": 2.133,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.567,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Nagisa_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
+  }
 }

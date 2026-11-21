@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { PetApi } from './shared';
 const api: PetApi = {
   asset:id=>ipcRenderer.invoke('pet:asset',id),
+  audio:clip=>ipcRenderer.invoke('pet:audio',clip),
   onPlayback:cb=>{ipcRenderer.on('pet:playback',(_e,value)=>cb(value));},
   playbackEvent:(token,status,error)=>ipcRenderer.send('pet:playback-event',token,status,error),
   durations:values=>ipcRenderer.send('pet:durations',values),

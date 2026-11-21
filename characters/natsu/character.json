@@ -341,7 +341,142 @@
       "clip": "f3301_0",
       "duration": 16.566666666666666,
       "mouthEvents": [],
-      "yaw": 5.654866776461628
+      "yaw": 5.654866776461628,
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public": [
+      {
+        "time": 0.017,
+        "clip": "SFX_CH0155_Public_01.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.6,
+        "clip": "SFX_CH0155_Public_02.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.16
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.1,
+        "clip": "SFX_JSD_Laser_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.2,
+        "clip": "SFX_CH0155_Ex.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.3,
+        "clip": "SFX_Boing_JSD_03.ogg",
+        "volume": 0.25
+      },
+      {
+        "time": 0.3,
+        "clip": "SFX_Drip_JSD_Bubble_Water_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 1.167,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 1.3,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      },
+      {
+        "time": 1.967,
+        "clip": "SFX_Gear_0.ogg",
+        "volume": 0.37
+      }
+    ],
+    "original_normal_idle": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Boing_JSD_03.ogg",
+        "volume": 0.25
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0155_Ex.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Drip_JSD_Bubble_Water_01.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Gear_0.ogg",
+        "volume": 0.37
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_JSD_Laser_03.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.0,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.05
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

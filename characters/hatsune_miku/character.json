@@ -282,5 +282,40 @@
         "centerY": 1.0894343849809123
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Laser_Aura.ogg",
+        "volume": 0.3
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_Laser_Short_01.ogg",
+        "volume": 0.2
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.017,
+        "clip": "SFX_CH9999_Cutin.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

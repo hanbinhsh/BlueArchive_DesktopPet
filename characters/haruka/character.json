@@ -488,7 +488,110 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_event21_plantshelf",
       "sourceGroup": "OnlyTrack_16000",
-      "sourceStudentTrack": "16000"
+      "sourceStudentTrack": "16000",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 6.533,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 19.967,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_Reload_Cart_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.767,
+        "clip": "SFX_Swing_02.ogg",
+        "volume": 0.1
+      }
+    ],
+    "original_stand_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_root": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Skill_Haruka_Ex.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Skill_Haruka_Ex.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_exs_27": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Skill_Haruka_Ex.ogg",
+        "volume": 0.6
+      }
+    ],
+    "original_stand_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_Reload_Cart_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Skill_Haruka_Ex_Cut_in.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

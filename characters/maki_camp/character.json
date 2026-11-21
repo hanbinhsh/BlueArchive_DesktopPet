@@ -302,7 +302,14 @@
           "tile": 704
         }
       ],
-      "yaw": 0.6283185307179586
+      "yaw": 0.6283185307179586,
+      "audio": [
+        {
+          "time": 16.133,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -312,5 +319,67 @@
         "centerY": 2.316003918246631
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 12.6,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.117,
+        "clip": "SFX_CH0235_Ex_Hit_Prop.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.167,
+        "clip": "SFX_CH0235_Ex_Emotion_Shake.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.233,
+        "clip": "SFX_CH0235_Ex_Emotion_Notice.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.5,
+        "clip": "SFX_CH0235_Ex_Cloth.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.633,
+        "clip": "SFX_CH0235_Ex_Emotion_Happy.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start_random": [
+      {
+        "time": 0.4,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.233,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

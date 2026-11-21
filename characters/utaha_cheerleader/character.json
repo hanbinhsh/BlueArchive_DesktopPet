@@ -678,7 +678,169 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_autumnsports_01_stand",
       "sourceGroup": "RequiredTrack_16010_10051",
-      "sourceStudentTrack": "10051"
+      "sourceStudentTrack": "10051",
+      "audio": [
+        {
+          "time": 2.6,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.4,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.4,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.5,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.5,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 2.5,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Grenade_Catch.ogg",
+        "volume": 0.5
+      },
+      {
+        "time": 0.567,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 0.967,
+        "clip": "SFX_Common_SMG_Izuna_Stand_Reload_01.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 1.767,
+        "clip": "SFX_Common_RL_Kneel_Attack_Start_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_turret": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0182_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Swing_02.ogg",
+        "volume": 0.1
+      },
+      {
+        "time": 0.367,
+        "clip": "SFX_Swing_03.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 0.7,
+        "clip": "SFX_Swing_02.ogg",
+        "volume": 0.2
+      },
+      {
+        "time": 1.367,
+        "clip": "SFX_CH0182_Ex.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.45,
+        "clip": "SFX_Swing_01.ogg",
+        "volume": 0.5
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0182_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_flag_move": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0182_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.15,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_turret_02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0182_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_dying_ing": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ]
+  }
 }

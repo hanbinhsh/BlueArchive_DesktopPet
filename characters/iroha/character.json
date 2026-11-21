@@ -536,10 +536,87 @@
       "yaw": 5.497787143782138,
       "sourceTimeline": "my_hotsprings_01_magazinestand",
       "sourceGroup": "RequiredTrack_20016",
-      "sourceStudentTrack": "20016"
+      "sourceStudentTrack": "20016",
+      "audio": [
+        {
+          "time": 7.333,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "aliases": [
     "彩叶"
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.567,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_destory": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tank_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0156_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.567,
+        "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Public.ogg",
+        "volume": 0.85
+      },
+      {
+        "time": 0.4,
+        "clip": "SFX_CH0156_Public_Target.ogg",
+        "volume": 0.9
+      }
+    ]
+  }
 }

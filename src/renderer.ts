@@ -21,7 +21,7 @@ composite.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),quadMaterial));
 function resize(){if(!settings)return;const w=Math.round(settings.size*1.5),h=Math.round(settings.size*1.45),ratio=Math.min(devicePixelRatio,2),key=`${w}:${h}:${ratio}`;if(key!==viewport){viewport=key;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);for(const t of targets)t.setSize(Math.round(w*ratio),Math.round(h*ratio));}view?.resize(settings.size);previous?.resize(settings.size);}
 const keyOf=(id?:string)=>id?character.furniture!.find(f=>f.id===id)!.model:character.model;
 function prune(){for(const [key,p]of cache)void p.then(v=>{if(v!==view&&v!==previous&&key!==prefetchKey&&cache.get(key)===p){cache.delete(key);v.dispose();}}).catch(()=>{if(cache.get(key)===p)cache.delete(key);});}
-function ensure(id?:string){const key=keyOf(id);let p=cache.get(key);if(!p){p=api.asset(id).then(payload=>SceneView.create(payload,settings)).then(v=>{window.petDiagnostics.sceneLoads++;api.durations(v.durations);return v;});cache.set(key,p);void p.catch(()=>{if(cache.get(key)===p)cache.delete(key);});}return p;}
+function ensure(id?:string){const key=keyOf(id);let p=cache.get(key);if(!p){p=api.asset(id).then(payload=>SceneView.create(payload,settings,clip=>api.audio(clip))).then(v=>{window.petDiagnostics.sceneLoads++;api.durations(v.durations);return v;});cache.set(key,p);void p.catch(()=>{if(cache.get(key)===p)cache.delete(key);});}return p;}
 function setHit(value:boolean){if(value===hit)return;hit=value;window.petDiagnostics.hit=value;api.hit(value);}
 function hitTest(){if(!view||!ready||gesture)return;raycaster.setFromCamera(mouse,view.camera);setHit(raycaster.intersectObject(view.root,true).some(h=>{for(let p:THREE.Object3D|null=h.object;p;p=p.parent)if(!p.visible)return false;return (h.object as THREE.Mesh).isMesh&&!h.object.userData.BA_auxiliary;}));}
 function updateMouse(e:MouseEvent){mouse.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);}
@@ -30,8 +30,8 @@ async function receive(r:PlaybackRequest){
  try{
   const nextView=await ensure(r.step?.kind==='furniture'?r.step.id:undefined);
   if(current!==generation){prune();return;}
-  previous=undefined;
-  if(nextView!==view){previous=view;view=nextView;blend=previous?0:1;blendDuration=.18/effectiveSpeed(settings).transition;view.orientation(settings,0,false);resize();}
+  previous?.audio.stop();previous=undefined;
+  if(nextView!==view){previous=view;previous?.audio.stop();view=nextView;blend=previous?0:1;blendDuration=.18/effectiveSpeed(settings).transition;view.orientation(settings,0,false);resize();}
   roaming=0;view.play(r.step?.id||'idle',settings,!!r.continuous||!r.step||r.step.mode==='seconds',r.step?.mode==='count'?r.step.value:1);
   ready=true;loading=false;window.petDiagnostics.error=null;status.hidden=true;
   api.playbackEvent(r.token,'ready');api.activity(r.step?'sequence':'idle');
@@ -40,12 +40,12 @@ async function receive(r:PlaybackRequest){
  }catch(e){if(current!==generation)return;loading=false;api.playbackEvent(r.token,'error',String(e));window.petDiagnostics.error=String(e);message.textContent='动作加载失败：'+String(e);status.hidden=false;prune();}
 }
 api.onPlayback(r=>void receive(r));
-api.onSettings(s=>{settings=s;view?.orientation(s,roaming,false);resize();});
+api.onSettings(s=>{settings=s;view?.audio.syncSettings(s);view?.orientation(s,roaming,false);resize();});
 api.onRoam(direction=>{if(!view||(direction&&gesture)||(!direction&&!roaming))return;roaming=direction;view.orientation(settings,direction,true);view.play(direction?'walk':'idle',settings,true);api.activity(direction?'walk':'idle');});
 function direct(id:string){if(!view)return;request=undefined;generation++;loading=false;view.play(id,settings,id==='idle'||(id==='pickup'&&!!gesture?.moved));api.activity(id);}
 api.onAction(id=>{if(!gesture?.moved)direct(id);});
 api.onCursor(p=>{cursor.x=p.x;cursor.y=p.y;if(!gesture){mouse.set(p.x/innerWidth*2-1,1-p.y/innerHeight*2);hitTest();}});
-api.onVisibility(v=>{visible=v;last=performance.now();if(!v)finishGesture(false);});
+api.onVisibility(v=>{visible=v;last=performance.now();if(!v){view?.audio.stop();finishGesture(false);}});
 function touch(){if(roaming){roaming=0;view?.orientation(settings,0,true);direct('idle');}api.touch();}
 function finishGesture(click:boolean){if(!gesture)return;const old=gesture;gesture=null;if(canvas.hasPointerCapture(old.pointerId))canvas.releasePointerCapture(old.pointerId);if(old.moved&&!old.rotate){api.drag(false);if(!view?.furniture)direct('idle');}if(click&&!old.moved){if(view?.furniture){if(!request?.step||request.continuous)view.play(view.actionId,settings,true);}else{api.activity('manual');direct('interact');}}hitTest();}
 canvas.addEventListener('pointerdown',e=>{updateMouse(e);hitTest();if(e.button!==0||!ready||!hit)return;touch();gesture={x:e.screenX,y:e.screenY,yaw:settings.yaw,pitch:settings.pitch,roll:settings.roll,rotate:e.shiftKey||e.ctrlKey||e.altKey,axis:e.altKey?'z':e.ctrlKey?'x':'y',moved:false,pointerId:e.pointerId};canvas.setPointerCapture(e.pointerId);api.hit(true);});

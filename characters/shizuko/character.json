@@ -235,7 +235,34 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_event06_pocha",
       "sourceGroup": "RequiredTrack_23006",
-      "sourceStudentTrack": "23006"
+      "sourceStudentTrack": "23006",
+      "audio": [
+        {
+          "time": 0.939,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.939,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 4.033,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 7.067,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 9.533,
+          "clip": "SFX_Emoticon_Motion_Heart.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -245,5 +272,28 @@
         "centerY": 0.9479931285729727
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Skill_Shizuko_Ex_Cut_in.ogg",
+        "volume": 1.0
+      }
+    ]
   }
 }

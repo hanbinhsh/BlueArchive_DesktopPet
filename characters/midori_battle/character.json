@@ -113,5 +113,14 @@
         }
       ]
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 8.933,
+        "clip": "SFX_Emoticon_Motion_Angry.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

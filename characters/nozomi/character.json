@@ -556,7 +556,19 @@
           "flipped": true
         }
       ],
-      "yaw": 1.0995574287564276
+      "yaw": 1.0995574287564276,
+      "audio": [
+        {
+          "time": 4.267,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 4.267,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f20307_1",
@@ -566,7 +578,14 @@
       "duration": 2.466666666666667,
       "mouthEvents": [],
       "note": "与光 · 原版同步互动。",
-      "yaw": 1.0995574287564276
+      "yaw": 1.0995574287564276,
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
   ],
   "framing": {
@@ -580,5 +599,94 @@
         "centerY": 0.7801783251340496
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.333,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 2.2,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "victory": [
+      {
+        "time": 0.133,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_Revolver_CH0243_Reload_Bullet_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_Revolver_CH0243_Reload_Bullet_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_callsign": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0243_Public_Buff.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0243_Public_Whistle.ogg",
+        "volume": 0.45
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0243_Ex_Cast.ogg",
+        "volume": 0.8
+      }
+    ]
   }
 }

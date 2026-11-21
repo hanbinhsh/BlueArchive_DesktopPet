@@ -325,7 +325,19 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event082_breakingwatermelon",
       "sourceGroup": "MakeTrack_26015",
-      "sourceStudentTrack": "26015"
+      "sourceStudentTrack": "26015",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f210376_1",
@@ -427,7 +439,107 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_event082_breakingwatermelon",
       "sourceGroup": "RequiredTrack_26015_10124",
-      "sourceStudentTrack": "26015"
+      "sourceStudentTrack": "26015",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs_cutin_03": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0292_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_mob01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0292_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0292_Ex_Emotion_Start.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.433,
+        "clip": "SFX_CH0292_Ex_Shot.ogg",
+        "volume": 0.96
+      },
+      {
+        "time": 5.367,
+        "clip": "SFX_Common_Emotion_Surprise.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 6.533,
+        "clip": "SFX_CH0292_Ex_Emotion_End.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 7.333,
+        "clip": "SFX_Common_Emotion_Descending.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_mob02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0292_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs_cutin_02": [
+      {
+        "time": 0.0,
+        "clip": "SFX_CH0292_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_tactical_start": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.65
+      }
+    ]
+  }
 }

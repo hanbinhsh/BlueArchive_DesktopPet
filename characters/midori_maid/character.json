@@ -467,7 +467,24 @@
           "tile": 401
         }
       ],
-      "yaw": 2.5132741228718345
+      "yaw": 2.5132741228718345,
+      "audio": [
+        {
+          "time": 0.033,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 15.067,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 22.5,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f210341_1",
@@ -510,7 +527,14 @@
         }
       ],
       "note": "与小桃 · 女仆同步互动。",
-      "yaw": 0.7853981633974483
+      "yaw": 0.7853981633974483,
+      "audio": [
+        {
+          "time": 15.467,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f210341_2",
@@ -537,7 +561,79 @@
         }
       ],
       "note": "与小桃 · 女仆同步互动。",
-      "yaw": 0.7853981633974483
+      "yaw": 0.7853981633974483,
+      "audio": [
+        {
+          "time": 15.467,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Cart_CH0202_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0202_Ex_Shot.ogg",
+        "volume": 0.85
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0202_Ex_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0202_Ex_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SR_Cart_CH0202_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0202_Public_Buff.ogg",
+        "volume": 0.8
+      }
+    ]
+  }
 }

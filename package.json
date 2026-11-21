@@ -1,6 +1,6 @@
 {
   "name": "blue-archive-desktop-pet",
-  "version": "0.2.35",
+  "version": "0.2.36",
   "private": true,
   "license": "MIT",
   "description": "Offline Windows 3D desktop companion",
@@ -42,6 +42,10 @@
       {
         "from": "characters",
         "to": "characters"
+      },
+      {
+        "from": "audio",
+        "to": "audio"
       },
       {
         "from": "native/bin/wheel-forwarder.exe",

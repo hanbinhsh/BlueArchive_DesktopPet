@@ -682,7 +682,24 @@
           "tile": 401
         }
       ],
-      "yaw": -0.7853981633974483
+      "yaw": -0.7853981633974483,
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {
@@ -700,5 +717,102 @@
         "centerY": 1.2916994519954823
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 0.033,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_CH0356_Kneel_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.067,
+        "clip": "SFX_CH0356_Public_Whoosh_Small.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_CH0356_Public_Shot.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 2.8,
+        "clip": "SFX_CH0356_Public_Foley.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0356_Public_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs01": [
+      {
+        "time": 0.8,
+        "clip": "SFX_CH0356_Ex1_Water_Hit.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.833,
+        "clip": "SFX_CH0356_Ex1_Butterfly.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 5.067,
+        "clip": "SFX_CH0356_Ex1_Cloth.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs02": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0356_Ex2_Water_Aura.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.433,
+        "clip": "SFX_CH0356_Ex2_Water_Whoosh.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0356_Public_Shot.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SMG_CH0356_Kneel_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ]
   }
 }

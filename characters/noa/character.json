@@ -489,7 +489,201 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_autumnsports_01_storagebox",
       "sourceGroup": "RequiredTrack_10052",
-      "sourceStudentTrack": "10052"
+      "sourceStudentTrack": "10052",
+      "audio": [
+        {
+          "time": 10.8,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_public": [
+      {
+        "time": 0.867,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.067,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.1,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.333,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.367,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.633,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.667,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.833,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 1.867,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.033,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.067,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.3,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.333,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.6,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.633,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 2.9,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 2.933,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.133,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 3.167,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 3.467,
+        "clip": "SFX_Common_HG_Swing_Load_01.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0095_Cast_Aura.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0095_Pencil.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.167,
+        "clip": "SFX_CH0095_Laser.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.8,
+        "clip": "SFX_CH0095_Cast_Disappear.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_exs_cutin": [
+      {
+        "time": 0.033,
+        "clip": "SFX_CH0095_Cutin.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0095_Public_Shot_01.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

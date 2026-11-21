@@ -618,7 +618,14 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_gamecenter_01_p_sofa_01",
       "sourceGroup": "RequiredTrack_10036",
-      "sourceStudentTrack": "10036"
+      "sourceStudentTrack": "10036",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "f207314_1",
@@ -630,7 +637,109 @@
       "yaw": 2.199114857512855,
       "sourceTimeline": "my_event20_prayerchair",
       "sourceGroup": "AddTrack_10036",
-      "sourceStudentTrack": "10036"
+      "sourceStudentTrack": "10036",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        }
+      ]
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Emoticon_Motion_Respond.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.05,
+        "clip": "SFX_Hinata_Public.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.15,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.55,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 2.184,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 3.084,
+        "clip": "SFX_Hinata_Ex_02.ogg",
+        "volume": 0.8
+      }
+    ],
+    "original_kneel_reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_kneel_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Hinata_Ex_01.ogg",
+        "volume": 0.9
+      },
+      {
+        "time": 3.834,
+        "clip": "SFX_Hinata_Ex_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 4.734,
+        "clip": "SFX_JSD_Slide_05.ogg",
+        "volume": 0.13
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HG_01.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
 }

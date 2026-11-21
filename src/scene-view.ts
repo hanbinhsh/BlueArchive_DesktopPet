@@ -16,10 +16,12 @@ import { visiblePoseBounds } from './framing';
 import { updateFxBillboard } from './fx-billboard';
 import { attachPoolWater } from './pool-water';
 import { PlanarMirror } from './mirror-surface';
+import { AudioPlayer } from './audio-player';
 type Tracks = {node:number;keys:[number,boolean][]}[];
 export class SceneView {
  readonly scene=new THREE.Scene();readonly camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,100);readonly root=new THREE.Group();
  readonly actions=new Map<string,THREE.AnimationAction>();
+ readonly audio:AudioPlayer;
  mixer!:THREE.AnimationMixer;active!:THREE.AnimationAction;idle!:THREE.AnimationAction;eye!:EyeFollower;props!:PropTransitions;
  character!:Character;furniture?:Furniture;finished=false;actionId='idle';mouthTile:number|null=null;mouthFlipped=false;
  private mouths:{spec:NonNullable<Character['mouth']>;map:THREE.Texture}[]=[];
@@ -35,8 +37,9 @@ export class SceneView {
  private cameraBlend?:{zoom:number;y:number;fromZoom:number;fromY:number;elapsed:number;duration:number};
  private geometries=new Set<THREE.BufferGeometry>();private materials=new Set<THREE.Material>();private textures=new Set<THREE.Texture>();private skeletons=new Set<THREE.Skeleton>();
  readonly durations:Record<string,number>={};meshes=0;bones=0;disposed=false;
- static async create(payload:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings):Promise<SceneView>{
-  const v=new SceneView();try{await v.load(payload,settings);return v;}catch(e){v.dispose();throw e;}
+ constructor(audioLoader?:(clip:string)=>Promise<ArrayBuffer|null>){this.audio=new AudioPlayer(audioLoader);}
+ static async create(payload:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings,audioLoader?:(clip:string)=>Promise<ArrayBuffer|null>):Promise<SceneView>{
+  const v=new SceneView(audioLoader);try{await v.load(payload,settings);return v;}catch(e){v.dispose();throw e;}
  }
  private async load({character,furniture,model}:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings){
   this.character=character;this.furniture=furniture;
@@ -101,7 +104,7 @@ export class SceneView {
   this.scene.add(new THREE.HemisphereLight(0xffffff,0xcbd5e1,2.3));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-3,6,6);this.scene.add(light);
   this.eye=new EyeFollower(gltf.scene);this.props=new PropTransitions(gltf.scene);this.outline=new ModelOutline(gltf.scene);
   this.mixer.addEventListener('finished',e=>{if(e.action===this.active)this.finished=true;});
-  this.mixer.addEventListener('loop',e=>{if(e.action===this.active){this.mouthLooped=true;this.ambientLoopOffset+=e.loopDelta*e.action.getClip().duration;}});
+  this.mixer.addEventListener('loop',e=>{if(e.action===this.active){this.mouthLooped=true;this.ambientLoopOffset+=e.loopDelta*e.action.getClip().duration;this.audio.onLoop();}});
   this.orientation(settings,0,false);this.play(furniture?.id||'idle',settings,true);this.resize(settings.size);this.scene.updateMatrixWorld(true);
  }
  resize(size:number){const width=Math.round(size*1.5),height=Math.round(size*1.45);this.camera.left=-width/size;this.camera.right=width/size;this.camera.top=height/size;this.camera.bottom=-height/size;this.camera.updateProjectionMatrix();}
@@ -135,8 +138,10 @@ export class SceneView {
   const previous=this.active;next.reset().setEffectiveWeight(1).setEffectiveTimeScale(effectiveSpeed(s).playback);next.setLoop(loop||count>1?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:count);next.clampWhenFinished=true;next.play();
   if(previous&&previous!==next){this.props.begin(next.getClip(),duration);previous.stopFading().setEffectiveWeight(1).crossFadeTo(next,duration,false);this.fading=previous;this.fadeLeft=duration;}
   this.active=next;this.mouth();
+  const audioEvents=this.furniture?this.furniture.audio:this.character.audio?.[id];
+  this.audio.begin(audioEvents,s);
  }
- hold(){this.active.paused=true;}
+ hold(){this.active.paused=true;this.audio.stop();}
  update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean){
   this.outline?.apply(s.outline,s.outlineWidth);
   const rate=roaming? s.roamSpeed/35:effectiveSpeed(s).playback;
@@ -146,7 +151,7 @@ export class SceneView {
   if(this.turnTarget!==null){const targets={x:roaming?0:s.pitch,y:this.turnTarget,z:roaming?0:s.roll};let complete=true;for(const axis of ['x','y','z'] as const){const delta=Math.atan2(Math.sin(targets[axis]-this.root.rotation[axis]),Math.cos(targets[axis]-this.root.rotation[axis]));if(Math.abs(delta)>.001)complete=false;this.root.rotation[axis]+=Math.sign(delta)*Math.min(Math.abs(delta),dt*Math.PI*2);}if(complete){this.root.rotation.set(targets.x,targets.y,targets.z,'YXZ');this.turnTarget=null;}}
   if(allowBlink&&!this.furniture&&this.character.idleBlink&&this.active===this.idle){this.blinkElapsed+=dt;if(this.blinkElapsed>=this.character.idleBlink.interval)this.play(this.character.idleBlink.action,s);}
   this.eye.reset();this.mixer.update(dt);if(this.fading){this.fadeLeft-=dt;if(this.fadeLeft<=0){this.fading.stop();this.fading=undefined;}}
-  this.mouth();this.visibility();for(const o of this.billboards)updateFxBillboard(o,this.camera,o.userData.BA_fxBillboard.fixedY);for(const particle of this.particles)particle.update(this.active.time,this.active.getClip().name,this.camera,undefined,this.active.time+this.ambientLoopOffset);
+  this.mouth();this.visibility();this.audio.update(this.active.time,rate,this.active.paused,s);for(const o of this.billboards)updateFxBillboard(o,this.camera,o.userData.BA_fxBillboard.fixedY);for(const particle of this.particles)particle.update(this.active.time,this.active.getClip().name,this.camera,undefined,this.active.time+this.ambientLoopOffset);
   for(const trail of this.trails)trail.update(this.active.time,this.active.getClip().name,this.camera);
   // Shader UV scrolling uses a continuous clock in the source engine. Resetting
   // it at each animation loop teleports the pool's colour/foam pattern.
@@ -160,7 +165,7 @@ export class SceneView {
  diagnostics(measureFace=false,measurePose=false){
   const face:Record<string,number[]>={};if(measureFace){this.root.traverse(o=>{if((o as THREE.Bone).isBone&&/eye|brow|blow|mouth|bone_prop/i.test(o.name))face[o.name]=[...o.position.toArray(),...o.quaternion.toArray(),...o.scale.toArray()];});for(const [i,o]of this.vis)face[`visible-${i}`]=[Number(o.visible)];}
   const size=measurePose?visiblePoseBounds(this.root,.003,false).getSize(new THREE.Vector3()).toArray():undefined;
-  return {action:this.furniture?'idle':this.actionId,actionTime:this.active.time,shaderTime:this.active.time+this.ambientLoopOffset,mouthTile:this.mouthTile,mouthFlipped:this.mouthFlipped,particleStates:measurePose?this.particles.map(p=>p.diagnostics(this.camera)):undefined,mirrors:this.mirrors.map(m=>({name:m.mesh.name,visible:m.mesh.visible,side:m.material.side,hasMap:!!m.material.uniforms.uReflectionMap.value,diag:m.lastDiag})),outlineMeshes:this.outline?.meshes.length||0,mouthMaps:this.mouths.map(({spec,map})=>({material:spec.material,texture:map.uuid,offset:map.offset.toArray()})),orientation:[this.root.rotation.x,this.root.rotation.y,this.root.rotation.z],meshes:this.meshes,bones:this.bones,durations:Object.fromEntries([...this.actions].map(([id,a])=>[id,a.getClip().duration])),animations:[...this.actions.values()].map(a=>a.getClip().name),gaze:this.eye.diagnostics(),face,transition:{remaining:Math.max(0,this.fadeLeft),incoming:this.active.getEffectiveWeight(),outgoing:this.fading?.getEffectiveWeight()||0,props:this.props.meshes},...(size?{pose:{size,halo:this.halos[0]?.node.getWorldPosition(new THREE.Vector3()).toArray()||[],canvas:[],client:[innerWidth,innerHeight]}}:{})};
+  return {action:this.furniture?'idle':this.actionId,actionTime:this.active.time,shaderTime:this.active.time+this.ambientLoopOffset,mouthTile:this.mouthTile,mouthFlipped:this.mouthFlipped,audio:this.audio.diagnostics(),particleStates:measurePose?this.particles.map(p=>p.diagnostics(this.camera)):undefined,mirrors:this.mirrors.map(m=>({name:m.mesh.name,visible:m.mesh.visible,side:m.material.side,hasMap:!!m.material.uniforms.uReflectionMap.value,diag:m.lastDiag})),outlineMeshes:this.outline?.meshes.length||0,mouthMaps:this.mouths.map(({spec,map})=>({material:spec.material,texture:map.uuid,offset:map.offset.toArray()})),orientation:[this.root.rotation.x,this.root.rotation.y,this.root.rotation.z],meshes:this.meshes,bones:this.bones,durations:Object.fromEntries([...this.actions].map(([id,a])=>[id,a.getClip().duration])),animations:[...this.actions.values()].map(a=>a.getClip().name),gaze:this.eye.diagnostics(),face,transition:{remaining:Math.max(0,this.fadeLeft),incoming:this.active.getEffectiveWeight(),outgoing:this.fading?.getEffectiveWeight()||0,props:this.props.meshes},...(size?{pose:{size,halo:this.halos[0]?.node.getWorldPosition(new THREE.Vector3()).toArray()||[],canvas:[],client:[innerWidth,innerHeight]}}:{})};
  }
- dispose(){if(this.disposed)return;this.disposed=true;this.depthTarget?.dispose();for(const m of this.mirrors)m.dispose();this.mirrors.length=0;this.outline?.dispose();this.mixer?.stopAllAction();if(this.mixer)this.mixer.uncacheRoot(this.root.children[0]);for(const s of this.skeletons)s.dispose();for(const g of this.geometries)g.dispose();for(const m of this.materials)m.dispose();for(const t of this.textures){const image=t.source.data;if(image?.close)image.close();t.dispose();}this.scene.clear();}
+ dispose(){if(this.disposed)return;this.disposed=true;this.audio.dispose();this.depthTarget?.dispose();for(const m of this.mirrors)m.dispose();this.mirrors.length=0;this.outline?.dispose();this.mixer?.stopAllAction();if(this.mixer)this.mixer.uncacheRoot(this.root.children[0]);for(const s of this.skeletons)s.dispose();for(const g of this.geometries)g.dispose();for(const m of this.materials)m.dispose();for(const t of this.textures){const image=t.source.data;if(image?.close)image.close();t.dispose();}this.scene.clear();}
 }

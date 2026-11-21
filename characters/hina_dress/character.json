@@ -477,7 +477,15 @@
           "tile": 401
         }
       ],
-      "yaw": 0.47123889803846897
+      "yaw": 0.47123889803846897,
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "Hina_Piano_40sec.ogg",
+          "volume": 0.85,
+          "loop": true
+        }
+      ]
     },
     {
       "id": "f15306_1",
@@ -500,7 +508,29 @@
         }
       ],
       "note": "与亚子 · 礼服同步互动。",
-      "yaw": 2.356194490192345
+      "yaw": 2.356194490192345,
+      "audio": [
+        {
+          "time": 2.4,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 2.4,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 2.4,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 10.467,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     },
     {
       "id": "field_table_start",
@@ -510,7 +540,14 @@
       "duration": 4.6667,
       "mouthEvents": [],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_table_ing",
@@ -520,7 +557,14 @@
       "duration": 10.0,
       "mouthEvents": [],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     },
     {
       "id": "field_table_end",
@@ -530,7 +574,14 @@
       "duration": 2.8333,
       "mouthEvents": [],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 0.1,
+          "clip": "SFX_Emoticon_Motion_Respond.ogg",
+          "volume": 0.65
+        }
+      ]
     }
   ],
   "framing": {
@@ -548,5 +599,116 @@
         "centerY": 0.4037475867435556
       }
     }
+  },
+  "audio": {
+    "interact": [
+      {
+        "time": 3.817,
+        "clip": "SFX_Emoticon_Motion_Dot.ogg",
+        "volume": 0.75
+      }
+    ],
+    "reload": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HMG_CH0230_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_exs04": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0230_Ex_Foley_04.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs03": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0230_Ex_Foley_04.ogg",
+        "volume": 0.8
+      },
+      {
+        "time": 1.233,
+        "clip": "SFX_CH0230_Ex_Foley_05.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.9,
+        "clip": "SFX_CH0230_Ex_Foley_06.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_exs01": [
+      {
+        "time": 0.1,
+        "clip": "SFX_CH0230_Ex_Foley_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 0.9,
+        "clip": "SFX_CH0230_Ex_Foley_03.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_vital_death": [
+      {
+        "time": 0.2,
+        "clip": "SFX_Common_Cloth_02.ogg",
+        "volume": 0.65
+      }
+    ],
+    "original_exs02": [
+      {
+        "time": 0.967,
+        "clip": "SFX_CH0230_Ex_Foley_01.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.467,
+        "clip": "SFX_CH0230_Ex_Foley_02.ogg",
+        "volume": 1.0
+      },
+      {
+        "time": 1.733,
+        "clip": "SFX_CH0230_Ex_Foley_03.ogg",
+        "volume": 1.0
+      }
+    ],
+    "original_normal_reload_random": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_HMG_CH0230_Reload_01.ogg",
+        "volume": 0.75
+      }
+    ],
+    "original_public01": [
+      {
+        "time": 0.3,
+        "clip": "SFX_CH0230_Public.ogg",
+        "volume": 0.9
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_MG_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_victory_start_random": [
+      {
+        "time": 0.15,
+        "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+        "volume": 0.7
+      }
+    ]
   }
 }
