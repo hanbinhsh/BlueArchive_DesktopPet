@@ -6,7 +6,33 @@ export type Rect = Point & { width: number; height: number };
 export type MouthEvent = { time: number; tile: number; flipped?: boolean; reset?: boolean };
 export type AudioCategory = 'sfx' | 'voice' | 'bgm';
 export type AudioEvent = { time: number; clip: string; volume?: number; loop?: boolean; category?: AudioCategory; variants?: string[] };
-export interface Furniture { id: string; name: string; model: string; clip: string; duration: number; yaw?: number; note?: string; mouthEvents: MouthEvent[]; audio?: AudioEvent[]; sceneId?: string; }
+export interface Furniture { id: string; name: string; model: string; clip: string; duration: number; yaw?: number; note?: string; mouthEvents: MouthEvent[]; audio?: AudioEvent[]; sceneId?: string; standalone?: boolean; sourceTimeline?: string; sourceGroup?: string; }
+export interface CharacterSummary { id: string; name: string; aliases?: string[]; thumbnail: string | null; school?: string; club?: string; tags?: string[]; }
+export interface FurnitureParticipantVariant {
+  key: string;
+  characterId: string;
+  characterName: string;
+  furnitureId: string;
+  label: string;
+  note?: string;
+  multi: boolean;
+  partySize: number;
+  participants: { characterId: string; characterName: string; furnitureId: string }[];
+  schools: string[];
+  clubs: string[];
+}
+export interface FurnitureCatalogItem {
+  id: string;
+  name: string;
+  category: string;
+  subCategory: string;
+  subCategoryLabel: string;
+  hasEmpty: boolean;
+  schools: string[];
+  clubs: string[];
+  tags: string[];
+  variants: FurnitureParticipantVariant[];
+}
 export interface Settings {
   version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; soundEnabled: boolean; soundVolume: number; voiceVolume: number; bgmVolume: number; pickupAudioRepeat: boolean; fpsLimit: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
   playbackSpeed: number; transitionSpeed: number; speedOverrides: Record<string, SpeedOverride>; profiles: Record<string, ActionProfile>;
@@ -141,5 +167,5 @@ export interface PetApi {
   onAction(cb: (id: string) => void): void;
 }
 
-export interface PanelState { ready: boolean; settings: Settings; characters: { id: string; name: string; aliases?: string[]; thumbnail: string | null }[]; character: Character | null; furniture?: Furniture; error?: string; playback?:PlaybackStatus; durations:Record<string,number>; startup:{enabled:boolean;registered:boolean;available:boolean}; range?:{radius:number;actual:number}; }
+export interface PanelState { ready: boolean; settings: Settings; characters: CharacterSummary[]; furnitureCatalog: FurnitureCatalogItem[]; character: Character | null; furniture?: Furniture; error?: string; playback?:PlaybackStatus; durations:Record<string,number>; startup:{enabled:boolean;registered:boolean;available:boolean}; range?:{radius:number;actual:number}; }
 export interface PanelApi { dirty:(value:boolean)=>void; state(): Promise<PanelState>; command(command: string, value?: unknown): Promise<PanelState>; onState(cb: (value: PanelState) => void): void; }

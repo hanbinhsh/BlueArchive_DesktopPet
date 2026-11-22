@@ -759,6 +759,93 @@
       "sourceTimeline": "my_event091_strategytable",
       "sourceGroup": "MakeTrack_10139",
       "sourceStudentTrack": "10139"
+    },
+    {
+      "id": "f211303_multi3",
+      "name": "作战桌（三人）",
+      "model": "f211303_multi3.glb",
+      "clip": "f211303_multi3",
+      "duration": 28.333333333333332,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 402
+        },
+        {
+          "time": 0.66666,
+          "tile": 704
+        },
+        {
+          "time": 0.966657,
+          "tile": 704
+        },
+        {
+          "time": 6.833265,
+          "tile": 704
+        },
+        {
+          "time": 7.833255,
+          "tile": 402
+        },
+        {
+          "time": 9.533238,
+          "tile": 300
+        },
+        {
+          "time": 14.533188,
+          "tile": 504
+        },
+        {
+          "time": 14.866518,
+          "tile": 403
+        },
+        {
+          "time": 15.299847,
+          "tile": 504
+        },
+        {
+          "time": 15.399846,
+          "tile": 300
+        },
+        {
+          "time": 16.299837,
+          "tile": 300
+        },
+        {
+          "time": 23.399765,
+          "tile": 705
+        },
+        {
+          "time": 24.833084,
+          "tile": 704
+        },
+        {
+          "time": 27.599724,
+          "tile": 402
+        }
+      ],
+      "note": "与胡桃 · 原版、御伽 · 原版同步互动。",
+      "yaw": 2.356194490192345,
+      "sourceTimeline": "my_event091_strategytable",
+      "sourceGroup": "MakeTrack_10139+MakeTrack_10140+MakeTrack_16020",
+      "sourceStudentTrack": "10139",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

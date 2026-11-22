@@ -184,6 +184,70 @@
           "volume": 0.7
         }
       ]
+    },
+    {
+      "id": "f207312_multi3",
+      "name": "茶话会桌子（三人）",
+      "model": "f207312_multi3.glb",
+      "clip": "f207312_multi3",
+      "duration": 22.533333333333335,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 300
+        },
+        {
+          "time": 3.3666668,
+          "tile": 402
+        },
+        {
+          "time": 5.066667,
+          "tile": 300
+        },
+        {
+          "time": 15.000001,
+          "tile": 402
+        },
+        {
+          "time": 16.266668,
+          "tile": 704
+        },
+        {
+          "time": 17.666668,
+          "tile": 402
+        },
+        {
+          "time": 19.233334,
+          "tile": 300
+        }
+      ],
+      "note": "与未花 · 原版、圣娅 · 原版同步互动。",
+      "yaw": 2.8902652413026098,
+      "sourceTimeline": "my_event15_teapartytable",
+      "sourceGroup": "MakeTrack_20024+MakeTrack_10110+MakeTrack_10110",
+      "sourceStudentTrack": "20024",
+      "audio": [
+        {
+          "time": 2.133,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 5.267,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.567,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 18.233,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

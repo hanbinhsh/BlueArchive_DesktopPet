@@ -315,6 +315,58 @@
           "volume": 0.7
         }
       ]
+    },
+    {
+      "id": "f19307_multi2",
+      "name": "千禧年双人书桌（双人）",
+      "model": "f19307_multi2.glb",
+      "clip": "f19307_multi2",
+      "duration": 25.2,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 604
+        },
+        {
+          "time": 18.99981,
+          "tile": 402
+        },
+        {
+          "time": 22.033113,
+          "tile": 506
+        },
+        {
+          "time": 23.766428,
+          "tile": 604
+        }
+      ],
+      "note": "与明日奈 · 制服同步互动。",
+      "yaw": 5.497787143782138,
+      "sourceTimeline": "my_millenniumlounge_01_desk_02",
+      "sourceGroup": "MakeTrack_10112+MakeTrack_26014",
+      "sourceStudentTrack": "26014",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.17,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 18.767,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 22.067,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "aliases": [

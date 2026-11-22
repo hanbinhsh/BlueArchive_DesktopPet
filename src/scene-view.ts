@@ -81,7 +81,7 @@ export class SceneView {
   if(visibility){this.defaults=visibility.defaults;this.tracks=visibility.clips;const indices=new Set<number>(Object.keys(this.defaults).map(Number));for(const t of Object.values(this.tracks))for(const tr of t)indices.add(tr.node);for(const i of indices)this.vis.set(i,await gltf.parser.getDependency('node',i));}
   for(const h of [extras.BA_halo_follow,...(extras.BA_halo_follow_extra||[])].filter(Boolean))this.halos.push(new HaloFollower(await gltf.parser.getDependency('node',h.node),await gltf.parser.getDependency('node',h.target),h));
   const specs:NonNullable<Character['mouth']>[]=[...(extras.BA_furniture_mouths||[])];
-  if(character.mouth){const spec=structuredClone(character.mouth);if(furniture)spec.events=Object.fromEntries((character.furniture||[]).filter(f=>f.model===furniture.model).map(f=>[f.clip,f.mouthEvents]));specs.push(spec);}
+  if(character.mouth&&!furniture?.standalone){const spec=structuredClone(character.mouth);if(furniture)spec.events=Object.fromEntries((character.furniture||[]).filter(f=>f.model===furniture.model).map(f=>[f.clip,f.mouthEvents]));specs.push(spec);}
   for(const spec of specs){
    const m=[...this.materials].find(m=>m.name===spec.material) as THREE.MeshBasicMaterial|undefined;if(!m?.map)throw Error('缺少口型贴图：'+spec.material);
    // GLTFLoader shares textures with identical embedded images/samplers, even
@@ -89,7 +89,7 @@ export class SceneView {
    const map=m.map.clone();m.map=map;this.textures.add(map);this.mouths.push({spec,map});
   }
   this.mixer=new THREE.AnimationMixer(gltf.scene);
-  const entries=furniture?(character.furniture||[]).filter(f=>f.model===furniture.model).map(f=>({id:f.id,clip:f.clip})):(character.actions||[]);
+  const entries=furniture?(furniture.standalone?[{id:furniture.id,clip:furniture.clip}]:(character.furniture||[]).filter(f=>f.model===furniture.model).map(f=>({id:f.id,clip:f.clip}))):(character.actions||[]);
   for(const e of entries){const clip=THREE.AnimationClip.findByName(gltf.animations,e.clip);if(!clip)throw Error('缺少动画：'+e.id);this.actions.set(e.id,this.mixer.clipAction(clip));this.durations[`${furniture?'furniture':'action'}:${e.id}`]=clip.duration;}
   const initialName=furniture?.clip||character.animations.idle,initial=THREE.AnimationClip.findByName(gltf.animations,initialName);if(!initial)throw Error('缺少待机动画');
   this.idle=this.mixer.clipAction(initial);this.active=this.idle;this.active.play();this.idleTracks=this.tracks[initialName]||[];this.mixer.update(0);this.visibility();gltf.scene.updateMatrixWorld(true);
@@ -97,7 +97,7 @@ export class SceneView {
   if(furniture){for(const a of this.actions.values()){this.mixer.stopAllAction();this.active=a.reset().play();for(let i=0;i<=120;i++){this.mixer.setTime(a.getClip().duration*i/120);this.visibility();gltf.scene.updateMatrixWorld(true);box.union(visiblePoseBounds(gltf.scene,.003));}}}
   this.mixer.stopAllAction();this.active=this.idle.reset().play();this.mixer.update(0);this.visibility();
   const height=box.max.y-box.min.y;if(!Number.isFinite(height)||height<=0)throw Error('模型没有可显示的几何体');
-  const scale=(furniture?Math.min(2/height,2.45/Math.hypot(box.max.x-box.min.x,box.max.z-box.min.z)):2/height)*character.scale,center=box.getCenter(new THREE.Vector3());
+  const scale=(furniture?Math.min(2/height,2.45/Math.hypot(box.max.x-box.min.x,box.max.z-box.min.z)):2/height)*(furniture?.standalone?1:character.scale),center=box.getCenter(new THREE.Vector3());
   gltf.scene.scale.multiplyScalar(scale);gltf.scene.position.set(-center.x*scale,furniture?-center.y*scale:-box.min.y*scale-1,-center.z*scale);this.root.position.y=1;
   this.depth.scale.value=scale;
   if(furniture){this.camera.position.set(0,4.2,8);this.camera.lookAt(0,1,0);}
@@ -124,10 +124,10 @@ export class SceneView {
   for(const mirror of this.mirrors)mirror.render(renderer,this.scene,this.camera);
   renderer.render(this.scene,this.camera);
  }
- orientation(s:Settings,roaming:number,smooth:boolean){const yaw=(roaming?roaming*Math.PI/2:s.yaw)+this.character.yaw+(this.furniture?(this.furniture.yaw??Math.PI*.75):0);if(smooth)this.turnTarget=yaw;else{this.root.rotation.set(roaming?0:s.pitch,yaw,roaming?0:s.roll,'YXZ');this.turnTarget=null;}}
+ orientation(s:Settings,roaming:number,smooth:boolean){const yaw=(roaming?roaming*Math.PI/2:s.yaw)+(this.furniture?.standalone?0:this.character.yaw)+(this.furniture?(this.furniture.yaw??Math.PI*.75):0);if(smooth)this.turnTarget=yaw;else{this.root.rotation.set(roaming?0:s.pitch,yaw,roaming?0:s.roll,'YXZ');this.turnTarget=null;}}
  play(id:string,s:Settings,loop=false,count=1){
   const next=this.actions.get(id)||(id==='idle'?this.idle:undefined);if(!next)return;
-  if(this.furniture&&this.furniture.id!==id){
+  if(this.furniture&&!this.furniture.standalone&&this.furniture.id!==id){
    const selected=this.character.furniture?.find(f=>f.id===id&&f.model===this.furniture!.model);
    if(selected){this.furniture=selected;this.orientation(s,0,false);}
   }

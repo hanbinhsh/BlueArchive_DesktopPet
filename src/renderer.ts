@@ -19,7 +19,7 @@ const composite=new THREE.Scene(),quadCamera=new THREE.OrthographicCamera(-1,1,1
 const quadMaterial=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,transparent:true,premultipliedAlpha:true,uniforms:{a:{value:targets[0].texture},b:{value:targets[1].texture},mixValue:{value:1}},vertexShader:'varying vec2 uv0;void main(){uv0=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:compositeFragment});
 composite.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),quadMaterial));
 function resize(){if(!settings)return;const w=Math.round(settings.size*1.5),h=Math.round(settings.size*1.45),ratio=Math.min(devicePixelRatio,2),key=`${w}:${h}:${ratio}`;if(key!==viewport){viewport=key;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);for(const t of targets)t.setSize(Math.round(w*ratio),Math.round(h*ratio));}view?.resize(settings.size);previous?.resize(settings.size);}
-const keyOf=(id?:string)=>id?character.furniture!.find(f=>f.id===id)!.model:character.model;
+const keyOf=(id?:string)=>!id?character.model:id.startsWith('__empty__:')?id:character.furniture!.find(f=>f.id===id)!.model;
 function prune(){for(const [key,p]of cache)void p.then(v=>{if(v!==view&&v!==previous&&key!==prefetchKey&&cache.get(key)===p){cache.delete(key);v.dispose();}}).catch(()=>{if(cache.get(key)===p)cache.delete(key);});}
 function ensure(id?:string){const key=keyOf(id);let p=cache.get(key);if(!p){p=api.asset(id).then(payload=>SceneView.create(payload,settings,clip=>api.audio(clip))).then(v=>{window.petDiagnostics.sceneLoads++;api.durations(v.durations);return v;});cache.set(key,p);void p.catch(()=>{if(cache.get(key)===p)cache.delete(key);});}return p;}
 function setHit(value:boolean){if(value===hit)return;hit=value;window.petDiagnostics.hit=value;api.hit(value);}

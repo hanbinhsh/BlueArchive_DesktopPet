@@ -1063,6 +1063,66 @@
       ],
       "yaw": 0.942478,
       "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+    },
+    {
+      "id": "f207312_multi3",
+      "name": "茶话会桌子（三人）",
+      "model": "f207312_multi3.glb",
+      "clip": "f207312_multi3",
+      "duration": 22.533333333333335,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 300
+        },
+        {
+          "time": 9.266574,
+          "tile": 402
+        },
+        {
+          "time": 13.233201,
+          "tile": 201
+        },
+        {
+          "time": 18.09982,
+          "tile": 402
+        },
+        {
+          "time": 19.199808,
+          "tile": 705
+        },
+        {
+          "time": 21.966446,
+          "tile": 300
+        }
+      ],
+      "note": "与渚 · 原版、未花 · 原版同步互动。",
+      "yaw": 2.8902652413026098,
+      "sourceTimeline": "my_event15_teapartytable",
+      "sourceGroup": "MakeTrack_20024+MakeTrack_10110+MakeTrack_10110",
+      "sourceStudentTrack": "10110",
+      "audio": [
+        {
+          "time": 2.133,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 5.267,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.567,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 18.233,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {

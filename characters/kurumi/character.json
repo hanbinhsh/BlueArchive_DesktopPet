@@ -551,6 +551,121 @@
           "volume": 0.7
         }
       ]
+    },
+    {
+      "id": "f211303_multi3",
+      "name": "作战桌（三人）",
+      "model": "f211303_multi3.glb",
+      "clip": "f211303_multi3",
+      "duration": 28.333333333333332,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 602
+        },
+        {
+          "time": 1.33332,
+          "tile": 402,
+          "flipped": true
+        },
+        {
+          "time": 4.99995,
+          "tile": 305,
+          "flipped": true
+        },
+        {
+          "time": 6.833265,
+          "tile": 402,
+          "flipped": true
+        },
+        {
+          "time": 7.799922,
+          "tile": 403,
+          "flipped": true
+        },
+        {
+          "time": 9.066576,
+          "tile": 402,
+          "flipped": true
+        },
+        {
+          "time": 12.633207,
+          "tile": 602,
+          "flipped": true
+        },
+        {
+          "time": 13.299867,
+          "tile": 700,
+          "flipped": true
+        },
+        {
+          "time": 14.166525,
+          "tile": 704,
+          "flipped": true
+        },
+        {
+          "time": 15.966507,
+          "tile": 601,
+          "flipped": true
+        },
+        {
+          "time": 16.266504,
+          "tile": 702,
+          "flipped": true
+        },
+        {
+          "time": 17.266495,
+          "tile": 107,
+          "flipped": true
+        },
+        {
+          "time": 17.733156,
+          "tile": 602,
+          "flipped": true
+        },
+        {
+          "time": 19.899801,
+          "tile": 107,
+          "flipped": true
+        },
+        {
+          "time": 20.633127,
+          "tile": 305,
+          "flipped": true
+        },
+        {
+          "time": 22.399776,
+          "tile": 402,
+          "flipped": true
+        },
+        {
+          "time": 25.133081,
+          "tile": 602,
+          "flipped": true
+        }
+      ],
+      "note": "与妮可 · 原版、御伽 · 原版同步互动。",
+      "yaw": 2.356194490192345,
+      "sourceTimeline": "my_event091_strategytable",
+      "sourceGroup": "MakeTrack_10139+MakeTrack_10140+MakeTrack_16020",
+      "sourceStudentTrack": "10140",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {

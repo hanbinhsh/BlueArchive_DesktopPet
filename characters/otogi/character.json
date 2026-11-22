@@ -1140,6 +1140,121 @@
           "volume": 0.7
         }
       ]
+    },
+    {
+      "id": "f211303_multi3",
+      "name": "作战桌（三人）",
+      "model": "f211303_multi3.glb",
+      "clip": "f211303_multi3",
+      "duration": 28.333333333333332,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 401
+        },
+        {
+          "time": 1.299987,
+          "tile": 402
+        },
+        {
+          "time": 2.533308,
+          "tile": 301
+        },
+        {
+          "time": 5.3999457,
+          "tile": 300
+        },
+        {
+          "time": 6.466602,
+          "tile": 705
+        },
+        {
+          "time": 7.766589,
+          "tile": 402
+        },
+        {
+          "time": 9.266574,
+          "tile": 602
+        },
+        {
+          "time": 11.133222,
+          "tile": 401
+        },
+        {
+          "time": 11.866548,
+          "tile": 504
+        },
+        {
+          "time": 12.466542,
+          "tile": 402
+        },
+        {
+          "time": 12.799871,
+          "tile": 401
+        },
+        {
+          "time": 17.199827,
+          "tile": 604
+        },
+        {
+          "time": 18.833145,
+          "tile": 506
+        },
+        {
+          "time": 19.566471,
+          "tile": 506
+        },
+        {
+          "time": 20.033133,
+          "tile": 205
+        },
+        {
+          "time": 20.599794,
+          "tile": 506
+        },
+        {
+          "time": 23.699762,
+          "tile": 507
+        },
+        {
+          "time": 25.266415,
+          "tile": 605
+        },
+        {
+          "time": 26.066406,
+          "tile": 506
+        },
+        {
+          "time": 27.166395,
+          "tile": 402
+        },
+        {
+          "time": 28.33305,
+          "tile": 401
+        }
+      ],
+      "note": "与妮可 · 原版、胡桃 · 原版同步互动。",
+      "yaw": 2.356194490192345,
+      "sourceTimeline": "my_event091_strategytable",
+      "sourceGroup": "MakeTrack_10139+MakeTrack_10140+MakeTrack_16020",
+      "sourceStudentTrack": "16020",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.0,
+          "clip": "SFX_Emoticon_Motion_Sweat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.3,
+          "clip": "SFX_Emoticon_Motion_Angry.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

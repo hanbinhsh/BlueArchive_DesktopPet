@@ -590,6 +590,62 @@
           "volume": 0.7
         }
       ]
+    },
+    {
+      "id": "f207312_multi3",
+      "name": "茶话会桌子（三人）",
+      "model": "f207312_multi3.glb",
+      "clip": "f207312_multi3",
+      "duration": 22.533333333333335,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 300
+        },
+        {
+          "time": 0.26666668,
+          "tile": 705
+        },
+        {
+          "time": 2.7,
+          "tile": 404
+        },
+        {
+          "time": 7.2333336,
+          "tile": 300
+        },
+        {
+          "time": 9.6,
+          "tile": 404
+        }
+      ],
+      "note": "与渚 · 原版、圣娅 · 原版同步互动。",
+      "yaw": 2.8902652413026098,
+      "sourceTimeline": "my_event15_teapartytable",
+      "sourceGroup": "MakeTrack_20024+MakeTrack_10110+MakeTrack_10110",
+      "sourceStudentTrack": "10059",
+      "audio": [
+        {
+          "time": 2.133,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 5.267,
+          "clip": "SFX_Emoticon_Motion_Upset.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 13.567,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 18.233,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "aliases": [

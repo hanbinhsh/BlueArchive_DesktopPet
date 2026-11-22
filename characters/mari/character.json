@@ -186,6 +186,60 @@
           "volume": 0.7
         }
       ]
+    },
+    {
+      "id": "f207314_multi3",
+      "name": "祈祷椅（三人）",
+      "model": "f207314_multi3.glb",
+      "clip": "f207314_multi3",
+      "duration": 27.733333333333334,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 401
+        },
+        {
+          "time": 12.366668,
+          "tile": 200
+        },
+        {
+          "time": 12.400001,
+          "tile": 402
+        },
+        {
+          "time": 14.233333,
+          "tile": 704
+        },
+        {
+          "time": 16.633335,
+          "tile": 300
+        },
+        {
+          "time": 17.333334,
+          "tile": 402
+        },
+        {
+          "time": 18.266668,
+          "tile": 401
+        }
+      ],
+      "note": "与樱子 · 原版、日向 · 原版同步互动。",
+      "yaw": 2.261946710584651,
+      "sourceTimeline": "my_event20_prayerchair",
+      "sourceGroup": "RequiredTrack_10061+AddTrack_23008+AddTrack_10036",
+      "sourceStudentTrack": "23008",
+      "audio": [
+        {
+          "time": 12.0,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 15.8,
+          "clip": "SFX_Emoticon_Motion_Music.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

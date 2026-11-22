@@ -835,6 +835,94 @@
           "volume": 0.7
         }
       ]
+    },
+    {
+      "id": "f19307_multi2",
+      "name": "千禧年双人书桌（双人）",
+      "model": "f19307_multi2.glb",
+      "clip": "f19307_multi2",
+      "duration": 25.2,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 704
+        },
+        {
+          "time": 2.466642,
+          "tile": 705
+        },
+        {
+          "time": 3.3332999,
+          "tile": 707
+        },
+        {
+          "time": 6.166605,
+          "tile": 602
+        },
+        {
+          "time": 6.566601,
+          "tile": 505
+        },
+        {
+          "time": 8.233251,
+          "tile": 402
+        },
+        {
+          "time": 8.66658,
+          "tile": 401
+        },
+        {
+          "time": 9.199908,
+          "tile": 602
+        },
+        {
+          "time": 11.799882,
+          "tile": 200
+        },
+        {
+          "time": 12.366543,
+          "tile": 402
+        },
+        {
+          "time": 14.233191,
+          "tile": 704
+        },
+        {
+          "time": 19.199808,
+          "tile": 504
+        },
+        {
+          "time": 21.499784,
+          "tile": 704
+        }
+      ],
+      "note": "与花凛 · 制服同步互动。",
+      "yaw": 5.497787143782138,
+      "sourceTimeline": "my_millenniumlounge_01_desk_02",
+      "sourceGroup": "MakeTrack_10112+MakeTrack_26014",
+      "sourceStudentTrack": "10112",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 8.17,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 18.767,
+          "clip": "SFX_Emoticon_Motion_Dot.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 22.067,
+          "clip": "SFX_Emoticon_Motion_Sigh.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

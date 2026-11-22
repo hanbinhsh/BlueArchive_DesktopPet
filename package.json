@@ -1,6 +1,6 @@
 {
   "name": "blue-archive-desktop-pet",
-  "version": "0.2.40",
+  "version": "0.2.41",
   "private": true,
   "license": "MIT",
   "description": "Offline Windows 3D desktop companion",
@@ -42,6 +42,10 @@
       {
         "from": "characters",
         "to": "characters"
+      },
+      {
+        "from": "furniture",
+        "to": "furniture"
       },
       {
         "from": "audio",

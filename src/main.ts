@@ -1,5 +1,6 @@
 import {PopupMenu} from './popup-menu';
 import {characterGroup} from './library';
+import {buildFurnitureCatalog,characterMeta,type EmptyFurnitureRecord} from './catalog';
 import { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, screen, powerMonitor, dialog, type MenuItemConstructorOptions } from 'electron';
 import { readFileSync, writeFileSync, renameSync, mkdirSync, readdirSync, appendFileSync,copyFileSync,existsSync } from 'node:fs';
 import path from 'node:path';
@@ -7,7 +8,7 @@ import {defaultProfile,normalizeProfile,pickEntry,stepError,type ActionEntry,typ
 import {startupStatus,setStartup,relocateStartup,startupAppId} from './startup';
 import {RangeEditor} from './range-editor';
 import {installWheelForwarding} from './wheel-forwarder';
-import { defaults, normalizeSettings, clampSize, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture } from './shared';
+import { defaults, normalizeSettings, clampSize, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture, type FurnitureCatalogItem } from './shared';
 
 const isolatedData=process.env.BA_TEST_DATA?path.resolve(process.env.BA_TEST_DATA):!app.isPackaged?path.join(app.getAppPath(),'.dev-profile'):undefined;
 if(isolatedData){mkdirSync(isolatedData,{recursive:true});app.setPath('userData',isolatedData);}
@@ -24,7 +25,10 @@ let character: Character | null = null;
 let model: ArrayBuffer | undefined;
 let furniture: Furniture | undefined;
 let loadError: string | undefined;
-let costumes: { directory: string; name: string; aliases?: string[] }[] = [];
+let costumes: { directory: string; name: string; aliases?: string[]; furniture: Furniture[] }[] = [];
+let emptyFurnitureList: EmptyFurnitureRecord[] = [];
+let emptyFurnitureMap = new Map<string, EmptyFurnitureRecord>();
+let furnitureCatalogCache: FurnitureCatalogItem[] = [];
 let panel: BrowserWindow | null = null;
 let activity = 'loading';
 let menuOpen = false;
@@ -51,8 +55,39 @@ const thumbnails=new Map<string,string|null>();
 const displayLayout=()=>JSON.stringify(screen.getAllDisplays().map(d=>({id:d.id,bounds:d.bounds,workArea:d.workArea,scale:d.scaleFactor})).sort((a,b)=>a.id-b.id));
 const onscreen=()=>screen.getAllDisplays().some(d=>{const b=win.getBounds(),a=d.workArea;return b.x+b.width>a.x&&b.x<a.x+a.width&&b.y+b.height>a.y&&b.y<a.y+a.height;});
 function profile(){return settings.profiles[settings.character] ||= defaultProfile(character!);}
+function furnitureRootPath() {
+ return process.env.BA_FURNITURE || (app.isPackaged ? path.join(process.resourcesPath, 'furniture') : path.join(app.getAppPath(), 'furniture'));
+}
+function loadEmptyFurniture() {
+ emptyFurnitureList = []; emptyFurnitureMap = new Map();
+ try {
+  const root = furnitureRootPath();
+  const catalogPath = path.join(root, 'catalog.json');
+  if (!existsSync(catalogPath)) return;
+  const parsed = JSON.parse(readFileSync(catalogPath, 'utf8'));
+  if (!Array.isArray(parsed)) return;
+  for (const item of parsed) {
+   if (item && typeof item.id === 'string' && typeof item.model === 'string' && existsSync(path.join(root, 'models', item.model))) {
+    emptyFurnitureList.push(item as EmptyFurnitureRecord);
+    emptyFurnitureMap.set(item.id, item as EmptyFurnitureRecord);
+   }
+  }
+ } catch { /* Empty furniture catalog is optional if not installed. */ }
+}
+function standaloneFurnitureOf(entry: EmptyFurnitureRecord): Furniture {
+ return { id: '__empty__:' + entry.id, name: `${entry.name}（无人）`, model: '__empty__/' + entry.model, clip: entry.clip, duration: entry.duration, yaw: entry.yaw, mouthEvents: [], standalone: true, sourceTimeline: entry.sourceTimeline };
+}
 function asset(furnitureId?:string){
- if(!character)throw Error('角色未加载');const f=furnitureId?character.furniture?.find(f=>f.id===furnitureId):undefined;if(furnitureId&&!f)throw Error('家具不存在');
+ if(!character)throw Error('角色未加载');
+ if(furnitureId?.startsWith('__empty__:')){
+  const baseId=furnitureId.slice('__empty__:'.length);
+  const entry=emptyFurnitureMap.get(baseId);
+  if(!entry)throw Error('无人家具不存在');
+  const bytes=readFileSync(path.join(furnitureRootPath(),'models',entry.model));
+  if(bytes.length<20||bytes.toString('ascii',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length)throw Error('GLB 文件损坏');
+  return {character,furniture:standaloneFurnitureOf(entry),model:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength) as ArrayBuffer};
+ }
+ const f=furnitureId?character.furniture?.find(f=>f.id===furnitureId):undefined;if(furnitureId&&!f)throw Error('家具不存在');
  const root=process.env.BA_CHARACTERS||(app.isPackaged?path.join(process.resourcesPath,'characters'):path.join(app.getAppPath(),'characters'));
  const bytes=readFileSync(path.join(root,settings.character,f?.model||character.model));if(bytes.length<20||bytes.toString('ascii',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length)throw Error('GLB 文件损坏');
  return {character,furniture:f,model:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength) as ArrayBuffer};
@@ -86,11 +121,12 @@ function stopWalk() {
 function pauseAutomatic() { stopWalk(); deferAutomatic(); }
 function panelState(): PanelState {
   const root = process.env.BA_CHARACTERS || (app.isPackaged ? path.join(process.resourcesPath, 'characters') : path.join(app.getAppPath(), 'characters'));
-  return { ready: activity !== 'loading' && !failed, settings, character, furniture, error: loadError,playback,durations,startup:startupStatus(),range:rangeEditor?.active?{radius:rangeEditor.radius,actual:rangeEditor.actual}:undefined, characters: costumes.map(c => {
+  return { ready: activity !== 'loading' && !failed, settings, character, furniture, error: loadError,playback,durations,startup:startupStatus(),range:rangeEditor?.active?{radius:rangeEditor.radius,actual:rangeEditor.actual}:undefined, furnitureCatalog: furnitureCatalogCache, characters: costumes.map(c => {
     let thumbnail: string | null = null;
     if(thumbnails.has(c.directory))thumbnail=thumbnails.get(c.directory)!;
     else {try { thumbnail = 'data:image/png;base64,' + readFileSync(path.join(root, c.directory, 'thumbnail.png')).toString('base64'); } catch {} thumbnails.set(c.directory,thumbnail);}
-    return { id: c.directory, name: c.name, ...(c.aliases?.length ? { aliases: c.aliases } : {}), thumbnail };
+    const meta = characterMeta(c.directory);
+    return { id: c.directory, name: c.name, ...(c.aliases?.length ? { aliases: c.aliases } : {}), school: meta.school, club: meta.club, tags: meta.tags, thumbnail };
   }) };
 }
 function updatePanel() { if (!quitting && panel && !panel.isDestroyed()&&!panel.webContents.isDestroyed()) panel.webContents.send('panel:state', panelState()); }
@@ -120,7 +156,13 @@ function switchFurniture(id?: string) {
   if (!character || (id && !selected) || (activity === 'loading' && !failed)) return;
   pauseAutomatic();cancelPlayback(false);furniture=selected;loadError=undefined;failed=false;setVisible(true);
   win.webContents.send('pet:playback',{token:playbackToken,step:selected?{kind:'furniture',id:selected.id,mode:'count',value:1,gap:0}:undefined,continuous:!!selected} satisfies PlaybackRequest);updatePanel();refreshMenu();return;
-
+}
+function switchEmptyFurniture(baseId: string) {
+  const entry = emptyFurnitureMap.get(baseId);
+  if (!character || !entry || (activity === 'loading' && !failed)) return;
+  const selected = standaloneFurnitureOf(entry);
+  pauseAutomatic();cancelPlayback(false);furniture=selected;loadError=undefined;failed=false;setVisible(true);
+  win.webContents.send('pet:playback',{token:playbackToken,step:{kind:'furniture',id:selected.id,mode:'count',value:1,gap:0},continuous:true} satisfies PlaybackRequest);updatePanel();refreshMenu();
 }
 function automaticTick() {
   if(quitting||!windowAlive())return;
@@ -219,8 +261,12 @@ function refreshMenu() {
   tray.setContextMenu(menu);
   return menu;
 }
-function switchCostume(directory: string) {
-  if (!costumes.some(c => c.directory === directory) || (directory === settings.character && !failed)) return;
+function switchCostume(directory: string, initialFurnitureId?: string) {
+  if (!costumes.some(c => c.directory === directory) || (directory === settings.character && !failed && !initialFurnitureId)) return;
+  if (directory === settings.character && !failed && initialFurnitureId) {
+    switchFurniture(initialFurnitureId);
+    return;
+  }
   pauseAutomatic();
   cancelPlayback(false);rangeEditor?.close();durations={};
   const previousActivity = activity; activity = 'loading';
@@ -232,7 +278,7 @@ function switchCostume(directory: string) {
     activity = previousActivity; updatePanel();
     refreshMenu(); void dialog.showMessageBox(win, { type: 'error', message }); return;
   }
-  furniture = undefined;
+  furniture = initialFurnitureId ? character?.furniture?.find(f => f.id === initialFurnitureId) : undefined;
   dragOrigin = null; hit = true; applyHit(); persist();
   // Reload releases the old WebGL context and all costume resources together.
   win.webContents.reload(); setVisible(true); updatePanel();
@@ -247,9 +293,10 @@ function loadCharacter(requested?: string) {
     for (const dir of dirs) {
       try {
         const candidate = validateCharacter(JSON.parse(readFileSync(path.join(root, dir.name, 'character.json'), 'utf8')));
-        costumes.push({ directory: dir.name, name: candidate.name, aliases: candidate.aliases });
+        costumes.push({ directory: dir.name, name: candidate.name, aliases: candidate.aliases, furniture: candidate.furniture || [] });
       } catch { /* Invalid packs are reported by the normal loading path. */ }
     }
+    furnitureCatalogCache = buildFurnitureCatalog(costumes, emptyFurnitureList);
     dirs.sort((a, b) => Number(b.name === settings.character) - Number(a.name === settings.character) || a.name.localeCompare(b.name));
     for (const dir of dirs) {
       if (requested && dir.name !== requested) continue;
@@ -274,6 +321,7 @@ else {
     configPath = path.join(app.getPath('userData'), 'settings.json');
     try { const raw=JSON.parse(readFileSync(configPath,'utf8'));if(raw.version!==2&&!existsSync(configPath+'.v1.bak'))copyFileSync(configPath,configPath+'.v1.bak');settings=normalizeSettings(raw); } catch { /* First launch or damaged config. */ }
     try{relocateStartup(settings);}catch(error){console.error('启动项路径更新失败',error);}
+    loadEmptyFurniture();
     loadCharacter();
     win = new BrowserWindow({ ...sizeOf(), frame: false, transparent: true, resizable: false, maximizable: false, hasShadow: false, skipTaskbar: true, alwaysOnTop: settings.alwaysOnTop, show: false, backgroundColor: '#00000000', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: true } });
     installWheelForwarding(win,()=>settings.wheelPassThrough&&!dragOrigin,()=>{if(windowAlive())applyHit(true);});
@@ -296,6 +344,11 @@ else {
       if (!panelTrusted(e)) throw new Error('Invalid sender');
       if (command === 'select' && typeof value === 'string') switchCostume(value);
       else if (command === 'furniture' && typeof value === 'string') switchFurniture(value || undefined);
+      else if (command === 'furniture-empty' && typeof value === 'string') switchEmptyFurniture(value);
+      else if (command === 'furniture-open' && value && typeof value === 'object' && typeof (value as { characterId?: unknown }).characterId === 'string' && typeof (value as { furnitureId?: unknown }).furnitureId === 'string') {
+        const { characterId, furnitureId } = value as { characterId: string; furnitureId: string };
+        switchCostume(characterId, furnitureId);
+      }
       else if (command === 'action' && typeof value === 'string' && activity !== 'loading' && character?.actions?.some(a => a.id === value)) triggerAction(value);
       else if (command === 'favorite' && typeof value === 'string' && character?.actions?.some(a => a.id === value)) {
         const key = settings.character + ':' + value; settings.favorites = settings.favorites.includes(key) ? settings.favorites.filter(k => k !== key) : [...settings.favorites, key]; persist();

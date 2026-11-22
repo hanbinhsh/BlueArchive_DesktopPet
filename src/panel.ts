@@ -1,10 +1,13 @@
 import {setupViewSettings,renderViewSettings} from './view-settings';
 import {characterGroup,sortActions,compareActionNames} from './library';
+import {filterCharacters} from './catalog';
+import {setupFurnitureOverview,renderFurnitureOverview} from './furniture-overview';
 import type { PanelApi, PanelState } from './shared';
 import {setupSettings,renderSettings,leaveEditor} from './settings-panel';
 declare global { interface Window { panel: PanelApi; } }
 let state: PanelState;
 let rosterKey = '';
+let rosterFilterOptionsKey = '';
 let actionsKey = '';
 let onlyFavoriteCharacters=false;
 const api = window.panel;
@@ -33,17 +36,41 @@ function render(value: PanelState) {
   el<HTMLButtonElement>('testRandom').disabled = !state.ready;
   el<HTMLButtonElement>('testWalk').disabled = !state.ready || !state.character?.actions?.some(a=>a.id==='walk');
   el<HTMLSelectElement>('actionSort').value=state.settings.actionSort;
-  renderRoster(); renderActions(); renderFurniture();renderSettings(state);renderViewSettings(state);
+  renderRoster(); renderActions(); renderFurniture(); renderFurnitureOverview(state); renderSettings(state);renderViewSettings(state);
   // State replies and broadcasts can both render after one command. Preserve
   // the current viewport on each update, including favorite reordering.
   aside.scrollTop = scrollTop;
   window.scrollTo(pageX, pageY);
   for(const [e,top]of positions)e.scrollTop=top;
 }
+function syncRosterFilterOptions() {
+  const school = el<HTMLSelectElement>('filterSchool').value;
+  const key = JSON.stringify([state.characters.length, school]);
+  if (key === rosterFilterOptionsKey) return;
+  rosterFilterOptionsKey = key;
+  const schools = [...new Set(state.characters.map(c => c.school).filter((v): v is string => !!v))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+  const clubSource = school ? state.characters.filter(c => c.school === school) : state.characters;
+  const clubs = [...new Set(clubSource.map(c => c.club).filter((v): v is string => !!v))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+  const tags = [...new Set(state.characters.flatMap(c => c.tags || []))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+  const fill = (select: HTMLSelectElement, vals: string[], allLabel: string) => {
+    const prev = select.value;
+    select.replaceChildren(new Option(allLabel, ''));
+    for (const v of vals) select.append(new Option(v, v));
+    select.value = vals.includes(prev) ? prev : '';
+  };
+  fill(el<HTMLSelectElement>('filterSchool'), schools, '全部学院');
+  fill(el<HTMLSelectElement>('filterClub'), clubs, '全部社团');
+  fill(el<HTMLSelectElement>('filterTag'), tags, '全部标签');
+}
 function renderRoster() {
+  syncRosterFilterOptions();
   const root = el('roster');
   const query = el<HTMLInputElement>('search').value.trim();
-  const key = JSON.stringify([query, state.characters, state.settings.favoriteCharacters,onlyFavoriteCharacters]);
+  const school = el<HTMLSelectElement>('filterSchool').value;
+  const club = el<HTMLSelectElement>('filterClub').value;
+  const tag = el<HTMLSelectElement>('filterTag').value;
+  el('resetCharacterFilters').hidden = !(query || school || club || tag);
+  const key = JSON.stringify([query, school, club, tag, state.characters, state.settings.favoriteCharacters,onlyFavoriteCharacters]);
   if (key === rosterKey) {
     root.querySelectorAll<HTMLButtonElement>('[data-character]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.character === state.settings.character)));
     return;
@@ -52,16 +79,27 @@ function renderRoster() {
   const groups = new Map<string, PanelState['characters']>();
   el('allCharacters').setAttribute('aria-pressed',String(!onlyFavoriteCharacters));el('favoriteCharacters').setAttribute('aria-pressed',String(onlyFavoriteCharacters));
   el('favoriteCharacters').textContent=`角色收藏夹 · ${state.settings.favoriteCharacters.length}`;
-  const qLower = query.toLowerCase();
-  const matchesQuery = (c: PanelState['characters'][number]) => !qLower || c.name.toLowerCase().includes(qLower) || c.id.toLowerCase().includes(qLower) || (c.aliases || []).some(a => a.toLowerCase().includes(qLower));
-  for (const item of state.characters.filter(c => matchesQuery(c)&&(!onlyFavoriteCharacters||state.settings.favoriteCharacters.includes(characterGroup(c.name))))) {
+  const filtered = filterCharacters(state.characters, {
+    query, school, club, tag,
+    onlyFavorites: onlyFavoriteCharacters,
+    favoriteGroups: state.settings.favoriteCharacters,
+    groupOf: characterGroup,
+  });
+  for (const item of filtered) {
     const group = characterGroup(item.name);
     if (!groups.has(group)) groups.set(group, []); groups.get(group)!.push(item);
   }
   for (const [name, items] of groups) {
+    const titleWrap = document.createElement('div'); titleWrap.className = 'roster-title-wrap';
     const heading = document.createElement('h3'); heading.textContent = name;
+    titleWrap.append(heading);
+    const metaParts = [items[0].school, items[0].club].filter(Boolean);
+    if (metaParts.length) {
+      const meta = document.createElement('span'); meta.className = 'roster-meta'; meta.textContent = metaParts.join(' · ');
+      titleWrap.append(meta);
+    }
     const header=document.createElement('div');header.className='roster-heading';
-    const star=document.createElement('button');star.className='star';star.dataset.characterFavorite=items[0].id;const favorite=state.settings.favoriteCharacters.includes(name);drawStar(star);star.setAttribute('aria-label',`${favorite?'取消收藏':'收藏角色'}${name}`);star.setAttribute('aria-pressed',String(favorite));star.onclick=()=>{void command('favorite-character',items[0].id);};header.append(heading,star);root.append(header);
+    const star=document.createElement('button');star.className='star';star.dataset.characterFavorite=items[0].id;const favorite=state.settings.favoriteCharacters.includes(name);drawStar(star);star.setAttribute('aria-label',`${favorite?'取消收藏':'收藏角色'}${name}`);star.setAttribute('aria-pressed',String(favorite));star.onclick=()=>{void command('favorite-character',items[0].id);};header.append(titleWrap,star);root.append(header);
     const grid = document.createElement('div'); grid.className = 'grid'; root.append(grid);
     for (const item of items) {
       const button = document.createElement('button'); button.className = 'card'; button.dataset.character = item.id;
@@ -73,7 +111,7 @@ function renderRoster() {
     }
   }
   el('count').textContent=`${groups.size} 位角色 · ${[...groups.values()].reduce((n,items)=>n+items.length,0)} 套服装`;
-  if (!groups.size) root.textContent = onlyFavoriteCharacters?'收藏夹中没有匹配的角色。点击角色名称旁的 ☆，即可收藏她的全部服装。':'没有找到匹配的角色或服装。';
+  if (!groups.size) root.textContent = onlyFavoriteCharacters?'收藏夹中没有匹配的角色。点击角色名称旁的 ☆，即可收藏她的全部服装。':'没有找到匹配的角色或服装，请调整搜索或学院／社团／标签筛选。';
 }
 function renderActions() {
   const root = el('actions');
@@ -127,6 +165,10 @@ el('locateCharacter').onclick = () => {
   let card = el('roster').querySelector<HTMLButtonElement>(selector);
   if (!card) {
     el<HTMLInputElement>('search').value = '';
+    el<HTMLSelectElement>('filterSchool').value = '';
+    el<HTMLSelectElement>('filterClub').value = '';
+    el<HTMLSelectElement>('filterTag').value = '';
+    rosterFilterOptionsKey = '';
     onlyFavoriteCharacters = false;
     renderRoster();
     card = el('roster').querySelector<HTMLButtonElement>(selector);
@@ -145,6 +187,17 @@ el('locateCharacter').onclick = () => {
   card.focus({ preventScroll: true });
 };
 el('search').addEventListener('input', renderRoster);
+el('filterSchool').addEventListener('change', () => { rosterFilterOptionsKey = ''; renderRoster(); });
+el('filterClub').addEventListener('change', renderRoster);
+el('filterTag').addEventListener('change', renderRoster);
+el('resetCharacterFilters').onclick = () => {
+  el<HTMLInputElement>('search').value = '';
+  el<HTMLSelectElement>('filterSchool').value = '';
+  el<HTMLSelectElement>('filterClub').value = '';
+  el<HTMLSelectElement>('filterTag').value = '';
+  rosterFilterOptionsKey = '';
+  renderRoster();
+};
 el('allCharacters').onclick=()=>{onlyFavoriteCharacters=false;renderRoster();};
 el('favoriteCharacters').onclick=()=>{onlyFavoriteCharacters=true;renderRoster();};
 el('actionSort').onchange=()=>{void command('settings',{actionSort:el<HTMLSelectElement>('actionSort').value});};
@@ -163,6 +216,7 @@ for (const [button, action, label] of [['testRandom','test-random','随机动作
 }
 setupSettings(command,value=>api.dirty(value));
 setupViewSettings(command);
+setupFurnitureOverview(command);
 api.onState(render);
 void api.state().then(render).catch(e => { el('error').textContent = String(e); });
 

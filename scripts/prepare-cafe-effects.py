@@ -43,7 +43,9 @@ for character in requested:
     target=root/character
     if not target.exists():shutil.copytree(pathlib.Path('characters')/character,target)
     manifest=json.loads((target/'character.json').read_text('utf8'))
+    only_ids=set(os.environ['BA_FX_ONLY_ID'].split(',')) if os.environ.get('BA_FX_ONLY_ID') else None
     for furniture in manifest.get('furniture',[]):
+        if only_ids and furniture['id'] not in only_ids:continue
         # Work from a pristine model for repeatable adaptation. Staged racing
         # furniture has no installed counterpart and is backed up on first run.
         backup=W/'cafe-fx/base'/character/furniture['model'];backup.parent.mkdir(parents=True,exist_ok=True)
@@ -52,7 +54,8 @@ for character in requested:
         icon=furniture.get('sourceTimeline',extra.get('sourceTimeline'));group=furniture.get('sourceGroup',extra.get('group'))
         timeline=next((t for t in source['timelines'] if t['icon']==icon),None)
         if not timeline:continue
-        controls=[c for c in timeline['controls'] if c['parents'] and c['parents'][0]==group]
+        allowed_groups=set(extra.get('groups') or ([group] if group else []))
+        controls=[c for c in timeline['controls'] if c['parents'] and c['parents'][0] in allowed_groups]
         material_templates={m['name']:copy.deepcopy(m) for m in doc['materials'] if m.get('name')}
         entry={'character':character,'furniture':furniture['id'],'particles':0,'omitted':[]};texture_cache={};mesh_cache={}
         def texture(t,alpha_from_red=False,white_rgb=False):

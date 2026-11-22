@@ -28,6 +28,7 @@ tools/asset-downloader/
 # Large generated character binary assets
 # (Keep characters/README.md and characters/*/character.json tracked for clean metadata diffs)
 characters/**/*.glb
+furniture/**/*.glb
 characters/**/*.gltf
 characters/**/*.bin
 characters/**/*.png
