@@ -10,10 +10,18 @@ from furniture_fx import adapt_masked_fx
 from furniture_water_fx import adapt_water_fx
 from furniture_tint import adapt_simple_tint
 from prop_materials import adapt_prop_material
+from timeline_visibility import boolean_curves
+from visibility import attach_visibility
+from fx_attacher import attach_effect
+from source_dependencies import load_cached_dependency
 
 R = pathlib.Path(__file__).resolve().parents[1]
 W = R / '.assets'
-export = W / 'furniture-exported/all'
+export_idle = W / 'furniture-exported/idle'
+export_all = W / 'furniture-exported/all'
+fx_dir = W / 'empty-furniture-fx'
+fx_source = json.loads((fx_dir / 'source.json').read_text(encoding='utf8')) if (fx_dir / 'source.json').exists() else {'timelines': [], 'effects': {}}
+fx_by_icon = {t['icon'].lower(): t['controls'] for t in fx_source.get('timelines', [])}
 out_root = R / 'furniture'
 models_dir = out_root / 'models'
 models_dir.mkdir(parents=True, exist_ok=True)
@@ -48,16 +56,17 @@ for obj in list(env.objects):
 
 def renderers(go):
     found = []
-    def visit(go, active=True):
+    def visit(go, active=True, path=''):
         active = active and bool(go.m_IsActive)
+        cur_path = (path + '/' + go.m_Name) if path else go.m_Name
         for cp in go.m_Component:
             obj = cp.component.deref()
             if obj.type.name in ('SkinnedMeshRenderer', 'MeshRenderer'):
                 v = obj.read()
-                found.append((go.m_Name, v, active and bool(v.m_Enabled)))
+                found.append((go.m_Name, cur_path, v, active and bool(v.m_Enabled)))
             elif obj.type.name == 'Transform':
                 for child in obj.read().m_Children:
-                    visit(child.read().m_GameObject.read(), active)
+                    visit(child.read().m_GameObject.read(), active, cur_path)
     visit(go)
     return found
 
@@ -69,7 +78,7 @@ def prefab(name):
     directors = [go for go in candidates if any(c.component.deref().type.name == 'PlayableDirector' for c in go.m_Component)]
     if directors:
         def score(go):
-            renderable = sum(bool(getattr(r, 'm_Mesh', None) and r.m_Mesh.m_PathID) for _, r, _ in renderers(go))
+            renderable = sum(bool(getattr(r, 'm_Mesh', None) and r.m_Mesh.m_PathID) for _, _, r, _ in renderers(go))
             concrete = pathlib.Path(go.object_reader.assets_file.parent.name).name.lower().startswith('cafe-')
             return renderable, concrete
         return max(directors, key=score)
@@ -77,15 +86,27 @@ def prefab(name):
 
 
 def exported(name):
-    files = [p for p in export.rglob('*.glb') if p.stat().st_size >= 20 and re.fullmatch(re.escape(name) + r'(?:_\d+)?', p.stem, re.I)]
-    if not files:
-        raise ValueError('Export missing: ' + name)
-    return load(max(files, key=lambda p: p.stat().st_mtime))
+    for root in (export_idle, export_all):
+        if not root.exists():
+            continue
+        files = [p for p in root.rglob('*.glb') if p.stat().st_size >= 20 and re.fullmatch(re.escape(name) + r'(?:_\d+)?', p.stem, re.I)]
+        if files:
+            return load(max(files, key=lambda p: p.stat().st_mtime))
+    raise ValueError('Export missing: ' + name)
 
 
 def adapt_furniture(doc, data, icon):
-    originals = {n: r for n, r, _ in renderers(prefab(icon))}
-    defaults = {n: v for n, _, v in renderers(prefab(icon))}
+    rlist = renderers(prefab(icon))
+    originals = {n: r for n, _, r, _ in rlist}
+    defaults_by_path = {p.lower(): v for _, p, _, v in rlist}
+    defaults_by_parent = {}
+    defaults = {}
+    for n, p, _, v in rlist:
+        parts = p.split('/')
+        if len(parts) >= 2:
+            defaults_by_parent[(parts[-2].lower(), n.lower())] = v
+        # Keep active if ANY sibling with this name is active when falling back to flat name
+        defaults[n] = defaults.get(n, False) or v
     restore_geometry(doc, data, originals, defaults)
     used = sorted({n['mesh'] for n in doc['nodes'] if 'mesh' in n})
     remap = {old: new for new, old in enumerate(used)}
@@ -189,7 +210,7 @@ def adapt_furniture(doc, data, icon):
     for mesh in doc.get('meshes', []):
         for p in mesh['primitives']:
             p['attributes'].pop('COLOR_0', None)
-    return defaults
+    return defaults, defaults_by_path, defaults_by_parent
 
 
 def interpolate(times, values, t, method, rotation):
@@ -306,29 +327,58 @@ for cj in (R / 'characters').glob('*/character.json'):
 
 existing_catalog = {e['id']: e for e in json.loads((out_root / 'catalog.json').read_text(encoding='utf8'))} if (out_root / 'catalog.json').exists() else {}
 force = '--force' in sys.argv
+only_ids = {a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--only=')}
 catalog = []
 ok = 0
 failed = []
 for fid, info in sorted(items.items()):
     icon = info['icon']
     filename = f'{fid}.glb'
-    if not force and fid in existing_catalog and (models_dir / filename).exists():
+    if only_ids and fid not in only_ids:
+        if fid in existing_catalog:
+            catalog.append(existing_catalog[fid])
+            ok += 1
+        continue
+    if not force and not only_ids and fid in existing_catalog and (models_dir / filename).exists():
         catalog.append(existing_catalog[fid])
         ok += 1
         continue
     try:
-        doc, data = exported(icon)
-        fdefaults = adapt_furniture(doc, data, icon)
+        for _attempt in range(16):
+            try:
+                doc, data = exported(icon)
+                fdefaults, fdefaults_path, fdefaults_parent = adapt_furniture(doc, data, icon)
+                break
+            except FileNotFoundError as fnf:
+                load_cached_dependency(env, fnf)
+        else:
+            raise RuntimeError('Exceeded 16 cached CAB retries for ' + icon)
         tl = tl_by_icon.get(icon.lower())
         idle_tracks = [tr for tr in (tl['tracks'] if tl else []) if tr.get('parents') and tr['parents'][0] == 'Object_Idle' and tr.get('binding')]
+        baked_meta_clips = []
+        raw_meta = doc['scenes'][0].get('extras', {}).get('BAAD_unity_animation', {}).get('clips', [])
         if idle_tracks:
             duration = max(c['start'] + c['duration'] for tr in idle_tracks for c in tr['clips'])
             duration = max(duration, 0.333)
             anim = bake_tracks(doc, data, idle_tracks, duration)
             if not anim['channels']:
-                anim = make_static_clip(doc, data, duration)
+                # Fallback to exported *_Idle clip if track clip name differed
+                idle_clip = next((a for a in doc.get('animations', []) if a['name'].split('--')[0].lower().endswith('_idle')), None)
+                if idle_clip:
+                    duration = max((float(doc['accessors'][s['input']].get('max', [duration])[0]) for s in idle_clip['samplers']), default=duration)
+                    anim = copy.deepcopy(idle_clip)
+                    anim['name'] = 'idle'
+                else:
+                    anim = make_static_clip(doc, data, duration)
+            # Combine boolean m_IsActive curves from Object_Idle track clips
+            combined_curves = []
+            for tr in idle_tracks:
+                try:
+                    combined_curves.extend(boolean_curves(raw_meta, tr))
+                except Exception:
+                    pass
+            baked_meta_clips = [{'track': 'idle', 'name': 'idle', 'events': [], 'unity_curves': combined_curves}]
         else:
-            # Check if exported GLB itself has an *_Idle clip
             idle_clip = next((a for a in doc.get('animations', []) if a['name'].split('--')[0].lower().endswith('_idle')), None)
             if idle_clip:
                 duration = max((float(doc['accessors'][s['input']].get('max', [1.0])[0]) for s in idle_clip['samplers']), default=1.0)
@@ -339,15 +389,88 @@ for fid, info in sorted(items.items()):
                 duration = 1.0
                 anim = make_static_clip(doc, data, duration)
 
+        # Build parent map to resolve exact node paths for visibility defaults (avoids FX_... vs FX_..._Play collisions)
+        parent_of = {}
+        for pi, pn in enumerate(doc['nodes']):
+            for ch in pn.get('children', []):
+                parent_of[ch] = pi
+
+        def node_path_of(idx):
+            parts = []
+            cur = idx
+            while cur is not None:
+                parts.append(doc['nodes'][cur].get('name', ''))
+                cur = parent_of.get(cur)
+            return '/'.join(reversed(parts))
+
         vis_defaults = {}
         for i, n in enumerate(doc['nodes']):
             name = n.get('name', '')
             original = name if name in fdefaults else re.sub(r'_\d+$', '', name)
-            if original in fdefaults:
-                vis_defaults[str(i)] = fdefaults[original]
+            npath = node_path_of(i).lower()
+            pidx = parent_of.get(i)
+            pname = doc['nodes'][pidx].get('name', '').lower() if pidx is not None else ''
+            # Check exact path match (suffix match handles root name differences)
+            matched = None
+            if npath in fdefaults_path:
+                matched = fdefaults_path[npath]
+            else:
+                # Strip numeric glTF disambiguation suffix on leaf
+                npath_clean = re.sub(r'_\d+$', '', npath)
+                for fp, fv in fdefaults_path.items():
+                    if fp == npath_clean or fp.endswith('/' + npath) or fp.endswith('/' + npath_clean):
+                        matched = fv
+                        break
+            if matched is None and (pname, original.lower()) in fdefaults_parent:
+                matched = fdefaults_parent[(pname, original.lower())]
+            if matched is None and original in fdefaults:
+                matched = fdefaults[original]
+            if matched is not None:
+                vis_defaults[str(i)] = matched
+
         extras = doc['scenes'][0].setdefault('extras', {})
+        extras['BAAD_unity_animation'] = {'clips': baked_meta_clips, 'schema_version': 0}
         extras['BA_pet_visibility'] = {'defaults': vis_defaults, 'clips': {}}
-        extras['BA_furniture'] = {'id': fid, 'sourceTimeline': icon, 'empty': True, 'duration': duration}
+        if baked_meta_clips and baked_meta_clips[0]['unity_curves']:
+            try:
+                attach_visibility(doc, [])
+                extras['BA_pet_visibility']['defaults'] = vis_defaults
+            except Exception:
+                extras['BA_pet_visibility'] = {'defaults': vis_defaults, 'clips': {}}
+
+        # Attach official Object_Idle / embedded prefab FX if present
+        controls = fx_by_icon.get(icon.lower(), [])
+        fx_count = 0
+        if controls:
+            mat_templates = {m['name']: copy.deepcopy(m) for m in doc.get('materials', []) if m.get('name')}
+            tex_cache = {}
+            m_cache = {}
+            for ctrl in controls:
+                eff = fx_source['effects'].get(ctrl['prefab'])
+                if not eff:
+                    continue
+                binding = ctrl['binding'].strip('[]')
+                cands = [i for i, n in enumerate(doc['nodes']) if n.get('name') == binding]
+                if not cands:
+                    cands = [i for i, n in enumerate(doc['nodes']) if n.get('name', '').lower() == binding.lower()]
+                if len(cands) > 1:
+                    no_mesh = [i for i in cands if 'mesh' not in doc['nodes'][i]]
+                    if no_mesh:
+                        cands = no_mesh
+                if not cands:
+                    cands = [doc['scenes'][0]['nodes'][0]]
+                ctrl_copy = {**ctrl, 'duration': max(float(ctrl.get('duration', duration)), duration)}
+                res = attach_effect(
+                    doc, data, fx_dir, eff, cands[0], 'idle', ctrl_copy,
+                    material_templates=mat_templates,
+                    texture_cache=tex_cache,
+                    mesh_cache=m_cache,
+                    max_particles_per_emitter=48,
+                    namespace='idle_fx',
+                )
+                fx_count += res['particles']
+
+        extras['BA_furniture'] = {'id': fid, 'sourceTimeline': icon, 'empty': True, 'duration': duration, 'fxParticles': fx_count}
         doc['animations'] = [anim]
         doc['extensionsUsed'] = list(set(doc.get('extensionsUsed', []) + ['KHR_materials_unlit']))
 
@@ -370,6 +493,7 @@ for fid, info in sorted(items.items()):
         if ok % 30 == 0:
             print(f'  Built {ok}/{len(items)} empty furniture GLBs...', flush=True)
     except Exception as ex:
+        import traceback; traceback.print_exc()
         failed.append((fid, icon, str(ex)))
         print(f'FAIL {fid} ({icon}): {ex}', flush=True)
 

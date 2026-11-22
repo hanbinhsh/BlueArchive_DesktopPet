@@ -66,7 +66,7 @@ export class SceneView {
     m.stencilWrite=true;m.stencilRef=s.ref;m.stencilFunc=s.mode==='mask'?THREE.GreaterEqualStencilFunc:s.mode==='equal'?THREE.EqualStencilFunc:THREE.NotEqualStencilFunc;m.stencilZPass=s.mode==='mask'?THREE.ReplaceStencilOp:THREE.KeepStencilOp;
     if(s.mode==='mask'){m.colorWrite=false;m.depthWrite=false;m.depthTest=false;m.transparent=false;}mesh.renderOrder=s.order;
    }
-   mesh.userData.BA_auxiliary=!!furniture&&mats.every(m=>!!m.userData.BA_stencil||!!m.userData.BA_maskedFx);
+   mesh.userData.BA_auxiliary||=(!!furniture&&mats.every(m=>!!m.userData.BA_stencil||!!m.userData.BA_maskedFx))||mats.every(m=>!!m.userData.BA_cafeParticle||!!m.userData.BA_cafeTrail);
   });
   const particleByName=new Map(this.particles.map(p=>[p.name,p]));
   gltf.scene.traverse(o=>{

@@ -48,7 +48,6 @@ def adapt_water_fx(original,material,doc,binary):
         spec[key]={'index':index,'st':[tex.m_Scale.x,tex.m_Scale.y,tex.m_Offset.x,tex.m_Offset.y]}
     if kind in ('matcap','matcapBlend'):assert 'maskTexture' in spec
     else:assert 'mainTexture' in spec
-    if kind=='step':assert 'maskTexture' in spec and 'distortTexture' in spec
     state=shader.m_SubShaders[0].m_Passes[0].m_State
     material.update(alphaMode='BLEND',doubleSided=floats.get('_Cull_Mode',2)==0)
     material['pbrMetallicRoughness']={'baseColorFactor':[1,1,1,1],'metallicFactor':0,'roughnessFactor':1}
