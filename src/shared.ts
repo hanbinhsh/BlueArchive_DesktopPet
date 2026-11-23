@@ -36,7 +36,7 @@ export interface FurnitureCatalogItem {
 export interface Settings {
   version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; soundEnabled: boolean; soundVolume: number; voiceVolume: number; bgmVolume: number; pickupAudioRepeat: boolean; fpsLimit: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
   playbackSpeed: number; transitionSpeed: number; speedOverrides: Record<string, SpeedOverride>; profiles: Record<string, ActionProfile>;
-  character: string; position: Point | null; size: number; yaw: number; pitch: number; roll: number; contextMenu: MenuConfig; alwaysOnTop: boolean;
+  character: string; position: Point | null; size: number; viewportManual: boolean; viewportSize: number; modelScale: number; yaw: number; pitch: number; roll: number; contextMenu: MenuConfig; alwaysOnTop: boolean;
   eyeFollow: boolean; randomIdle: boolean; randomInterval: number; roaming: boolean; roamRadius: number; roamSpeed: number; favorites: string[]; favoriteCharacters: string[]; actionSort: ActionSort;
 }
 export interface Character {
@@ -52,8 +52,15 @@ export interface Character {
   furniture?: Furniture[];
   mouth?: { material: string; defaultTile: number; columns?: number; rows?: number; baseUV?: [number,number]; events: Record<string, MouthEvent[]> };
 }
-export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,pickupAudioRepeat:false,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
+export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,pickupAudioRepeat:false,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, viewportManual: false, viewportSize: 420, modelScale: 100, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
 export const clampSize = (n: number) => Math.round(Math.max(160, Math.min(480, n)));
+export const clampViewportSize = (n: number) => Math.round(Math.max(200, Math.min(900, n)));
+export const clampModelScale = (n: number) => Math.round(Math.max(40, Math.min(200, n)));
+export function viewportBounds(s: Pick<Settings, 'size' | 'viewportManual' | 'viewportSize' | 'modelScale'>) {
+  const viewportBase = s.viewportManual ? clampViewportSize(s.viewportSize) : clampSize(s.size);
+  const modelSize = s.viewportManual ? Math.max(40, Math.round(clampSize(s.size) * clampModelScale(s.modelScale) / 100)) : viewportBase;
+  return { viewportBase, modelSize, width: Math.round(viewportBase * 1.5), height: Math.round(viewportBase * 1.45) };
+}
 const validFps = (value: unknown) => typeof value === 'number' && [0, 20, 30, 60, 90, 120, 144, 160, 240].includes(value) ? value : 30;
 const migratedCharacter = (id: string) => id === 'midori_battle' ? 'midori_coat' : id === 'momoi_battle' ? 'momoi_coat' : id;
 export function normalizeSettings(raw: Partial<Settings>): Settings {
@@ -65,6 +72,9 @@ export function normalizeSettings(raw: Partial<Settings>): Settings {
     character: typeof raw.character === 'string' ? migratedCharacter(raw.character) : '',
     position: raw.position && Number.isFinite(raw.position.x) && Number.isFinite(raw.position.y) ? raw.position : null,
     size: Number.isFinite(raw.size) ? clampSize(raw.size!) : defaults.size,
+    viewportManual: raw.viewportManual === true,
+    viewportSize: Number.isFinite(raw.viewportSize) ? clampViewportSize(raw.viewportSize!) : defaults.viewportSize,
+    modelScale: Number.isFinite(raw.modelScale) ? clampModelScale(raw.modelScale!) : defaults.modelScale,
     yaw: Number.isFinite(raw.yaw) ? raw.yaw! : 0,
     pitch: Number.isFinite(raw.pitch) ? raw.pitch! : 0,
     roll: Number.isFinite(raw.roll) ? raw.roll! : 0, contextMenu:normalizeMenu(raw.contextMenu),
@@ -151,7 +161,7 @@ export interface PetApi {
   onPlayback(cb:(request:PlaybackRequest)=>void):void;
   playbackEvent(token:number,status:'ready'|'gap'|'done'|'error',error?:string):void;
   durations(values:Record<string,number>):void;
-  init(): Promise<{ settings: Settings; character: Character | null; furniture?: Furniture; model?: ArrayBuffer; error?: string }>;
+  init(): Promise<{ settings: Settings; character: Character | null; furniture?: Furniture; error?: string }>;
   hit(value: boolean): void;
   drag(active: boolean): void;
   resize(size: number): void;

@@ -1,5 +1,5 @@
 import {sortActions} from './library';
-import type { PanelState } from './shared';
+import { viewportBounds, type PanelState } from './shared';
 import {defaultProfile,effectiveSpeed,estimatedSeconds,stepError,type ActionProfile,type ActionEntry,type ActionStep} from './activities';
 const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
 let state:PanelState,draft:ActionProfile,characterId='',selected='',groupId='',dirty=false,send:(name:string,value?:unknown)=>Promise<boolean>;
@@ -82,9 +82,10 @@ function speedControls(){
 export function setupSettings(command:typeof send,onDirty:(value:boolean)=>void){send=command;notifyDirty=onDirty;speedControls();
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&state?.range){e.preventDefault();void send('range-cancel');}});
  document.querySelectorAll<HTMLButtonElement>('nav [data-page]').forEach(b=>b.onclick=()=>{if(b.hasAttribute('aria-current')||!leaveEditor())return;for(const p of document.querySelectorAll<HTMLElement>('.page'))p.hidden=p.id!=='page-'+b.dataset.page;document.querySelectorAll('nav button').forEach(n=>n.removeAttribute('aria-current'));b.setAttribute('aria-current','page');});
- for(const key of ['theme','wheelPassThrough','outline','soundEnabled','allowOffscreen','alwaysOnTop','size','fpsLimit'])el<HTMLInputElement>(key).onchange=()=>{const input=el<HTMLInputElement>(key);void send('settings',{[key]:input.type==='checkbox'?input.checked:(key==='size'||key==='fpsLimit')?Number(input.value):input.value});};
+ for(const key of ['theme','wheelPassThrough','outline','soundEnabled','allowOffscreen','alwaysOnTop','size','fpsLimit','viewportManual'])el<HTMLInputElement>(key).onchange=()=>{const input=el<HTMLInputElement>(key);void send('settings',{[key]:input.type==='checkbox'?input.checked:(key==='size'||key==='fpsLimit')?Number(input.value):input.value});};
  el<HTMLSelectElement>('pickupAudioRepeat').onchange=()=>void send('settings',{pickupAudioRepeat:el<HTMLSelectElement>('pickupAudioRepeat').value==='repeat'});
  for(const id of ['outlineWidth','outlineWidthNumber']){const input=el<HTMLInputElement>(id);input.oninput=()=>{const value=Number(input.value);if(!Number.isFinite(value)||value<0||value>400)return;for(const other of ['outlineWidth','outlineWidthNumber'])if(other!==id)el<HTMLInputElement>(other).value=String(value);void send('settings',{outlineWidth:value});};}
+ for(const [key,numId,min,max] of [['viewportSize','viewportSizeNumber',200,900],['modelScale','modelScaleNumber',40,200]] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);input.oninput=()=>{const value=Number(input.value);if(!Number.isFinite(value)||value<min||value>max)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);void send('settings',{[key]:value});};}}
  for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);input.oninput=()=>{const value=Number(input.value);if(!Number.isFinite(value)||value<0||value>100)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);void send('settings',{[key]:value});};}}
  el('editRange').onclick=()=>void send('range-open');el<HTMLInputElement>('startup').onchange=()=>void send('startup',el<HTMLInputElement>('startup').checked);
  el('addGroup').onclick=()=>{const id=uid();draft.groups.push({id,name:'新动作组',enabled:false,entries:[]});groupId=id;change();draw();};
@@ -95,7 +96,12 @@ export function setupSettings(command:typeof send,onDirty:(value:boolean)=>void)
 }
 export function renderSettings(value:PanelState){state=value;if(draft&&lastActionSort!==state.settings.actionSort){drawEditor();drawBatch();}lastActionSort=state.settings.actionSort;document.documentElement.dataset.theme=state.settings.theme;el('runningStatus').textContent=state.playback?`${state.playback.entry} · 第 ${state.playback.index+1}/${state.playback.total} 步 · ${{loading:'加载中',playing:'播放中',gap:'间隔等待'}[state.playback.phase]}`:state.furniture?state.furniture.name:'准备就绪';
  if(characterId!==state.settings.character){characterId=state.settings.character;if(state.character)reset();}
- for(const key of ['theme','wheelPassThrough','outline','soundEnabled','allowOffscreen','alwaysOnTop','size','fpsLimit'] as const){const input=el<HTMLInputElement>(key);if(input.type==='checkbox')input.checked=state.settings[key] as boolean;else input.value=String(state.settings[key]);}el('sizeValue').textContent=state.settings.size+' px';
+ for(const key of ['theme','wheelPassThrough','outline','soundEnabled','allowOffscreen','alwaysOnTop','size','fpsLimit','viewportManual'] as const){const input=el<HTMLInputElement>(key);if(input.type==='checkbox')input.checked=state.settings[key] as boolean;else input.value=String(state.settings[key]);}el('sizeValue').textContent=state.settings.size+' px';
+ const vb=viewportBounds(state.settings);
+ el('viewportSizeValue').textContent=`${vb.width} × ${vb.height} px`;
+ el('viewportModeHint').textContent=state.settings.viewportManual?`当前为手动调整模式：窗口可视区域 ${vb.width} × ${vb.height} px，模型缩放 ${state.settings.modelScale}%（滚轮仍可微调基准大小）。`:'当前为自动适应模式；开启后可独立扩大透明窗口范围，避免大范围光效粒子被窗口边缘截断。';
+ for(const [key,numId] of [['viewportSize','viewportSizeNumber'],['modelScale','modelScaleNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.viewportManual;}}
+ el('manualViewportControls').classList.toggle('disabled',!state.settings.viewportManual);
  for(const id of ['outlineWidth','outlineWidthNumber']){const input=el<HTMLInputElement>(id);if(document.activeElement!==input)input.value=String(state.settings.outlineWidth);input.disabled=!state.settings.outline;}
  for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.soundEnabled;}}
  const pickupRepeat=el<HTMLSelectElement>('pickupAudioRepeat');pickupRepeat.value=state.settings.pickupAudioRepeat?'repeat':'once';pickupRepeat.disabled=!state.settings.soundEnabled;

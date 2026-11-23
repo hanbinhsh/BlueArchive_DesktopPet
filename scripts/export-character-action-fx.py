@@ -148,6 +148,42 @@ def make_serializer(env, errors):
             ps = parts['ParticleSystem']
             row['particle'] = ps.read_typetree()
             row['particleId'] = ps.assets_file.name + ':' + str(ps.path_id)
+            # Apply official Blue Archive ParticleSystem color-modifier MonoBehaviour
+            # (mixStartColor / mixColorOverLifetime overrides placeholder black startColor)
+            for comp in go.m_Component:
+                cref = comp.component.deref()
+                if cref.type.name != 'MonoBehaviour':
+                    continue
+                try:
+                    mb = cref.read_typetree()
+                except Exception:
+                    continue
+                if mb.get('mixStartColor') and isinstance(mb.get('startColorInfo'), dict):
+                    info = mb['startColorInfo']
+                    sc = row['particle'].setdefault('InitialModule', {}).setdefault('startColor', {})
+                    sc['minMaxState'] = info.get('m_Mode', sc.get('minMaxState', 0))
+                    if 'm_ColorMax' in info:
+                        sc['maxColor'] = info['m_ColorMax']
+                    if 'm_ColorMin' in info:
+                        sc['minColor'] = info['m_ColorMin']
+                    if 'm_GradientMax' in info:
+                        sc['maxGradient'] = info['m_GradientMax']
+                    if 'm_GradientMin' in info:
+                        sc['minGradient'] = info['m_GradientMin']
+                if mb.get('mixColorOverLifetime') and isinstance(mb.get('lifetimeInfo'), dict):
+                    info = mb['lifetimeInfo']
+                    cm = row['particle'].setdefault('ColorModule', {})
+                    cm['enabled'] = True
+                    gr = cm.setdefault('gradient', {})
+                    gr['minMaxState'] = info.get('m_Mode', gr.get('minMaxState', 1))
+                    if 'm_ColorMax' in info:
+                        gr['maxColor'] = info['m_ColorMax']
+                    if 'm_ColorMin' in info:
+                        gr['minColor'] = info['m_ColorMin']
+                    if 'm_GradientMax' in info:
+                        gr['maxGradient'] = info['m_GradientMax']
+                    if 'm_GradientMin' in info:
+                        gr['minGradient'] = info['m_GradientMin']
             sub = row['particle'].get('SubModule', {})
             if sub.get('enabled'):
                 row['subEmitters'] = []

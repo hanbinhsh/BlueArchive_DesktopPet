@@ -2,7 +2,7 @@
 
 目标平台：Windows x64。运行免安装包无需 Node.js；只有开发构建需要 Node.js、npm 以及 Windows 自带的 .NET Framework C# 编译器（用于很小的滚轮转发辅助程序）。
 
-默认交付可直接运行的文件夹，源码保留在本工作区；只有用户明确要求时才生成程序或源码 ZIP。若另建源码目录，可把同版本成品目录的 `resources/characters` 复制到源码根目录，最终应存在 `characters/<角色ID>/character.json` 和对应 GLB。
+默认交付可直接运行的文件夹，源码保留在本工作区。若另建源码目录，可把同版本成品目录的 `resources/characters`、`resources/furniture` 和 `resources/audio` 复制到源码根目录。角色包支持描述文件所指的原始 `.glb`，也支持同名的 `.glb.gz`。
 
 在源码根目录运行：
 
@@ -22,7 +22,7 @@ npm start
 npm run pack
 ```
 
-输出目录包含 `BA Desktop Pet.exe` 和完整运行资源，保持目录内容完整即可运行。仅在明确需要压缩包时执行 `npm run pack:zip`。
+输出位于 `release/v<版本>/win-unpacked/`，包含 `BA Desktop Pet.exe` 和完整运行资源，保持目录内容完整即可运行。构建时对 GLB 逐文件无损压缩并校验解压后的 SHA-256。运行时按需解压，播放使用的模型数据与原始文件一致。仅在明确需要压缩包时执行 `npm run pack:zip`。
 
 `package-lock.json` 固定依赖版本。首次安装依赖或打包可能需要下载 Electron；成品运行只读取本地资源。打包时必须保留 `resources/native/wheel-forwarder.exe`、完整 `resources/characters` 和 Electron 运行库。
 

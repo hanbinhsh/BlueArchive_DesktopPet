@@ -32,6 +32,12 @@
       "category": "常用"
     },
     {
+      "id": "pickup",
+      "label": "编队提起",
+      "clip": "Hanae_Original_Formation Pickup--11b995f67a9b6668",
+      "category": "常用"
+    },
+    {
       "id": "original_formation_idle",
       "label": "编队 · 待机",
       "clip": "Hanae_Original_Formation_Idle--dec081ae1e307528",
@@ -53,15 +59,8 @@
       "category": "战斗"
     },
     {
-      "id": "original_formation_pickup",
-      "label": "Formation Pickup",
-      "clip": "Hanae_Original_Formation Pickup--11b995f67a9b6668",
-      "sourceName": "Hanae_Original_Formation Pickup",
-      "category": "编队与胜利"
-    },
-    {
       "id": "original_formation_pickup_7",
-      "label": "编队 · 提起",
+      "label": "编队 · 提起（玩偶）",
       "clip": "Hanae_Original_Rabbit_Formation_Pickup--96eea6746d882313",
       "sourceName": "Hanae_Original_Rabbit_Formation_Pickup",
       "category": "编队与胜利"
@@ -159,6 +158,19 @@
           "voice/hanae_cafe_act_1.ogg",
           "voice/hanae_cafe_act_2.ogg"
         ]
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.05,
+        "clip": "voice/hanae_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
       }
     ],
     "original_formation_idle": [

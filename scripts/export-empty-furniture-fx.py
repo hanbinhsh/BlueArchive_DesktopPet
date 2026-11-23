@@ -124,6 +124,40 @@ def visit(go, path=''):
         ps = parts['ParticleSystem']
         row['particle'] = ps.read_typetree()
         row['particleId'] = ps.assets_file.name + ':' + str(ps.path_id)
+        for comp in go.m_Component:
+            cref = comp.component.deref()
+            if cref.type.name != 'MonoBehaviour':
+                continue
+            try:
+                mb = cref.read_typetree()
+            except Exception:
+                continue
+            if mb.get('mixStartColor') and isinstance(mb.get('startColorInfo'), dict):
+                info = mb['startColorInfo']
+                sc = row['particle'].setdefault('InitialModule', {}).setdefault('startColor', {})
+                sc['minMaxState'] = info.get('m_Mode', sc.get('minMaxState', 0))
+                if 'm_ColorMax' in info:
+                    sc['maxColor'] = info['m_ColorMax']
+                if 'm_ColorMin' in info:
+                    sc['minColor'] = info['m_ColorMin']
+                if 'm_GradientMax' in info:
+                    sc['maxGradient'] = info['m_GradientMax']
+                if 'm_GradientMin' in info:
+                    sc['minGradient'] = info['m_GradientMin']
+            if mb.get('mixColorOverLifetime') and isinstance(mb.get('lifetimeInfo'), dict):
+                info = mb['lifetimeInfo']
+                cm = row['particle'].setdefault('ColorModule', {})
+                cm['enabled'] = True
+                gr = cm.setdefault('gradient', {})
+                gr['minMaxState'] = info.get('m_Mode', gr.get('minMaxState', 1))
+                if 'm_ColorMax' in info:
+                    gr['maxColor'] = info['m_ColorMax']
+                if 'm_ColorMin' in info:
+                    gr['minColor'] = info['m_ColorMin']
+                if 'm_GradientMax' in info:
+                    gr['maxGradient'] = info['m_GradientMax']
+                if 'm_GradientMin' in info:
+                    gr['minGradient'] = info['m_GradientMin']
         sub = row['particle'].get('SubModule', {})
         if sub.get('enabled'):
             row['subEmitters'] = []
@@ -287,6 +321,13 @@ for o in sorted(directors, key=director_priority, reverse=True):
                 ef_key = f'{icon}__{go.m_Name}__embedded'
                 try:
                     tree = visit(go)
+                    # #4 满的拉面桌 (f210388): keep official vertical steam (smoke_circle_1, smoke_line_2)
+                    # inside Food_Light_1 while omitting the bright reveal glare (light_2, light_4)
+                    if go.m_Name == 'FX_my_event087_ramentable_Food_Light_1':
+                        def strip_glare(node):
+                            node['children'] = [strip_glare(c) for c in node.get('children', []) if c['name'] not in ('light_2', 'light_4')]
+                            return node
+                        strip_glare(tree)
                     # Force root active if activated by unity_curve
                     if is_curve_active:
                         tree['active'] = True
@@ -297,6 +338,7 @@ for o in sorted(directors, key=director_priority, reverse=True):
                         'prefab': ef_key,
                         'existing': False,
                         'embedded': True,
+                        'nodeName': go.m_Name,
                         'bindingResolved': True,
                         'binding': parent_name,
                         'start': 0.0,
@@ -319,6 +361,72 @@ for o in sorted(directors, key=director_priority, reverse=True):
 
     if controls:
         timelines_out.append({'icon': icon, 'controls': controls})
+
+# 3. Supplement official ambient idle FX from already-exported official Unity FX caches
+import copy, shutil
+
+def copy_effect_textures(node, src_dir):
+    for m in node.get('materials', []):
+        for t in m.get('textures', []):
+            fn = t.get('file')
+            if fn:
+                sp = src_dir / fn
+                dp = dest / fn
+                if sp.exists() and not dp.exists():
+                    shutil.copy2(sp, dp)
+    for ch in node.get('children', []):
+        copy_effect_textures(ch, src_dir)
+
+def upsert_timeline_control(icon_name, ctrl):
+    row = next((t for t in timelines_out if t['icon'].lower() == icon_name.lower()), None)
+    if row is None:
+        row = {'icon': icon_name, 'controls': []}
+        timelines_out.append(row)
+    row['controls'].append(ctrl)
+
+# #2 落地窗 (my_cafe_01_b_wall_04): rainy night glass & raindrop trails FX_My_Cafe_Wall_01
+wall04_dir = W / 'cafe-fx-wall04'
+if (wall04_dir / 'source.json').exists():
+    w4 = json.loads((wall04_dir / 'source.json').read_text(encoding='utf8'))
+    if 'FX_My_Cafe_Wall_01' in w4['effects']:
+        ef = copy.deepcopy(w4['effects']['FX_My_Cafe_Wall_01'])
+        copy_effect_textures(ef, wall04_dir)
+        effects['FX_My_Cafe_Wall_01'] = ef
+        upsert_timeline_control('my_cafe_01_b_wall_04', {
+            'parents': ['Object_Idle'], 'track': 'AmbientIdleFX', 'prefab': 'FX_My_Cafe_Wall_01',
+            'existing': False, 'bindingResolved': True, 'binding': 'my_cafe_01_b_wall_04',
+            'start': 0.0, 'duration': 30.0, 'clipIn': 0.0, 'speed': 1.0, 'seed': 0, 'persistent': True,
+        })
+
+# #4 满的拉面桌 (my_event087_ramentable): official vertical steam (smoke_circle_1 + smoke_line_2)
+# is already exported via EmbeddedPrefabFX FX_my_event087_ramentable_Food_Light_1 (without light_2/light_4).
+
+# #1 打西瓜套装 (my_event082_breakingwatermelon): official open-icebox cold mist Icebox_smoke_01
+cfx33_dir = W / 'cafe-fx-all033'
+if (cfx33_dir / 'source.json').exists():
+    cfx33 = json.loads((cfx33_dir / 'source.json').read_text(encoding='utf8'))
+    wm = cfx33['effects'].get('FX_My_event082_breakingwatermelon_CH0291_Motion_01')
+    if wm:
+        ice = next((copy.deepcopy(ch) for ch in wm.get('children', []) if ch['name'] == 'Icebox_smoke_01'), None)
+        if ice and ice.get('particle'):
+            ice['particle']['looping'] = True
+            ice['particle']['lengthInSec'] = 2.0
+            wrapper = {
+                'name': 'FX_my_event082_breakingwatermelon_Icebox_Idle',
+                'path': '/FX_my_event082_breakingwatermelon_Icebox_Idle',
+                'active': True,
+                'position': [0.0, 0.0, 0.0],
+                'rotation': [0.0, 0.0, 0.0, 1.0],
+                'scale': [1.0, 1.0, 1.0],
+                'children': [ice],
+            }
+            copy_effect_textures(wrapper, cfx33_dir)
+            effects['FX_my_event082_breakingwatermelon_Icebox_Idle'] = wrapper
+            upsert_timeline_control('my_event082_breakingwatermelon', {
+                'parents': ['Object_Idle'], 'track': 'AmbientIdleFX', 'prefab': 'FX_my_event082_breakingwatermelon_Icebox_Idle',
+                'existing': False, 'bindingResolved': True, 'binding': 'my_event082_breakingwatermelon',
+                'start': 0.0, 'duration': 30.0, 'clipIn': 0.0, 'speed': 1.0, 'seed': 0, 'persistent': True,
+            })
 
 (dest / 'source.json').write_text(json.dumps({'timelines': timelines_out, 'effects': effects, 'errors': errors}, indent=2), encoding='utf8')
 print(f'DONE empty-furniture-fx: {len(timelines_out)} furniture with Object_Idle/embedded FX, {len(effects)} effect prefabs, {len(errors)} errors', flush=True)

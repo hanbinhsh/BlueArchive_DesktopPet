@@ -1,6 +1,6 @@
 {
   "name": "blue-archive-desktop-pet",
-  "version": "0.2.42",
+  "version": "0.2.47",
   "private": true,
   "license": "MIT",
   "description": "Offline Windows 3D desktop companion",
@@ -11,12 +11,9 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "start": "npm run build && electron .",
-    "pack": "npm run build && electron-builder --win --x64 --dir",
+    "pack": "npm run build && node scripts/pack-windows.mjs",
     "verify-assets": "node scripts/verify-assets.mjs",
-    "pack:zip": "npm run build && electron-builder --win zip --x64"
-  },
-  "dependencies": {
-    "three": "^0.180.0"
+    "pack:zip": "npm run build && node scripts/pack-windows.mjs --zip"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
@@ -26,7 +23,8 @@
     "esbuild": "^0.25.0",
     "typescript": "^5.9.0",
     "tsx": "^4.20.0",
-    "playwright": "^1.55.0"
+    "playwright": "^1.55.0",
+    "three": "^0.180.0"
   },
   "build": {
     "appId": "local.bluearchive.desktoppet",
@@ -39,18 +37,6 @@
       "package.json"
     ],
     "extraResources": [
-      {
-        "from": "characters",
-        "to": "characters"
-      },
-      {
-        "from": "furniture",
-        "to": "furniture"
-      },
-      {
-        "from": "audio",
-        "to": "audio"
-      },
       {
         "from": "native/bin/wheel-forwarder.exe",
         "to": "native/wheel-forwarder.exe"

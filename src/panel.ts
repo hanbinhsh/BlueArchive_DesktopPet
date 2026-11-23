@@ -12,6 +12,12 @@ let actionsKey = '';
 let onlyFavoriteCharacters=false;
 const api = window.panel;
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+function missingPreview() {
+  const element = document.createElement('span');
+  element.className = 'missing';
+  element.textContent = '暂无预览';
+  return element;
+}
 async function command(name: string, value?: unknown) {
   if(name==='select'&&!leaveEditor())return false;
   try { render(await api.command(name, value));return true; }
@@ -104,8 +110,16 @@ function renderRoster() {
     for (const item of items) {
       const button = document.createElement('button'); button.className = 'card'; button.dataset.character = item.id;
       button.setAttribute('aria-pressed', String(item.id === state.settings.character)); button.setAttribute('aria-label', item.name);
-      if (item.thumbnail) { const image = document.createElement('img'); image.src = item.thumbnail; image.alt = ''; button.append(image); }
-      else { const missing = document.createElement('span'); missing.className = 'missing'; missing.textContent = '暂无预览'; button.append(missing); }
+      if (item.thumbnail) {
+        const image = document.createElement('img');
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.alt = '';
+        image.addEventListener('error', () => image.replaceWith(missingPreview()), {once:true});
+        image.src = item.thumbnail;
+        button.append(image);
+      }
+      else button.append(missingPreview());
       const label = document.createElement('span'); label.textContent = item.name.replace(name, '').replace(/^\s*·\s*/, '') || name; button.append(label);
       button.onclick = () => { el('notice').textContent = `正在切换至 ${item.name}`; void command('select', item.id); }; grid.append(button);
     }

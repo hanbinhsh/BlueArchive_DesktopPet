@@ -53,9 +53,11 @@ function cleanBaseName(name: string): string {
 }
 
 function detectPartySize(f: Furniture): number {
-  if (f.name.includes('三人')) return 3;
-  if (f.name.includes('双人')) return 2;
-  if (f.name.includes('多人')) {
+  const multiMatch = f.id.match(/_multi(\d+)$/i);
+  if (multiMatch) return Math.max(2, Number(multiMatch[1]));
+  if (f.name.includes('（三人）') || f.name.includes('(三人)')) return 3;
+  if (f.name.includes('（双人）') || f.name.includes('(双人)')) return 2;
+  if (f.name.includes('（多人）') || f.name.includes('(多人)')) {
     const note = f.note || '';
     const m = note.match(/与([^同步]+)同步互动/);
     if (m) return m[1].split('、').length + 1;
@@ -171,7 +173,13 @@ export function buildFurnitureCatalog(
       }
     }
 
-    for (const [bkey, group] of multiBuckets) {
+    for (const [bkey, rawGroup] of multiBuckets) {
+      const seenChars = new Set<string>();
+      const group = rawGroup.filter(g => {
+        if (seenChars.has(g.characterId)) return false;
+        seenChars.add(g.characterId);
+        return true;
+      });
       group.sort((a, b) => a.characterName.localeCompare(b.characterName, 'zh-CN'));
       const first = group[0];
       const partySize = Math.max(first.partySize, group.length);

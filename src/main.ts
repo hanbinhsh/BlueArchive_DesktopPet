@@ -1,17 +1,20 @@
 import {PopupMenu} from './popup-menu';
 import {characterGroup} from './library';
 import {buildFurnitureCatalog,characterMeta,type EmptyFurnitureRecord} from './catalog';
-import { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, screen, powerMonitor, dialog, type MenuItemConstructorOptions } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, screen, powerMonitor, dialog, net, protocol, type MenuItemConstructorOptions } from 'electron';
 import { readFileSync, writeFileSync, renameSync, mkdirSync, readdirSync, appendFileSync,copyFileSync,existsSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { checkModelFile, readModelFile } from './model-file';
 import {defaultProfile,normalizeProfile,pickEntry,stepError,type ActionEntry,type PlaybackStatus,type PlaybackRequest} from './activities';
 import {startupStatus,setStartup,relocateStartup,startupAppId} from './startup';
 import {RangeEditor} from './range-editor';
 import {installWheelForwarding} from './wheel-forwarder';
-import { defaults, normalizeSettings, clampSize, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture, type FurnitureCatalogItem } from './shared';
+import { defaults, normalizeSettings, clampSize, viewportBounds, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture, type FurnitureCatalogItem } from './shared';
 
 const isolatedData=process.env.BA_TEST_DATA?path.resolve(process.env.BA_TEST_DATA):!app.isPackaged?path.join(app.getAppPath(),'.dev-profile'):undefined;
 if(isolatedData){mkdirSync(isolatedData,{recursive:true});app.setPath('userData',isolatedData);}
+protocol.registerSchemesAsPrivileged([{scheme:'ba-thumbnail',privileges:{standard:true,secure:true}}]);
 let win: BrowserWindow;
 let tray: Tray;
 let settings: Settings = normalizeSettings({});
@@ -22,10 +25,10 @@ let hit = true;
 let ignoringMouse: boolean | undefined;
 let failed = false;
 let character: Character | null = null;
-let model: ArrayBuffer | undefined;
 let furniture: Furniture | undefined;
 let loadError: string | undefined;
 let costumes: { directory: string; name: string; aliases?: string[]; furniture: Furniture[] }[] = [];
+const costumeDirectories = new Set<string>();
 let emptyFurnitureList: EmptyFurnitureRecord[] = [];
 let emptyFurnitureMap = new Map<string, EmptyFurnitureRecord>();
 let furnitureCatalogCache: FurnitureCatalogItem[] = [];
@@ -51,10 +54,12 @@ function cleanup(){
  walk=null;dragOrigin=null;sequence=undefined;rangeEditor?.close();popupMenu?.close();
  if(configPath)saveNow();if(tray&&!tray.isDestroyed())tray.destroy();
 }
-const thumbnails=new Map<string,string|null>();
 const displayLayout=()=>JSON.stringify(screen.getAllDisplays().map(d=>({id:d.id,bounds:d.bounds,workArea:d.workArea,scale:d.scaleFactor})).sort((a,b)=>a.id-b.id));
 const onscreen=()=>screen.getAllDisplays().some(d=>{const b=win.getBounds(),a=d.workArea;return b.x+b.width>a.x&&b.x<a.x+a.width&&b.y+b.height>a.y&&b.y<a.y+a.height;});
 function profile(){return settings.profiles[settings.character] ||= defaultProfile(character!);}
+function characterRootPath() {
+ return process.env.BA_CHARACTERS || (app.isPackaged ? path.join(process.resourcesPath, 'characters') : path.join(app.getAppPath(), 'characters'));
+}
 function furnitureRootPath() {
  return process.env.BA_FURNITURE || (app.isPackaged ? path.join(process.resourcesPath, 'furniture') : path.join(app.getAppPath(), 'furniture'));
 }
@@ -67,7 +72,9 @@ function loadEmptyFurniture() {
   const parsed = JSON.parse(readFileSync(catalogPath, 'utf8'));
   if (!Array.isArray(parsed)) return;
   for (const item of parsed) {
-   if (item && typeof item.id === 'string' && typeof item.model === 'string' && existsSync(path.join(root, 'models', item.model))) {
+   if (item && typeof item.id === 'string' && typeof item.model === 'string' && /^[\w-]+\.glb$/i.test(item.model)) {
+    const file = path.join(root, 'models', item.model);
+    if (!existsSync(file) && !existsSync(file + '.gz')) continue;
     emptyFurnitureList.push(item as EmptyFurnitureRecord);
     emptyFurnitureMap.set(item.id, item as EmptyFurnitureRecord);
    }
@@ -77,20 +84,19 @@ function loadEmptyFurniture() {
 function standaloneFurnitureOf(entry: EmptyFurnitureRecord): Furniture {
  return { id: '__empty__:' + entry.id, name: `${entry.name}（无人）`, model: '__empty__/' + entry.model, clip: entry.clip, duration: entry.duration, yaw: entry.yaw, mouthEvents: [], standalone: true, sourceTimeline: entry.sourceTimeline };
 }
-function asset(furnitureId?:string){
- if(!character)throw Error('角色未加载');
+async function asset(furnitureId?:string){
+ const selected = character;
+ if(!selected)throw Error('角色未加载');
  if(furnitureId?.startsWith('__empty__:')){
   const baseId=furnitureId.slice('__empty__:'.length);
   const entry=emptyFurnitureMap.get(baseId);
   if(!entry)throw Error('无人家具不存在');
-  const bytes=readFileSync(path.join(furnitureRootPath(),'models',entry.model));
-  if(bytes.length<20||bytes.toString('ascii',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length)throw Error('GLB 文件损坏');
-  return {character,furniture:standaloneFurnitureOf(entry),model:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength) as ArrayBuffer};
+  const model = await readModelFile(path.join(furnitureRootPath(),'models',entry.model));
+  return {character:selected,furniture:standaloneFurnitureOf(entry),model};
  }
- const f=furnitureId?character.furniture?.find(f=>f.id===furnitureId):undefined;if(furnitureId&&!f)throw Error('家具不存在');
- const root=process.env.BA_CHARACTERS||(app.isPackaged?path.join(process.resourcesPath,'characters'):path.join(app.getAppPath(),'characters'));
- const bytes=readFileSync(path.join(root,settings.character,f?.model||character.model));if(bytes.length<20||bytes.toString('ascii',0,4)!=='glTF'||bytes.readUInt32LE(4)!==2||bytes.readUInt32LE(8)!==bytes.length)throw Error('GLB 文件损坏');
- return {character,furniture:f,model:bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength) as ArrayBuffer};
+ const f=furnitureId?selected.furniture?.find(f=>f.id===furnitureId):undefined;if(furnitureId&&!f)throw Error('家具不存在');
+ const model = await readModelFile(path.join(characterRootPath(),settings.character,f?.model||selected.model));
+ return {character:selected,furniture:f,model};
 }
 function audioAsset(clip:string):ArrayBuffer|null{
  if(typeof clip!=='string'||!/^(?:voice\/)?[a-z0-9_ .-]+\.(?:ogg|wav)$/i.test(clip)||clip.includes('..'))return null;
@@ -120,11 +126,8 @@ function stopWalk() {
 }
 function pauseAutomatic() { stopWalk(); deferAutomatic(); }
 function panelState(): PanelState {
-  const root = process.env.BA_CHARACTERS || (app.isPackaged ? path.join(process.resourcesPath, 'characters') : path.join(app.getAppPath(), 'characters'));
   return { ready: activity !== 'loading' && !failed, settings, character, furniture, error: loadError,playback,durations,startup:startupStatus(),range:rangeEditor?.active?{radius:rangeEditor.radius,actual:rangeEditor.actual}:undefined, furnitureCatalog: furnitureCatalogCache, characters: costumes.map(c => {
-    let thumbnail: string | null = null;
-    if(thumbnails.has(c.directory))thumbnail=thumbnails.get(c.directory)!;
-    else {try { thumbnail = 'data:image/png;base64,' + readFileSync(path.join(root, c.directory, 'thumbnail.png')).toString('base64'); } catch {} thumbnails.set(c.directory,thumbnail);}
+    const thumbnail = `ba-thumbnail://character/${encodeURIComponent(c.directory)}`;
     const meta = characterMeta(c.directory);
     return { id: c.directory, name: c.name, ...(c.aliases?.length ? { aliases: c.aliases } : {}), school: meta.school, club: meta.club, tags: meta.tags, thumbnail };
   }) };
@@ -195,7 +198,7 @@ function automaticTick() {
     win.webContents.send('pet:roam', walk.direction);
   }
 }
-const sizeOf = () => ({ width: Math.round(settings.size * 1.5), height: Math.round(settings.size * 1.45) });
+const sizeOf = () => { const { width, height } = viewportBounds(settings); return { width, height }; };
 function persist() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 250);
@@ -270,11 +273,11 @@ function switchCostume(directory: string, initialFurnitureId?: string) {
   pauseAutomatic();
   cancelPlayback(false);rangeEditor?.close();durations={};
   const previousActivity = activity; activity = 'loading';
-  const previous = { character, model, loadError, failed, directory: settings.character };
+  const previous = { character, loadError, failed, directory: settings.character };
   loadCharacter(directory);
   if (failed) {
     const message = loadError || '服装加载失败';
-    ({ character, model, loadError, failed } = previous); settings.character = previous.directory;
+    ({ character, loadError, failed } = previous); settings.character = previous.directory;
     activity = previousActivity; updatePanel();
     refreshMenu(); void dialog.showMessageBox(win, { type: 'error', message }); return;
   }
@@ -284,30 +287,32 @@ function switchCostume(directory: string, initialFurnitureId?: string) {
   win.webContents.reload(); setVisible(true); updatePanel();
 }
 function loadCharacter(requested?: string) {
-  character = null; model = undefined; loadError = undefined; failed = false;
-  const root = process.env.BA_CHARACTERS || (app.isPackaged ? path.join(process.resourcesPath, 'characters') : path.join(app.getAppPath(), 'characters'));
+  character = null; loadError = undefined; failed = false;
+  const root = characterRootPath();
   const errors: string[] = [];
   try {
-    const dirs = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory());
-    costumes = [];
-    for (const dir of dirs) {
-      try {
-        const candidate = validateCharacter(JSON.parse(readFileSync(path.join(root, dir.name, 'character.json'), 'utf8')));
-        costumes.push({ directory: dir.name, name: candidate.name, aliases: candidate.aliases, furniture: candidate.furniture || [] });
-      } catch { /* Invalid packs are reported by the normal loading path. */ }
+    if (!requested) {
+      costumes = [];
+      costumeDirectories.clear();
+      for (const dir of readdirSync(root, { withFileTypes: true })) {
+        if (!dir.isDirectory()) continue;
+        try {
+          const candidate = validateCharacter(JSON.parse(readFileSync(path.join(root, dir.name, 'character.json'), 'utf8')));
+          costumes.push({ directory: dir.name, name: candidate.name, aliases: candidate.aliases, furniture: candidate.furniture || [] });
+          costumeDirectories.add(dir.name);
+        } catch (error) { errors.push(`${dir.name}: ${String(error)}`); }
+      }
+      furnitureCatalogCache = buildFurnitureCatalog(costumes, emptyFurnitureList);
     }
-    furnitureCatalogCache = buildFurnitureCatalog(costumes, emptyFurnitureList);
-    dirs.sort((a, b) => Number(b.name === settings.character) - Number(a.name === settings.character) || a.name.localeCompare(b.name));
+    const dirs = requested ? [requested] : [...costumeDirectories].sort((a, b) =>
+      Number(b === settings.character) - Number(a === settings.character) || a.localeCompare(b));
     for (const dir of dirs) {
-      if (requested && dir.name !== requested) continue;
       try {
-        const candidate = validateCharacter(JSON.parse(readFileSync(path.join(root, dir.name, 'character.json'), 'utf8')));
-        const bytes = readFileSync(path.join(root, dir.name, candidate.model));
-        if (bytes.toString('ascii', 0, 4) !== 'glTF' || bytes.readUInt32LE(4) !== 2 || bytes.readUInt32LE(8) !== bytes.length) throw new Error('GLB 文件损坏');
+        const candidate = validateCharacter(JSON.parse(readFileSync(path.join(root, dir, 'character.json'), 'utf8')));
+        checkModelFile(path.join(root, dir, candidate.model));
         character = candidate;
-        model = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
-        settings.character = dir.name;profile();return;
-      } catch (e) { errors.push(`${dir.name}: ${String(e)}`); }
+        settings.character = dir;profile();return;
+      } catch (e) { errors.push(`${dir}: ${String(e)}`); }
     }
   } catch (e) { errors.push(String(e)); }
   loadError = errors.length ? `角色加载失败：\n${errors.join('\n')}` : '尚未安装已验证的原版角色包。\n请将角色包放入 characters 目录后重新启动。';
@@ -323,6 +328,13 @@ else {
     try{relocateStartup(settings);}catch(error){console.error('启动项路径更新失败',error);}
     loadEmptyFurniture();
     loadCharacter();
+    protocol.handle('ba-thumbnail', request => {
+      const url = new URL(request.url);
+      const directory = decodeURIComponent(url.pathname.slice(1));
+      if (url.hostname !== 'character' || !costumeDirectories.has(directory)) return new Response(null, {status:404});
+      const file = path.join(characterRootPath(), directory, 'thumbnail.png');
+      return net.fetch(pathToFileURL(file).href).catch(() => new Response(null, {status:404}));
+    });
     win = new BrowserWindow({ ...sizeOf(), frame: false, transparent: true, resizable: false, maximizable: false, hasShadow: false, skipTaskbar: true, alwaysOnTop: settings.alwaysOnTop, show: false, backgroundColor: '#00000000', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: true } });
     installWheelForwarding(win,()=>settings.wheelPassThrough&&!dragOrigin,()=>{if(windowAlive())applyHit(true);});
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -356,9 +368,14 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','theme','wheelPassThrough','outline','outlineWidth','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
-        const oldSize=settings.size,oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
-        if(settings.size!==oldSize||oldOffscreen!==settings.allowOffscreen)recover();win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');persist();deferAutomatic();broadcast();refreshMenu();
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','theme','wheelPassThrough','outline','outlineWidth','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const oldWin=sizeOf(),oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
+        const newWin=sizeOf();
+        if(newWin.width!==oldWin.width||newWin.height!==oldWin.height){
+          if(windowAlive()){const b=win.getBounds();settings.position={x:Math.round(b.x+(oldWin.width-newWin.width)/2),y:Math.round(b.y+(oldWin.height-newWin.height)/2)};}
+          recover();
+        }else if(oldOffscreen!==settings.allowOffscreen)recover();
+        win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');persist();deferAutomatic();broadcast();refreshMenu();
       } else if(command==='profile-save'){
         settings.profiles[settings.character]=normalizeProfile(value);persist();
       } else if(command==='preview'){
@@ -398,7 +415,7 @@ else {
       if(event==='done'&&sequence){sequence.index++;nextStep();}
     });
     ipcMain.on('pet:touch', e => { if (trusted(e)) pauseAutomatic(); });
-    ipcMain.handle('pet:init', e => { if (!trusted(e)) throw new Error('Invalid sender'); return { settings, character, furniture, model, error: loadError }; });
+    ipcMain.handle('pet:init', e => { if (!trusted(e)) throw new Error('Invalid sender'); return { settings, character, furniture, error: loadError }; });
     ipcMain.on('pet:hit', (e, value) => { if (trusted(e) && typeof value === 'boolean') { hit = value; if (hit) pauseAutomatic(); applyHit(); } });
     ipcMain.on('pet:drag', (e, active) => {
       if (!trusted(e) || typeof active !== 'boolean') return;

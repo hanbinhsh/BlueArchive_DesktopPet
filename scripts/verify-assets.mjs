@@ -1,13 +1,15 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, statSync } from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 const root = path.resolve('characters');
 const audioRoot = path.resolve('audio');
 const results = [];
 for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory())) {
   const manifest = JSON.parse(readFileSync(path.join(root, dir.name, 'character.json'), 'utf8'));
   if (!/^[\w.-]+\.glb$/i.test(manifest.model)) throw new Error('Invalid GLB filename');
-  const bytes = readFileSync(path.join(root, dir.name, manifest.model));
+  const model = path.join(root, dir.name, manifest.model);
+  const bytes = existsSync(model) ? readFileSync(model) : gunzipSync(readFileSync(model + '.gz'), { maxOutputLength: 256 * 1024 * 1024 });
   if (bytes.toString('ascii', 0, 4) !== 'glTF' || bytes.readUInt32LE(4) !== 2 || bytes.readUInt32LE(8) !== bytes.length) throw new Error('Invalid GLB header');
   const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8'));
   if ([...(gltf.images || []), ...(gltf.buffers || [])].some(x => x.uri)) throw new Error('External resources are forbidden');

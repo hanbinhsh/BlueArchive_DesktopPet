@@ -140,14 +140,20 @@ def attach_effect(
     sub_targets = sub_targets & set(sub_nodes)
 
     def texture(t, alpha_from_red=False, white_rgb=False):
-        cache_key = (t['file'], tuple(t.get('wrap', [0, 0])), alpha_from_red, white_rgb)
+        decode_alpha = alpha_from_red and bool(t.get('srgb'))
+        cache_key = (t['file'], tuple(t.get('wrap', [0, 0])), alpha_from_red, white_rgb, decode_alpha)
         if cache_key in texture_cache:
             return texture_cache[cache_key]
         raw = (fxdir / t['file']).read_bytes()
         if alpha_from_red or white_rgb:
             pixels = np.array(Image.open(io.BytesIO(raw)).convert('RGBA'))
             if alpha_from_red:
-                pixels[:, :, 3] = pixels[:, :, 0]
+                if decode_alpha:
+                    r = pixels[:, :, 0].astype(np.float32) / 255.0
+                    r = np.where(r <= 0.04045, r / 12.92, ((r + 0.055) / 1.055) ** 2.4)
+                    pixels[:, :, 3] = np.clip(np.round(r * 255.0), 0, 255).astype(np.uint8)
+                else:
+                    pixels[:, :, 3] = pixels[:, :, 0]
             if white_rgb:
                 pixels[:, :, :3] = 255
             png = io.BytesIO()
@@ -157,13 +163,22 @@ def attach_effect(
         doc['images'].append({'bufferView': append_view(doc, binary, raw), 'mimeType': 'image/png'})
         sampler = len(doc.setdefault('samplers', []))
         wrap = lambda n: 10497 if n == 0 else 33648 if n == 2 else 33071
-        doc['samplers'].append({'wrapS': wrap(t.get('wrap', [0, 0])[0]), 'wrapT': wrap(t.get('wrap', [0, 0])[1])})
+        doc['samplers'].append({'wrapS': wrap(t.get('wrap', [0, 0])[0]), 'wrapT': wrap(t.get('wrap', [0, 0])[1]), 'magFilter': 9729, 'minFilter': 9987})
         index = len(doc.setdefault('textures', []))
         doc['textures'].append({'source': image, 'sampler': sampler})
         texture_cache[cache_key] = index
         return index
 
-    def visit(n, parent, ctrl, active=True, triggered=False, level=0, spawn=None, root_clock=None):
+    parent_is_head = doc['nodes'][parent_node].get('name', '') == 'Bip001 Head'
+    BLUSH_NAMES = {'l', 'r', 'l (1)', 'r (1)', 'l back', 'r back', 'l back (1)', 'r back (1)', 'l_glow', 'r_glow', 'l_blush', 'r_blush'}
+
+    def has_local_blush_descendant(node_dict):
+        r = node_dict.get('renderer', {})
+        if node_dict.get('particle') and r.get('m_RenderMode') == 0 and r.get('m_RenderAlignment') == 2:
+            return True
+        return any(has_local_blush_descendant(ch) for ch in node_dict.get('children', []))
+
+    def visit(n, parent, ctrl, active=True, triggered=False, level=0, spawn=None, root_clock=None, head_rot_identity=True):
         root_clock = root_clock or ctrl
         if n.get('activationWindows'):
             for window in n['activationWindows']:
@@ -172,7 +187,7 @@ def attach_effect(
                     continue
                 clone = {**n, 'active': True}
                 clone.pop('activationWindows')
-                visit(clone, parent, scoped, active, triggered, level, spawn, root_clock)
+                visit(clone, parent, scoped, active, triggered, level, spawn, root_clock, head_rot_identity)
             return
         if level > 8:
             return
@@ -182,6 +197,10 @@ def attach_effect(
         index = len(doc['nodes'])
         x, y, z = n['position']
         qx, qy, qz, qw = n['rotation']
+        # Prevent cheek blush local quads on Bip001 Head from clipping behind the 3D nose tip
+        if parent_is_head and head_rot_identity and n['name'].strip().lower() in BLUSH_NAMES and has_local_blush_descendant(n):
+            y += 0.011 if 'back' not in n['name'].lower() and 'glow' not in n['name'].lower() else 0.0095
+        child_head_identity = head_rot_identity and abs(qx) < 0.01 and abs(qy) < 0.01 and abs(qz) < 0.01 and abs(abs(qw) - 1.0) < 0.01
         doc['nodes'].append({
             'name': f'{namespace}_{index}_{n["name"]}',
             'translation': [-x, y, z],
@@ -384,6 +403,8 @@ def attach_effect(
                         'extensions': {'KHR_materials_unlit': {}},
                         'extras': {'BA_maskedFx': True, 'BA_depthWrite': depth, 'BA_cafeParticle': spec},
                     }
+                    if 'retractwindow_BG' in n['path'] and not depth:
+                        mat_obj['extras']['BA_clipStencil'] = 7
                     if template is not None:
                         metadata = mat_obj['extras']
                         mat_obj = copy.deepcopy(template)
@@ -407,7 +428,7 @@ def attach_effect(
                             if not t:
                                 continue
                             tex_entry = {'index': texture(t), 'st': t['scale'] + t['offset']}
-                            if key in ('maskTexture', 'distortTexture') and t.get('srgb') and original['floats'].get('_Step_Scroll_Use'):
+                            if key in ('maskTexture', 'distortTexture') and t.get('srgb'):
                                 tex_entry['srgb'] = True
                             water[key] = tex_entry
                         mat_obj['extras']['BA_waterFx'] = water
@@ -431,6 +452,10 @@ def attach_effect(
                                     fx['colors'].setdefault(prop['m_Name'], [prop['m_DefValue[' + str(i) + ']'] for i in range(4)])
                                 elif prop['m_Type'] in [2, 3]:
                                     fx['floats'].setdefault(prop['m_Name'], prop['m_DefValue[0]'])
+                            SRGB_VISUAL_KINDS = {
+                                'blend', 'add', 'mask', 'distort', 'distortSoft', 'distort1', 'channel',
+                                'doubleSoft', 'doubleDistort', 'step', 'step1', 'unlit', 'unlitVC', 'multiply',
+                            }
                             for slot, key in [
                                 ('_Texture', 'mainTexture'), ('_MainTex', 'mainTexture'), ('_MainTexRGBA', 'mainTexture'),
                                 ('_FlowTexRGB', 'distortTexture'), ('_Tex_Main', 'mainTexture'), ('_Tex_MainRGB', 'mainTexture'),
@@ -440,7 +465,7 @@ def attach_effect(
                                 t = next((t for t in original['textures'] if t['slot'] == slot and 'file' in t), None)
                                 if t:
                                     tex_entry = {'index': texture(t), 'st': t['scale'] + t['offset']}
-                                    if fx['kind'] == 'step' and key == 'maskTexture' and t.get('srgb'):
+                                    if t.get('srgb') and ((key in ('mainTexture', 'maskTexture') and fx['kind'] in SRGB_VISUAL_KINDS) or (key == 'distortTexture' and fx['kind'] == 'channel')):
                                         tex_entry['srgb'] = True
                                     fx[key] = tex_entry
                             if fx['kind'] in ('matcap', 'matcapBlend'):
@@ -526,10 +551,10 @@ def attach_effect(
                         child = copy.deepcopy(sub_nodes[sub['target']])
                         reparent(child, n)
                         child['active'] = True
-                        visit(child, index, copy.deepcopy(ctrl), active, True, level + 1, {'parent': name, 'event': sub['type'], 'properties': sub['properties'] & 31}, root_clock)
+                        visit(child, index, copy.deepcopy(ctrl), active, True, level + 1, {'parent': name, 'event': sub['type'], 'properties': sub['properties'] & 31}, root_clock, head_rot_identity=child_head_identity)
 
         for child in n.get('children', []):
-            visit(child, index, ctrl, active, root_clock=root_clock)
+            visit(child, index, ctrl, active, root_clock=root_clock, head_rot_identity=child_head_identity)
 
     visit(effect, parent_node, control)
     return entry

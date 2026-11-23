@@ -89,13 +89,14 @@ export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:an
  for(const name of ['main','mask','distort','dissolve']){
   const info=spec[`${name}Texture`];let texture=white;
   if(info){const base=await parser.getDependency('texture',info.index);texture=info.srgb?base.clone():base;texture.colorSpace=info.srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(info.srgb)texture.needsUpdate=true;textures.add(texture);}
-  uniforms[`${name}Tex`]={value:texture};uniforms[`${name}ST`]={value:new THREE.Vector4(...(info?.st||[1,1,0,0]) as [number,number,number,number])};
+  const rawST=info?.st;const st=rawST&&(rawST[0]!==0||rawST[1]!==0)?rawST:[1,1,0,0];
+  uniforms[`${name}Tex`]={value:texture};uniforms[`${name}ST`]={value:new THREE.Vector4(...st as [number,number,number,number])};
  }
  // DSFX AlphaBlend_Add* shaders do not multiply RGB by vertex alpha; startColor.a==0
  // selects pure additive glow mode (Blend One OneMinusSrcAlpha with A=0 -> One One).
  // Also covers explicit One/One additive channel/distort1 and non-vertex-alpha step HUD/glow FX.
  const sc=material.userData.BA_cafeParticle?.particle?.InitialModule?.startColor;
- const zeroStartAlpha=!!sc&&((sc.minMaxState===0&&(sc.maxColor?.a??1)<.01)||(sc.minMaxState===2&&(sc.maxColor?.a??1)<.01&&(sc.minColor?.a??1)<.01));
+ const zeroStartAlpha=!!sc&&((sc.minMaxState===0&&(sc.maxColor?.a??1)<.02)||(sc.minMaxState===2&&(sc.maxColor?.a??1)<.02&&(sc.minColor?.a??1)<.02));
  const pureAdditive=zeroStartAlpha&&(
   ['blend','mask','distort','distortSoft'].includes(spec.kind)
   ||(spec.kind==='step'&&!(spec.floats._Step_Scroll_Use&&spec.floats._Step_Custom_DataVertex_color_Use))
@@ -131,10 +132,10 @@ particleColor*=vColor;
 particleColor.rgb*=vColor;
 #endif
 ${(cafeMaterialShaders[spec.kind]||(spec.kind==='cloud'?cloud:spec.kind==='puff'?puff:spec.kind==='pixel'?pixel:smooth)).replace(/\bfxUV\b/g,'animatedUV').replace(/\bcd1\b/g,'shaderData1').replace(/\bcd2\b/g,'shaderData2')}
-${pureAdditive?'':['blend','channel'].includes(spec.kind)?'diffuseColor.rgb*=particleColor.a;':['mask','distort','distortSoft'].includes(spec.kind)?'diffuseColor.rgb*=particleColor.a*particleColor.a;':spec.kind==='step'?'diffuseColor.rgb*=(_Vertex_Alpha_Use!=0.?1.:particleColor.a);':''}
+${pureAdditive?'':spec.kind==='step'?'diffuseColor.rgb*=(_Vertex_Alpha_Use!=0.?1.:particleColor.a);':''}
 ${spec.kind==='add'||pureAdditive?'diffuseColor.a=clamp(max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b),0.,1.);':''}`).replace('#include <color_fragment>','').replace('#include <premultiplied_alpha_fragment>','');
   if(['matcap','matcapBlend'].includes(spec.kind))shader.fragmentShader='varying vec3 fxViewNormal;\n'+shader.fragmentShader;
-  if(material.blendSrc===THREE.OneFactor&&material.blendDst===THREE.OneMinusSrcAlphaFactor)shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','gl_FragColor.rgb/=max(gl_FragColor.a,1e-7);\n#include <colorspace_fragment>\ngl_FragColor.rgb*=gl_FragColor.a;');
+  if(material.blendSrc===THREE.OneFactor&&material.blendDst===THREE.OneMinusSrcAlphaFactor)shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','float baScale=clamp(max(gl_FragColor.a,max(max(gl_FragColor.r,gl_FragColor.g),gl_FragColor.b)),1e-7,1.);\ngl_FragColor.rgb/=baScale;\n#include <colorspace_fragment>\ngl_FragColor.rgb*=baScale;');
   else if(spec.kind==='add'||pureAdditive)shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','float baAddA=clamp(max(max(gl_FragColor.r,gl_FragColor.g),gl_FragColor.b),0.,1.);\ngl_FragColor.rgb/=max(baAddA,1e-7);\n#include <colorspace_fragment>\ngl_FragColor.rgb*=baAddA;\ngl_FragColor.a=baAddA;');
  };
  material.customProgramCacheKey=()=>`BA-smoke-${spec.kind}-${declarations.join('|')}-${material.blendSrc}-${material.blendDst}`;material.needsUpdate=true;

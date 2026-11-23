@@ -213,7 +213,7 @@ for character in requested:
                                     t=next((t for t in original['textures'] if t['slot']==slot and 'file' in t),None)
                                     if not t:continue
                                     tex_entry={'index':texture(t),'st':t['scale']+t['offset']}
-                                    if key in ('maskTexture','distortTexture') and t.get('srgb') and original['floats'].get('_Step_Scroll_Use'):tex_entry['srgb']=True
+                                    if key in ('maskTexture','distortTexture') and t.get('srgb'):tex_entry['srgb']=True
                                     water[key]=tex_entry
                                 material['extras']['BA_waterFx']=water
                             if original['shader'].rsplit('/',1)[-1] in shader_kinds or original['shader'] in ['DSFX/FX_SHADER_Explosion_Smoke_Blur_Sp_1a','DSFX/FX_SHADER_Smoke_SmoothStep_0','DSFX/FX_SHADER_Explosion_Smoke_Blur_0','DSFX/FX_SHADER_Explosion_Smoke_0']:
@@ -229,7 +229,7 @@ for character in requested:
                                     t=next((t for t in original['textures'] if t['slot']==slot and 'file' in t),None)
                                     if t:
                                         tex_entry={'index':texture(t),'st':t['scale']+t['offset']}
-                                        if fx['kind']=='step' and key=='maskTexture' and t.get('srgb'):tex_entry['srgb']=True
+                                        if t.get('srgb') and ((fx['kind']=='step' and key=='maskTexture') or (fx['kind']=='channel' and key in ('maskTexture','distortTexture'))):tex_entry['srgb']=True
                                         fx[key]=tex_entry
                                 if fx['kind'] in ('matcap','matcapBlend'):
                                     for slot,key in [('_Main_Tex','mainTexture'),('_Matcap_Tex','maskTexture')]:
