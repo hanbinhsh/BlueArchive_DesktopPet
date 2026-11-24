@@ -1,0 +1,79 @@
+{
+  "id": "npc_en0014_original",
+  "name": "EN0014 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0014_Original",
+    "en0014_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0014_Original/EN0014_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0014_Original_Normal_Idle--2d91e6595860ecd0",
+    "interact": "EN0014_Original_Appear--76aeeb43d0c0bd82"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0014_Original_Normal_Idle--2d91e6595860ecd0",
+      "sourceName": "EN0014_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0014_Original_Appear--76aeeb43d0c0bd82",
+      "sourceName": "EN0014_Original_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0014_Original_Exs1--e6735f125e76dbdb",
+      "sourceName": "EN0014_Original_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0014_Original_Exs2--273fcef95cee9b90",
+      "sourceName": "EN0014_Original_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "EN0014_Original_Exs3--6dd7fd5b752cba7c",
+      "sourceName": "EN0014_Original_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack",
+      "label": "常规 · 攻击",
+      "clip": "EN0014_Original_Normal_Attack--3880b235b70f33f6",
+      "sourceName": "EN0014_Original_Normal_Attack",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "EN0014_Original_Normal_Reload--b78a896afd83b414",
+      "sourceName": "EN0014_Original_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0014_Original_Vital_Death--91e4a555b77dcfb2",
+      "sourceName": "EN0014_Original_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

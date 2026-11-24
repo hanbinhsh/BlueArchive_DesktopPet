@@ -1,0 +1,107 @@
+{
+  "id": "npc_labor_decagram_cannon",
+  "name": "Labor Decagram Cannon",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Labor_Decagram_Cannon",
+    "labor_decagram_cannon"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Labor_Decagram_Cannon/Labor_Decagram_Cannon.prefab"
+  },
+  "animations": {
+    "idle": "Labor_Decagram_Cannon_Normal_Idle--c29f76adb9ac1c6b",
+    "interact": "Labor_Decagram_Cannon_Appear--154531cf7ff09269"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Labor_Decagram_Cannon_Normal_Idle--c29f76adb9ac1c6b",
+      "sourceName": "Labor_Decagram_Cannon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Labor_Decagram_Cannon_Appear--154531cf7ff09269",
+      "sourceName": "Labor_Decagram_Cannon_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "Labor_Decagram_Cannon_Exs1--4aaae0b1892f46a5",
+      "sourceName": "Labor_Decagram_Cannon_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Labor_Decagram_Cannon_Move_End_Normal--29127ef8bc5b85d0",
+      "sourceName": "Labor_Decagram_Cannon_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Labor_Decagram_Cannon_Move_Ing--6aa26c84048f608f",
+      "sourceName": "Labor_Decagram_Cannon_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Labor_Decagram_Cannon_Normal_Attack_Delay--259d67eb25d1535b",
+      "sourceName": "Labor_Decagram_Cannon_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Labor_Decagram_Cannon_Normal_Attack_End--f801f30ec7a8634b",
+      "sourceName": "Labor_Decagram_Cannon_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Labor_Decagram_Cannon_Normal_Attack_Ing--add602a96c24ad52",
+      "sourceName": "Labor_Decagram_Cannon_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Labor_Decagram_Cannon_Normal_Attack_Start--942285bccfb66fe6",
+      "sourceName": "Labor_Decagram_Cannon_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Labor_Decagram_Cannon_Normal_Reload--4f301ed7c487a25",
+      "sourceName": "Labor_Decagram_Cannon_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Labor_Decagram_Cannon_Vital_Death--2ecebc62458ebe6b",
+      "sourceName": "Labor_Decagram_Cannon_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Labor_Decagram_Cannon_Vital_Panic--e8f11699291863b2",
+      "sourceName": "Labor_Decagram_Cannon_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

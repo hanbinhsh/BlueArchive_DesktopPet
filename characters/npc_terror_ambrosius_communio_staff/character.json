@@ -1,0 +1,114 @@
+{
+  "id": "npc_terror_ambrosius_communio_staff",
+  "name": "Terror Ambrosius Communio Staff",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Terror_Ambrosius_Communio_Staff",
+    "terror_ambrosius_communio_staff"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Terror_Ambrosius_Communio_Staff/Terror_Ambrosius_Communio_Staff.prefab"
+  },
+  "animations": {
+    "idle": "Terror_Ambrosius_Communio_Staff_Normal_Idle--3c1475684394e272",
+    "interact": "Terror_Ambrosius_Communio_Staff_Appear--4049600a681431cc"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Terror_Ambrosius_Communio_Staff_Normal_Idle--3c1475684394e272",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Terror_Ambrosius_Communio_Staff_Appear--4049600a681431cc",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "Terror_Ambrosius_Communio_Staff_Exs1--481dd556dce72874",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "Terror_Ambrosius_Communio_Staff_Exs2--7d958760f10472b5",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Terror_Ambrosius_Communio_Staff_Move_End_Normal--f2faed00ddf00f5a",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Terror_Ambrosius_Communio_Staff_Move_Ing--4715bf6ea84c40ce",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Terror_Ambrosius_Communio_Staff_Normal_Attack_Delay--861f36b5873629ae",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Terror_Ambrosius_Communio_Staff_Normal_Attack_End--cb6a28baa341521d",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Terror_Ambrosius_Communio_Staff_Normal_Attack_Ing--e86f9a4bc4fa1a66",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Terror_Ambrosius_Communio_Staff_Normal_Attack_Start--ef43e41aaa071f38",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Terror_Ambrosius_Communio_Staff_Normal_Reload--d221258a3250186e",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Terror_Ambrosius_Communio_Staff_Vital_Death--dfa68f73bb5a3a95",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Terror_Ambrosius_Communio_Staff_Vital_Panic--b973d054d6c83147",
+      "sourceName": "Terror_Ambrosius_Communio_Staff_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -1,0 +1,163 @@
+{
+  "id": "npc_terror_usagibot_slumpia_ar",
+  "name": "Terror Usagibot Slumpia AR",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Terror_Usagibot_Slumpia_AR",
+    "terror_usagibot_slumpia_ar"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Terror_Usagibot_Slumpia_AR/Terror_Usagibot_Slumpia_AR.prefab"
+  },
+  "animations": {
+    "idle": "Terror_Usagibot_Slumpia_AR_Normal_Idle--4f211b14bbff64d9",
+    "interact": "Terror_Usagibot_Slumpia_AR_Appear--afdc3067e2825e2b"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Terror_Usagibot_Slumpia_AR_Normal_Idle--4f211b14bbff64d9",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Terror_Usagibot_Slumpia_AR_Appear--afdc3067e2825e2b",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Terror_Usagibot_Slumpia_AR_Exs--1850a836405bf799",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_Delay--8f85ec751f88c553",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_End--88eeaadeb95e246b",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_Ing--7779b8eea150aed7",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_Start--61166f3de9a8e9fb",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Terror_Usagibot_Slumpia_AR_Kneel_Idle--5fdd0c1898dccef7",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Terror_Usagibot_Slumpia_AR_Kneel_Reload--ae2f1770d4850bdb",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Terror_Usagibot_Slumpia_AR_Move_End_Kneel--94c3abfd07ece2bc",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Terror_Usagibot_Slumpia_AR_Move_End_Normal--b295bbfc88ca8bf8",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Terror_Usagibot_Slumpia_AR_Move_Ing--8cf3779a071ab828",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_jump",
+      "label": "移动 · 跳跃",
+      "clip": "Terror_Usagibot_Slumpia_AR_Move_Jump--2a7a3e4d2f14181a",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Move_Jump",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Terror_Usagibot_Slumpia_AR_Normal_Attack_Delay--8b14ad5865c21987",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Terror_Usagibot_Slumpia_AR_Normal_Attack_End--2867af8fd814f10d",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Terror_Usagibot_Slumpia_AR_Normal_Attack_Ing--b3b6c4c5e5d4c3a",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Terror_Usagibot_Slumpia_AR_Normal_Attack_Start--3fd123c30ec1bd3e",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Terror_Usagibot_Slumpia_AR_Normal_Reload--8b7c9063dc974e40",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Terror_Usagibot_Slumpia_AR_Vital_Death--56db1a149e9d184",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Terror_Usagibot_Slumpia_AR_Vital_Panic--ef9165ff138621cc",
+      "sourceName": "Terror_Usagibot_Slumpia_AR_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { validateCharacter, type Character } from '../src/shared';
+import { normalizeSettings, validateCharacter, type Character } from '../src/shared';
 import {
   baseFurnitureId,
   buildFurnitureCatalog,
@@ -125,6 +125,15 @@ test('v0.2.41: catalog metadata, furniture overview grouping, and school/club/ta
   assert.ok(multiOnly.some(i => i.id === 'f207314'));
   assert.ok(!multiOnly.some(i => i.id === 'f19307'));
 
+  const emptyOnly = filterFurnitureCatalog(catalog, { occupancy: 'empty-only' });
+  assert.ok(emptyOnly.some(i => i.id === 'f4'));
+  assert.ok(emptyOnly.every(i => i.hasEmpty && !i.variants.length));
+  assert.ok(!emptyOnly.some(i => i.id === prayer.id));
+  const interactive = filterFurnitureCatalog(catalog, { occupancy: 'interactive' });
+  assert.ok(interactive.some(i => i.id === prayer.id));
+  assert.ok(interactive.every(i => i.variants.length > 0));
+  assert.equal(emptyOnly.length + interactive.length, catalog.length);
+
   const summaries = ['mari', 'sakurako', 'asuna_uniform'].map(id => {
     const c = loadChar(id);
     const m = characterMeta(id);
@@ -137,4 +146,60 @@ test('v0.2.41: catalog metadata, furniture overview grouping, and school/club/ta
     groupOf: characterGroup,
   });
   assert.deepEqual(trinitySisterhood.map(c => c.id), ['mari', 'sakurako']);
+
+  const models = [summaries[0],
+    { id: 'npc_police_valkyrie_ar', name: '瓦尔基里警员', thumbnail: null, modelKind: 'sd' as const },
+    { id: 'npc_binah_original', name: '比纳', thumbnail: null, modelKind: 'other' as const },
+  ];
+  assert.deepEqual(filterCharacters(models, { modelKind: 'sd', groupOf: characterGroup }).map(c => c.id),
+    ['mari', 'npc_police_valkyrie_ar']);
+  assert.deepEqual(filterCharacters(models, { modelKind: 'other', groupOf: characterGroup }).map(c => c.id),
+    ['npc_binah_original']);
+  assert.deepEqual(filterCharacters(models, { recruitable: false, groupOf: characterGroup }).map(c => c.id),
+    ['npc_police_valkyrie_ar', 'npc_binah_original']);
+  const storyModels = [
+    { id: 'npc_battle_npc_np0184', name: '风香 · 被绑（剧情）', thumbnail: null },
+    { id: 'npc_armoredcar_wakamo_mg', name: '若藻 · 装甲车（首领）', thumbnail: null },
+    { id: 'npc_battle_npc_np0185', name: 'Battle NPC NP0185', thumbnail: null },
+  ];
+  assert.deepEqual(filterCharacters(storyModels, { recruitable: true, groupOf: characterGroup }).map(c => c.id),
+    ['npc_battle_npc_np0184', 'npc_armoredcar_wakamo_mg']);
+  assert.deepEqual(filterCharacters(models, {
+    modelKind: 'sd', query: '警员', onlyFavorites: true, favoriteGroups: ['瓦尔基里警员'], groupOf: characterGroup,
+  }).map(c => c.id), ['npc_police_valkyrie_ar']);
+});
+
+test('furniture differences share their catalog entry and outline settings migrate independently', () => {
+  const old = normalizeSettings({ outline: true, outlineWidth: 72 });
+  const split = normalizeSettings({ ...old, furnitureOutline: false, furnitureOutlineWidth: 21 });
+  assert.equal(old.furnitureOutline, true);
+  assert.equal(old.furnitureOutlineWidth, 72);
+  assert.equal(split.outline, true);
+  assert.equal(split.outlineWidth, 72);
+  assert.equal(split.furnitureOutline, false);
+  assert.equal(split.furnitureOutlineWidth, 21);
+
+  const entries = JSON.parse(readFileSync(path.join(ROOT, 'furniture', 'catalog.json'), 'utf8')) as EmptyFurnitureRecord[];
+  const catalog = buildFurnitureCatalog([], entries);
+  const wall = catalog.find(item => item.id === 'f20212');
+  assert.equal(wall?.set?.name, '海兰德系列');
+  assert.deepEqual(wall?.emptyVariants?.map(v => v.id).sort(), ['f20212', 'f20212-left', 'f20212-side']);
+  assert.ok(!catalog.some(item => item.id === 'f20212-left'));
+});
+
+test('furniture click defaults to replay and targets an installed variant of the same scene', () => {
+  assert.equal(normalizeSettings({}).furnitureClickMode, 'replay');
+  assert.equal(normalizeSettings({ furnitureClickMode: 'interact' }).furnitureClickMode, 'interact');
+  const supported = [
+    ['hina_dress', 'f15305_0'], ['saori_swimsuit', 'f17304_0'],
+    ['mari_idol', 'f210354_0'], ['sakurako_idol', 'f210354_0'], ['mine_idol', 'f210354_0'],
+  ];
+  for (const [id, regularId] of supported) {
+    const character = loadChar(id);
+    const regular = character.furniture!.find(item => item.id === regularId)!;
+    const performance = character.furniture!.find(item => item.id === regular.clickAction);
+    assert.ok(performance && performance.duration > regular.duration && performance.sourceTimeline === regular.sourceTimeline);
+    regular.clickAction = '../other-scene';
+    assert.throws(() => validateCharacter(character), /家具点击互动配置无效/);
+  }
 });

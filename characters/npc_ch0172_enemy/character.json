@@ -1,0 +1,139 @@
+{
+  "id": "npc_ch0172_enemy",
+  "name": "妮可 · 敌方",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "CH0172_Enemy",
+    "ch0172_enemy"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/CH0172_Enemy/CH0172_Enemy.prefab"
+  },
+  "animations": {
+    "idle": "CH0172_Enemy_Normal_Idle--faf77f1d01f444a1",
+    "interact": "CH0172_Enemy_Appear--65368e7a87d412ea"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CH0172_Enemy_Normal_Idle--faf77f1d01f444a1",
+      "sourceName": "CH0172_Enemy_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "CH0172_Enemy_Appear--65368e7a87d412ea",
+      "sourceName": "CH0172_Enemy_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "CH0172_Enemy_Exs--eeb41e3ccc92df58",
+      "sourceName": "CH0172_Enemy_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "CH0172_Enemy_Move_End_Normal--905f4f81ec2197f2",
+      "sourceName": "CH0172_Enemy_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "CH0172_Enemy_Move_Ing--e5d43a65162c904",
+      "sourceName": "CH0172_Enemy_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "CH0172_Enemy_Normal_Attack_Delay--2fe7d1d5daca64fa",
+      "sourceName": "CH0172_Enemy_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "CH0172_Enemy_Normal_Attack_End--b727621f69348220",
+      "sourceName": "CH0172_Enemy_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "CH0172_Enemy_Normal_Attack_Ing--b936bab92d87b1d",
+      "sourceName": "CH0172_Enemy_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "CH0172_Enemy_Normal_Attack_Start--f48c0f6e4f40b209",
+      "sourceName": "CH0172_Enemy_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "CH0172_Enemy_Normal_Reload--a1c273ccc2eee119",
+      "sourceName": "CH0172_Enemy_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_rabbitofcaerbannog_part2_op",
+      "label": "RabbitofCaerbannog · part2 · OP",
+      "clip": "CH0172_Enemy_RabbitofCaerbannog_part2_OP--885af17655aafd47",
+      "sourceName": "CH0172_Enemy_RabbitofCaerbannog_part2_OP",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "CH0172_Enemy_Vital_Death--ef79c4226edd3f6e",
+      "sourceName": "CH0172_Enemy_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "CH0172_Enemy_Vital_Panic--68de78c4756e76fa",
+      "sourceName": "CH0172_Enemy_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "CH0172_Enemy_EyeMouth_Mouth_4",
+    "defaultTile": 300,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.0,
+      0.375
+    ],
+    "events": {
+      "CH0172_Enemy_Vital_Death--ef79c4226edd3f6e": [],
+      "CH0172_Enemy_Exs--eeb41e3ccc92df58": [],
+      "CH0172_Enemy_Normal_Idle--faf77f1d01f444a1": [],
+      "CH0172_Enemy_Normal_Attack_End--b727621f69348220": [],
+      "CH0172_Enemy_Normal_Reload--a1c273ccc2eee119": [],
+      "CH0172_Enemy_Move_End_Normal--905f4f81ec2197f2": [],
+      "CH0172_Enemy_Normal_Attack_Start--f48c0f6e4f40b209": [],
+      "CH0172_Enemy_Move_Ing--e5d43a65162c904": [],
+      "CH0172_Enemy_Normal_Attack_Delay--2fe7d1d5daca64fa": [],
+      "CH0172_Enemy_Appear--65368e7a87d412ea": [],
+      "CH0172_Enemy_Vital_Panic--68de78c4756e76fa": [],
+      "CH0172_Enemy_Normal_Attack_Ing--b936bab92d87b1d": [],
+      "CH0172_Enemy_RabbitofCaerbannog_part2_OP--885af17655aafd47": []
+    }
+  }
+}

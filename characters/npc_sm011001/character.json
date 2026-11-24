@@ -1,0 +1,58 @@
+{
+  "id": "npc_sm011001",
+  "name": "SM011001",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "SM011001",
+    "sm011001"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/SM011001/SM011001.prefab"
+  },
+  "animations": {
+    "idle": "SM011001_Normal_Idle--a054c1ab2d8054c1",
+    "interact": "SM011001_Appearance--a88b183b04bce31"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "SM011001_Normal_Idle--a054c1ab2d8054c1",
+      "sourceName": "SM011001_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_appearance",
+      "label": "Appearance",
+      "clip": "SM011001_Appearance--a88b183b04bce31",
+      "sourceName": "SM011001_Appearance",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public01",
+      "label": "Public01",
+      "clip": "SM011001_Public01--d24c4a79e73d92a3",
+      "sourceName": "SM011001_Public01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "SM011001_Vital_Death--4f5f83e35751b1fd",
+      "sourceName": "SM011001_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "SM011001_Vital_Panic--6b781b7a36f62b63",
+      "sourceName": "SM011001_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

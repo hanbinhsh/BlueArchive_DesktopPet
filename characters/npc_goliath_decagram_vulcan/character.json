@@ -1,0 +1,114 @@
+{
+  "id": "npc_goliath_decagram_vulcan",
+  "name": "Goliath Decagram Vulcan",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Goliath_Decagram_Vulcan",
+    "goliath_decagram_vulcan"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Goliath_Decagram_Vulcan/Goliath_Decagram_Vulcan.prefab"
+  },
+  "animations": {
+    "idle": "Goliath_Decagram_Vulcan_Normal_Idle--2958ce9432e74250",
+    "interact": "Goliath_Decagram_Vulcan_Appear--21d242c11e7e0be6"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Goliath_Decagram_Vulcan_Normal_Idle--2958ce9432e74250",
+      "sourceName": "Goliath_Decagram_Vulcan_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Goliath_Decagram_Vulcan_Appear--21d242c11e7e0be6",
+      "sourceName": "Goliath_Decagram_Vulcan_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Goliath_Decagram_Vulcan_Move_End_Normal--66edc8d201737319",
+      "sourceName": "Goliath_Decagram_Vulcan_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Goliath_Decagram_Vulcan_Move_Ing--3f897d6b4552bbbd",
+      "sourceName": "Goliath_Decagram_Vulcan_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Goliath_Decagram_Vulcan_Normal_Attack_Delay--358df693bf0325c3",
+      "sourceName": "Goliath_Decagram_Vulcan_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Goliath_Decagram_Vulcan_Normal_Attack_End--bad718077d23a8f5",
+      "sourceName": "Goliath_Decagram_Vulcan_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Goliath_Decagram_Vulcan_Normal_Attack_Ing--aa4c9de87e0be5f8",
+      "sourceName": "Goliath_Decagram_Vulcan_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Goliath_Decagram_Vulcan_Normal_Attack_Start--83b0d4c16e77e54f",
+      "sourceName": "Goliath_Decagram_Vulcan_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Goliath_Decagram_Vulcan_Normal_Reload--cfb77fc79250cbd8",
+      "sourceName": "Goliath_Decagram_Vulcan_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_01",
+      "label": "Public · 01",
+      "clip": "Goliath_Decagram_Vulcan_Public_01--5a9bbaf06e814be3",
+      "sourceName": "Goliath_Decagram_Vulcan_Public_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_01_root",
+      "label": "Public · 01 · Root",
+      "clip": "Goliath_Decagram_Vulcan_Public_01_Root--cf73dcd4c5d90893",
+      "sourceName": "Goliath_Decagram_Vulcan_Public_01_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Goliath_Decagram_Vulcan_Vital_Death--2fc4427dcd38e2cd",
+      "sourceName": "Goliath_Decagram_Vulcan_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Goliath_Decagram_Vulcan_Vital_Panic--958babb0c42cceb8",
+      "sourceName": "Goliath_Decagram_Vulcan_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

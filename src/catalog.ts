@@ -1,5 +1,8 @@
 import catalogMetaRaw from './catalog-meta.json';
-import type { CharacterSummary, Furniture, FurnitureCatalogItem, FurnitureParticipantVariant } from './shared';
+import furnitureSets from './furniture-sets.json';
+import npcIdentities from './npc-identities.json';
+import { characterGroup } from './library';
+import type { CharacterSummary, Furniture, FurnitureCatalogItem, FurnitureParticipantVariant, ModelKind } from './shared';
 
 export interface CharacterMeta {
   school: string;
@@ -18,6 +21,9 @@ export interface EmptyFurnitureRecord {
   duration: number;
   yaw: number;
   sourceTimeline?: string;
+  baseId?: string;
+  variantLabel?: string;
+  video?: string;
 }
 
 export interface CostumeFurnitureSource {
@@ -27,9 +33,26 @@ export interface CostumeFurnitureSource {
 }
 
 const catalogMeta = catalogMetaRaw as Record<string, CharacterMeta>;
+const characterVariants: Record<string, {base:string}> = npcIdentities;
+
+const nonRecruitableCostumes = new Set([
+  'aris_battle_carrier', 'aris_battle_light', 'hina_pajamas', 'kei_carrier', 'kei_combat_story', 'kei_story',
+  'midori_coat', 'momoi_coat', 'natsu_band_relax', 'np0283', 'plana', 'shiroko_terror_story',
+  'toki_armor', 'toki_battle_story', 'toki_combat', 'yukino',
+]);
+
+export function isRecruitableCharacter(id: string): boolean {
+  const base = characterVariants[id]?.base || id;
+  return !base.startsWith('npc_') && !nonRecruitableCostumes.has(base);
+}
 
 export function characterMeta(id: string): CharacterMeta {
-  return catalogMeta[id] || { school: '其他', club: '无所属 / 其他', tags: ['原版'] };
+  const known = catalogMeta[id];
+  if (known) return known;
+  const variant = catalogMeta[characterVariants[id]?.base];
+  if (variant) return { ...variant, tags: ['NPC'] };
+  if (id.startsWith('npc_')) return { school: '其他', club: '非可招募角色', tags: ['NPC'] };
+  return { school: '其他', club: '无所属 / 其他', tags: ['原版'] };
 }
 
 export function baseFurnitureId(id: string): string {
@@ -75,11 +98,22 @@ function shortCharName(fullName: string): string {
   return fullName.replace(/\s*·\s*原版(?:（NPC）)?$/, '').trim();
 }
 
+function partnerNames(note?: string): string[] {
+  return note?.match(/与([^同步]+?)同步互动/)?.[1].split('、').map(name=>shortCharName(name.trim()))||[];
+}
+
 export function buildFurnitureCatalog(
   costumes: CostumeFurnitureSource[],
   emptyEntries: EmptyFurnitureRecord[],
 ): FurnitureCatalogItem[] {
-  const emptyMap = new Map(emptyEntries.map(e => [e.id, e]));
+  const emptyMap = new Map(emptyEntries.filter(e => !e.baseId).map(e => [e.id, e]));
+  const emptyVariants = new Map<string, { id: string; label: string }[]>();
+  for (const e of emptyEntries) {
+    const id = e.baseId || e.id;
+    const entries = emptyVariants.get(id) || [];
+    entries.push({ id: e.id, label: e.variantLabel || '无人状态' });
+    emptyVariants.set(id, entries);
+  }
   const items = new Map<string, {
     id: string;
     name: string;
@@ -103,7 +137,7 @@ export function buildFurnitureCatalog(
     }[];
   }>();
 
-  for (const e of emptyEntries) {
+  for (const e of emptyMap.values()) {
     items.set(e.id, {
       id: e.id,
       name: e.name,
@@ -156,15 +190,30 @@ export function buildFurnitureCatalog(
   }
 
   const result: FurnitureCatalogItem[] = [];
+  const sets = furnitureSets as { labels: Record<string, string>; items: Record<string, number> };
   for (const entry of items.values()) {
     const variants: FurnitureParticipantVariant[] = [];
     const multiBuckets = new Map<string, typeof entry.rawVariants>();
     const soloList: typeof entry.rawVariants = [];
+    const matchingGroups = new Map<string, Set<string>>();
+    const sceneKey = (v: typeof entry.rawVariants[number]) => {
+      const team = [...new Set([v.characterName, ...partnerNames(v.note)])].sort();
+      return JSON.stringify([v.name, v.partySize, v.duration, team]);
+    };
+    for (const variant of entry.rawVariants) {
+      if (variant.partySize < 2 || !variant.sourceGroup) continue;
+      const key = sceneKey(variant);
+      const groups = matchingGroups.get(key) || new Set<string>();
+      groups.add(variant.sourceGroup);
+      matchingGroups.set(key, groups);
+    }
 
     for (const v of entry.rawVariants) {
       if (v.partySize >= 2) {
-        const actionSuffix = v.name.match(/动作\s*\d+/)?.[0] || '';
-        const bucketKey = `${v.partySize}:${actionSuffix}`;
+        const key = sceneKey(v);
+        const matches = matchingGroups.get(key);
+        const source = v.sourceGroup || (matches?.size === 1 ? [...matches][0] : undefined);
+        const bucketKey = source ? JSON.stringify([v.partySize,source,v.name]) : key;
         const list = multiBuckets.get(bucketKey) || [];
         list.push(v);
         multiBuckets.set(bucketKey, list);
@@ -183,16 +232,8 @@ export function buildFurnitureCatalog(
       group.sort((a, b) => a.characterName.localeCompare(b.characterName, 'zh-CN'));
       const first = group[0];
       const partySize = Math.max(first.partySize, group.length);
-      const actionSuffix = first.name.match(/动作\s*\d+/)?.[0];
-      const displayNames = group.map(g => g.characterName);
-      if (displayNames.length < partySize && first.note) {
-        const m = first.note.match(/与([^同步]+?)(?:\s*·\s*原版)?同步互动/);
-        if (m) {
-          for (const rawPartner of m[1].split('、').map(s => shortCharName(s))) {
-            if (rawPartner && !displayNames.includes(rawPartner)) displayNames.push(rawPartner);
-          }
-        }
-      }
+      const actionSuffix = first.name.match(/动作\s*\d+/)?.[0] || first.name.split(' · ').slice(1).join(' · ').replace(/（(?:双人|三人|多人)）.*$/, '').trim();
+      const displayNames = [...new Set(group.flatMap(v=>[v.characterName, ...partnerNames(v.note)]))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
       const names = displayNames.join(' / ');
       const prefix = partySize >= 3 ? `${partySize}人` : '双人';
       variants.push({
@@ -238,6 +279,7 @@ export function buildFurnitureCatalog(
     if (variants.some(v => v.multi)) tags.push('多人互动');
     if (variants.some(v => v.partySize >= 3)) tags.push('三人互动');
 
+    const setId = entry.subCategory === 'Trophy' ? 126 : sets.items[entry.id];
     result.push({
       id: entry.id,
       name: entry.name,
@@ -249,6 +291,8 @@ export function buildFurnitureCatalog(
       clubs: [...entry.clubs].sort((a, b) => a.localeCompare(b, 'zh-CN')),
       tags,
       variants,
+      emptyVariants: emptyVariants.get(entry.id),
+      ...(setId ? { set: { id: setId, name: sets.labels[setId] } } : {}),
     });
   }
 
@@ -266,6 +310,8 @@ export interface CharacterFilters {
   school?: string;
   club?: string;
   tag?: string;
+  modelKind?: ModelKind;
+  recruitable?: boolean;
   onlyFavorites?: boolean;
   favoriteGroups?: string[];
   groupOf: (name: string) => string;
@@ -279,17 +325,53 @@ export function filterCharacters(characters: CharacterSummary[], f: CharacterFil
     if (f.school && c.school !== f.school) return false;
     if (f.club && c.club !== f.club) return false;
     if (f.tag && !(c.tags || []).includes(f.tag)) return false;
+    if (f.modelKind && (c.modelKind ?? 'sd') !== f.modelKind) return false;
+    if (f.recruitable !== undefined && (c.recruitable ?? isRecruitableCharacter(c.id)) !== f.recruitable) return false;
     if (q) {
-      const hay = [c.name, c.id, c.school || '', c.club || '', ...(c.aliases || []), ...(c.tags || [])].join(' ').toLowerCase();
+      const hay = [c.name, f.groupOf(c.name), c.id, c.school || '', c.club || '', ...(c.aliases || []), ...(c.tags || [])].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 }
 
+const rosterSections = ['可招募角色', '其他角色', '其他'] as const;
+const nonSdCharacters = new Set(['plana', 'npc_arona', 'npc_beatrice_gematria', 'npc_battle_npc_np0185']);
+const rosterNames = new Intl.Collator('zh-CN', { numeric: true });
+
+export function groupCharacterRoster(characters: CharacterSummary[], visible: CharacterSummary[]) {
+  const groups = new Map<string, { name: string; rank: number; school: string; items: CharacterSummary[] }>();
+  const visibleIds = new Set(visible.map(c => c.id));
+  for (const c of characters) {
+    const name = characterGroup(c.name);
+    const recruitable = c.recruitable ?? isRecruitableCharacter(c.id);
+    const isCharacter = (c.modelKind ?? 'sd') === 'sd' || nonSdCharacters.has(c.id);
+    const rank = recruitable ? 0 : isCharacter ? 1 : 2;
+    const school = c.school === '其他' ? '' : c.school || '';
+    let group = groups.get(name);
+    if (!group) {
+      group = { name, rank, school, items: [] };
+      groups.set(name, group);
+    } else if (rank < group.rank || (rank === group.rank && !group.school)) {
+      group.rank = rank;
+      group.school = school;
+    }
+    if (visibleIds.has(c.id)) group.items.push(c);
+  }
+
+  return [...groups.values()]
+    .filter(group => group.items.length > 0)
+    .sort((a, b) =>
+      a.rank - b.rank ||
+      (a.rank === 0 && (Number(!a.school) - Number(!b.school) || rosterNames.compare(a.school, b.school))) ||
+      rosterNames.compare(a.name, b.name),
+    )
+    .map(({ name, rank, items }) => ({ name, section: rosterSections[rank], items }));
+}
+
 export interface FurnitureFilters {
   query?: string;
-  occupancy?: 'all' | 'empty' | 'solo' | 'multi';
+  occupancy?: 'all' | 'empty' | 'empty-only' | 'interactive' | 'solo' | 'multi';
   subCategory?: string;
   school?: string;
   club?: string;
@@ -299,6 +381,8 @@ export function filterFurnitureCatalog(items: FurnitureCatalogItem[], f: Furnitu
   const q = (f.query || '').trim().toLowerCase();
   return items.filter(item => {
     if (f.occupancy === 'empty' && !item.hasEmpty) return false;
+    if (f.occupancy === 'empty-only' && (!item.hasEmpty || item.variants.length > 0)) return false;
+    if (f.occupancy === 'interactive' && !item.variants.length) return false;
     if (f.occupancy === 'solo' && !item.variants.some(v => !v.multi)) return false;
     if (f.occupancy === 'multi' && !item.variants.some(v => v.multi)) return false;
     if (f.subCategory && item.subCategoryLabel !== f.subCategory) return false;
@@ -309,6 +393,7 @@ export function filterFurnitureCatalog(items: FurnitureCatalogItem[], f: Furnitu
         item.id,
         item.name,
         item.subCategoryLabel,
+        item.set?.name || '',
         ...item.schools,
         ...item.clubs,
         ...item.tags,

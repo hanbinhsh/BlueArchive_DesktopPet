@@ -1,0 +1,28 @@
+{
+  "id": "npc_field_npc_riosbot_millenium_nonweapon",
+  "name": "Field NPC RiosBot Millenium NonWeapon",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Field_NPC_RiosBot_Millenium_NonWeapon",
+    "field_npc_riosbot_millenium_nonweapon"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Field_NPC_RiosBot_Millenium_NonWeapon/Field_NPC_RiosBot_Millenium_NonWeapon.prefab"
+  },
+  "animations": {
+    "idle": "source-pose",
+    "interact": "source-pose-preview"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "原版姿势",
+      "clip": "source-pose"
+    }
+  ],
+  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "modelKind": "other"
+}

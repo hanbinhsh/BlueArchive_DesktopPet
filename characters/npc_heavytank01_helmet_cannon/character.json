@@ -1,0 +1,107 @@
+{
+  "id": "npc_heavytank01_helmet_cannon",
+  "name": "HeavyTank01 Helmet Cannon",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "HeavyTank01_Helmet_Cannon",
+    "heavytank01_helmet_cannon"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/HeavyTank01_Helmet_Cannon/HeavyTank01_Helmet_Cannon.prefab"
+  },
+  "animations": {
+    "idle": "HeavyTank01_Helmet_Cannon_Normal_Idle--40ec08a926cb5962",
+    "interact": "HeavyTank01_Helmet_Cannon_Appear--a1c36fcc997abd15"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "HeavyTank01_Helmet_Cannon_Normal_Idle--40ec08a926cb5962",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "HeavyTank01_Helmet_Cannon_Appear--a1c36fcc997abd15",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "HeavyTank01_Helmet_Cannon_Exs--b05885f20f600cd7",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "HeavyTank01_Helmet_Cannon_Move_Ing--721ec36f8d947b2e",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing_end_normal",
+      "label": "移动 · 持续 · 结束 · 常规",
+      "clip": "HeavyTank01_Helmet_Cannon_Move_Ing_End_Normal--246e1e5312ebd88c",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Move_Ing_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "HeavyTank01_Helmet_Cannon_Normal_Attack_Delay--5bb573d62bff78d6",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "HeavyTank01_Helmet_Cannon_Normal_Attack_End--3b7c8d783649a4b6",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "HeavyTank01_Helmet_Cannon_Normal_Attack_Ing--69a016afc3586045",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "HeavyTank01_Helmet_Cannon_Normal_Attack_Start--9e678574e5ef9480",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "HeavyTank01_Helmet_Cannon_Normal_Reload--525789e4a0a9b4b5",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_destroy",
+      "label": "状态 · Destroy",
+      "clip": "HeavyTank01_Helmet_Cannon_Vital_Destroy--998287bea107cf1e",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Vital_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "HeavyTank01_Helmet_Cannon_Vital_Panic--75248791c350c9c8",
+      "sourceName": "HeavyTank01_Helmet_Cannon_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

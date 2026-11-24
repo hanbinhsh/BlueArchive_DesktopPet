@@ -1,0 +1,107 @@
+{
+  "id": "npc_terror_yustinaswim_ar",
+  "name": "Terror YustinaSwim AR",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Terror_YustinaSwim_AR",
+    "terror_yustinaswim_ar"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Terror_YustinaSwim_AR/Terror_YustinaSwim_AR.prefab"
+  },
+  "animations": {
+    "idle": "Terror_YustinaSwim_AR_Normal_Idle--3f53027b4ea29898",
+    "interact": "Terror_YustinaSwim_AR_Appear--a723d214b8a5f6d8"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Terror_YustinaSwim_AR_Normal_Idle--3f53027b4ea29898",
+      "sourceName": "Terror_YustinaSwim_AR_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Terror_YustinaSwim_AR_Appear--a723d214b8a5f6d8",
+      "sourceName": "Terror_YustinaSwim_AR_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Terror_YustinaSwim_AR_Exs--b3c38ef0f717fcd3",
+      "sourceName": "Terror_YustinaSwim_AR_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Terror_YustinaSwim_AR_Move_End_Normal--4156baad526d972d",
+      "sourceName": "Terror_YustinaSwim_AR_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Terror_YustinaSwim_AR_Move_Ing--19f79c0b6e74e5dc",
+      "sourceName": "Terror_YustinaSwim_AR_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Terror_YustinaSwim_AR_Normal_Attack_Delay--3ece2d0400edd71",
+      "sourceName": "Terror_YustinaSwim_AR_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Terror_YustinaSwim_AR_Normal_Attack_End--aff49e65c600a2de",
+      "sourceName": "Terror_YustinaSwim_AR_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Terror_YustinaSwim_AR_Normal_Attack_Ing--bc6ebc74f030af8b",
+      "sourceName": "Terror_YustinaSwim_AR_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Terror_YustinaSwim_AR_Normal_Attack_Start--13ebcb961439940a",
+      "sourceName": "Terror_YustinaSwim_AR_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Terror_YustinaSwim_AR_Normal_Reload--7f1e91ea9c298609",
+      "sourceName": "Terror_YustinaSwim_AR_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Terror_YustinaSwim_AR_Vital_Death--48809100fa918996",
+      "sourceName": "Terror_YustinaSwim_AR_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Terror_YustinaSwim_AR_Vital_Panic--e9aa687f7640c681",
+      "sourceName": "Terror_YustinaSwim_AR_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

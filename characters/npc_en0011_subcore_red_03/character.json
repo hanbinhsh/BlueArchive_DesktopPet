@@ -1,0 +1,58 @@
+{
+  "id": "npc_en0011_subcore_red_03",
+  "name": "EN0011 SubCore Red 03",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0011_SubCore_Red_03",
+    "en0011_subcore_red_03"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0011_SubCore_Red_03/EN0011_SubCore_Red_03.prefab"
+  },
+  "animations": {
+    "idle": "EN0011_SubCore_Red_01_Normal_Idle--6144a2535432af20",
+    "interact": "EN0011_SubCore_Red_01_Exs_1_01--68f8f59114284cca"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0011_SubCore_Red_01_Normal_Idle--6144a2535432af20",
+      "sourceName": "EN0011_SubCore_Red_01_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_en0011_subcore_red_01_exs_1_01",
+      "label": "EN0011 · SubCore · Red · 01 · 技能 · 1 · 01",
+      "clip": "EN0011_SubCore_Red_01_Exs_1_01--68f8f59114284cca",
+      "sourceName": "EN0011_SubCore_Red_01_Exs_1_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_red_01_exs_1_02",
+      "label": "EN0011 · SubCore · Red · 01 · 技能 · 1 · 02",
+      "clip": "EN0011_SubCore_Red_01_Exs_1_02--84de64f9885b71a9",
+      "sourceName": "EN0011_SubCore_Red_01_Exs_1_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_red_01_vital_death",
+      "label": "EN0011 · SubCore · Red · 01 · 状态 · 倒下",
+      "clip": "EN0011_SubCore_Red_01_Vital_Death--ae91f4c11d8477ca",
+      "sourceName": "EN0011_SubCore_Red_01_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_red_01_vital_hit",
+      "label": "EN0011 · SubCore · Red · 01 · 状态 · Hit",
+      "clip": "EN0011_SubCore_Red_01_Vital_Hit--e024fe640a2c2aaf",
+      "sourceName": "EN0011_SubCore_Red_01_Vital_Hit",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

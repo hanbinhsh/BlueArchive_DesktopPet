@@ -6,6 +6,8 @@
 
 描述文件字段：`id`（小写字母/数字/横线）、`name`、`model`（同目录 GLB 文件名）、`source: {url, description}`、`scale`（正数）、`yaw`（弧度）、`animations: {idle, interact}`（GLB 中的实际动画名）。
 
+可选 `modelKind` 用于角色库筛选。`sd` 表示采用 SD 小人比例的角色，`other` 表示其他 3D 模型。旧角色包省略时按 `sd` 处理。
+
 仅完成资源核验的角色包才应放入此目录。程序没有角色包时显示错误，不使用替身角色。
 
 可选 `actions: [{id, label, clip}]` 声明中文动作二级菜单。`id` 必须唯一；`idle`、`interact` 对应基础动画映射。待机循环，其余动作播放一次后回到待机。

@@ -1,0 +1,28 @@
+{
+  "id": "npc_hovercraft_missile_antiairgun",
+  "name": "HoverCraft Missile AntiAirGun",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "HoverCraft_Missile_AntiAirGun",
+    "hovercraft_missile_antiairgun"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/HoverCraft_Missile_AntiAirGun/HoverCraft_Missile_AntiAirGun.prefab"
+  },
+  "animations": {
+    "idle": "source-pose",
+    "interact": "source-pose-preview"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "原版姿势",
+      "clip": "source-pose"
+    }
+  ],
+  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "modelKind": "other"
+}

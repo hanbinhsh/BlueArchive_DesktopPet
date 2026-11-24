@@ -1,0 +1,205 @@
+{
+  "id": "npc_en0013_original",
+  "name": "EN0013 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0013_Original",
+    "en0013_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0013_Original/EN0013_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0013_Original_Normal_Idle--dee05eaf9dd02a69",
+    "interact": "EN0013_Original_Battle_Ready_01--2627bef45cea5a3e"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0013_Original_Normal_Idle--dee05eaf9dd02a69",
+      "sourceName": "EN0013_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_battle_ready_01",
+      "label": "Battle · Ready · 01",
+      "clip": "EN0013_Original_Battle_Ready_01--2627bef45cea5a3e",
+      "sourceName": "EN0013_Original_Battle_Ready_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battle_ready_02",
+      "label": "Battle · Ready · 02",
+      "clip": "EN0013_Original_Battle_Ready_02--ce2878ab274370ba",
+      "sourceName": "EN0013_Original_Battle_Ready_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs01_fail",
+      "label": "Exs01 · Fail",
+      "clip": "EN0013_Original_Exs01_Fail--ede96a14cff3c7db",
+      "sourceName": "EN0013_Original_Exs01_Fail",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs01_fail_destroy",
+      "label": "Exs01 · Fail · Destroy",
+      "clip": "EN0013_Original_Exs01_Fail_Destroy--54a98b007e9b2245",
+      "sourceName": "EN0013_Original_Exs01_Fail_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs01_start",
+      "label": "Exs01 · 开始",
+      "clip": "EN0013_Original_Exs01_Start--bafc988f8485bf78",
+      "sourceName": "EN0013_Original_Exs01_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs01_start_destroy",
+      "label": "Exs01 · 开始 · Destroy",
+      "clip": "EN0013_Original_Exs01_Start_Destroy--73cc808cf13660c8",
+      "sourceName": "EN0013_Original_Exs01_Start_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs01_success",
+      "label": "Exs01 · Success",
+      "clip": "EN0013_Original_Exs01_Success--d65a8eb7150d232a",
+      "sourceName": "EN0013_Original_Exs01_Success",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs01_success_destroy",
+      "label": "Exs01 · Success · Destroy",
+      "clip": "EN0013_Original_Exs01_Success_Destroy--77e24dd654e6751f",
+      "sourceName": "EN0013_Original_Exs01_Success_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02_fail",
+      "label": "Exs02 · Fail",
+      "clip": "EN0013_Original_Exs02_Fail--ed7dea6e05b07948",
+      "sourceName": "EN0013_Original_Exs02_Fail",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02_fail_destroy",
+      "label": "Exs02 · Fail · Destroy",
+      "clip": "EN0013_Original_Exs02_Fail_Destroy--d90fef2a10493bf4",
+      "sourceName": "EN0013_Original_Exs02_Fail_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02_start",
+      "label": "Exs02 · 开始",
+      "clip": "EN0013_Original_Exs02_Start--ecafc7ed1a45207",
+      "sourceName": "EN0013_Original_Exs02_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02_start_destroy",
+      "label": "Exs02 · 开始 · Destroy",
+      "clip": "EN0013_Original_Exs02_Start_Destroy--f2c2a7dac510d0d4",
+      "sourceName": "EN0013_Original_Exs02_Start_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02_success",
+      "label": "Exs02 · Success",
+      "clip": "EN0013_Original_Exs02_Success--7f3e9153e26bf00c",
+      "sourceName": "EN0013_Original_Exs02_Success",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02_success_destroy",
+      "label": "Exs02 · Success · Destroy",
+      "clip": "EN0013_Original_Exs02_Success_Destroy--1fef089b106ce61b",
+      "sourceName": "EN0013_Original_Exs02_Success_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs03",
+      "label": "Exs03",
+      "clip": "EN0013_Original_Exs03--816576ca57775a04",
+      "sourceName": "EN0013_Original_Exs03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs03_destroy",
+      "label": "Exs03 · Destroy",
+      "clip": "EN0013_Original_Exs03_Destroy--90b6f46467bd6795",
+      "sourceName": "EN0013_Original_Exs03_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack",
+      "label": "常规 · 攻击",
+      "clip": "EN0013_Original_Normal_Attack--7a2f6a0bbcb006a",
+      "sourceName": "EN0013_Original_Normal_Attack",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_destroy",
+      "label": "常规 · 攻击 · Destroy",
+      "clip": "EN0013_Original_Normal_Attack_Destroy--e51969630d15c2a1",
+      "sourceName": "EN0013_Original_Normal_Attack_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_idle_destroy",
+      "label": "常规 · 待机 · Destroy",
+      "clip": "EN0013_Original_Normal_Idle_Destroy--d8fa19d8d9bf17f8",
+      "sourceName": "EN0013_Original_Normal_Idle_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_01",
+      "label": "PhaseChange · 01",
+      "clip": "EN0013_Original_PhaseChange_01--37fd91c9fafaa226",
+      "sourceName": "EN0013_Original_PhaseChange_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_02",
+      "label": "PhaseChange · 02",
+      "clip": "EN0013_Original_PhaseChange_02--de75f780c97bb619",
+      "sourceName": "EN0013_Original_PhaseChange_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_03",
+      "label": "PhaseChange · 03",
+      "clip": "EN0013_Original_PhaseChange_03--e7fb6a3d633c97d5",
+      "sourceName": "EN0013_Original_PhaseChange_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_04",
+      "label": "PhaseChange · 04",
+      "clip": "EN0013_Original_PhaseChange_04--84d6db579c61bb1f",
+      "sourceName": "EN0013_Original_PhaseChange_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_05",
+      "label": "PhaseChange · 05",
+      "clip": "EN0013_Original_PhaseChange_05--4131240934628c3e",
+      "sourceName": "EN0013_Original_PhaseChange_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0013_Original_Vital_Death--99a03809cfa6411e",
+      "sourceName": "EN0013_Original_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

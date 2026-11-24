@@ -23,7 +23,14 @@ export class ParticleTransforms {
    if(n===this.root)return new THREE.Matrix4();const cached=this.cache.get(n);if(cached)return cached;
    const base=this.defaults.get(n)!;const position=base.position.clone(),quaternion=base.quaternion.clone(),scale=base.scale.clone();
    for(const [property,interpolant] of clip?.tracks.get(n)||[])({position,quaternion,scale}[property as 'position'|'quaternion'|'scale']).fromArray(interpolant.evaluate(time));
-   const local=new THREE.Matrix4().compose(position,quaternion,scale),matrix=n.parent?visit(n.parent).clone().multiply(local):local;this.cache.set(n,matrix);return matrix;
+   const local=new THREE.Matrix4().compose(position,quaternion,scale),matrix=n.parent?visit(n.parent).clone().multiply(local):local;
+   // Fixed-Y emitters face the canonical camera at birth. Their origin and
+   // scale still come from the animated parent.
+   if(n.userData.BA_fxBillboard?.fixedY){
+    matrix.decompose(position,quaternion,scale);
+    matrix.compose(position,quaternion.identity(),scale);
+   }
+   this.cache.set(n,matrix);return matrix;
   };return visit(node).clone();
  }
 }

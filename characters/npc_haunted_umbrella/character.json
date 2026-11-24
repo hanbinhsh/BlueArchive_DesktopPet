@@ -1,0 +1,107 @@
+{
+  "id": "npc_haunted_umbrella",
+  "name": "Haunted Umbrella",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Haunted_Umbrella",
+    "haunted_umbrella"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Haunted_Umbrella/Haunted_Umbrella.prefab"
+  },
+  "animations": {
+    "idle": "Haunted_Umbrella_Normal_Idle--403cb436bc0e676c",
+    "interact": "Haunted_Umbrella_Appear--d00be23442383e48"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Haunted_Umbrella_Normal_Idle--403cb436bc0e676c",
+      "sourceName": "Haunted_Umbrella_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Haunted_Umbrella_Appear--d00be23442383e48",
+      "sourceName": "Haunted_Umbrella_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Haunted_Umbrella_Exs--60646e9a48d26878",
+      "sourceName": "Haunted_Umbrella_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Haunted_Umbrella_Move_End_Normal--af7f710391e05478",
+      "sourceName": "Haunted_Umbrella_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Haunted_Umbrella_Move_Ing--3911a372198d07c4",
+      "sourceName": "Haunted_Umbrella_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Haunted_Umbrella_Normal_Attack_Delay--d402815b5d1a1a04",
+      "sourceName": "Haunted_Umbrella_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Haunted_Umbrella_Normal_Attack_End--bde2e0ae84078d9b",
+      "sourceName": "Haunted_Umbrella_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Haunted_Umbrella_Normal_Attack_Ing--daf95fb448aee4d5",
+      "sourceName": "Haunted_Umbrella_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Haunted_Umbrella_Normal_Attack_Start--fe3554d9e4006507",
+      "sourceName": "Haunted_Umbrella_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Haunted_Umbrella_Normal_Reload--92eedbda1e01350",
+      "sourceName": "Haunted_Umbrella_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Haunted_Umbrella_Vital_Death--acf2760755f12fdd",
+      "sourceName": "Haunted_Umbrella_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Haunted_Umbrella_Vital_Panic--2e5218f2bf9e7647",
+      "sourceName": "Haunted_Umbrella_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

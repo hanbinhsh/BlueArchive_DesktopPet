@@ -1,0 +1,107 @@
+{
+  "id": "npc_attendantboss_highlander_hg",
+  "name": "AttendantBoss Highlander HG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "AttendantBoss_Highlander_HG",
+    "attendantboss_highlander_hg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/AttendantBoss_Highlander_HG/AttendantBoss_Highlander_HG.prefab"
+  },
+  "animations": {
+    "idle": "AttendantBoss_Highlander_HG_Normal_Idle--7c6fb1600e834d",
+    "interact": "AttendantBoss_Highlander_HG_Appear--d6c0e938411b0071"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "AttendantBoss_Highlander_HG_Normal_Idle--7c6fb1600e834d",
+      "sourceName": "AttendantBoss_Highlander_HG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "AttendantBoss_Highlander_HG_Appear--d6c0e938411b0071",
+      "sourceName": "AttendantBoss_Highlander_HG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "AttendantBoss_Highlander_HG_Ex01--28b8b58abefb7e0c",
+      "sourceName": "AttendantBoss_Highlander_HG_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "AttendantBoss_Highlander_HG_Move_End_Normal--933a9dc4195904c2",
+      "sourceName": "AttendantBoss_Highlander_HG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "AttendantBoss_Highlander_HG_Move_Ing--2021d288994828f1",
+      "sourceName": "AttendantBoss_Highlander_HG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "AttendantBoss_Highlander_HG_Normal_Attack_Delay--cfa12a68174d2afd",
+      "sourceName": "AttendantBoss_Highlander_HG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "AttendantBoss_Highlander_HG_Normal_Attack_End--bc61578881657c53",
+      "sourceName": "AttendantBoss_Highlander_HG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "AttendantBoss_Highlander_HG_Normal_Attack_Ing--41fbcd5569428361",
+      "sourceName": "AttendantBoss_Highlander_HG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "AttendantBoss_Highlander_HG_Normal_Attack_Start--15b47757a581283f",
+      "sourceName": "AttendantBoss_Highlander_HG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "AttendantBoss_Highlander_HG_Normal_Reload--a9da7c8ee915d891",
+      "sourceName": "AttendantBoss_Highlander_HG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public01",
+      "label": "Public01",
+      "clip": "AttendantBoss_Highlander_HG_Public01--e2fbfb4747a28af0",
+      "sourceName": "AttendantBoss_Highlander_HG_Public01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "AttendantBoss_Highlander_HG_Vital_Death--ad322bbb416ae5f3",
+      "sourceName": "AttendantBoss_Highlander_HG_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

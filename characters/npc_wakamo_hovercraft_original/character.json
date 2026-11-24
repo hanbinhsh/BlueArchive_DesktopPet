@@ -1,0 +1,180 @@
+{
+  "id": "npc_wakamo_hovercraft_original",
+  "name": "若藻 · 气垫船（首领）",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Wakamo_HoverCraft_Original",
+    "wakamo_hovercraft_original",
+    "Wakamo HoverCraft Original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Wakamo_HoverCraft_Original/Wakamo_HoverCraft_Original.prefab"
+  },
+  "animations": {
+    "idle": "Wakamo_HoverCraft_Original_Normal_Idle--6c06f0a8cb1be314",
+    "interact": "Wakamo_HoverCraft_Original_Normal_Attack_Start--c7d15b2afa26b9c2"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Wakamo_HoverCraft_Original_Normal_Idle--6c06f0a8cb1be314",
+      "sourceName": "Wakamo_HoverCraft_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Wakamo_HoverCraft_Original_Normal_Attack_Start--c7d15b2afa26b9c2",
+      "sourceName": "Wakamo_HoverCraft_Original_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "Wakamo_HoverCraft_Original_BattleReady--248a75d73cecb3f4",
+      "sourceName": "Wakamo_HoverCraft_Original_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_01",
+      "label": "技能 · 01",
+      "clip": "Wakamo_HoverCraft_Original_Exs_01--6c8d33394fef810c",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_02",
+      "label": "技能 · 02",
+      "clip": "Wakamo_HoverCraft_Original_Exs_02--c8d10e6a98157f64",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03",
+      "label": "技能 · 03",
+      "clip": "Wakamo_HoverCraft_Original_Exs_03--424544981fb694df",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_04",
+      "label": "技能 · 04",
+      "clip": "Wakamo_HoverCraft_Original_Exs_04--ba22616e45e7aec3",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_04_root",
+      "label": "技能 · 04 · Root",
+      "clip": "Wakamo_HoverCraft_Original_Exs_04_Root--a87836dcbffd223f",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_04_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_05",
+      "label": "技能 · 05",
+      "clip": "Wakamo_HoverCraft_Original_Exs_05--e06ec41673e902f",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_05_root",
+      "label": "技能 · 05 · Root",
+      "clip": "Wakamo_HoverCraft_Original_Exs_05_Root--4d156c1cf773e081",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_05_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_06",
+      "label": "技能 · 06",
+      "clip": "Wakamo_HoverCraft_Original_Exs_06--f1c2cb90d477adb3",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_06",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_06_root",
+      "label": "技能 · 06 · Root",
+      "clip": "Wakamo_HoverCraft_Original_Exs_06_Root--f5e0cdb0ba9f97be",
+      "sourceName": "Wakamo_HoverCraft_Original_Exs_06_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Wakamo_HoverCraft_Original_Normal_Attack_Delay--c7fe4c57b5c263e4",
+      "sourceName": "Wakamo_HoverCraft_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Wakamo_HoverCraft_Original_Normal_Attack_End--5f949852ee819a35",
+      "sourceName": "Wakamo_HoverCraft_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Wakamo_HoverCraft_Original_Normal_Attack_Ing--a00eec76e8194a00",
+      "sourceName": "Wakamo_HoverCraft_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Wakamo_HoverCraft_Original_Vital_Death--4b34e869120ab944",
+      "sourceName": "Wakamo_HoverCraft_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "Wakamo_HoverCraft_Original_Vital_Groggy--5ff0b8be9fde1b8e",
+      "sourceName": "Wakamo_HoverCraft_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Wakamo_HoverCraft_Original_Vital_Groggy_Death--d1fe679cee763857",
+      "sourceName": "Wakamo_HoverCraft_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other",
+  "mouth": {
+    "material": "CH0175_EyeMouth_Mouth_3",
+    "defaultTile": 300,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.0,
+      0.375
+    ],
+    "events": {
+      "Wakamo_HoverCraft_Original_Exs_06--f1c2cb90d477adb3": [],
+      "Wakamo_HoverCraft_Original_Vital_Groggy_Death--d1fe679cee763857": [],
+      "Wakamo_HoverCraft_Original_Exs_02--c8d10e6a98157f64": [],
+      "Wakamo_HoverCraft_Original_Normal_Attack_Delay--c7fe4c57b5c263e4": [],
+      "Wakamo_HoverCraft_Original_Normal_Attack_Start--c7d15b2afa26b9c2": [],
+      "Wakamo_HoverCraft_Original_Exs_04--ba22616e45e7aec3": [],
+      "Wakamo_HoverCraft_Original_Exs_04_Root--a87836dcbffd223f": [],
+      "Wakamo_HoverCraft_Original_Normal_Attack_Ing--a00eec76e8194a00": [],
+      "Wakamo_HoverCraft_Original_Exs_06_Root--f5e0cdb0ba9f97be": [],
+      "Wakamo_HoverCraft_Original_Exs_05--e06ec41673e902f": [],
+      "Wakamo_HoverCraft_Original_BattleReady--248a75d73cecb3f4": [],
+      "Wakamo_HoverCraft_Original_Exs_03--424544981fb694df": [],
+      "Wakamo_HoverCraft_Original_Vital_Death--4b34e869120ab944": [],
+      "Wakamo_HoverCraft_Original_Exs_05_Root--4d156c1cf773e081": [],
+      "Wakamo_HoverCraft_Original_Normal_Attack_End--5f949852ee819a35": [],
+      "Wakamo_HoverCraft_Original_Vital_Groggy--5ff0b8be9fde1b8e": [],
+      "Wakamo_HoverCraft_Original_Normal_Idle--6c06f0a8cb1be314": [],
+      "Wakamo_HoverCraft_Original_Exs_01--6c8d33394fef810c": []
+    }
+  }
+}

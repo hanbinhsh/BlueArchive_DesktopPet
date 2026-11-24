@@ -1,7 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Group, Mesh, BoxGeometry, MeshBasicMaterial, Bone, SkinnedMesh, Skeleton, BufferGeometry, Float32BufferAttribute, Uint16BufferAttribute } from 'three';
-import { visiblePoseBounds } from '../src/framing';
+import { Group, Mesh, BoxGeometry, MeshBasicMaterial, Bone, SkinnedMesh, Skeleton, BufferGeometry, Float32BufferAttribute, Uint16BufferAttribute, Box3, Vector3 } from 'three';
+import { fitViewport, visiblePoseBounds } from '../src/framing';
+
+test('automatic framing fits wide and offset poses without changing centered models', () => {
+  const box = (min: [number, number, number], max: [number, number, number]) => new Box3(new Vector3(...min), new Vector3(...max));
+  assert.deepEqual(fitViewport(box([-1, 0, -1], [1, 2, 1])), [1, 0, 1]);
+  for (const bounds of [box([-5, 0, -1], [4, 2, 1]), box([-.5, 3, 0], [.5, 5, 1])]) {
+    const [zoom, x, y] = fitViewport(bounds);
+    for (const { x: px, y: py } of [bounds.min, bounds.max]) {
+      assert.ok(Math.abs(px - x) * zoom < 1.5);
+      assert.ok(Math.abs(py - y) * zoom < 1.45);
+    }
+  }
+});
 
 test('furniture framing excludes collapsed offstage weapons and hidden descendants of a visible mesh', () => {
   const root = new Group();

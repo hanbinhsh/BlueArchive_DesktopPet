@@ -1,0 +1,79 @@
+{
+  "id": "npc_hod_guardtower_cannon",
+  "name": "HOD GuardTower Cannon",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "HOD_GuardTower_Cannon",
+    "hod_guardtower_cannon"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/HOD_GuardTower_Cannon/HOD_GuardTower_Cannon.prefab"
+  },
+  "animations": {
+    "idle": "HOD_GuardTower_Cannon_Normal_Idle--49a344ad3388b190",
+    "interact": "HOD_GuardTower_Cannon_Normal_Attack_Ing--e9e37183337fa449"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "HOD_GuardTower_Cannon_Normal_Idle--49a344ad3388b190",
+      "sourceName": "HOD_GuardTower_Cannon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "HOD_GuardTower_Cannon_Normal_Attack_Ing--e9e37183337fa449",
+      "sourceName": "HOD_GuardTower_Cannon_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "HOD_GuardTower_Cannon_Normal_Attack_Delay--dd62f5caaa03bdd3",
+      "sourceName": "HOD_GuardTower_Cannon_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "HOD_GuardTower_Cannon_Normal_Attack_End--dd5502ad392efdf5",
+      "sourceName": "HOD_GuardTower_Cannon_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "HOD_GuardTower_Cannon_Normal_Attack_Start--aa6c68111cb728f5",
+      "sourceName": "HOD_GuardTower_Cannon_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "HOD_GuardTower_Cannon_Normal_Reload--266f3f271da71174",
+      "sourceName": "HOD_GuardTower_Cannon_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "HOD_GuardTower_Cannon_Vital_Death--d772dc3ab7383eef",
+      "sourceName": "HOD_GuardTower_Cannon_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "HOD_GuardTower_Cannon_Vital_Panic--52a2831971f66cc8",
+      "sourceName": "HOD_GuardTower_Cannon_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

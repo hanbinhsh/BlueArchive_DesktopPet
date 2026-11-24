@@ -1,0 +1,100 @@
+{
+  "id": "npc_en0001",
+  "name": "EN0001",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0001",
+    "en0001"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0001/EN0001.prefab"
+  },
+  "animations": {
+    "idle": "EN0001_Normal_Idle--cf4c0e347142edb",
+    "interact": "EN0001_Cutin_OP_02_EN0001--47f8ace47e96d9db"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0001_Normal_Idle--cf4c0e347142edb",
+      "sourceName": "EN0001_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_cutin_op_02_en0001",
+      "label": "Cutin · OP · 02 · EN0001",
+      "clip": "EN0001_Cutin_OP_02_EN0001--47f8ace47e96d9db",
+      "sourceName": "EN0001_Cutin_OP_02_EN0001",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_op_02_en0002",
+      "label": "Cutin · OP · 02 · EN0002",
+      "clip": "EN0001_Cutin_OP_02_EN0002--a3aefa444391447f",
+      "sourceName": "EN0001_Cutin_OP_02_EN0002",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "EN0001_Ex01--45a4c17ccdcba2f",
+      "sourceName": "EN0001_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "Ex02",
+      "clip": "EN0001_Ex02--9df1cdcd1da8002d",
+      "sourceName": "EN0001_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02_03",
+      "label": "Ex02 · 03",
+      "clip": "EN0001_Ex02_03--3500e9573334eb7",
+      "sourceName": "EN0001_Ex02_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex04_05",
+      "label": "Ex04 · 05",
+      "clip": "EN0001_Ex04_05--4f4a12abb1c9f16a",
+      "sourceName": "EN0001_Ex04_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex06_07",
+      "label": "Ex06 · 07",
+      "clip": "EN0001_Ex06_07--df7a6ec8d5d3a326",
+      "sourceName": "EN0001_Ex06_07",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0001_Vital_Death--533949f1d6bd488d",
+      "sourceName": "EN0001_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_hit",
+      "label": "状态 · Hit",
+      "clip": "EN0001_Vital_Hit--4842e48c4a64e042",
+      "sourceName": "EN0001_Vital_Hit",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "EN0001_Vital_Panic--af32e7b4fa3bf400",
+      "sourceName": "EN0001_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

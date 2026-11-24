@@ -1,0 +1,100 @@
+{
+  "id": "npc_techsoldier_decagram_ar_colour",
+  "name": "TechSoldier Decagram AR Colour",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "TechSoldier_Decagram_AR_Colour",
+    "techsoldier_decagram_ar_colour"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/TechSoldier_Decagram_AR_Colour/TechSoldier_Decagram_AR_Colour.prefab"
+  },
+  "animations": {
+    "idle": "TechSoldier_Decagram_AR_Original_Normal_Idle--7dff6a80fdd2fec1",
+    "interact": "TechSoldier_Decagram_AR_Colour_Appear--6dd189492460f9e"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal_Idle--7dff6a80fdd2fec1",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "TechSoldier_Decagram_AR_Colour_Appear--6dd189492460f9e",
+      "sourceName": "TechSoldier_Decagram_AR_Colour_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_move_end_normal",
+      "label": "TechSoldier · Decagram · AR · Original · 移动 · 结束 · 常规",
+      "clip": "TechSoldier_Decagram_AR_Original_Move_End_Normal--26b5f46944e7f60a",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_move_ing",
+      "label": "TechSoldier · Decagram · AR · Original · 移动 · 持续",
+      "clip": "TechSoldier_Decagram_AR_Original_Move_Ing--318c5446403a6ba3",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_normal01_attack_delay",
+      "label": "TechSoldier · Decagram · AR · Original · Normal01 · 攻击 · Delay",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Delay--607eab87e8b5a755",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_normal01_attack_end",
+      "label": "TechSoldier · Decagram · AR · Original · Normal01 · 攻击 · 结束",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_End--ae8b8f559fc58007",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_normal01_attack_ing",
+      "label": "TechSoldier · Decagram · AR · Original · Normal01 · 攻击 · 持续",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Ing--6c9f49cc376eea1c",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_normal01_attack_start",
+      "label": "TechSoldier · Decagram · AR · Original · Normal01 · 攻击 · 开始",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Start--2a80f8cf5ae112f0",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_normal01_reload",
+      "label": "TechSoldier · Decagram · AR · Original · Normal01 · 换弹",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Reload--42d7dcdf03c0de7b",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_techsoldier_decagram_ar_original_vital_panic",
+      "label": "TechSoldier · Decagram · AR · Original · 状态 · 惊慌",
+      "clip": "TechSoldier_Decagram_AR_Original_Vital_Panic--6af996de08ad395d",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "TechSoldier_Decagram_AR_Colour_Vital_Death--3d2212104601591d",
+      "sourceName": "TechSoldier_Decagram_AR_Colour_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

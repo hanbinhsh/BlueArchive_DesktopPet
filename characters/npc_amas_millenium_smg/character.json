@@ -1,0 +1,114 @@
+{
+  "id": "npc_amas_millenium_smg",
+  "name": "Amas Millenium SMG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Amas_Millenium_SMG",
+    "amas_millenium_smg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Amas_Millenium_SMG/Amas_Millenium_SMG.prefab"
+  },
+  "animations": {
+    "idle": "Amas_Millenium_SMG_Normal_Idle--f5829459dc01800c",
+    "interact": "Amas_Millenium_SMG_Appear--b2fb2d99f00404e0"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Amas_Millenium_SMG_Normal_Idle--f5829459dc01800c",
+      "sourceName": "Amas_Millenium_SMG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Amas_Millenium_SMG_Appear--b2fb2d99f00404e0",
+      "sourceName": "Amas_Millenium_SMG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Amas_Millenium_SMG_Move_End_Normal--c1d0a572b646c33d",
+      "sourceName": "Amas_Millenium_SMG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Amas_Millenium_SMG_Move_Ing--6a0404fac122769d",
+      "sourceName": "Amas_Millenium_SMG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Amas_Millenium_SMG_Normal_Attack_Delay--1f089465df784479",
+      "sourceName": "Amas_Millenium_SMG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Amas_Millenium_SMG_Normal_Attack_End--ade62b6e68fd5aa5",
+      "sourceName": "Amas_Millenium_SMG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Amas_Millenium_SMG_Normal_Attack_Ing--e9d067ae5ca5504c",
+      "sourceName": "Amas_Millenium_SMG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Amas_Millenium_SMG_Normal_Attack_Start--ded1e3454c77f8ce",
+      "sourceName": "Amas_Millenium_SMG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Amas_Millenium_SMG_Normal_Reload--432caf96f0c7ba5f",
+      "sourceName": "Amas_Millenium_SMG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public",
+      "label": "Public",
+      "clip": "Amas_Millenium_SMG_Public--ef604a911f9d80f4",
+      "sourceName": "Amas_Millenium_SMG_Public",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public02",
+      "label": "Public02",
+      "clip": "Amas_Millenium_SMG_Public02--1c046976b6a5637a",
+      "sourceName": "Amas_Millenium_SMG_Public02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Amas_Millenium_SMG_Vital_Death--d8d4eac245d1f26a",
+      "sourceName": "Amas_Millenium_SMG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Amas_Millenium_SMG_Vital_Panic--6f37b1240797e941",
+      "sourceName": "Amas_Millenium_SMG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

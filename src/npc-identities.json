@@ -1,0 +1,16 @@
+{
+  "npc_armoredcar_wakamo_mg": { "base": "wakamo", "name": "若藻 · 装甲车（首领）", "previous": "ArmoredCar Wakamo MG" },
+  "npc_battle_npc_np0184": { "base": "fuuka", "name": "风香 · 被绑（剧情）", "previous": "Battle NPC NP0184" },
+  "npc_wakamo_swimsuit_original": { "base": "wakamo", "name": "若藻 · 泳装（首领）", "previous": "Wakamo Swimsuit Original" },
+  "npc_wakamo_hovercraft_original": { "base": "wakamo", "name": "若藻 · 气垫船（首领）", "previous": "Wakamo HoverCraft Original" },
+  "npc_twinsturret_highlander_mg": { "base": "hikari", "name": "光与望 · 双子炮塔", "previous": "TwinsTurret highlander MG" },
+  "npc_ch0172_enemy": { "base": "niko", "name": "妮可 · 敌方" },
+  "npc_ch0173_enemy": { "base": "kurumi", "name": "胡桃 · 敌方（FOX）", "previous": "胡桃（FOX） · 敌方" },
+  "npc_ch0174_enemy": { "base": "otogi", "name": "音葵 · 敌方" },
+  "npc_dr_npc_0001": { "base": "miyako", "name": "宫子 · 泳装（骰子赛）", "previous": "DR NPC 0001" },
+  "npc_dr_npc_0002": { "base": "miyu", "name": "美游 · 泳装（骰子赛）", "previous": "DR NPC 0002" },
+  "npc_en0002": { "base": "shiroko", "name": "白子 · 敌方（EN0002）", "previous": "EN0002" },
+  "npc_mikaenemy_original": { "base": "mika", "name": "未花 · 敌方", "previous": "MikaEnemy Original" },
+  "npc_toki_cnc_mg_boss": { "base": "toki", "name": "时 · 敌方机械装甲", "previous": "Toki CNC MG Boss" },
+  "npc_whiterabbit_millennium_mg": { "base": "koyuki", "name": "小雪 · 白兔战斗", "previous": "WhiteRabbit Millennium MG" }
+}

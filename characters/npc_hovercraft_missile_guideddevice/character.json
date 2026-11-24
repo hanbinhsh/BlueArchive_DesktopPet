@@ -1,0 +1,44 @@
+{
+  "id": "npc_hovercraft_missile_guideddevice",
+  "name": "HoverCraft Missile GuidedDevice",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "HoverCraft_Missile_GuidedDevice",
+    "hovercraft_missile_guideddevice"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/HoverCraft_Missile_GuidedDevice/HoverCraft_Missile_GuidedDevice.prefab"
+  },
+  "animations": {
+    "idle": "HoverCraft_Missile_GuidedDevice_Normal_Idle--e36b9bd3baa730c1",
+    "interact": "HoverCraft_Missile_GuidedDevice_Appear--7683276d7bdaaace"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "HoverCraft_Missile_GuidedDevice_Normal_Idle--e36b9bd3baa730c1",
+      "sourceName": "HoverCraft_Missile_GuidedDevice_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "HoverCraft_Missile_GuidedDevice_Appear--7683276d7bdaaace",
+      "sourceName": "HoverCraft_Missile_GuidedDevice_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "HoverCraft_Missile_GuidedDevice_Vital_Death--17d84d666da34076",
+      "sourceName": "HoverCraft_Missile_GuidedDevice_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

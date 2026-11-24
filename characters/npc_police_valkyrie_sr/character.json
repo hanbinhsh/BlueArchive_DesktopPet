@@ -1,0 +1,163 @@
+{
+  "id": "npc_police_valkyrie_sr",
+  "name": "瓦尔基里警员 · 狙击枪",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Police_Valkyrie_SR",
+    "police_valkyrie_sr"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Police_Valkyrie_SR/Police_Valkyrie_SR.prefab"
+  },
+  "animations": {
+    "idle": "Police_Valkyrie_SR_Normal_Idle--59ebd21400aa7717",
+    "interact": "Police_Valkyrie_SR_Appear--e7ca31e5f4ed9f38"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Police_Valkyrie_SR_Normal_Idle--59ebd21400aa7717",
+      "sourceName": "Police_Valkyrie_SR_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Police_Valkyrie_SR_Appear--e7ca31e5f4ed9f38",
+      "sourceName": "Police_Valkyrie_SR_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Police_Valkyrie_SR_Exs--3281a3fc4ac7f1de",
+      "sourceName": "Police_Valkyrie_SR_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Police_Valkyrie_SR_Kneel_Attack_Delay--7d46d4b2cff2da2",
+      "sourceName": "Police_Valkyrie_SR_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Police_Valkyrie_SR_Kneel_Attack_End--a4ba61c3d7439f38",
+      "sourceName": "Police_Valkyrie_SR_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Police_Valkyrie_SR_Kneel_Attack_Ing--4e13044b41e3ef78",
+      "sourceName": "Police_Valkyrie_SR_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Police_Valkyrie_SR_Kneel_Attack_Start--ada1d9855d168f8e",
+      "sourceName": "Police_Valkyrie_SR_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Police_Valkyrie_SR_Kneel_Idle--c5bb847d61415de7",
+      "sourceName": "Police_Valkyrie_SR_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Police_Valkyrie_SR_Kneel_Reload--9f27636d98db9f8b",
+      "sourceName": "Police_Valkyrie_SR_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Police_Valkyrie_SR_Move_End_Kneel--97ea190140bd7b3a",
+      "sourceName": "Police_Valkyrie_SR_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Police_Valkyrie_SR_Move_End_Normal--a565e27ee2ee8d53",
+      "sourceName": "Police_Valkyrie_SR_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Police_Valkyrie_SR_Move_Ing--8e28dca77e26fd37",
+      "sourceName": "Police_Valkyrie_SR_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Police_Valkyrie_SR_Normal_Attack_Delay--c88c916500007e70",
+      "sourceName": "Police_Valkyrie_SR_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Police_Valkyrie_SR_Normal_Attack_End--48a1f21eb86b804e",
+      "sourceName": "Police_Valkyrie_SR_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Police_Valkyrie_SR_Normal_Attack_Ing--dbf54af0ac771ea9",
+      "sourceName": "Police_Valkyrie_SR_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Police_Valkyrie_SR_Normal_Attack_Start--95176f7a5e5f8dd0",
+      "sourceName": "Police_Valkyrie_SR_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Police_Valkyrie_SR_Normal_Reload--796996f65d5f23fc",
+      "sourceName": "Police_Valkyrie_SR_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Police_Valkyrie_SR_Vital_Death--b438c11b4f81161f",
+      "sourceName": "Police_Valkyrie_SR_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Police_Valkyrie_SR_Vital_Panic--14c281ab3a8c6a63",
+      "sourceName": "Police_Valkyrie_SR_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_retreat",
+      "label": "状态 · 撤退",
+      "clip": "Police_Valkyrie_SR_Vital_Retreat--7e9a868994bf3da4",
+      "sourceName": "Police_Valkyrie_SR_Vital_Retreat",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

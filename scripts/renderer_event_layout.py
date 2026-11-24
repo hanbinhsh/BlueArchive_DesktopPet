@@ -36,6 +36,7 @@ LAYOUTS={
     # 3/4 (bone_root is child 0). Enumerating renderers shifted 3/4 onto Body02/Prop,
     # leaving both bodies visible and z-fighting.
     'fubuki_swimsuit':{3:'CH0261_Body01',4:'CH0261_Body02'},
+    'shun_swimsuit_small':{3:'CH0355_02_Face01_Mesh',4:'CH0355_02_Face02_Mesh'},
 }
 def renderer_event_layout(character,names):
     result=list(names)

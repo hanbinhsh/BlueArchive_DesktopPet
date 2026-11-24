@@ -1,0 +1,86 @@
+{
+  "id": "npc_sweeper_decagram_taser_yellow",
+  "name": "Sweeper Decagram Taser Yellow",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Sweeper_Decagram_Taser_Yellow",
+    "sweeper_decagram_taser_yellow"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Sweeper_Decagram_Taser_Yellow/Sweeper_Decagram_Taser_Yellow.prefab"
+  },
+  "animations": {
+    "idle": "Sweeper_Decagram_Taser_Normal_Idle--2fe21d2bb48e1138",
+    "interact": "Sweeper_Decagram_Taser_Normal_Attack_Start--3fed41771e06c32a"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Sweeper_Decagram_Taser_Normal_Idle--2fe21d2bb48e1138",
+      "sourceName": "Sweeper_Decagram_Taser_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Sweeper_Decagram_Taser_Normal_Attack_Start--3fed41771e06c32a",
+      "sourceName": "Sweeper_Decagram_Taser_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_move_end_normal",
+      "label": "Sweeper · Decagram · Taser · 移动 · 结束 · 常规",
+      "clip": "Sweeper_Decagram_Taser_Move_End_Normal--f3c66e223fa0f15b",
+      "sourceName": "Sweeper_Decagram_Taser_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_move_ing",
+      "label": "Sweeper · Decagram · Taser · 移动 · 持续",
+      "clip": "Sweeper_Decagram_Taser_Move_Ing--32b92b51ea56de1",
+      "sourceName": "Sweeper_Decagram_Taser_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_normal_attack_delay",
+      "label": "Sweeper · Decagram · Taser · 常规 · 攻击 · Delay",
+      "clip": "Sweeper_Decagram_Taser_Normal_Attack_Delay--8ad54d59de716170",
+      "sourceName": "Sweeper_Decagram_Taser_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_normal_attack_end",
+      "label": "Sweeper · Decagram · Taser · 常规 · 攻击 · 结束",
+      "clip": "Sweeper_Decagram_Taser_Normal_Attack_End--ac8454c85c33b9d2",
+      "sourceName": "Sweeper_Decagram_Taser_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_normal_attack_ing",
+      "label": "Sweeper · Decagram · Taser · 常规 · 攻击 · 持续",
+      "clip": "Sweeper_Decagram_Taser_Normal_Attack_Ing--9475532bebc2ac8",
+      "sourceName": "Sweeper_Decagram_Taser_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_vital_death",
+      "label": "Sweeper · Decagram · Taser · 状态 · 倒下",
+      "clip": "Sweeper_Decagram_Taser_Vital_Death--8214558473edbd7b",
+      "sourceName": "Sweeper_Decagram_Taser_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_vital_panic",
+      "label": "Sweeper · Decagram · Taser · 状态 · 惊慌",
+      "clip": "Sweeper_Decagram_Taser_Vital_Panic--280999bd13961270",
+      "sourceName": "Sweeper_Decagram_Taser_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -11,6 +11,7 @@ SUPPORTED={
     'DSFX/FX_SHADER_Step_Distort_0':'step',
     'DSFX/FX_SHADER_Multiplicative_0':'multiply',
     'DSFX/FX_SHADER_AlphaBlend_Add_Distort_0':'distort',
+    'DSFX/FX_SHADER_AlphaBlend_Add_Distort_1a':'distort1',
     'DSFX/FX_SHADER_Matcap_0':'matcapBlend',
     'DSFX/FX_SHADER_Matcap':'matcap',
 }
@@ -56,7 +57,7 @@ def adapt_water_fx(original,material,doc,binary):
     material['extras']={'BA_depthWrite':bool(floats['_ZWrite_Mode']),'BA_maskedFx':True,
         'BA_sourceShader':shader.m_Name,'BA_sourceRenderQueue':queue,'BA_renderOrder':queue*1000000,
         'BA_waterFx':spec}
-    if kind in ('distort','matcap','matcapBlend'):
+    if kind in ('distort','distort1','matcap','matcapBlend'):
         spec.pop('color',None)
         if 'colors' not in spec:spec['colors']={k:[getattr(v,c)for c in 'rgba']for k,v in colors.items()}
         material['extras'].pop('BA_waterFx');material['extras']['BA_smokeFx']=spec

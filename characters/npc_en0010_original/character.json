@@ -1,0 +1,170 @@
+{
+  "id": "npc_en0010_original",
+  "name": "EN0010 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0010_Original",
+    "en0010_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0010_Original/EN0010_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0010_Original_Normal_Idle--98d12a1c70c24316",
+    "interact": "EN0010_Original_Exs1--140771c1f9df8f91"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0010_Original_Normal_Idle--98d12a1c70c24316",
+      "sourceName": "EN0010_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0010_Original_Exs1--140771c1f9df8f91",
+      "sourceName": "EN0010_Original_Exs1",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready_01",
+      "label": "战斗准备 · 01",
+      "clip": "EN0010_Original_BattleReady_01--9d9805f61c1254bd",
+      "sourceName": "EN0010_Original_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_02",
+      "label": "战斗准备 · 02",
+      "clip": "EN0010_Original_BattleReady_02--c62c51f82652ff65",
+      "sourceName": "EN0010_Original_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0010_Original_Exs2--55741e32042351cf",
+      "sourceName": "EN0010_Original_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "EN0010_Original_Exs3--86123733a77a8f5f",
+      "sourceName": "EN0010_Original_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4",
+      "label": "Exs4",
+      "clip": "EN0010_Original_Exs4--c719192bd82bbc5b",
+      "sourceName": "EN0010_Original_Exs4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4_dummy",
+      "label": "Exs4 · Dummy",
+      "clip": "EN0010_Original_Exs4_Dummy--22e5715b1f12adb4",
+      "sourceName": "EN0010_Original_Exs4_Dummy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "EN0010_Original_Normal_Attack_Delay--18d837d968c015a",
+      "sourceName": "EN0010_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0010_Original_Normal_Attack_End--75af2f18cb17f2db",
+      "sourceName": "EN0010_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "EN0010_Original_Normal_Attack_Ing--635f41f418f9361d",
+      "sourceName": "EN0010_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0010_Original_Normal_Attack_Start--66913a6e53f4a3d3",
+      "sourceName": "EN0010_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "EN0010_Original_Normal_Reload--54abe46302bb6a08",
+      "sourceName": "EN0010_Original_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasetransition_01",
+      "label": "PhaseTransition · 01",
+      "clip": "EN0010_Original_PhaseTransition_01--9584407dfe660161",
+      "sourceName": "EN0010_Original_PhaseTransition_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasetransition_02",
+      "label": "PhaseTransition · 02",
+      "clip": "EN0010_Original_PhaseTransition_02--b18148dcadc5dde1",
+      "sourceName": "EN0010_Original_PhaseTransition_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasetransition_03",
+      "label": "PhaseTransition · 03",
+      "clip": "EN0010_Original_PhaseTransition_03--8ccce7ba23c3dc71",
+      "sourceName": "EN0010_Original_PhaseTransition_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasetransition_04",
+      "label": "PhaseTransition · 04",
+      "clip": "EN0010_Original_PhaseTransition_04--7804cf1b0187532c",
+      "sourceName": "EN0010_Original_PhaseTransition_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasetransition_05",
+      "label": "PhaseTransition · 05",
+      "clip": "EN0010_Original_PhaseTransition_05--73195fd95604fe6a",
+      "sourceName": "EN0010_Original_PhaseTransition_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0010_Original_Vital_Death--93ada768de95af0f",
+      "sourceName": "EN0010_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "EN0010_Original_Vital_Groggy--83ef18458ab37e4e",
+      "sourceName": "EN0010_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_hit",
+      "label": "状态 · Hit",
+      "clip": "EN0010_Original_Vital_Hit--31342edbb6bfd208",
+      "sourceName": "EN0010_Original_Vital_Hit",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

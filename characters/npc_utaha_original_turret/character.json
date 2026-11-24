@@ -1,0 +1,121 @@
+{
+  "id": "npc_utaha_original_turret",
+  "name": "Utaha Original Turret",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Utaha_Original_Turret",
+    "utaha_original_turret"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Utaha_Original_Turret/Utaha_Original_Turret.prefab"
+  },
+  "animations": {
+    "idle": "Utaha_Original_Turret_Normal_Idle--624272c5978bfc",
+    "interact": "Utaha_Original_Turret_Appear--af4237b4d29b6b5e"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Utaha_Original_Turret_Normal_Idle--624272c5978bfc",
+      "sourceName": "Utaha_Original_Turret_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Utaha_Original_Turret_Appear--af4237b4d29b6b5e",
+      "sourceName": "Utaha_Original_Turret_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Utaha_Original_Turret_Normal_Attack_Delay--8da5040fcc1be40a",
+      "sourceName": "Utaha_Original_Turret_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Utaha_Original_Turret_Normal_Attack_End--a3e24fa95f3dae4",
+      "sourceName": "Utaha_Original_Turret_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Utaha_Original_Turret_Normal_Attack_Ing--9bece9e95dc69aa3",
+      "sourceName": "Utaha_Original_Turret_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Utaha_Original_Turret_Normal_Attack_Start--8caa191e3469a43b",
+      "sourceName": "Utaha_Original_Turret_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Utaha_Original_Turret_Normal_Reload--426b14231acf9913",
+      "sourceName": "Utaha_Original_Turret_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_appear",
+      "label": "Public · 登场",
+      "clip": "Utaha_Original_Turret_Public_Appear--74a2cd127b4d59da",
+      "sourceName": "Utaha_Original_Turret_Public_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_normal_attack_ing",
+      "label": "Public · 常规 · 攻击 · 持续",
+      "clip": "Utaha_Original_Turret_Public_Normal_Attack_Ing--75bd90fb97a93932",
+      "sourceName": "Utaha_Original_Turret_Public_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_vital_death",
+      "label": "Public · 状态 · 倒下",
+      "clip": "Utaha_Original_Turret_Public_Vital_Death--419475df90df7b84",
+      "sourceName": "Utaha_Original_Turret_Public_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_tactical_start",
+      "label": "Tactical · 开始",
+      "clip": "Utaha_Original_Turret_Tactical_Start--b761c587d03ba413",
+      "sourceName": "Utaha_Original_Turret_Tactical_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Utaha_Original_Turret_Vital_Death--e8f5ce30869d8de3",
+      "sourceName": "Utaha_Original_Turret_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Utaha_Original_Turret_Vital_Panic--210885c5ee075d32",
+      "sourceName": "Utaha_Original_Turret_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_retreat",
+      "label": "状态 · 撤退",
+      "clip": "Utaha_Original_Turret_Vital_Retreat--9e11ae584ec7e84f",
+      "sourceName": "Utaha_Original_Turret_Vital_Retreat",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

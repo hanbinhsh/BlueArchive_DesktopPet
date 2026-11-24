@@ -1,0 +1,93 @@
+{
+  "id": "npc_en0023_monkey_b1",
+  "name": "EN0023 Monkey B1",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0023_Monkey_B1",
+    "en0023_monkey_b1"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0023_Monkey_B1/EN0023_Monkey_B1.prefab"
+  },
+  "animations": {
+    "idle": "EN0023_Monkey_B1_Normal_Idle--c690b55615895b68",
+    "interact": "EN0023_Monkey_B1_Appear--34c7b6890a2015"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0023_Monkey_B1_Normal_Idle--c690b55615895b68",
+      "sourceName": "EN0023_Monkey_B1_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0023_Monkey_B1_Appear--34c7b6890a2015",
+      "sourceName": "EN0023_Monkey_B1_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0023_Monkey_B1_Exs1--8ca33babd6f63b0c",
+      "sourceName": "EN0023_Monkey_B1_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0023_Monkey_B1_Exs2--d8ddc4189208541",
+      "sourceName": "EN0023_Monkey_B1_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0023_Monkey_B1_Normal_Attack_End--af0ed7bd3186f2ea",
+      "sourceName": "EN0023_Monkey_B1_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "EN0023_Monkey_B1_Normal_Attack_Ing--2f2743eb3c1b896e",
+      "sourceName": "EN0023_Monkey_B1_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0023_Monkey_B1_Normal_Attack_Start--7dd8bde1ebe32009",
+      "sourceName": "EN0023_Monkey_B1_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0023_Monkey_B1_Vital_Death--30b0c23d6865ef1b",
+      "sourceName": "EN0023_Monkey_B1_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "EN0023_Monkey_B1_Vital_Groggy_Death--8f5fe198083a7e2b",
+      "sourceName": "EN0023_Monkey_B1_Vital_Groggy_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "EN0023_Monkey_B1_Vital_Panic--247442371714cc51",
+      "sourceName": "EN0023_Monkey_B1_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

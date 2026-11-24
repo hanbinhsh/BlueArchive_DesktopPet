@@ -1,0 +1,100 @@
+{
+  "id": "npc_unnamedguardian_front",
+  "name": "UnNamedGuardian Front",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "UnNamedGuardian_Front",
+    "unnamedguardian_front"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/UnNamedGuardian_Front/UnNamedGuardian_Front.prefab"
+  },
+  "animations": {
+    "idle": "UnNamedGuardian_Front_Normal_Idle--3d7786f70c9586a4",
+    "interact": "UnNamedGuardian_Front_Appear--e24ff1a425c982b2"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "UnNamedGuardian_Front_Normal_Idle--3d7786f70c9586a4",
+      "sourceName": "UnNamedGuardian_Front_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "UnNamedGuardian_Front_Appear--e24ff1a425c982b2",
+      "sourceName": "UnNamedGuardian_Front_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "UnNamedGuardian_Front_Move_End_Normal--7a24ff973eeba2ad",
+      "sourceName": "UnNamedGuardian_Front_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "UnNamedGuardian_Front_Move_Ing--72fb528b39d34dc9",
+      "sourceName": "UnNamedGuardian_Front_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "UnNamedGuardian_Front_Normal_Attack_Delay--52bcaf98c6b62547",
+      "sourceName": "UnNamedGuardian_Front_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "UnNamedGuardian_Front_Normal_Attack_End--d44432ddbdd82db8",
+      "sourceName": "UnNamedGuardian_Front_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "UnNamedGuardian_Front_Normal_Attack_Ing--a6c86bc6e7a143de",
+      "sourceName": "UnNamedGuardian_Front_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "UnNamedGuardian_Front_Normal_Attack_Start--15f42796d022f541",
+      "sourceName": "UnNamedGuardian_Front_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "UnNamedGuardian_Front_Normal_Reload--fab8f0c2e33ef2fe",
+      "sourceName": "UnNamedGuardian_Front_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "UnNamedGuardian_Front_Vital_Death--6a54988b3bb55be6",
+      "sourceName": "UnNamedGuardian_Front_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "UnNamedGuardian_Front_Vital_Panic--932ae1bb4667353",
+      "sourceName": "UnNamedGuardian_Front_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

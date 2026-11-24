@@ -1,13 +1,16 @@
 import {normalizeMenu,type MenuConfig} from './menu-config';
-import type {ActionSort} from './library';
+import type {CafeApi as importCafeApi} from './cafe-layout';
+import {characterGroup,type ActionSort} from './library';
 import { normalizeProfile, speed, type ActionProfile, type SpeedOverride, type PlaybackRequest, type PlaybackStatus } from './activities';
 export type Point = { x: number; y: number };
 export type Rect = Point & { width: number; height: number };
 export type MouthEvent = { time: number; tile: number; flipped?: boolean; reset?: boolean };
 export type AudioCategory = 'sfx' | 'voice' | 'bgm';
 export type AudioEvent = { time: number; clip: string; volume?: number; loop?: boolean; category?: AudioCategory; variants?: string[] };
-export interface Furniture { id: string; name: string; model: string; clip: string; duration: number; yaw?: number; note?: string; mouthEvents: MouthEvent[]; audio?: AudioEvent[]; sceneId?: string; standalone?: boolean; sourceTimeline?: string; sourceGroup?: string; }
-export interface CharacterSummary { id: string; name: string; aliases?: string[]; thumbnail: string | null; school?: string; club?: string; tags?: string[]; }
+export interface VoiceEntry { clip: string; label: string; }
+export interface Furniture { id: string; name: string; model: string; clip: string; duration: number; yaw?: number; note?: string; mouthEvents: MouthEvent[]; audio?: AudioEvent[]; sceneId?: string; standalone?: boolean; sourceTimeline?: string; sourceGroup?: string; clickAction?: string; clickVideo?: boolean; }
+export type ModelKind = 'sd' | 'other';
+export interface CharacterSummary { id: string; name: string; aliases?: string[]; thumbnail: string | null; school?: string; club?: string; tags?: string[]; modelKind?: ModelKind; recruitable?: boolean; }
 export interface FurnitureParticipantVariant {
   key: string;
   characterId: string;
@@ -32,8 +35,13 @@ export interface FurnitureCatalogItem {
   clubs: string[];
   tags: string[];
   variants: FurnitureParticipantVariant[];
+  emptyVariants?: { id: string; label: string }[];
+  set?: { id: number; name: string };
 }
 export interface Settings {
+  furnitureOutline: boolean; furnitureOutlineWidth: number;
+  furnitureClickMode: 'replay' | 'interact';
+  rememberLastScene: boolean; lastFurniture: string;
   version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; soundEnabled: boolean; soundVolume: number; voiceVolume: number; bgmVolume: number; pickupAudioRepeat: boolean; fpsLimit: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
   playbackSpeed: number; transitionSpeed: number; speedOverrides: Record<string, SpeedOverride>; profiles: Record<string, ActionProfile>;
   character: string; position: Point | null; size: number; viewportManual: boolean; viewportSize: number; modelScale: number; yaw: number; pitch: number; roll: number; contextMenu: MenuConfig; alwaysOnTop: boolean;
@@ -41,6 +49,7 @@ export interface Settings {
 }
 export interface Character {
   id: string; name: string; aliases?: string[]; model: string;
+  modelKind?: ModelKind;
   source: { url: string; description: string };
   scale: number; yaw: number;
   framing?: { minExtent?: number; actions?: Record<string, { zoom: number; centerY: number }> };
@@ -52,7 +61,7 @@ export interface Character {
   furniture?: Furniture[];
   mouth?: { material: string; defaultTile: number; columns?: number; rows?: number; baseUV?: [number,number]; events: Record<string, MouthEvent[]> };
 }
-export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,pickupAudioRepeat:false,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, viewportManual: false, viewportSize: 420, modelScale: 100, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
+export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineWidth:38,furnitureOutline:false,furnitureOutlineWidth:38,furnitureClickMode:'replay',rememberLastScene:true,lastFurniture:'',soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,pickupAudioRepeat:false,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, viewportManual: false, viewportSize: 420, modelScale: 100, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, favorites: [],favoriteCharacters:[],actionSort:'category' };
 export const clampSize = (n: number) => Math.round(Math.max(160, Math.min(480, n)));
 export const clampViewportSize = (n: number) => Math.round(Math.max(200, Math.min(900, n)));
 export const clampModelScale = (n: number) => Math.round(Math.max(40, Math.min(200, n)));
@@ -68,7 +77,10 @@ export function normalizeSettings(raw: Partial<Settings>): Settings {
   for(const [rawKey,v] of Object.entries(raw.profiles||{})) if(/^[a-z0-9_-]+$/.test(rawKey)){const key=migratedCharacter(rawKey);if(key!==rawKey&&profiles[key])continue;try{profiles[key]=normalizeProfile(v);}catch{/* Preserve valid independent profiles. */}}
   for(const [rawKey,v] of Object.entries(raw.speedOverrides||{})) if(/^[a-z0-9_-]+$/.test(rawKey)&&v&&typeof v==='object'){const key=migratedCharacter(rawKey);if(key!==rawKey&&speedOverrides[key])continue;speedOverrides[key]={...(v.playback!==undefined?{playback:speed(v.playback)}:{}),...(v.transition!==undefined?{transition:speed(v.transition)}:{})};}
   return {
-    version:2,theme:raw.theme==='light'||raw.theme==='dark'?raw.theme:'system',allowOffscreen:raw.allowOffscreen===true,wheelPassThrough:raw.wheelPassThrough===true,outline:raw.outline===true,outlineWidth:typeof raw.outlineWidth==='number'&&Number.isFinite(raw.outlineWidth)?Math.max(0,Math.min(400,Math.round(raw.outlineWidth))):38,soundEnabled:typeof raw.soundEnabled==='boolean'?raw.soundEnabled:true,soundVolume:bounded(raw.soundVolume,0,100,80),voiceVolume:bounded(raw.voiceVolume,0,100,90),bgmVolume:bounded(raw.bgmVolume,0,100,70),pickupAudioRepeat:raw.pickupAudioRepeat===true,fpsLimit:validFps(raw.fpsLimit),startupEnabled:raw.startupEnabled===true,startupPath:typeof raw.startupPath==='string'?raw.startupPath:'',displayLayout:typeof raw.displayLayout==='string'?raw.displayLayout:'',playbackSpeed:speed(raw.playbackSpeed),transitionSpeed:speed(raw.transitionSpeed),profiles,speedOverrides,
+    version:2,theme:raw.theme==='light'||raw.theme==='dark'?raw.theme:'system',allowOffscreen:raw.allowOffscreen===true,wheelPassThrough:raw.wheelPassThrough===true,outline:raw.outline===true,outlineWidth:typeof raw.outlineWidth==='number'&&Number.isFinite(raw.outlineWidth)?Math.max(0,Math.min(400,Math.round(raw.outlineWidth))):38,furnitureOutline:typeof raw.furnitureOutline==='boolean'?raw.furnitureOutline:raw.outline===true,furnitureOutlineWidth:bounded(raw.furnitureOutlineWidth,0,400,bounded(raw.outlineWidth,0,400,38)),soundEnabled:typeof raw.soundEnabled==='boolean'?raw.soundEnabled:true,soundVolume:bounded(raw.soundVolume,0,100,80),voiceVolume:bounded(raw.voiceVolume,0,100,90),bgmVolume:bounded(raw.bgmVolume,0,100,70),pickupAudioRepeat:raw.pickupAudioRepeat===true,fpsLimit:validFps(raw.fpsLimit),startupEnabled:raw.startupEnabled===true,startupPath:typeof raw.startupPath==='string'?raw.startupPath:'',displayLayout:typeof raw.displayLayout==='string'?raw.displayLayout:'',playbackSpeed:speed(raw.playbackSpeed),transitionSpeed:speed(raw.transitionSpeed),profiles,speedOverrides,
+    furnitureClickMode: raw.furnitureClickMode === 'interact' ? 'interact' : 'replay',
+    rememberLastScene: typeof raw.rememberLastScene === 'boolean' ? raw.rememberLastScene : true,
+    lastFurniture: typeof raw.lastFurniture === 'string' && /^(?:__empty__:)?[a-z0-9_-]{1,120}$/i.test(raw.lastFurniture) ? raw.lastFurniture : '',
     character: typeof raw.character === 'string' ? migratedCharacter(raw.character) : '',
     position: raw.position && Number.isFinite(raw.position.x) && Number.isFinite(raw.position.y) ? raw.position : null,
     size: Number.isFinite(raw.size) ? clampSize(raw.size!) : defaults.size,
@@ -83,7 +95,7 @@ export function normalizeSettings(raw: Partial<Settings>): Settings {
     randomIdle: raw.randomIdle === true, randomInterval: bounded(raw.randomInterval, 15, 120, 30),
     roaming: raw.roaming === true, roamRadius: bounded(raw.roamRadius, 40, 4000, 160), roamSpeed: bounded(raw.roamSpeed, 10, 80, 35),
     actionSort:raw.actionSort==='name'||raw.actionSort==='source'?raw.actionSort:'category',
-    favoriteCharacters:Array.isArray(raw.favoriteCharacters)?[...new Set(raw.favoriteCharacters.filter((v):v is string=>typeof v==='string'&&v.trim().length>0&&v.length<=80&&!/[\x00-\x1f]/.test(v)).map(v=>v.trim()))].slice(0,200):[],
+    favoriteCharacters:Array.isArray(raw.favoriteCharacters)?[...new Set(raw.favoriteCharacters.filter((v):v is string=>typeof v==='string'&&v.trim().length>0&&v.length<=80&&!/[\x00-\x1f]/.test(v)).map(v=>characterGroup(v.trim())).filter(Boolean))].slice(0,200):[],
     favorites: Array.isArray(raw.favorites) ? [...new Set(raw.favorites.filter(v => typeof v === 'string' && /^[a-z0-9_-]+:[a-z0-9_-]+$/.test(v)).map(v => { const [c, a] = v.split(':'); return `${migratedCharacter(c)}:${a}`; }))].slice(0, 200) : []
   };
 }
@@ -102,6 +114,7 @@ export function validateCharacter(value: unknown): Character {
   const c = value as Character;
   if (!c || typeof c.id !== 'string' || !/^[a-z0-9_-]+$/.test(c.id) || typeof c.name !== 'string' || !c.name || typeof c.model !== 'string' || !/^[\w.-]+\.glb$/i.test(c.model) || typeof c.source?.url !== 'string' || !c.source.url || typeof c.source.description !== 'string' || !c.source.description || !(c.scale > 0 && Number.isFinite(c.scale)) || !Number.isFinite(c.yaw) || typeof c.animations?.idle !== 'string' || !c.animations.idle || typeof c.animations.interact !== 'string' || !c.animations.interact || c.animations.idle === c.animations.interact) throw new Error('角色包描述不完整或格式错误');
   if (c.note !== undefined && (typeof c.note !== 'string' || c.note.length > 500)) throw new Error('角色说明无效');
+  if (c.modelKind !== undefined && c.modelKind !== 'sd' && c.modelKind !== 'other') throw new Error('角色模型类型无效');
   if (c.aliases !== undefined && (!Array.isArray(c.aliases) || c.aliases.length > 20 || c.aliases.some(a => typeof a !== 'string' || !a.trim() || a.length > 60))) throw new Error('角色别名无效');
   if (c.framing !== undefined) {
     if (!c.framing || typeof c.framing !== 'object') throw new Error('角色取景配置无效');
@@ -123,6 +136,10 @@ export function validateCharacter(value: unknown): Character {
   }
   if (c.furniture !== undefined && (!Array.isArray(c.furniture) || c.furniture.length > 30 || new Set(c.furniture.map(f => f.id)).size !== c.furniture.length || c.furniture.some(f => !f || !/^[a-z0-9_-]+$/.test(f.id) || !/^[\w-]+\.glb$/.test(f.model) || !f.name || !f.clip || !Number.isFinite(f.duration) || f.duration <= 0 || !Array.isArray(f.mouthEvents) || f.mouthEvents.some(e => !Number.isFinite(e.time) || e.time < 0 || !validMouthTile(e.tile)) || (f.audio !== undefined && !validAudioEvents(f.audio))))) throw new Error('家具互动配置无效');
   if (c.furniture?.some(f => f.yaw !== undefined && !Number.isFinite(f.yaw))) throw new Error('家具视角无效');
+  if (c.furniture?.some(f => f.clickAction !== undefined && (
+    typeof f.clickAction !== 'string' || !f.sourceTimeline || !c.furniture!.some(target =>
+      target.id === f.clickAction && target.id !== f.id && !target.clickAction && target.sourceTimeline === f.sourceTimeline)
+  ))) throw new Error('家具点击互动配置无效');
   if (c.audio !== undefined && (!c.audio || typeof c.audio !== 'object' || Array.isArray(c.audio) || Object.entries(c.audio).some(([id, evs]) => !/^[a-z0-9_-]+$/.test(id) || !validAudioEvents(evs)))) throw new Error('动作音效配置无效');
   return c;
 }
@@ -155,7 +172,11 @@ export function mouthTransform(spec:NonNullable<Character['mouth']>,events:Mouth
  const [u,v]=spec.baseUV;
  return {...state,x:state.flipped?(state.tile%100+1)/cols+u:state.tile%100/cols-u,y:v-Math.floor(state.tile/100)/rows};
 }
-export interface PetApi {
+export interface PetApi extends importCafeApi {
+  onCafeLayout(cb:(layout:import('./cafe-layout').CafeLayout)=>void):void;
+  onCafeView(cb:(view:import('./cafe-layout').CafeView)=>void):void;
+  cafeAudio(actor:string,clip:string):Promise<ArrayBuffer|null>;
+  cafeInit():Promise<{layout:import('./cafe-layout').CafeLayout; view:import('./cafe-layout').CafeView; catalog:FurnitureCatalogItem[];settings:Settings}>;
   asset(furnitureId?: string): Promise<{character:Character;furniture?:Furniture;model:ArrayBuffer}>;
   audio(clip: string): Promise<ArrayBuffer | null>;
   onPlayback(cb:(request:PlaybackRequest)=>void):void;
@@ -169,6 +190,7 @@ export interface PetApi {
   menu(): void;
   activity(id: string): void;
   touch(): void;
+  furnitureClick(id: string): void;
   onRoam(cb: (direction: number) => void): void;
   report(error: string): void;
   onVisibility(cb: (visible: boolean) => void): void;
@@ -177,5 +199,5 @@ export interface PetApi {
   onAction(cb: (id: string) => void): void;
 }
 
-export interface PanelState { ready: boolean; settings: Settings; characters: CharacterSummary[]; furnitureCatalog: FurnitureCatalogItem[]; character: Character | null; furniture?: Furniture; error?: string; playback?:PlaybackStatus; durations:Record<string,number>; startup:{enabled:boolean;registered:boolean;available:boolean}; range?:{radius:number;actual:number}; }
-export interface PanelApi { dirty:(value:boolean)=>void; state(): Promise<PanelState>; command(command: string, value?: unknown): Promise<PanelState>; onState(cb: (value: PanelState) => void): void; }
+export interface PanelState { cafes?:import('./cafe-layout').CafeStore; ready: boolean; settings: Settings; characters: CharacterSummary[]; furnitureCatalog: FurnitureCatalogItem[]; character: Character | null; voices?: VoiceEntry[]; furniture?: Furniture; error?: string; playback?:PlaybackStatus; durations:Record<string,number>; startup:{enabled:boolean;registered:boolean;available:boolean}; range?:{radius:number;actual:number}; }
+export interface PanelApi extends importCafeApi { dirty:(value:boolean)=>void; state(): Promise<PanelState>; voice(clip:string):Promise<ArrayBuffer|null>; command(command: string, value?: unknown): Promise<PanelState>; onState(cb: (value: PanelState) => void): void; }

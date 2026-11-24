@@ -1,0 +1,44 @@
+{
+  "id": "npc_en0011_barricade_03_enemy",
+  "name": "EN0011 Barricade 03 Enemy",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0011_Barricade_03_Enemy",
+    "en0011_barricade_03_enemy"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0011_Barricade_03_Enemy/EN0011_Barricade_03_Enemy.prefab"
+  },
+  "animations": {
+    "idle": "EN0011_Barricade_Enemy_Idle--af20da485d6dbfab",
+    "interact": "EN0011_Barricade_Enemy_Appear--953c2cc3185f09b5"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0011_Barricade_Enemy_Idle--af20da485d6dbfab",
+      "sourceName": "EN0011_Barricade_Enemy_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0011_Barricade_Enemy_Appear--953c2cc3185f09b5",
+      "sourceName": "EN0011_Barricade_Enemy_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_en0011_barricade_enemy_death",
+      "label": "EN0011 · Barricade · Enemy · 倒下",
+      "clip": "EN0011_Barricade_Enemy_Death--ecb7950a2d856635",
+      "sourceName": "EN0011_Barricade_Enemy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

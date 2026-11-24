@@ -24,15 +24,17 @@ view_yaws=json.loads((R/'scripts/furniture-view-yaw.json').read_text())
 character_view_yaws=json.loads((R/'scripts/furniture-character-view-yaw.json').read_text())
 profiles=json.loads((W/'furniture-profiles.json').read_text(encoding='utf8'))
 all_profiles=profiles
-if os.environ.get('BA_FURNITURE_PROFILES'):profiles=json.loads(pathlib.Path(os.environ['BA_FURNITURE_PROFILES']).read_text(encoding='utf8'))
+if os.environ.get('BA_FURNITURE_PROFILES'):
+    profiles=json.loads(pathlib.Path(os.environ['BA_FURNITURE_PROFILES']).read_text(encoding='utf8'))
+    all_profiles=profiles+all_profiles
 profiles=[p for p in profiles if (character_root/p['character']/'character.json').exists()]
 requested=sys.argv[1:]
 if requested:profiles=[p for p in profiles if p['character'] in requested]
-export=W/'furniture-exported/all'
+export=pathlib.Path(os.environ.get('BA_FURNITURE_EXPORT', W/'furniture-exported/all'))
 source_files=[str(p) for p in (W/'selected').glob('*.bundle')]
 builtins=W/'jp/windows/.state/runtime/1.73.459696/Package/Extracted/assets/bin/Data/unity default resources'
 if builtins.exists():source_files.append(str(builtins))
-env=UnityPy.load(*source_files)
+env=globals().get('source_environment') or UnityPy.load(*source_files)
 gameobjects={}
 for obj in list(env.objects):
     if obj.type.name=='GameObject':

@@ -17,6 +17,23 @@ function loadChar(id: string): Character {
   return JSON.parse(fs.readFileSync(path.join(ROOT, 'characters', id, 'character.json'), 'utf8'));
 }
 
+test('both swimsuit Wakamo rigs retain the native halo anchor and transparent parasol depth', () => {
+  for (const id of ['wakamo_swimsuit', 'npc_wakamo_swimsuit_original']) {
+    const scene=loadGlbJson(`characters/${id}/model.glb`);
+    const halo=scene.scenes[0].extras.BA_halo_follow;
+    assert.deepEqual(halo.offset.map((v:number)=>Math.abs(v)),[0,0,0]);
+    assert.equal(halo.avoidNode,undefined);
+    assert.equal(scene.nodes[halo.target].name,'Halo_Position');
+    const canopy=scene.materials.filter((m:{name:string})=>/^CH0175_Umbrella_Alpha\d?$/.test(m.name));
+    assert.equal(canopy.length,2);
+    assert.ok(canopy.every((m:any)=>m.alphaMode==='BLEND'&&m.extras.BA_depthWrite===false));
+  }
+  const furniture=loadGlbJson('characters/wakamo_swimsuit/f4201_0.glb');
+  const canopy=furniture.materials.filter((m:{name:string})=>/^CH0175_Umbrella_Alpha\d?$/.test(m.name));
+  assert.equal(canopy.length,2);
+  assert.ok(canopy.every((m:any)=>m.alphaMode==='BLEND'&&m.extras.BA_depthWrite===false));
+});
+
 test('#3 千禧年双人书桌 (f19307) groups solo + 2-person scenes cleanly without 4-person duplicate', () => {
   const emptyEntries: EmptyFurnitureRecord[] = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'furniture', 'catalog.json'), 'utf8'),
@@ -45,6 +62,23 @@ test('#19 viewportBounds separates viewport size & model scale only when viewpor
   const manual = viewportBounds({ ...defaults, size: 300, viewportManual: true, viewportSize: 600, modelScale: 60 });
   assert.equal(manual.viewportBase, 600);
   assert.equal(manual.modelSize, 180);
+});
+
+test('shared furniture unifies a missing source-group alias and keeps the full idol concert distinct', () => {
+  const costumes = ['mari_idol', 'mine_idol', 'sakurako_idol', 'hanako_swimsuit', 'koharu_swimsuit'].map(directory => {
+    const actor = loadChar(directory);
+    return { directory, name: actor.name, furniture: actor.furniture || [] };
+  });
+  const catalog = buildFurnitureCatalog(costumes, []);
+  const groupSize = (id: string) => catalog.find(f=>f.id===id)!.variants.filter(v=>v.multi).map(v=>v.participants.length);
+  assert.deepEqual(groupSize('f210354'), [3,3]);
+  assert.deepEqual(groupSize('f210315'), [2]);
+  const labels=catalog.find(f=>f.id==='f210354')!.variants.filter(v=>v.multi).map(v=>v.label);
+  assert.equal(labels.filter(label=>label.endsWith('（合演）')).length,1);
+  assert.equal(labels.filter(label=>label.endsWith('（短互动）')).length,1);
+  const stage = loadChar('mari_idol').furniture!;
+  assert.ok(stage.some(f=>f.id==='f210354_0'&&f.note?.includes('4.7 秒')&&f.clickAction==='f210354_2'));
+  assert.ok(stage.some(f=>f.id==='f210354_2'&&f.note?.includes('1 分 33 秒')&&f.audio?.some(e=>e.category==='bgm')));
 });
 
 test('#21 hanae exposes official Formation Pickup clip as pickup action with pickup voice', () => {

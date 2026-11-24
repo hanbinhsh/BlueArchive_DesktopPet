@@ -1,0 +1,100 @@
+{
+  "id": "npc_en0022_original_02",
+  "name": "EN0022 Original 02",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0022_Original_02",
+    "en0022_original_02"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0022_Original_02/EN0022_Original_02.prefab"
+  },
+  "animations": {
+    "idle": "EN0022_Original_02_Normal_Idle--e29bb3c2bd068fed",
+    "interact": "EN0022_Original_02_Normal_Attack_Ing--e35280060fb34d04"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0022_Original_02_Normal_Idle--e29bb3c2bd068fed",
+      "sourceName": "EN0022_Original_02_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0022_Original_02_Normal_Attack_Ing--e35280060fb34d04",
+      "sourceName": "EN0022_Original_02_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0022_Original_02_Exs1--42b5f428513e4a0b",
+      "sourceName": "EN0022_Original_02_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0022_Original_02_Exs2--97a0630b017d8932",
+      "sourceName": "EN0022_Original_02_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "EN0022_Original_02_Exs3--bb417f2f77956006",
+      "sourceName": "EN0022_Original_02_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4",
+      "label": "Exs4",
+      "clip": "EN0022_Original_02_Exs4--32134c76b995c01",
+      "sourceName": "EN0022_Original_02_Exs4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0022_Original_02_Normal_Attack_End--da5e64d0d07baff8",
+      "sourceName": "EN0022_Original_02_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0022_Original_02_Normal_Attack_Start--b4f2f8d25a3ae683",
+      "sourceName": "EN0022_Original_02_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0022_Original_02_Vital_Death--178578158f18cd6c",
+      "sourceName": "EN0022_Original_02_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "EN0022_Original_02_Vital_Groggy--665e733516e46104",
+      "sourceName": "EN0022_Original_02_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "EN0022_Original_02_Vital_Groggy_Death--d43a0c9181513d83",
+      "sourceName": "EN0022_Original_02_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

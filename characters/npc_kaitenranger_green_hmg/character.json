@@ -1,0 +1,205 @@
+{
+  "id": "npc_kaitenranger_green_hmg",
+  "name": "Kaitenranger Green HMG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Kaitenranger_Green_HMG",
+    "kaitenranger_green_hmg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Kaitenranger_Green_HMG/Kaitenranger_Green_HMG.prefab"
+  },
+  "animations": {
+    "idle": "Kaitenranger_Green_HMG_Normal_Idle--407dfff45c2f0bc2",
+    "interact": "Kaitenranger_Green_HMG_Normal_Callsign--b3a6021c26bfc318"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Kaitenranger_Green_HMG_Normal_Idle--407dfff45c2f0bc2",
+      "sourceName": "Kaitenranger_Green_HMG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Kaitenranger_Green_HMG_Normal_Callsign--b3a6021c26bfc318",
+      "sourceName": "Kaitenranger_Green_HMG_Normal_Callsign",
+      "category": "常用"
+    },
+    {
+      "id": "native_insane_exs01",
+      "label": "Insane · Exs01",
+      "clip": "Kaitenranger_Green_HMG_Insane_Exs01--a5633450e618176a",
+      "sourceName": "Kaitenranger_Green_HMG_Insane_Exs01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_callsign",
+      "label": "移动 · Callsign",
+      "clip": "Kaitenranger_Green_HMG_Move_Callsign--30e14a63e3f41d5",
+      "sourceName": "Kaitenranger_Green_HMG_Move_Callsign",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Kaitenranger_Green_HMG_Move_End_Normal--fb278db28aa8f535",
+      "sourceName": "Kaitenranger_Green_HMG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_stand",
+      "label": "移动 · 结束 · Stand",
+      "clip": "Kaitenranger_Green_HMG_Move_End_Stand--360a9012142c2ad5",
+      "sourceName": "Kaitenranger_Green_HMG_Move_End_Stand",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Kaitenranger_Green_HMG_Move_Ing--2c5a32d2c6468b91",
+      "sourceName": "Kaitenranger_Green_HMG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Kaitenranger_Green_HMG_Normal_Attack_Delay--bf90f313492aa63a",
+      "sourceName": "Kaitenranger_Green_HMG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Kaitenranger_Green_HMG_Normal_Attack_End--34e7e3779730247c",
+      "sourceName": "Kaitenranger_Green_HMG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Kaitenranger_Green_HMG_Normal_Attack_Ing--da4cd175bd7e36d2",
+      "sourceName": "Kaitenranger_Green_HMG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Kaitenranger_Green_HMG_Normal_Attack_Start--16c9bf9dc174c658",
+      "sourceName": "Kaitenranger_Green_HMG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Kaitenranger_Green_HMG_Normal_Reload--346f779f88b7b27b",
+      "sourceName": "Kaitenranger_Green_HMG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_opcutin01",
+      "label": "OPcutin01",
+      "clip": "Kaitenranger_Green_HMG_OPcutin01--5fc781a4ec280080",
+      "sourceName": "Kaitenranger_Green_HMG_OPcutin01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_opcutin02",
+      "label": "OPcutin02",
+      "clip": "Kaitenranger_Green_HMG_OPcutin02--f1e960227d60f062",
+      "sourceName": "Kaitenranger_Green_HMG_OPcutin02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public",
+      "label": "Public",
+      "clip": "Kaitenranger_Green_HMG_Public--7cbe37bfbdf0119b",
+      "sourceName": "Kaitenranger_Green_HMG_Public",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_delay",
+      "label": "Stand · 攻击 · Delay",
+      "clip": "Kaitenranger_Green_HMG_Stand_Attack_Delay--58e679a4eb7a11c6",
+      "sourceName": "Kaitenranger_Green_HMG_Stand_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_end",
+      "label": "Stand · 攻击 · 结束",
+      "clip": "Kaitenranger_Green_HMG_Stand_Attack_End--eab3f9e28d1f3d69",
+      "sourceName": "Kaitenranger_Green_HMG_Stand_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_ing",
+      "label": "Stand · 攻击 · 持续",
+      "clip": "Kaitenranger_Green_HMG_Stand_Attack_Ing--5d7b4bc2a19ad9d5",
+      "sourceName": "Kaitenranger_Green_HMG_Stand_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_start",
+      "label": "Stand · 攻击 · 开始",
+      "clip": "Kaitenranger_Green_HMG_Stand_Attack_Start--68802bb86f00867d",
+      "sourceName": "Kaitenranger_Green_HMG_Stand_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_callsign",
+      "label": "Stand · Callsign",
+      "clip": "Kaitenranger_Green_HMG_Stand_Callsign--8153d9f4c34dd972",
+      "sourceName": "Kaitenranger_Green_HMG_Stand_Callsign",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_idle",
+      "label": "Stand · 待机",
+      "clip": "Kaitenranger_Green_HMG_Stand_Idle--401b06456f8d1584",
+      "sourceName": "Kaitenranger_Green_HMG_Stand_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_reload",
+      "label": "Stand · 换弹",
+      "clip": "Kaitenranger_Green_HMG_Stand_Reload--fb9e1e0787b6dc90",
+      "sourceName": "Kaitenranger_Green_HMG_Stand_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Kaitenranger_Green_HMG_Vital_Death--f3078f7d5562700a",
+      "sourceName": "Kaitenranger_Green_HMG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_dying_ing",
+      "label": "状态 · Dying · 持续",
+      "clip": "Kaitenranger_Green_HMG_Vital_Dying_Ing--a538f7eb10aee7a0",
+      "sourceName": "Kaitenranger_Green_HMG_Vital_Dying_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Kaitenranger_Green_HMG_Vital_Panic--249fca1c8b4cbf23",
+      "sourceName": "Kaitenranger_Green_HMG_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_retreat",
+      "label": "状态 · 撤退",
+      "clip": "Kaitenranger_Green_HMG_Vital_Retreat--d0a90814eb1b83ec",
+      "sourceName": "Kaitenranger_Green_HMG_Vital_Retreat",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "npc_binah_street_insane",
+  "name": "Binah Street Insane",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Binah_Street_Insane",
+    "binah_street_insane"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Binah_Street_Insane/Binah_Street_Insane.prefab"
+  },
+  "animations": {
+    "idle": "Binah_Original_Idle--b8f4fa8f9c0b8ec2",
+    "interact": "Binah_Original_Move_Ing--ae60f06f06eb7c5"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Binah_Original_Idle--b8f4fa8f9c0b8ec2",
+      "sourceName": "Binah_Original_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Binah_Original_Move_Ing--ae60f06f06eb7c5",
+      "sourceName": "Binah_Original_Move_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_binah_original_move_end",
+      "label": "Binah · Original · 移动 · 结束",
+      "clip": "Binah_Original_Move_End--91b1744d967deab",
+      "sourceName": "Binah_Original_Move_End",
+      "category": "移动"
+    },
+    {
+      "id": "native_binah_original_move_start",
+      "label": "Binah · Original · 移动 · 开始",
+      "clip": "Binah_Original_Move_Start--96e5ae744a27cf63",
+      "sourceName": "Binah_Original_Move_Start",
+      "category": "移动"
+    },
+    {
+      "id": "native_binah_original_normal_attack",
+      "label": "Binah · Original · 常规 · 攻击",
+      "clip": "Binah_Original_Normal_Attack--5bc668d48ec545a0",
+      "sourceName": "Binah_Original_Normal_Attack",
+      "category": "战斗"
+    },
+    {
+      "id": "native_binah_original_ring_loop",
+      "label": "Binah · Original · Ring · Loop",
+      "clip": "Binah_Original_Ring_Loop--dfa8fbd1494d4076",
+      "sourceName": "Binah_Original_Ring_Loop",
+      "category": "战斗"
+    },
+    {
+      "id": "native_binah_original_vital_death",
+      "label": "Binah · Original · 状态 · 倒下",
+      "clip": "Binah_Original_Vital_Death--9223faedce70870a",
+      "sourceName": "Binah_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_binah_original_vital_groggy",
+      "label": "Binah · Original · 状态 · 虚弱",
+      "clip": "Binah_Original_Vital_Groggy--ad61054298be4be3",
+      "sourceName": "Binah_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_binah_original_vital_groggy_death",
+      "label": "Binah · Original · 状态 · 虚弱 · 倒下",
+      "clip": "Binah_Original_Vital_Groggy_Death--8677a34dc060f11c",
+      "sourceName": "Binah_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

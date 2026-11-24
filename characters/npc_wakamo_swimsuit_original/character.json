@@ -1,0 +1,220 @@
+{
+  "id": "npc_wakamo_swimsuit_original",
+  "name": "若藻 · 泳装（首领）",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Wakamo_Swimsuit_Original",
+    "wakamo_swimsuit_original",
+    "Wakamo Swimsuit Original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Wakamo_Swimsuit_Original/Wakamo_Swimsuit_Original.prefab"
+  },
+  "animations": {
+    "idle": "Wakamo_Swimsuit_Original_Normal_Idle--3a3cdd59fb98182c",
+    "interact": "Wakamo_Swimsuit_Original_Normal_Attack_Start--d57e1a4011309e88"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Wakamo_Swimsuit_Original_Normal_Idle--3a3cdd59fb98182c",
+      "sourceName": "Wakamo_Swimsuit_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Wakamo_Swimsuit_Original_Normal_Attack_Start--d57e1a4011309e88",
+      "sourceName": "Wakamo_Swimsuit_Original_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "Wakamo_Swimsuit_Original_BattleReady--4c86fec70d04e3e9",
+      "sourceName": "Wakamo_Swimsuit_Original_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Wakamo_Swimsuit_Original_Exs--9fc0eda54d84e13c",
+      "sourceName": "Wakamo_Swimsuit_Original_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_02",
+      "label": "技能 · 02",
+      "clip": "Wakamo_Swimsuit_Original_Exs_02--3d1743e25cacee91",
+      "sourceName": "Wakamo_Swimsuit_Original_Exs_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03",
+      "label": "技能 · 03",
+      "clip": "Wakamo_Swimsuit_Original_Exs_03--3ce0277ec2f4dc31",
+      "sourceName": "Wakamo_Swimsuit_Original_Exs_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_05",
+      "label": "技能 · 05",
+      "clip": "Wakamo_Swimsuit_Original_Exs_05--f1ae52d4730b69da",
+      "sourceName": "Wakamo_Swimsuit_Original_Exs_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Wakamo_Swimsuit_Original_Kneel_Attack_Delay--40aa10364983f528",
+      "sourceName": "Wakamo_Swimsuit_Original_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Wakamo_Swimsuit_Original_Kneel_Attack_End--8a0b63865f3cfbb5",
+      "sourceName": "Wakamo_Swimsuit_Original_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Wakamo_Swimsuit_Original_Kneel_Attack_Ing--86cf763c8d55573c",
+      "sourceName": "Wakamo_Swimsuit_Original_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Wakamo_Swimsuit_Original_Kneel_Attack_Start--3837b2f34cd801e0",
+      "sourceName": "Wakamo_Swimsuit_Original_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Wakamo_Swimsuit_Original_Kneel_Idle--a131d9ea8e1bb85b",
+      "sourceName": "Wakamo_Swimsuit_Original_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Wakamo_Swimsuit_Original_Kneel_Reload--21ceba1ac0e7c285",
+      "sourceName": "Wakamo_Swimsuit_Original_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Wakamo_Swimsuit_Original_Move_End_Kneel--4b347124e196d48c",
+      "sourceName": "Wakamo_Swimsuit_Original_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Wakamo_Swimsuit_Original_Move_End_Normal--96d631e431e35b13",
+      "sourceName": "Wakamo_Swimsuit_Original_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Wakamo_Swimsuit_Original_Move_Ing--9799b37bdfd8b85f",
+      "sourceName": "Wakamo_Swimsuit_Original_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Wakamo_Swimsuit_Original_Normal_Attack_Delay--46168ff024b0c85a",
+      "sourceName": "Wakamo_Swimsuit_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Wakamo_Swimsuit_Original_Normal_Attack_End--17fc940b59d33847",
+      "sourceName": "Wakamo_Swimsuit_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Wakamo_Swimsuit_Original_Normal_Attack_Ing--f7ef999d6c18d886",
+      "sourceName": "Wakamo_Swimsuit_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Wakamo_Swimsuit_Original_Normal_Reload--4354bdd3a919e4ad",
+      "sourceName": "Wakamo_Swimsuit_Original_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Wakamo_Swimsuit_Original_Vital_Death--a5ac4726110746f8",
+      "sourceName": "Wakamo_Swimsuit_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "Wakamo_Swimsuit_Original_Vital_Groggy--8ea4ef7acb04b378",
+      "sourceName": "Wakamo_Swimsuit_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Wakamo_Swimsuit_Original_Vital_Groggy_Death--de85b3af450b60c0",
+      "sourceName": "Wakamo_Swimsuit_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "CH0175_EyeMouth_Mouth_3",
+    "defaultTile": 300,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.0,
+      0.375
+    ],
+    "events": {
+      "Wakamo_Swimsuit_Original_Exs_05--f1ae52d4730b69da": [],
+      "Wakamo_Swimsuit_Original_Vital_Groggy_Death--de85b3af450b60c0": [],
+      "Wakamo_Swimsuit_Original_Normal_Attack_Start--d57e1a4011309e88": [],
+      "Wakamo_Swimsuit_Original_Normal_Attack_Ing--f7ef999d6c18d886": [],
+      "Wakamo_Swimsuit_Original_Vital_Death--a5ac4726110746f8": [],
+      "Wakamo_Swimsuit_Original_Kneel_Idle--a131d9ea8e1bb85b": [],
+      "Wakamo_Swimsuit_Original_Exs--9fc0eda54d84e13c": [],
+      "Wakamo_Swimsuit_Original_Move_Ing--9799b37bdfd8b85f": [],
+      "Wakamo_Swimsuit_Original_Move_End_Normal--96d631e431e35b13": [],
+      "Wakamo_Swimsuit_Original_Kneel_Attack_End--8a0b63865f3cfbb5": [],
+      "Wakamo_Swimsuit_Original_Kneel_Attack_Ing--86cf763c8d55573c": [],
+      "Wakamo_Swimsuit_Original_Normal_Attack_End--17fc940b59d33847": [],
+      "Wakamo_Swimsuit_Original_Kneel_Reload--21ceba1ac0e7c285": [],
+      "Wakamo_Swimsuit_Original_Kneel_Attack_Start--3837b2f34cd801e0": [],
+      "Wakamo_Swimsuit_Original_Normal_Idle--3a3cdd59fb98182c": [],
+      "Wakamo_Swimsuit_Original_Exs_03--3ce0277ec2f4dc31": [],
+      "Wakamo_Swimsuit_Original_Exs_02--3d1743e25cacee91": [],
+      "Wakamo_Swimsuit_Original_Kneel_Attack_Delay--40aa10364983f528": [],
+      "Wakamo_Swimsuit_Original_Normal_Reload--4354bdd3a919e4ad": [],
+      "Wakamo_Swimsuit_Original_Normal_Attack_Delay--46168ff024b0c85a": [],
+      "Wakamo_Swimsuit_Original_Move_End_Kneel--4b347124e196d48c": [],
+      "Wakamo_Swimsuit_Original_BattleReady--4c86fec70d04e3e9": [],
+      "Wakamo_Swimsuit_Original_Vital_Groggy--8ea4ef7acb04b378": []
+    }
+  }
+}

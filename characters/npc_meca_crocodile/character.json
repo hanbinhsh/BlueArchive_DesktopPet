@@ -1,0 +1,114 @@
+{
+  "id": "npc_meca_crocodile",
+  "name": "Meca Crocodile",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Meca_Crocodile",
+    "meca_crocodile"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Meca_Crocodile/Meca_Crocodile.prefab"
+  },
+  "animations": {
+    "idle": "Meca_Crocodile_Normal_Idle--132f1a1546d17d8",
+    "interact": "Meca_Crocodile_Appear--fdd1018d7b242bb1"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Meca_Crocodile_Normal_Idle--132f1a1546d17d8",
+      "sourceName": "Meca_Crocodile_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Meca_Crocodile_Appear--fdd1018d7b242bb1",
+      "sourceName": "Meca_Crocodile_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "Meca_Crocodile_Ex01--25567eb5dffb0130",
+      "sourceName": "Meca_Crocodile_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "Ex02",
+      "clip": "Meca_Crocodile_Ex02--477b1ddbd3ebbca4",
+      "sourceName": "Meca_Crocodile_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Meca_Crocodile_Move_End_Normal--299c7d87c7d0f2f1",
+      "sourceName": "Meca_Crocodile_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Meca_Crocodile_Move_Ing--d2a6e7749fee74ea",
+      "sourceName": "Meca_Crocodile_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Meca_Crocodile_Normal_Attack_Delay--ac5c8e5146c39165",
+      "sourceName": "Meca_Crocodile_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Meca_Crocodile_Normal_Attack_End--d0c41ad693c256aa",
+      "sourceName": "Meca_Crocodile_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Meca_Crocodile_Normal_Attack_Ing--f8d567d7ff190460",
+      "sourceName": "Meca_Crocodile_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Meca_Crocodile_Normal_Attack_Start--b74bc274713bc6ca",
+      "sourceName": "Meca_Crocodile_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Meca_Crocodile_Normal_Reload--d1f941ecbc09920a",
+      "sourceName": "Meca_Crocodile_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Meca_Crocodile_Vital_Death--e2ee8b493bd1b031",
+      "sourceName": "Meca_Crocodile_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Meca_Crocodile_Vital_Panic--feb64434f34aa7ca",
+      "sourceName": "Meca_Crocodile_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

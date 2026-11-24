@@ -1,0 +1,86 @@
+{
+  "id": "npc_binah_colour",
+  "name": "比纳 · 色彩",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Binah_Colour",
+    "binah_colour"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Binah_Colour/Binah_Colour.prefab"
+  },
+  "animations": {
+    "idle": "Binah_Original_Idle--b8f4fa8f9c0b8ec2",
+    "interact": "Binah_Original_Move_Ing--ae60f06f06eb7c5"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Binah_Original_Idle--b8f4fa8f9c0b8ec2",
+      "sourceName": "Binah_Original_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Binah_Original_Move_Ing--ae60f06f06eb7c5",
+      "sourceName": "Binah_Original_Move_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_binah_original_normal_attack",
+      "label": "Binah · Original · 常规 · 攻击",
+      "clip": "Binah_Original_Normal_Attack--5bc668d48ec545a0",
+      "sourceName": "Binah_Original_Normal_Attack",
+      "category": "战斗"
+    },
+    {
+      "id": "native_binah_original_ring_loop",
+      "label": "Binah · Original · Ring · Loop",
+      "clip": "Binah_Original_Ring_Loop--dfa8fbd1494d4076",
+      "sourceName": "Binah_Original_Ring_Loop",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end",
+      "label": "移动 · 结束",
+      "clip": "Binah_Colour_Move_End--f41f01cd69a4c239",
+      "sourceName": "Binah_Colour_Move_End",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_start",
+      "label": "移动 · 开始",
+      "clip": "Binah_Colour_Move_Start--a3b3ce0536e9d676",
+      "sourceName": "Binah_Colour_Move_Start",
+      "category": "移动"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Binah_Colour_Vital_Death--388018637f6679c3",
+      "sourceName": "Binah_Colour_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "Binah_Colour_Vital_Groggy--5d0d791cedf9c692",
+      "sourceName": "Binah_Colour_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Binah_Colour_Vital_Groggy_Death--f5173a4a14001143",
+      "sourceName": "Binah_Colour_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -1,0 +1,346 @@
+{
+  "id": "npc_komakaze_helmet_sg",
+  "name": "Komakaze Helmet SG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Komakaze_Helmet_SG",
+    "komakaze_helmet_sg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Komakaze_Helmet_SG/Komakaze_Helmet_SG.prefab"
+  },
+  "animations": {
+    "idle": "Komakaze_Helmet_SG_Normal_Idle--479cf01a2f5e7707",
+    "interact": "Komakaze_Helmet_SG_Appear--37b990344d1a4022"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Komakaze_Helmet_SG_Normal_Idle--479cf01a2f5e7707",
+      "sourceName": "Komakaze_Helmet_SG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Komakaze_Helmet_SG_Appear--37b990344d1a4022",
+      "sourceName": "Komakaze_Helmet_SG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs_01",
+      "label": "技能 · 01",
+      "clip": "Komakaze_Helmet_SG_Exs_01--8076734409fb129e",
+      "sourceName": "Komakaze_Helmet_SG_Exs_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_02",
+      "label": "技能 · 02",
+      "clip": "Komakaze_Helmet_SG_Exs_02--96185d090ce9ac11",
+      "sourceName": "Komakaze_Helmet_SG_Exs_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03",
+      "label": "技能 · 03",
+      "clip": "Komakaze_Helmet_SG_Exs_03--7aea2fb4ce926d49",
+      "sourceName": "Komakaze_Helmet_SG_Exs_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_04",
+      "label": "技能 · 04",
+      "clip": "Komakaze_Helmet_SG_Exs_04--cd210322331dcb",
+      "sourceName": "Komakaze_Helmet_SG_Exs_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_04_root",
+      "label": "技能 · 04 · Root",
+      "clip": "Komakaze_Helmet_SG_Exs_04_Root--980a22b592bc9cd3",
+      "sourceName": "Komakaze_Helmet_SG_Exs_04_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Komakaze_Helmet_SG_Move_End_Normal--d627b59011bf62b0",
+      "sourceName": "Komakaze_Helmet_SG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Komakaze_Helmet_SG_Move_Ing--dc693bd7b2f71355",
+      "sourceName": "Komakaze_Helmet_SG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Komakaze_Helmet_SG_Normal_Attack_Delay--a8a60e247122c982",
+      "sourceName": "Komakaze_Helmet_SG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Komakaze_Helmet_SG_Normal_Attack_End--b9b7f3a7588ff14b",
+      "sourceName": "Komakaze_Helmet_SG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Komakaze_Helmet_SG_Normal_Attack_Ing--7cd7e53590f8171c",
+      "sourceName": "Komakaze_Helmet_SG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Komakaze_Helmet_SG_Normal_Attack_Start--57a6d6aee4a1143",
+      "sourceName": "Komakaze_Helmet_SG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Komakaze_Helmet_SG_Normal_Reload--f9b1a44ae62754a0",
+      "sourceName": "Komakaze_Helmet_SG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Komakaze_Helmet_SG_Vital_Death--d012cee8c8bb6e09",
+      "sourceName": "Komakaze_Helmet_SG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Komakaze_Helmet_SG_Vital_Panic--f1e7f711dc75800b",
+      "sourceName": "Komakaze_Helmet_SG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "Komakaze_Helmet_SG_Mouth_Mouth_2",
+    "defaultTile": 500,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.0,
+      0.625
+    ],
+    "events": {
+      "Komakaze_Helmet_SG_Vital_Panic--f1e7f711dc75800b": [
+        {
+          "time": 0,
+          "tile": 501
+        },
+        {
+          "time": 1.6666667,
+          "tile": 501
+        }
+      ],
+      "Komakaze_Helmet_SG_Move_Ing--dc693bd7b2f71355": [
+        {
+          "time": 0,
+          "tile": 702
+        },
+        {
+          "time": 0.6666667,
+          "tile": 702
+        }
+      ],
+      "Komakaze_Helmet_SG_Move_End_Normal--d627b59011bf62b0": [
+        {
+          "time": 0,
+          "tile": 500
+        },
+        {
+          "time": 0.06666667,
+          "tile": 701
+        },
+        {
+          "time": 0.53333336,
+          "tile": 500
+        }
+      ],
+      "Komakaze_Helmet_SG_Vital_Death--d012cee8c8bb6e09": [
+        {
+          "time": 0,
+          "tile": 604
+        },
+        {
+          "time": 0.13333334,
+          "tile": 706
+        },
+        {
+          "time": 0.43333337,
+          "tile": 604
+        },
+        {
+          "time": 1.0666667,
+          "tile": 501
+        },
+        {
+          "time": 1.9666668,
+          "tile": 501
+        }
+      ],
+      "Komakaze_Helmet_SG_Normal_Reload--f9b1a44ae62754a0": [
+        {
+          "time": 0,
+          "tile": 500
+        },
+        {
+          "time": 0.36666667,
+          "tile": 605
+        },
+        {
+          "time": 1.5666667,
+          "tile": 500
+        }
+      ],
+      "Komakaze_Helmet_SG_Normal_Attack_End--b9b7f3a7588ff14b": [],
+      "Komakaze_Helmet_SG_Normal_Attack_Delay--a8a60e247122c982": [],
+      "Komakaze_Helmet_SG_Exs_04_Root--980a22b592bc9cd3": [
+        {
+          "time": 0,
+          "tile": 605
+        },
+        {
+          "time": 0.40000004,
+          "tile": 500
+        }
+      ],
+      "Komakaze_Helmet_SG_Exs_02--96185d090ce9ac11": [
+        {
+          "time": 0,
+          "tile": 500
+        },
+        {
+          "time": 0.13333334,
+          "tile": 605
+        },
+        {
+          "time": 0.40000004,
+          "tile": 500
+        },
+        {
+          "time": 1.4000001,
+          "tile": 701
+        },
+        {
+          "time": 2.4333334,
+          "tile": 500
+        }
+      ],
+      "Komakaze_Helmet_SG_Exs_01--8076734409fb129e": [
+        {
+          "time": 0,
+          "tile": 701
+        },
+        {
+          "time": 0.6,
+          "tile": 500
+        },
+        {
+          "time": 0.73333335,
+          "tile": 605
+        },
+        {
+          "time": 1.2666668,
+          "tile": 500
+        },
+        {
+          "time": 2.3333335,
+          "tile": 500
+        }
+      ],
+      "Komakaze_Helmet_SG_Normal_Attack_Start--57a6d6aee4a1143": [],
+      "Komakaze_Helmet_SG_Appear--37b990344d1a4022": [
+        {
+          "time": 0,
+          "tile": 500
+        },
+        {
+          "time": 2,
+          "tile": 605
+        },
+        {
+          "time": 2.1666667,
+          "tile": 604
+        },
+        {
+          "time": 2.6000001,
+          "tile": 501
+        },
+        {
+          "time": 3.0666668,
+          "tile": 702
+        },
+        {
+          "time": 3.4,
+          "tile": 706
+        },
+        {
+          "time": 4.033334,
+          "tile": 600
+        },
+        {
+          "time": 4.9666667,
+          "tile": 707
+        },
+        {
+          "time": 5.5000005,
+          "tile": 707
+        }
+      ],
+      "Komakaze_Helmet_SG_Normal_Idle--479cf01a2f5e7707": [],
+      "Komakaze_Helmet_SG_Exs_04--cd210322331dcb": [
+        {
+          "time": 0,
+          "tile": 605
+        },
+        {
+          "time": 0.40000004,
+          "tile": 500
+        }
+      ],
+      "Komakaze_Helmet_SG_Exs_03--7aea2fb4ce926d49": [
+        {
+          "time": 0,
+          "tile": 500
+        },
+        {
+          "time": 0.5,
+          "tile": 605
+        },
+        {
+          "time": 1.2666668,
+          "tile": 702
+        },
+        {
+          "time": 1.5000001,
+          "tile": 701
+        },
+        {
+          "time": 2.0666668,
+          "tile": 500
+        }
+      ],
+      "Komakaze_Helmet_SG_Normal_Attack_Ing--7cd7e53590f8171c": []
+    }
+  }
+}

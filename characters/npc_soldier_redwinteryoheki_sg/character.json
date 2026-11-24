@@ -1,0 +1,184 @@
+{
+  "id": "npc_soldier_redwinteryoheki_sg",
+  "name": "Soldier RedWinterYoheki SG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Soldier_RedWinterYoheki_SG",
+    "soldier_redwinteryoheki_sg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Soldier_RedWinterYoheki_SG/Soldier_RedWinterYoheki_SG.prefab"
+  },
+  "animations": {
+    "idle": "Soldier_RedWinterYoheki_SG_Normal_Idle--7efcfa45bb7d8d73",
+    "interact": "Soldier_RedWinterYoheki_SG_Normal_Callsign--e5cf471667137b44"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Soldier_RedWinterYoheki_SG_Normal_Idle--7efcfa45bb7d8d73",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Soldier_RedWinterYoheki_SG_Normal_Callsign--e5cf471667137b44",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Normal_Callsign",
+      "category": "常用"
+    },
+    {
+      "id": "native_appear",
+      "label": "登场",
+      "clip": "Soldier_RedWinterYoheki_SG_Appear--a495b88febea190",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01",
+      "label": "EX01",
+      "clip": "Soldier_RedWinterYoheki_SG_EX01--7da6d4d9b2423d1",
+      "sourceName": "Soldier_RedWinterYoheki_SG_EX01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "EX02",
+      "clip": "Soldier_RedWinterYoheki_SG_EX02--4026b6748ecc0f1c",
+      "sourceName": "Soldier_RedWinterYoheki_SG_EX02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Soldier_RedWinterYoheki_SG_Move_End_Normal--3d0429d9a63f7480",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_stand",
+      "label": "移动 · 结束 · Stand",
+      "clip": "Soldier_RedWinterYoheki_SG_Move_End_Stand--bd01630bfb71c894",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Move_End_Stand",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Soldier_RedWinterYoheki_SG_Move_Ing--ce406070c9e2a850",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_jump",
+      "label": "移动 · 跳跃",
+      "clip": "Soldier_RedWinterYoheki_SG_Move_Jump--34923de08d9a9e99",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Move_Jump",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Soldier_RedWinterYoheki_SG_Normal_Attack_Delay--1583010bd138f394",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Soldier_RedWinterYoheki_SG_Normal_Attack_End--3c9d7f6107d285c9",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Soldier_RedWinterYoheki_SG_Normal_Attack_Ing--16099d8fb3072636",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Soldier_RedWinterYoheki_SG_Normal_Attack_Start--6b5967c9f7206b2",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Soldier_RedWinterYoheki_SG_Normal_Reload--94a003bace778532",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_delay",
+      "label": "Stand · 攻击 · Delay",
+      "clip": "Soldier_RedWinterYoheki_SG_Stand_Attack_Delay--f70af4432d101e73",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Stand_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_end",
+      "label": "Stand · 攻击 · 结束",
+      "clip": "Soldier_RedWinterYoheki_SG_Stand_Attack_End--d35885854880805e",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Stand_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_ing",
+      "label": "Stand · 攻击 · 持续",
+      "clip": "Soldier_RedWinterYoheki_SG_Stand_Attack_Ing--5fb91805a9fbf1a8",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Stand_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_start",
+      "label": "Stand · 攻击 · 开始",
+      "clip": "Soldier_RedWinterYoheki_SG_Stand_Attack_Start--ebc0a83d180eb947",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Stand_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_callsign",
+      "label": "Stand · Callsign",
+      "clip": "Soldier_RedWinterYoheki_SG_Stand_Callsign--9659cbb756b91e7f",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Stand_Callsign",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_idle",
+      "label": "Stand · 待机",
+      "clip": "Soldier_RedWinterYoheki_SG_Stand_Idle--4bbafcbdf3e30cb8",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Stand_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_reload",
+      "label": "Stand · 换弹",
+      "clip": "Soldier_RedWinterYoheki_SG_Stand_Reload--b577f35c6ef863af",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Stand_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Soldier_RedWinterYoheki_SG_Vital_Death--651c7292801dbc76",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Soldier_RedWinterYoheki_SG_Vital_Panic--e31664a8feb69f8c",
+      "sourceName": "Soldier_RedWinterYoheki_SG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

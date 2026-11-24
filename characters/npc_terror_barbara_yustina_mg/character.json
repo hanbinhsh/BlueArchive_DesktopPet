@@ -1,0 +1,114 @@
+{
+  "id": "npc_terror_barbara_yustina_mg",
+  "name": "Terror Barbara Yustina MG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Terror_Barbara_Yustina_MG",
+    "terror_barbara_yustina_mg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Terror_Barbara_Yustina_MG/Terror_Barbara_Yustina_MG.prefab"
+  },
+  "animations": {
+    "idle": "Terror_Barbara_Yustina_MG_Normal_Idle--a2e68b9e50a17cd3",
+    "interact": "Terror_Barbara_Yustina_MG_Appear--e546522f6824980f"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Terror_Barbara_Yustina_MG_Normal_Idle--a2e68b9e50a17cd3",
+      "sourceName": "Terror_Barbara_Yustina_MG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Terror_Barbara_Yustina_MG_Appear--e546522f6824980f",
+      "sourceName": "Terror_Barbara_Yustina_MG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "Terror_Barbara_Yustina_MG_Ex01--ac2a57ac763e2fb9",
+      "sourceName": "Terror_Barbara_Yustina_MG_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "Ex02",
+      "clip": "Terror_Barbara_Yustina_MG_Ex02--3b9e815bd0548b53",
+      "sourceName": "Terror_Barbara_Yustina_MG_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Terror_Barbara_Yustina_MG_Move_End_Normal--5bff3ab7b70e625f",
+      "sourceName": "Terror_Barbara_Yustina_MG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Terror_Barbara_Yustina_MG_Move_Ing--d3c79d14f834242d",
+      "sourceName": "Terror_Barbara_Yustina_MG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Terror_Barbara_Yustina_MG_Normal_Attack_Delay--278b9263ac56225f",
+      "sourceName": "Terror_Barbara_Yustina_MG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Terror_Barbara_Yustina_MG_Normal_Attack_End--fd3cc4a841012605",
+      "sourceName": "Terror_Barbara_Yustina_MG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Terror_Barbara_Yustina_MG_Normal_Attack_Ing--70c6cf93266add5c",
+      "sourceName": "Terror_Barbara_Yustina_MG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Terror_Barbara_Yustina_MG_Normal_Attack_Start--9f5e16a609e4448f",
+      "sourceName": "Terror_Barbara_Yustina_MG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Terror_Barbara_Yustina_MG_Normal_Reload--88a7f6befb11218",
+      "sourceName": "Terror_Barbara_Yustina_MG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Terror_Barbara_Yustina_MG_Vital_Death--97d553a1626bd54b",
+      "sourceName": "Terror_Barbara_Yustina_MG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Terror_Barbara_Yustina_MG_Vital_Panic--f337650144df19d4",
+      "sourceName": "Terror_Barbara_Yustina_MG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

@@ -1,6 +1,12 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import type { PetApi } from './shared';
 const api: PetApi = {
+  cafeAsset:ref=>ipcRenderer.invoke('cafe:asset',ref),
+  cafePat:actor=>ipcRenderer.invoke('cafe:pat',actor),
+  onCafeLayout:cb=>{ipcRenderer.on('cafe:layout',(_e,layout)=>cb(layout));},
+  onCafeView:cb=>{ipcRenderer.on('cafe:view',(_e,view)=>cb(view));},
+  cafeAudio:(actor,clip)=>ipcRenderer.invoke('cafe:audio',actor,clip),
+  cafeInit:()=>ipcRenderer.invoke('cafe:init'),
   asset:id=>ipcRenderer.invoke('pet:asset',id),
   audio:clip=>ipcRenderer.invoke('pet:audio',clip),
   onPlayback:cb=>{ipcRenderer.on('pet:playback',(_e,value)=>cb(value));},
@@ -8,6 +14,7 @@ const api: PetApi = {
   durations:values=>ipcRenderer.send('pet:durations',values),
   activity: id => ipcRenderer.send('pet:activity', id),
   touch: () => ipcRenderer.send('pet:touch'),
+  furnitureClick: id => ipcRenderer.send('pet:furniture-click', id),
   onRoam: cb => { ipcRenderer.on('pet:roam', (_e, direction) => cb(direction)); },
   init: () => ipcRenderer.invoke('pet:init'),
   hit: value => ipcRenderer.send('pet:hit', value),

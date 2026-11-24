@@ -1,0 +1,37 @@
+{
+  "id": "npc_onsendev_bomb",
+  "name": "OnsenDev Bomb",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "OnsenDev_Bomb",
+    "onsendev_bomb"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/OnsenDev_Bomb/OnsenDev_Bomb.prefab"
+  },
+  "animations": {
+    "idle": "OnsenDev_Bomb_Normal_Idle_01--a2feb299e901494",
+    "interact": "OnsenDev_Bomb_Death_01--ab16ddf28534a601"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "OnsenDev_Bomb_Normal_Idle_01--a2feb299e901494",
+      "sourceName": "OnsenDev_Bomb_Normal_Idle_01",
+      "category": "常用"
+    },
+    {
+      "id": "native_death_01",
+      "label": "倒下 · 01",
+      "clip": "OnsenDev_Bomb_Death_01--ab16ddf28534a601",
+      "sourceName": "OnsenDev_Bomb_Death_01",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

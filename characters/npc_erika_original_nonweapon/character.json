@@ -1,0 +1,114 @@
+{
+  "id": "npc_erika_original_nonweapon",
+  "name": "惠里香 · 剧情",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "NPC_Erika_Original_NonWeapon",
+    "npc_erika_original_nonweapon"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/NPC_Erika_Original_NonWeapon/NPC_Erika_Original_NonWeapon.prefab"
+  },
+  "animations": {
+    "idle": "NPC_Erika_Original_NonWeapon_Normal_Idle--ccba9e4bc78caa8c",
+    "interact": "NPC_Erika_Original_NonWeapon_Talking_01--9928af4fdcd638dc"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "NPC_Erika_Original_NonWeapon_Normal_Idle--ccba9e4bc78caa8c",
+      "sourceName": "NPC_Erika_Original_NonWeapon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "NPC_Erika_Original_NonWeapon_Talking_01--9928af4fdcd638dc",
+      "sourceName": "NPC_Erika_Original_NonWeapon_Talking_01",
+      "category": "常用"
+    },
+    {
+      "id": "native_walk_ing",
+      "label": "步行 · 持续",
+      "clip": "NPC_Erika_Original_NonWeapon_Walk_Ing--d35c9222afce88e8",
+      "sourceName": "NPC_Erika_Original_NonWeapon_Walk_Ing",
+      "category": "移动"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "Erika_Original_EyeMouth_Mouth_2",
+    "defaultTile": 404,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.5,
+      0.5
+    ],
+    "events": {
+      "NPC_Erika_Original_NonWeapon_Walk_Ing--d35c9222afce88e8": [
+        {
+          "time": 0,
+          "tile": 704
+        }
+      ],
+      "NPC_Erika_Original_NonWeapon_Normal_Idle--ccba9e4bc78caa8c": [
+        {
+          "time": 0,
+          "tile": 704
+        }
+      ],
+      "NPC_Erika_Original_NonWeapon_Talking_01--9928af4fdcd638dc": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 0.866658,
+          "tile": 705
+        },
+        {
+          "time": 1.499985,
+          "tile": 300
+        },
+        {
+          "time": 1.6666499,
+          "tile": 705
+        },
+        {
+          "time": 3.166635,
+          "tile": 300
+        },
+        {
+          "time": 3.3332999,
+          "tile": 705
+        },
+        {
+          "time": 4.133292,
+          "tile": 707
+        },
+        {
+          "time": 5.733276,
+          "tile": 602
+        },
+        {
+          "time": 7.866588,
+          "tile": 402
+        },
+        {
+          "time": 9.799902,
+          "tile": 504
+        },
+        {
+          "time": 10.633227,
+          "tile": 704
+        }
+      ]
+    }
+  }
+}

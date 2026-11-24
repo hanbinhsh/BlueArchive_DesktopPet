@@ -29,6 +29,7 @@ tools/asset-downloader/
 # (Keep characters/README.md and characters/*/character.json tracked for clean metadata diffs)
 characters/**/*.glb
 furniture/**/*.glb
+furniture/media/
 characters/**/*.gltf
 characters/**/*.bin
 characters/**/*.png

@@ -60,6 +60,8 @@ def compact(doc, binary):
         is_texture=lambda k,v:k.endswith(('Texture','Tex')) and isinstance(v,dict) and 'index' in v
         return [v for k,v in value.items() if is_texture(k,v)]+[x for k,v in value.items() if not is_texture(k,v) for x in texture_infos(v)]
     infos=[v for m in doc['materials'] for v in texture_infos(m)]
+    for scene in doc.get('scenes',[]):
+        infos.extend(scene.get('extras',{}).get('BA_reactionBubble',{}).get('layers',[]))
     textures=select('textures',[v['index'] for v in infos])
     for v in infos:v['index']=textures[v['index']]
     images=select('images',[v['source'] for v in doc['textures']])

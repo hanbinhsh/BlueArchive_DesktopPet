@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {sortActions,characterGroup} from '../src/library';
+import {sortActions,characterGroup,characterVariantLabel} from '../src/library';
 import {normalizeSettings} from '../src/shared';
 const action=(id:string,label:string,category='剧情')=>({id,label,category,clip:id});
 test('action categories, numeric variants and start-loop-end form a stable sequence',()=>{
@@ -17,4 +17,19 @@ test('character favorites span outfits and migrate independently from action fav
  assert.equal(characterGroup('艾米 · 泳装'),'艾米');assert.equal(characterGroup('花子（泳装）'),'花子');
  const old=normalizeSettings({favorites:['eimi:idle']});assert.deepEqual(old.favoriteCharacters,[]);assert.equal(old.actionSort,'category');assert.deepEqual(old.favorites,['eimi:idle']);
  const s=normalizeSettings({favoriteCharacters:['艾米',' 艾米 ','','\n花子'],actionSort:'name'});assert.deepEqual(s.favoriteCharacters,['艾米']);assert.equal(s.actionSort,'name');
+});
+test('model variants share a roster heading and inherit individual favorites',()=>{
+ assert.equal(characterGroup('Kether Decagram EMP Colour'),'Kether Decagram');
+ assert.equal(characterVariantLabel('Kether Decagram EMP Colour'),'EMP Colour');
+ assert.equal(characterGroup('Lore KuneKune NonePotal 02'),'Lore KuneKune');
+ assert.equal(characterGroup('Hieronymus Original Insane'),'希罗尼穆斯');
+ assert.equal(characterVariantLabel('Hieronymus Original Insane'),'Original Insane');
+ assert.deepEqual(normalizeSettings({favoriteCharacters:['Kether Decagram Cannon','Kether Decagram EMP','铃美']}).favoriteCharacters,['Kether Decagram','铃美']);
+});
+test('event crowds, helmet droids and renamed story models keep their roster groups',()=>{
+ assert.equal(characterGroup('BGNPC SportsFesta 06 Idle 01'),'BGNPC SportsFesta');
+ assert.equal(characterGroup('Droid HelmetBoss SMG'),'Droid Helmet');
+ assert.equal(characterVariantLabel('Droid HelmetBoss SMG'),'Boss SMG');
+ assert.equal(characterVariantLabel('Droid Helmet AR'),'AR');
+ assert.deepEqual(normalizeSettings({favoriteCharacters:['Battle NPC NP0184','Wakamo Swimsuit Original','ArmoredCar Wakamo MG']}).favoriteCharacters,['风香','若藻']);
 });

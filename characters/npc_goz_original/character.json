@@ -1,0 +1,233 @@
+{
+  "id": "npc_goz_original",
+  "name": "戈兹",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Goz_Original",
+    "goz_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Goz_Original/Goz_Original.prefab"
+  },
+  "animations": {
+    "idle": "Goz_Original_Normal_Idle--3fb99befcfea40d",
+    "interact": "Goz_Original_Bomb_Appear--f128260e3fcd08a9"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Goz_Original_Normal_Idle--3fb99befcfea40d",
+      "sourceName": "Goz_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Goz_Original_Bomb_Appear--f128260e3fcd08a9",
+      "sourceName": "Goz_Original_Bomb_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "Goz_Original_BattleReady--b34cc3ed6e2fedac",
+      "sourceName": "Goz_Original_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_bomb_run",
+      "label": "Bomb · Run",
+      "clip": "Goz_Original_Bomb_Run--da5e5608fa678818",
+      "sourceName": "Goz_Original_Bomb_Run",
+      "category": "移动"
+    },
+    {
+      "id": "native_exs_01",
+      "label": "技能 · 01",
+      "clip": "Goz_Original_Exs_01--a4c3b6843731f540",
+      "sourceName": "Goz_Original_Exs_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_01_end",
+      "label": "技能 · 01 · 结束",
+      "clip": "Goz_Original_Exs_01_End--a1a34dddbf907edc",
+      "sourceName": "Goz_Original_Exs_01_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_01_root",
+      "label": "技能 · 01 · Root",
+      "clip": "Goz_Original_Exs_01_Root--a6bb0f48fd9f7ea8",
+      "sourceName": "Goz_Original_Exs_01_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_01_start",
+      "label": "技能 · 01 · 开始",
+      "clip": "Goz_Original_Exs_01_Start--b85a4e4a17b277bd",
+      "sourceName": "Goz_Original_Exs_01_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_02",
+      "label": "技能 · 02",
+      "clip": "Goz_Original_Exs_02--743f49d0556453ff",
+      "sourceName": "Goz_Original_Exs_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03",
+      "label": "技能 · 03",
+      "clip": "Goz_Original_Exs_03--d31414345c55f8e3",
+      "sourceName": "Goz_Original_Exs_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03_punch",
+      "label": "技能 · 03 · Punch",
+      "clip": "Goz_Original_Exs_03_Punch--d3b91735de6aff6e",
+      "sourceName": "Goz_Original_Exs_03_Punch",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_04",
+      "label": "技能 · 04",
+      "clip": "Goz_Original_Exs_04--ea22761bf1f20c27",
+      "sourceName": "Goz_Original_Exs_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_goz_origianl_battleready",
+      "label": "Goz · Origianl · 战斗准备",
+      "clip": "Goz_Origianl_BattleReady--51e7ae4dd1a310ea",
+      "sourceName": "Goz_Origianl_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_goz_screamrider_battleready",
+      "label": "Goz · Screamrider · 战斗准备",
+      "clip": "Goz_Screamrider_BattleReady--2643e35904d8334c",
+      "sourceName": "Goz_Screamrider_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_goz_screamrider_move_ing",
+      "label": "Goz · Screamrider · 移动 · 持续",
+      "clip": "Goz_Screamrider_Move_Ing--50c914c579a3fdd8",
+      "sourceName": "Goz_Screamrider_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_goz_screamrider_phasechange",
+      "label": "Goz · Screamrider · Phasechange",
+      "clip": "Goz_Screamrider_Phasechange--f347401d877267fe",
+      "sourceName": "Goz_Screamrider_Phasechange",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hallucination_appear",
+      "label": "Hallucination · 登场",
+      "clip": "Goz_Original_Hallucination_Appear--3bd3c4a68fc0d425",
+      "sourceName": "Goz_Original_Hallucination_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hallucination_vital_death",
+      "label": "Hallucination · 状态 · 倒下",
+      "clip": "Goz_Original_Hallucination_Vital_Death--3d60f9699c226bf1",
+      "sourceName": "Goz_Original_Hallucination_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hallucination_vital_groggy_death",
+      "label": "Hallucination · 状态 · 虚弱 · 倒下",
+      "clip": "Goz_Original_Hallucination_Vital_Groggy_Death--b5818478fdfb5a31",
+      "sourceName": "Goz_Original_Hallucination_Vital_Groggy_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hat_shake_l",
+      "label": "Hat · Shake · L",
+      "clip": "Goz_Original_Hat_Shake_L--5d0836f29f55d534",
+      "sourceName": "Goz_Original_Hat_Shake_L",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hat_shake_m",
+      "label": "Hat · Shake · M",
+      "clip": "Goz_Original_Hat_Shake_M--cd9b34aa249f1d58",
+      "sourceName": "Goz_Original_Hat_Shake_M",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hat_shake_r",
+      "label": "Hat · Shake · R",
+      "clip": "Goz_Original_Hat_Shake_R--c847cc620dacc52f",
+      "sourceName": "Goz_Original_Hat_Shake_R",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Goz_Original_Normal_Attack_Delay--dce43d7f81ff0f81",
+      "sourceName": "Goz_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Goz_Original_Normal_Attack_End--99bd1c8af0d908f0",
+      "sourceName": "Goz_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Goz_Original_Normal_Attack_Ing--b7a0aa8db85fb8dd",
+      "sourceName": "Goz_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Goz_Original_Normal_Attack_Start--8d9b39918cb5c134",
+      "sourceName": "Goz_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange",
+      "label": "Phasechange",
+      "clip": "Goz_Original_Phasechange--2973fc1a1dac1f4d",
+      "sourceName": "Goz_Original_Phasechange",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Goz_Original_Vital_Death--d4dae5a606fea581",
+      "sourceName": "Goz_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "Goz_Original_Vital_Groggy--f32f89b7e2cd177f",
+      "sourceName": "Goz_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Goz_Original_Vital_Groggy_Death--a3fa0a8fa7691857",
+      "sourceName": "Goz_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

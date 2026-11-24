@@ -1,0 +1,177 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '../src/cafe-layout';
+import {cafePresets, buildPresetLayout} from '../src/cafe-presets';
+import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
+import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
+
+function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
+  return {
+    id: 'f10',
+    name: '原木大桌',
+    category: 'Furnitures',
+    subCategory: 'Table',
+    subCategoryLabel: '桌子',
+    hasEmpty: true,
+    emptyVariants: [{id: 'f10', label: '无人展示'}],
+    variants: [],
+    schools: [],
+    clubs: [],
+    tags: [],
+    ...overrides,
+  };
+}
+
+test('newCafe creates default 10x8 room with wooden floor and wall, snap enabled', () => {
+  const layout = newCafe();
+  assert.equal(layout.width, 10);
+  assert.equal(layout.depth, 8);
+  assert.equal(layout.floor, 'f1');
+  assert.equal(layout.wall, 'f2');
+  assert.equal(layout.background, '');
+  assert.equal(layout.open, false);
+  assert.equal(layout.openFloor, true);
+  assert.equal(layout.snap, true);
+  assert.deepEqual(layout.items, []);
+  assert.equal(validateCafe(layout), layout);
+});
+
+test('blankCafeStore creates version 1 empty store with independent window defaults', () => {
+  const store = blankCafeStore();
+  assert.equal(store.version, 1);
+  assert.equal(store.active, '');
+  assert.deepEqual(store.layouts, []);
+  assert.equal(store.size, 440);
+  assert.equal(store.position, null);
+});
+
+test('cafeItem mounts floor furniture at height 0 and wall decorations on left wall at height 2.1', () => {
+  const table = cafeItem(sampleItem());
+  assert.equal(table.mount, 'floor');
+  assert.equal(table.height, 0);
+  assert.equal(table.empty, 'f10');
+  assert.equal(table.actor, '');
+
+  const wallDeco = cafeItem(sampleItem({
+    id: 'f4',
+    name: '白板',
+    subCategory: 'WallDecoration',
+    subCategoryLabel: '壁饰',
+    emptyVariants: [{id: 'f4', label: '无人展示'}],
+  }));
+  assert.equal(wallDeco.mount, 'left');
+  assert.equal(wallDeco.height, 2.1);
+
+  const interactiveOnly = cafeItem(sampleItem({
+    id: 'f9999',
+    hasEmpty: false,
+    emptyVariants: [],
+    variants: [{
+      key: 'v1',
+      label: '单人 · 爱理',
+      characterId: 'airi',
+      characterName: '爱理',
+      furnitureId: 'f9999_0',
+      multi: false,
+      partySize: 1,
+      participants: [{characterId: 'airi', characterName: '爱理', furnitureId: 'f9999_0'}],
+      schools: [],
+      clubs: [],
+    }],
+  }));
+  assert.equal(interactiveOnly.empty, '');
+  assert.equal(interactiveOnly.actor, 'airi');
+  assert.equal(interactiveOnly.interaction, 'f9999_0');
+});
+
+test('validateCafe rejects malformed dimensions, duplicate item IDs, path traversal, and mismatched actor/interaction', () => {
+  const base = newCafe('测试房间');
+  const item = cafeItem(sampleItem());
+  base.items.push(item);
+  assert.equal(validateCafe(base), base);
+
+  assert.throws(() => validateCafe({...base, width: 1} as CafeLayout));
+  assert.throws(() => validateCafe({...base, depth: 65} as CafeLayout));
+  assert.throws(() => validateCafe({...base, width: 10.5} as CafeLayout));
+  assert.throws(() => validateCafe({...base, name: '   '} as CafeLayout));
+  assert.throws(() => validateCafe({...base, floor: '../evil'} as CafeLayout));
+  assert.throws(() => validateCafe({...base, items: [item, {...item}]} as CafeLayout));
+  assert.throws(() => validateCafe({...base, items: [{...item, actor: 'airi', interaction: ''}]} as CafeLayout));
+  assert.throws(() => validateCafe({...base, items: [{...item, mount: 'ceiling' as 'floor'}]} as CafeLayout));
+  assert.throws(() => validateCafe({...base, items: [{...item, x: Number.NaN}]} as CafeLayout));
+  assert.throws(() => validateCafe({...base, bgFeather: -1}));
+  assert.throws(() => validateCafe({...base, bgBlur: 101}));
+  assert.equal(validateCafe({...base, bgFeather: 30, bgBlur: 25}).bgFeather, 30);
+});
+
+test('all 20 official cafe presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
+  assert.equal(cafePresets.length, 20, `expected strictly 20 official presets, got ${cafePresets.length}`);
+  assert.ok(cafePresets.every(p => p.official === true && p.id.startsWith('official-')), 'every preset must be an official BA template');
+  const root = path.resolve(__dirname, '..');
+  const charDir = path.join(root, 'characters');
+  const chars: CostumeFurnitureSource[] = [];
+  for (const dir of fs.readdirSync(charDir, {withFileTypes: true})) {
+    if (!dir.isDirectory()) continue;
+    const file = path.join(charDir, dir.name, 'character.json');
+    if (fs.existsSync(file)) {
+      const c = validateCharacter(JSON.parse(fs.readFileSync(file, 'utf8')));
+      chars.push({directory: dir.name, name: c.name, furniture: c.furniture || []});
+    }
+  }
+  const rawEmpty = JSON.parse(fs.readFileSync(path.join(root, 'furniture', 'catalog.json'), 'utf8')) as EmptyFurnitureRecord[];
+  const catalog = buildFurnitureCatalog(chars, rawEmpty);
+  for (const preset of cafePresets) {
+    for (const mode of ['fixed', 'visit'] as const) {
+      const built = buildPresetLayout(preset.id, catalog, mode);
+      assert.ok(built, `failed to build preset ${preset.id}`);
+      assert.equal(validateCafe(built), built);
+      assert.equal(built.mode, mode);
+      assert.ok(built.items.length > 0, `preset ${preset.id} should contain furniture`);
+    }
+  }
+});
+
+test('diving pool and recessed portal wall furniture GLBs use BA_clipStencil=7 without bogus BA_liquidReceiver', () => {
+  const root = path.resolve(__dirname, '..');
+  const readGlbJson = (rel: string) => {
+    const buf = fs.readFileSync(path.join(root, rel));
+    const jsonLen = buf.readUInt32LE(12);
+    return JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+  };
+  for (const rel of [
+    'characters/kokoro/f211314_0.glb',
+    'characters/kokoro/f211314_1.glb',
+    'characters/kotone/f211314_0.glb',
+    'characters/kotone/f211314_1.glb',
+  ]) {
+    const gltf = readGlbJson(rel);
+    const charMats = (gltf.materials || []).filter((m: {name?: string}) => /^CH036[89]_/.test(m.name || ''));
+    assert.ok(charMats.length > 0, `${rel} should have character materials`);
+    for (const mat of charMats) {
+      assert.equal(mat.extras?.BA_liquidReceiver, undefined, `${rel} ${mat.name} must not have BA_liquidReceiver`);
+      assert.equal(mat.extras?.BA_clipStencil, 7, `${rel} ${mat.name} must have BA_clipStencil = 7`);
+    }
+  }
+  for (const rel of ['furniture/models/f211304.glb', 'characters/kirino/f211304_0.glb']) {
+    const gltf = readGlbJson(rel);
+    const targetMat = (gltf.materials || []).find((m: {name?: string}) => m.name === 'my_event091_gunrange_01_out_a');
+    assert.ok(targetMat, `${rel} should have gunrange target material`);
+    assert.equal(targetMat.extras?.BA_clipStencil, 7, `${rel} gunrange targets must be clipped to stencil 7`);
+  }
+  const mariGlb = readGlbJson('characters/mari/f1105_0.glb');
+  const glowMat = (mariGlb.materials || []).find((m: {name?: string}) => m.name === 'cafe_particle_12');
+  assert.equal(glowMat?.extras?.BA_smokeFx?.mainTexture?.srgb, true, 'Mari flowerpot glow must use sRGB texture decoding');
+});
+
+test('rememberLastScene defaults to true and validates lastFurniture', () => {
+  const def = normalizeSettings({});
+  assert.equal(def.rememberLastScene, true);
+  assert.equal(def.lastFurniture, '');
+  const saved = normalizeSettings({rememberLastScene: false, lastFurniture: '__empty__:f10'});
+  assert.equal(saved.rememberLastScene, false);
+  assert.equal(saved.lastFurniture, '__empty__:f10');
+  const bad = normalizeSettings({lastFurniture: '../evil'});
+  assert.equal(bad.lastFurniture, '');
+});

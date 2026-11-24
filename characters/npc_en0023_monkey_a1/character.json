@@ -1,0 +1,121 @@
+{
+  "id": "npc_en0023_monkey_a1",
+  "name": "EN0023 Monkey A1",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0023_Monkey_A1",
+    "en0023_monkey_a1"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0023_Monkey_A1/EN0023_Monkey_A1.prefab"
+  },
+  "animations": {
+    "idle": "EN0023_Monkey_A1_Normal_Idle--3a8a31e2bfd65947",
+    "interact": "EN0023_Monkey_A1_Appear--68fa8255c0ba5bb9"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0023_Monkey_A1_Normal_Idle--3a8a31e2bfd65947",
+      "sourceName": "EN0023_Monkey_A1_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0023_Monkey_A1_Appear--68fa8255c0ba5bb9",
+      "sourceName": "EN0023_Monkey_A1_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready_01",
+      "label": "战斗准备 · 01",
+      "clip": "EN0023_Monkey_A1_BattleReady_01--6d898f27a229b6b1",
+      "sourceName": "EN0023_Monkey_A1_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_02",
+      "label": "战斗准备 · 02",
+      "clip": "EN0023_Monkey_A1_BattleReady_02--83b5aca5f7ba3741",
+      "sourceName": "EN0023_Monkey_A1_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_monkey_a2_battleready_01",
+      "label": "EN0023 · Monkey · A2 · 战斗准备 · 01",
+      "clip": "EN0023_Monkey_A2_BattleReady_01--5a4b4e292b813951",
+      "sourceName": "EN0023_Monkey_A2_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_monkey_a2_battleready_02",
+      "label": "EN0023 · Monkey · A2 · 战斗准备 · 02",
+      "clip": "EN0023_Monkey_A2_BattleReady_02--aa6160aa70be97a4",
+      "sourceName": "EN0023_Monkey_A2_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0023_Monkey_A1_Exs1--909eb331fa4f81b1",
+      "sourceName": "EN0023_Monkey_A1_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0023_Monkey_A1_Exs2--dc430561cdf3cb44",
+      "sourceName": "EN0023_Monkey_A1_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0023_Monkey_A1_Normal_Attack_End--f9c1fbb891f4d6c8",
+      "sourceName": "EN0023_Monkey_A1_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "EN0023_Monkey_A1_Normal_Attack_Ing--8be1cb7fce238ba1",
+      "sourceName": "EN0023_Monkey_A1_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0023_Monkey_A1_Normal_Attack_Start--ceace73fdc2da44a",
+      "sourceName": "EN0023_Monkey_A1_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0023_Monkey_A1_Vital_Death--603ccdd11dd952e9",
+      "sourceName": "EN0023_Monkey_A1_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "EN0023_Monkey_A1_Vital_Groggy_Death--2550fb10104df67f",
+      "sourceName": "EN0023_Monkey_A1_Vital_Groggy_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "EN0023_Monkey_A1_Vital_Panic--33f33d7f1d766812",
+      "sourceName": "EN0023_Monkey_A1_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

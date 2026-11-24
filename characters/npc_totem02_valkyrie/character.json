@@ -1,0 +1,37 @@
+{
+  "id": "npc_totem02_valkyrie",
+  "name": "Totem02 Valkyrie",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Totem02_Valkyrie",
+    "totem02_valkyrie"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Totem02_Valkyrie/Totem02_Valkyrie.prefab"
+  },
+  "animations": {
+    "idle": "Totem02_Valkyrie_Normal_Idle--f7dd2cefdcc41852",
+    "interact": "Totem02_Valkyrie_Vital_Death--81cc91a287955d52"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Totem02_Valkyrie_Normal_Idle--f7dd2cefdcc41852",
+      "sourceName": "Totem02_Valkyrie_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Totem02_Valkyrie_Vital_Death--81cc91a287955d52",
+      "sourceName": "Totem02_Valkyrie_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

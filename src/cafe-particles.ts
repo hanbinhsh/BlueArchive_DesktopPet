@@ -35,6 +35,7 @@ function gradient(g:any,t:number){
 }
 export function particleColor(c:any,t:number,r=.5){if(!c)return [1,1,1,1];if(c.minMaxState===1)return gradient(c.maxGradient,t);if(c.minMaxState===4)return gradient(c.maxGradient,r);if(c.minMaxState===3){const a=gradient(c.minGradient,t),b=gradient(c.maxGradient,t);return a.map((v,k)=>THREE.MathUtils.lerp(v,b[k],r));}const a=c.maxColor;return ['r','g','b','a'].map(k=>c.minMaxState===2?THREE.MathUtils.lerp(c.minColor[k],a[k],r):a[k]);}
 const color=particleColor;
+const speedTime=(speed:number,range:{x:number;y:number})=>THREE.MathUtils.clamp((speed-range.x)/(range.y-range.x||1),0,1);
 
 export function particleShape(shape:any,seed:number,ordinal=0,count=1,emissionTime=0,period=1){
  const position=new THREE.Vector3(),direction=new THREE.Vector3(0,0,1);if(!shape?.enabled)return {position,direction};
@@ -78,10 +79,8 @@ export class CafeParticle{
  emissionState(event:number){
   const c=this.spec.control,age=event===2?this.life:0;
   this.update(c.start,this.spec.clip,undefined,age);
-  const i=this.spec.particle.InitialModule,over=this.spec.particle.ColorModule;
-  const startColor=color(i.startColor,this.initialTime,this.randoms.get(i.startColor)),endColor=over?.enabled?color(over.gradient,age/this.life,this.randoms.get(over.gradient)):[1,1,1,1];
   return {time:c.start+((this.birth+age)/(this.spec.simulationSpeed??1)-c.clipIn)/c.speed,
-   position:this.mesh.position.clone(),rotation:this.mesh.rotation.clone(),size:this.mesh.scale.clone(),color:startColor.map((v,k)=>v*endColor[k]*this.inheritedColor[k])};
+   position:this.mesh.position.clone(),rotation:this.mesh.rotation.clone(),size:this.mesh.scale.clone(),color:this.tint(age)};
  }
  startAt(time:number){const c=this.spec.control;c.clipIn=(c.start-time)*c.speed;this.integrate();}
  inheritFrom(event:ReturnType<CafeParticle['emissionState']>,properties:number){
@@ -92,8 +91,21 @@ export class CafeParticle{
  private inheritedColor=[1,1,1,1];private inheritedSize?:THREE.Vector3;private inheritedRotation?:THREE.Euler;
  private map?:THREE.Texture;private spec:any;private velocity:number[][]=[];private angles:number[][]=[];private life=1;private birth=0;private samples=0;
  private initialTime=0;
+ private speeds?:number[];
  private origin=new THREE.Vector3();private initialVelocity=new THREE.Vector3();private direction=new THREE.Vector3(0,0,1);private randoms=new WeakMap<object,number>();private integrationRate=30;
  private sample(c:any,t:number){return unityCurve(c,t,(c&&this.randoms.get(c))??.5);}
+ private tint(age:number){
+  const p=this.spec.particle,i=p.InitialModule,over=p.ColorModule,bySpeed=p.ColorBySpeedModule;
+  const start=color(i.startColor,this.initialTime,this.randoms.get(i.startColor));
+  const lifetime=over?.enabled?color(over.gradient,age/this.life,this.randoms.get(over.gradient)):undefined;
+  let moving:number[]|undefined;
+  if(this.speeds&&bySpeed?.enabled){
+   const sample=age*this.integrationRate,from=Math.min(this.samples,Math.floor(sample)),to=Math.min(this.samples,from+1);
+   const speed=THREE.MathUtils.lerp(this.speeds[from],this.speeds[to],sample-from);
+   moving=color(bySpeed.gradient,speedTime(speed,bySpeed.range),this.randoms.get(bySpeed.gradient));
+  }
+  return start.map((v,axis)=>v*(lifetime?.[axis]??1)*(moving?.[axis]??1)*this.inheritedColor[axis]);
+ }
  constructor(private mesh:THREE.Mesh,private material:THREE.MeshBasicMaterial,textures:Set<THREE.Texture>,private sourceRoot?:THREE.Object3D,private transforms?:ParticleTransforms){
   this.spec=material.userData.BA_cafeParticle;const s=this.spec,p=s.particle,i=p.InitialModule;
   const register=(value:any,path:string)=>{if(!value||typeof value!=='object')return;if('minMaxState'in value)this.randoms.set(value,s.seed===undefined?.5:particleRandom(s.seed,path));for(const [k,v]of Object.entries(value))register(v,path+'.'+k);};register(p,'particle');register(s.delay,'delay');
@@ -150,11 +162,16 @@ export class CafeParticle{
   };
   this.samples=Math.ceil(this.life*this.integrationRate);this.velocity=[[0,0,0]];this.angles=[[0,0,0]];
   let previousModule=moduleVelocity(0),motion=this.initialVelocity.clone().add(previousModule);
+  this.speeds=p.ColorBySpeedModule?.enabled?[motion.length()*(v?.enabled?Math.abs(this.sample(v.speedModifier,0)):1)]:undefined;
+  const bySpeed=p.RotationBySpeedModule;
+  const rate=(module:any,t:number,axis:number)=>module?.enabled?(module.separateAxes?this.sample(module[['x','y','curve'][axis]],t):axis===2?this.sample(module.curve,t):0):0;
   for(let k=1;k<=this.samples;k++){
    const age=Math.min(this.life,k/this.integrationRate),u=age/this.life,dt=Math.min(1/this.integrationRate,this.life-(k-1)/this.integrationRate),before=motion.clone().multiplyScalar(v?.enabled?this.sample(v.speedModifier,(age-dt)/this.life):1),currentModule=moduleVelocity(u),r=p.RotationModule;
    motion.add(currentModule).sub(previousModule);if(hasGravity)motion.addScaledVector(convertWorld(new THREE.Vector3(0,-9.8100004196167,0),age-dt/2),this.sample(i.gravityModifier,u)*dt);previousModule.copy(currentModule);
    if(clamp?.enabled){let speed=motion.length(),limit=Math.max(0,this.sample(clamp.magnitude,u));if(speed>limit)motion.multiplyScalar(THREE.MathUtils.lerp(speed,limit,clamp.dampen)/speed);speed=motion.length();let drag=this.sample(clamp.drag,u);if(clamp.multiplyDragByParticleVelocity)drag*=speed;if(clamp.multiplyDragByParticleSize)drag*=this.sample(i.startSize,this.initialTime);motion.multiplyScalar(Math.max(0,1-drag*dt));}
-   const position=new THREE.Vector3(...this.velocity[k-1]).addScaledVector(before.clone().add(motion.clone().multiplyScalar(v?.enabled?this.sample(v.speedModifier,u):1)),.5*dt);
+   const after=motion.clone().multiplyScalar(v?.enabled?this.sample(v.speedModifier,u):1);
+   this.speeds?.push(after.length());
+   const position=new THREE.Vector3(...this.velocity[k-1]).addScaledVector(before.add(after),.5*dt);
    if(hasOrbit){
     const center=new THREE.Vector3(...['orbitalOffsetX','orbitalOffsetY','orbitalOffsetZ'].map(k=>this.sample(v[k],u)) as [number,number,number]),relative=position.clone().add(this.origin).sub(center);
     relative.applyEuler(new THREE.Euler(...['orbitalX','orbitalY','orbitalZ'].map(k=>this.sample(v[k],u)*dt) as [number,number,number],'YXZ'));
@@ -162,7 +179,8 @@ export class CafeParticle{
     position.copy(relative).add(center).sub(this.origin);
    }
    this.velocity.push(position.toArray());
-   this.angles.push(this.angles[k-1].map((x,a)=>x+(r?.enabled?(r.separateAxes?this.sample(r[['x','y','curve'][a]],u):a===2?this.sample(r.curve,u):0):0)*dt));
+   const speedPhase=bySpeed?.enabled?speedTime(after.length(),bySpeed.range):0;
+   this.angles.push(this.angles[k-1].map((x,a)=>x+(rate(r,u,a)+rate(bySpeed,speedPhase,a))*dt));
   }
  }
  update(time:number,clip:string,camera?:THREE.Camera,sampleAge?:number,ambientTime=time){
@@ -277,11 +295,10 @@ export class CafeParticle{
     this.mesh.position.add(pivot.multiply(before.sub(this.mesh.scale)).applyQuaternion(this.mesh.quaternion));
    }
   }
-  const initial=color(i.startColor,this.initialTime,this.randoms.get(i.startColor)),over=p.ColorModule?.enabled?color(p.ColorModule.gradient,u,this.randoms.get(p.ColorModule.gradient)):[1,1,1,1];
-  for(let k=0;k<4;k++)initial[k]*=this.inheritedColor[k];
+  const particleTint=this.tint(age);
   if(this.material.userData.BA_smokeFx||this.material.userData.BA_waterFx){this.material.userData.BA_customData=[0,1].map(group=>[0,1,2,3].map(axis=>p.CustomDataModule?.enabled&&p.CustomDataModule[`mode${group}`]!==0?(p.CustomDataModule[`mode${group}`]===2?color(p.CustomDataModule[`color${group}`],u,this.randoms.get(p.CustomDataModule[`color${group}`]))[axis]:this.sample(p.CustomDataModule[`vector${group}_${axis}`],u)):0));}
   const tint=s.surfaceTint||(this.material.userData.BA_smokeFx?[1,1,1,1]:s.material.colors._Color||s.material.colors._Main_Color||[1,1,1,1]),multiply=s.surfaceTint||this.material.userData.BA_smokeFx?1:s.material.floats._Multiply??1;
-  this.material.color.setRGB(...[0,1,2].map(k=>initial[k]*over[k]) as [number,number,number]);if(s.renderer?.m_ApplyActiveColorSpace)this.material.color.convertSRGBToLinear();this.material.color.multiply(new THREE.Color().setRGB(tint[0]*multiply,tint[1]*multiply,tint[2]*multiply));this.material.opacity=THREE.MathUtils.clamp(initial[3]*over[3]*multiply*(s.surfaceTint?tint[3]:1),0,1);
+  this.material.color.setRGB(particleTint[0],particleTint[1],particleTint[2]);if(s.renderer?.m_ApplyActiveColorSpace)this.material.color.convertSRGBToLinear();this.material.color.multiply(new THREE.Color().setRGB(tint[0]*multiply,tint[1]*multiply,tint[2]*multiply));this.material.opacity=THREE.MathUtils.clamp(particleTint[3]*multiply*(s.surfaceTint?tint[3]:1),0,1);
   const sheet=p.UVModule;if(sheet?.enabled){const nx=sheet.tilesX,ny=sheet.tilesY,total=nx*ny,f=Math.floor((((this.sample(sheet.startFrame,0)+this.sample(sheet.frameOverTime,u)*sheet.cycles)%1)+1)%1*total);this.material.userData.BA_uvFrame=[1/nx,1/ny,(f%nx)/nx,1-(Math.floor(f/nx)+1)/ny];}
   if(this.map){
    const tex=s.texture,st=tex?.scale||[1,1],off=tex?.offset||[0,0],uv=p.UVModule;

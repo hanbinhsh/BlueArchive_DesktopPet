@@ -1,0 +1,215 @@
+{
+  "id": "npc_en0020_original",
+  "name": "EN0020 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0020_Original",
+    "en0020_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0020_Original/EN0020_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0020_Original_Normal_Idle_01--caa99c53152f2e41",
+    "interact": "EN0020_Original_Normal_Attack_Ing--b8060f3e89062de0"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0020_Original_Normal_Idle_01--caa99c53152f2e41",
+      "sourceName": "EN0020_Original_Normal_Idle_01",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0020_Original_Normal_Attack_Ing--b8060f3e89062de0",
+      "sourceName": "EN0020_Original_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_cutin_op_01_01",
+      "label": "CutIn · OP · 01 · 01",
+      "clip": "EN0020_Original_CutIn_OP_01_01--21a1bcdbc5b5085d",
+      "sourceName": "EN0020_Original_CutIn_OP_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_op_01_02",
+      "label": "CutIn · OP · 01 · 02",
+      "clip": "EN0020_Original_CutIn_OP_01_02--b0eadf8e8410387d",
+      "sourceName": "EN0020_Original_CutIn_OP_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_op_01_03",
+      "label": "CutIn · OP · 01 · 03",
+      "clip": "EN0020_Original_CutIn_OP_01_03--f3941a61d2020fe2",
+      "sourceName": "EN0020_Original_CutIn_OP_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_phasechange_01_01",
+      "label": "CutIn · PhaseChange · 01 · 01",
+      "clip": "EN0020_Original_CutIn_PhaseChange_01_01--51c869243e089787",
+      "sourceName": "EN0020_Original_CutIn_PhaseChange_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_phasechange_01_02",
+      "label": "CutIn · PhaseChange · 01 · 02",
+      "clip": "EN0020_Original_CutIn_PhaseChange_01_02--e84c6822666757c2",
+      "sourceName": "EN0020_Original_CutIn_PhaseChange_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_phasechange_01_03",
+      "label": "CutIn · PhaseChange · 01 · 03",
+      "clip": "EN0020_Original_CutIn_PhaseChange_01_03--fb810711025765e3",
+      "sourceName": "EN0020_Original_CutIn_PhaseChange_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_1",
+      "label": "技能 · 1",
+      "clip": "EN0020_Original_Exs_1--a81103ff5082f70e",
+      "sourceName": "EN0020_Original_Exs_1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_2",
+      "label": "技能 · 2",
+      "clip": "EN0020_Original_Exs_2--c2032722daed232c",
+      "sourceName": "EN0020_Original_Exs_2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_3",
+      "label": "技能 · 3",
+      "clip": "EN0020_Original_Exs_3--bac4b281e03781a8",
+      "sourceName": "EN0020_Original_Exs_3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_4",
+      "label": "技能 · 4",
+      "clip": "EN0020_Original_Exs_4--c4d02ed7daff371f",
+      "sourceName": "EN0020_Original_Exs_4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_5",
+      "label": "技能 · 5",
+      "clip": "EN0020_Original_Exs_5--cef1988dc353400c",
+      "sourceName": "EN0020_Original_Exs_5",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_6",
+      "label": "技能 · 6",
+      "clip": "EN0020_Original_Exs_6--5198c4fba5fe8e0b",
+      "sourceName": "EN0020_Original_Exs_6",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "EN0020_Original_Normal_Attack_Delay--70a618ca28964e06",
+      "sourceName": "EN0020_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0020_Original_Normal_Attack_End--8e1ae0008875d9ed",
+      "sourceName": "EN0020_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0020_Original_Normal_Attack_Start--97afecdb4720c6b9",
+      "sourceName": "EN0020_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload_01",
+      "label": "常规 · 换弹 · 01",
+      "clip": "EN0020_Original_Normal_Reload_01--9194749c43ec239f",
+      "sourceName": "EN0020_Original_Normal_Reload_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phase01_bg",
+      "label": "Phase01 · BG",
+      "clip": "EN0020_Original_Phase01_BG--a110e1a98a750f0b",
+      "sourceName": "EN0020_Original_Phase01_BG",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death_01",
+      "label": "状态 · 倒下 · 01",
+      "clip": "EN0020_Original_Vital_Death_01--b9576d0cf2199e8a",
+      "sourceName": "EN0020_Original_Vital_Death_01",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other",
+  "mouth": {
+    "material": "EN0020_Original_EyeMouth_Mouth_4",
+    "defaultTile": 401,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.125,
+      0.5
+    ],
+    "events": {
+      "EN0020_Original_CutIn_PhaseChange_01_02--e84c6822666757c2": [],
+      "EN0020_Original_CutIn_PhaseChange_01_03--fb810711025765e3": [],
+      "EN0020_Original_Exs_5--cef1988dc353400c": [],
+      "EN0020_Original_Normal_Idle_01--caa99c53152f2e41": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "EN0020_Original_Exs_4--c4d02ed7daff371f": [],
+      "EN0020_Original_Exs_2--c2032722daed232c": [],
+      "EN0020_Original_Exs_3--bac4b281e03781a8": [],
+      "EN0020_Original_Vital_Death_01--b9576d0cf2199e8a": [
+        {
+          "time": 0,
+          "tile": 107
+        }
+      ],
+      "EN0020_Original_Normal_Attack_Ing--b8060f3e89062de0": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "EN0020_Original_CutIn_OP_01_02--b0eadf8e8410387d": [],
+      "EN0020_Original_Exs_1--a81103ff5082f70e": [],
+      "EN0020_Original_Normal_Attack_Start--97afecdb4720c6b9": [],
+      "EN0020_Original_Normal_Reload_01--9194749c43ec239f": [],
+      "EN0020_Original_Normal_Attack_End--8e1ae0008875d9ed": [],
+      "EN0020_Original_CutIn_OP_01_03--f3941a61d2020fe2": [],
+      "EN0020_Original_CutIn_OP_01_01--21a1bcdbc5b5085d": [],
+      "EN0020_Original_Exs_6--5198c4fba5fe8e0b": [],
+      "EN0020_Original_CutIn_PhaseChange_01_01--51c869243e089787": [],
+      "EN0020_Original_Normal_Attack_Delay--70a618ca28964e06": [],
+      "EN0020_Original_Phase01_BG--a110e1a98a750f0b": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ]
+    }
+  }
+}

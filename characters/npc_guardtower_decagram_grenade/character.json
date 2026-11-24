@@ -1,0 +1,93 @@
+{
+  "id": "npc_guardtower_decagram_grenade",
+  "name": "GuardTower Decagram Grenade",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "GuardTower_Decagram_Grenade",
+    "guardtower_decagram_grenade"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/GuardTower_Decagram_Grenade/GuardTower_Decagram_Grenade.prefab"
+  },
+  "animations": {
+    "idle": "GuardTower_Decagram_Grenade_Normal_Idle--de079f131945472",
+    "interact": "GuardTower_Decargam_Grenade_Appear--89d59f4dab465201"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "GuardTower_Decagram_Grenade_Normal_Idle--de079f131945472",
+      "sourceName": "GuardTower_Decagram_Grenade_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "GuardTower_Decargam_Grenade_Appear--89d59f4dab465201",
+      "sourceName": "GuardTower_Decargam_Grenade_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "GuardTower_Decagram_Grenade_Normal_Attack_Delay--58a462d46f56755d",
+      "sourceName": "GuardTower_Decagram_Grenade_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "GuardTower_Decagram_Grenade_Normal_Attack_End--bfd51c11ec3fccd",
+      "sourceName": "GuardTower_Decagram_Grenade_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "GuardTower_Decagram_Grenade_Normal_Attack_Ing--d98b858519c97ae1",
+      "sourceName": "GuardTower_Decagram_Grenade_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "GuardTower_Decagram_Grenade_Normal_Attack_Start--98793f5ec461fa1f",
+      "sourceName": "GuardTower_Decagram_Grenade_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start_ing_end",
+      "label": "常规 · 攻击 · 开始 · 持续 · 结束",
+      "clip": "GuardTower_Decagram_Grenade_Normal_Attack_Start_Ing_End--a0eed6d62e056085",
+      "sourceName": "GuardTower_Decagram_Grenade_Normal_Attack_Start_Ing_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "GuardTower_Decagram_Grenade_Normal_Reload--54f2a62ac3a56d57",
+      "sourceName": "GuardTower_Decagram_Grenade_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "GuardTower_Decagram_Grenade_Vital_Death--ff84f92e03e2c0ed",
+      "sourceName": "GuardTower_Decagram_Grenade_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "GuardTower_Decagram_Grenade_Vital_Panic--7d76bd72633ce4b3",
+      "sourceName": "GuardTower_Decagram_Grenade_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

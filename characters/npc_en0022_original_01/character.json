@@ -1,0 +1,226 @@
+{
+  "id": "npc_en0022_original_01",
+  "name": "EN0022 Original 01",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0022_Original_01",
+    "en0022_original_01"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0022_Original_01/EN0022_Original_01.prefab"
+  },
+  "animations": {
+    "idle": "EN0022_Original_01_Normal_Idle--cefb42ef802b669b",
+    "interact": "EN0022_Original_01_Normal_Attack_Ing--f9000fc4354b89b2"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0022_Original_01_Normal_Idle--cefb42ef802b669b",
+      "sourceName": "EN0022_Original_01_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0022_Original_01_Normal_Attack_Ing--f9000fc4354b89b2",
+      "sourceName": "EN0022_Original_01_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready_01",
+      "label": "战斗准备 · 01",
+      "clip": "EN0022_Original_01_BattleReady_01--765986d1c15270fc",
+      "sourceName": "EN0022_Original_01_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_02",
+      "label": "战斗准备 · 02",
+      "clip": "EN0022_Original_01_BattleReady_02--7c69543693031e0d",
+      "sourceName": "EN0022_Original_01_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_03",
+      "label": "战斗准备 · 03",
+      "clip": "EN0022_Original_01_BattleReady_03--6e5d6ff6c68cdac5",
+      "sourceName": "EN0022_Original_01_BattleReady_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_04",
+      "label": "战斗准备 · 04",
+      "clip": "EN0022_Original_01_BattleReady_04--9ee23670a48d18c0",
+      "sourceName": "EN0022_Original_01_BattleReady_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_05",
+      "label": "战斗准备 · 05",
+      "clip": "EN0022_Original_01_BattleReady_05--2da0ec68539b6dc0",
+      "sourceName": "EN0022_Original_01_BattleReady_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_06",
+      "label": "战斗准备 · 06",
+      "clip": "EN0022_Original_01_BattleReady_06--78bf547020cc4941",
+      "sourceName": "EN0022_Original_01_BattleReady_06",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_07",
+      "label": "战斗准备 · 07",
+      "clip": "EN0022_Original_01_BattleReady_07--7be446acdd54981b",
+      "sourceName": "EN0022_Original_01_BattleReady_07",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_container_04",
+      "label": "战斗准备 · Container · 04",
+      "clip": "EN0022_Original_01_BattleReady_Container_04--230e5f4c7c2f91d7",
+      "sourceName": "EN0022_Original_01_BattleReady_Container_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_container_05",
+      "label": "战斗准备 · Container · 05",
+      "clip": "EN0022_Original_01_BattleReady_Container_05--e23d06bbe6b658d8",
+      "sourceName": "EN0022_Original_01_BattleReady_Container_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_gantrycrane_06",
+      "label": "战斗准备 · gantrycrane · 06",
+      "clip": "EN0022_Original_01_BattleReady_gantrycrane_06--fe7406dccc18ec19",
+      "sourceName": "EN0022_Original_01_BattleReady_gantrycrane_06",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_gantrycrane_07",
+      "label": "战斗准备 · gantrycrane · 07",
+      "clip": "EN0022_Original_01_BattleReady_gantrycrane_07--5a441eb3740e073b",
+      "sourceName": "EN0022_Original_01_BattleReady_gantrycrane_07",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_object_02_01",
+      "label": "战斗准备 · Object · 02 · 01",
+      "clip": "EN0022_Original_01_BattleReady_Object_02_01--4a0a9e86b2855f50",
+      "sourceName": "EN0022_Original_01_BattleReady_Object_02_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0022_Original_01_Exs1--a6e8f788c5ea504f",
+      "sourceName": "EN0022_Original_01_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0022_Original_01_Exs2--3e0fbd2a1c65ccaf",
+      "sourceName": "EN0022_Original_01_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "EN0022_Original_01_Exs3--31dd909f6131eed5",
+      "sourceName": "EN0022_Original_01_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4",
+      "label": "Exs4",
+      "clip": "EN0022_Original_01_Exs4--2f875bcdb3739859",
+      "sourceName": "EN0022_Original_01_Exs4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0022_Original_01_Normal_Attack_End--57e9fff71bde7c45",
+      "sourceName": "EN0022_Original_01_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0022_Original_01_Normal_Attack_Start--4099aaf3c4bdca81",
+      "sourceName": "EN0022_Original_01_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_01",
+      "label": "PhaseChange · 01",
+      "clip": "EN0022_Original_01_PhaseChange_01--3c44b339e8d104c",
+      "sourceName": "EN0022_Original_01_PhaseChange_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_02",
+      "label": "PhaseChange · 02",
+      "clip": "EN0022_Original_01_PhaseChange_02--75cd7396ca76a77e",
+      "sourceName": "EN0022_Original_01_PhaseChange_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_03",
+      "label": "PhaseChange · 03",
+      "clip": "EN0022_Original_01_PhaseChange_03--5d54e0cdc6f0036c",
+      "sourceName": "EN0022_Original_01_PhaseChange_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_04",
+      "label": "PhaseChange · 04",
+      "clip": "EN0022_Original_01_PhaseChange_04--d7c6a57d059447b1",
+      "sourceName": "EN0022_Original_01_PhaseChange_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_05",
+      "label": "PhaseChange · 05",
+      "clip": "EN0022_Original_01_PhaseChange_05--82558e06a7f76ad2",
+      "sourceName": "EN0022_Original_01_PhaseChange_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_06",
+      "label": "PhaseChange · 06",
+      "clip": "EN0022_Original_01_PhaseChange_06--84b759d14d062f2c",
+      "sourceName": "EN0022_Original_01_PhaseChange_06",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_container_05",
+      "label": "PhaseChange · Container · 05",
+      "clip": "EN0022_Original_01_PhaseChange_Container_05--1702f112334040d3",
+      "sourceName": "EN0022_Original_01_PhaseChange_Container_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_gantrycrane_02",
+      "label": "PhaseChange · gantrycrane · 02",
+      "clip": "EN0022_Original_01_PhaseChange_gantrycrane_02--8f2fe30cf3c6046d",
+      "sourceName": "EN0022_Original_01_PhaseChange_gantrycrane_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_gantrycrane_03",
+      "label": "PhaseChange · gantrycrane · 03",
+      "clip": "EN0022_Original_01_PhaseChange_gantrycrane_03--e29630852a00ccc1",
+      "sourceName": "EN0022_Original_01_PhaseChange_gantrycrane_03",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

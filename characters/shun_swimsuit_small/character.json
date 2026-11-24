@@ -706,5 +706,32 @@
         "volume": 0.7
       }
     ]
-  }
+  },
+  "furniture": [
+    {
+      "id": "f211307_0",
+      "name": "模型泳池 · 动作 2",
+      "model": "f211307_0.glb",
+      "clip": "f211307_0",
+      "duration": 49.56666666666667,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 704
+        },
+        {
+          "time": 33.333336,
+          "tile": 705
+        },
+        {
+          "time": 36.933334,
+          "tile": 704
+        }
+      ],
+      "yaw": 5.497787143782138,
+      "sourceTimeline": "my_event093_dioramapool",
+      "sourceGroup": "RequiredTrack_10143",
+      "sourceStudentTrack": "10144_1"
+    }
+  ]
 }

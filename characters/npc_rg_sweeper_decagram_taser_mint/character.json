@@ -1,0 +1,42 @@
+{
+  "id": "npc_rg_sweeper_decagram_taser_mint",
+  "name": "RG Sweeper Decagram Taser Mint",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 3.141592653589793,
+  "aliases": [
+    "RG_Sweeper_Decagram_Taser_Mint",
+    "rg_sweeper_decagram_taser_mint"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/RG_Sweeper_Decagram_Taser_Mint/RG_Sweeper_Decagram_Taser_Mint.prefab"
+  },
+  "animations": {
+    "idle": "source-pose",
+    "interact": "Sweeper_Decagram_Taser_RG_Move_Ing--dfba0ddf4b8e2a5f"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "原版姿势",
+      "clip": "source-pose"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Sweeper_Decagram_Taser_RG_Move_Ing--dfba0ddf4b8e2a5f",
+      "sourceName": "Sweeper_Decagram_Taser_RG_Move_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_sweeper_decagram_taser_rg_longnote_ing",
+      "label": "Sweeper · Decagram · Taser · RG · Longnote · 持续",
+      "clip": "Sweeper_Decagram_Taser_RG_Longnote_Ing--1962dace83d02bc1",
+      "sourceName": "Sweeper_Decagram_Taser_RG_Longnote_Ing",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "modelKind": "other"
+}

@@ -1,0 +1,268 @@
+{
+  "id": "npc_kaitenranger_black_hg",
+  "name": "Kaitenranger Black HG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Kaitenranger_Black_HG",
+    "kaitenranger_black_hg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Kaitenranger_Black_HG/Kaitenranger_Black_HG.prefab"
+  },
+  "animations": {
+    "idle": "Kaitenranger_Black_HG_Normal_Idle--1eb23e829f57df19",
+    "interact": "Kaitenranger_Black_HG_Stand_Callsign--881e03b882598840"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Kaitenranger_Black_HG_Normal_Idle--1eb23e829f57df19",
+      "sourceName": "Kaitenranger_Black_HG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Kaitenranger_Black_HG_Stand_Callsign--881e03b882598840",
+      "sourceName": "Kaitenranger_Black_HG_Stand_Callsign",
+      "category": "常用"
+    },
+    {
+      "id": "native_insane_exs01",
+      "label": "Insane · Exs01",
+      "clip": "Kaitenranger_Black_HG_Insane_Exs01--7b64e28d1b2a9cbe",
+      "sourceName": "Kaitenranger_Black_HG_Insane_Exs01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Kaitenranger_Black_HG_Kneel_Attack_Delay--1848c90bfe8e94f5",
+      "sourceName": "Kaitenranger_Black_HG_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Kaitenranger_Black_HG_Kneel_Attack_End--a0c7d8362ea4db8",
+      "sourceName": "Kaitenranger_Black_HG_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Kaitenranger_Black_HG_Kneel_Attack_Ing--abf64d5f5e50a5b",
+      "sourceName": "Kaitenranger_Black_HG_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Kaitenranger_Black_HG_Kneel_Attack_Start--d4b05609c22d1d48",
+      "sourceName": "Kaitenranger_Black_HG_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_callsign",
+      "label": "蹲姿 · Callsign",
+      "clip": "Kaitenranger_Black_HG_Kneel_Callsign--77fe02e593fff6d",
+      "sourceName": "Kaitenranger_Black_HG_Kneel_Callsign",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Kaitenranger_Black_HG_Kneel_Idle--86effaa7e71286f8",
+      "sourceName": "Kaitenranger_Black_HG_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Kaitenranger_Black_HG_Kneel_Reload--cbc719d4a7d4fe88",
+      "sourceName": "Kaitenranger_Black_HG_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_callsign",
+      "label": "移动 · Callsign",
+      "clip": "Kaitenranger_Black_HG_Move_Callsign--3bee71f10e17482d",
+      "sourceName": "Kaitenranger_Black_HG_Move_Callsign",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Kaitenranger_Black_HG_Move_End_Kneel--7e798b435901aef6",
+      "sourceName": "Kaitenranger_Black_HG_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Kaitenranger_Black_HG_Move_End_Normal--85d6bb2cc5a34c87",
+      "sourceName": "Kaitenranger_Black_HG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_stand",
+      "label": "移动 · 结束 · Stand",
+      "clip": "Kaitenranger_Black_HG_Move_End_Stand--288053cbcd374ee5",
+      "sourceName": "Kaitenranger_Black_HG_Move_End_Stand",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Kaitenranger_Black_HG_Move_Ing--f22e69d1262b9104",
+      "sourceName": "Kaitenranger_Black_HG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_jump",
+      "label": "移动 · 跳跃",
+      "clip": "Kaitenranger_Black_HG_Move_Jump--ba1c6be7c96a059a",
+      "sourceName": "Kaitenranger_Black_HG_Move_Jump",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Kaitenranger_Black_HG_Normal_Attack_Delay--b83835bd19385605",
+      "sourceName": "Kaitenranger_Black_HG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Kaitenranger_Black_HG_Normal_Attack_End--7dd68e4f865ae2c3",
+      "sourceName": "Kaitenranger_Black_HG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Kaitenranger_Black_HG_Normal_Attack_Ing--fe8abeba3a67c205",
+      "sourceName": "Kaitenranger_Black_HG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Kaitenranger_Black_HG_Normal_Attack_Start--bf3b10898681a21",
+      "sourceName": "Kaitenranger_Black_HG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_callsign",
+      "label": "常规 · Callsign",
+      "clip": "Kaitenranger_Black_HG_Normal_Callsign--6b3912c4f705b0c8",
+      "sourceName": "Kaitenranger_Black_HG_Normal_Callsign",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Kaitenranger_Black_HG_Normal_Reload--dff36530ed0d7395",
+      "sourceName": "Kaitenranger_Black_HG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_opcutin01",
+      "label": "OPcutin01",
+      "clip": "Kaitenranger_Black_HG_OPcutin01--b4f6d3a6c6c3a90b",
+      "sourceName": "Kaitenranger_Black_HG_OPcutin01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_opcutin02",
+      "label": "OPcutin02",
+      "clip": "Kaitenranger_Black_HG_OPcutin02--42a92369938f7095",
+      "sourceName": "Kaitenranger_Black_HG_OPcutin02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public",
+      "label": "Public",
+      "clip": "Kaitenranger_Black_HG_Public--8d91f2149e653ba3",
+      "sourceName": "Kaitenranger_Black_HG_Public",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_delay",
+      "label": "Stand · 攻击 · Delay",
+      "clip": "Kaitenranger_Black_HG_Stand_Attack_Delay--98b7d87307c10ee7",
+      "sourceName": "Kaitenranger_Black_HG_Stand_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_end",
+      "label": "Stand · 攻击 · 结束",
+      "clip": "Kaitenranger_Black_HG_Stand_Attack_End--52f4da9438516f4d",
+      "sourceName": "Kaitenranger_Black_HG_Stand_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_ing",
+      "label": "Stand · 攻击 · 持续",
+      "clip": "Kaitenranger_Black_HG_Stand_Attack_Ing--4f5b05be453c4053",
+      "sourceName": "Kaitenranger_Black_HG_Stand_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_start",
+      "label": "Stand · 攻击 · 开始",
+      "clip": "Kaitenranger_Black_HG_Stand_Attack_Start--454807d8ce3a8369",
+      "sourceName": "Kaitenranger_Black_HG_Stand_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_idle",
+      "label": "Stand · 待机",
+      "clip": "Kaitenranger_Black_HG_Stand_Idle--d9032c30485b9d9b",
+      "sourceName": "Kaitenranger_Black_HG_Stand_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_reload",
+      "label": "Stand · 换弹",
+      "clip": "Kaitenranger_Black_HG_Stand_Reload--7eaaeacc01d92c5a",
+      "sourceName": "Kaitenranger_Black_HG_Stand_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Kaitenranger_Black_HG_Vital_Death--821639872ac083d0",
+      "sourceName": "Kaitenranger_Black_HG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_dying_ing",
+      "label": "状态 · Dying · 持续",
+      "clip": "Kaitenranger_Black_HG_Vital_Dying_Ing--c9bd328c0693869e",
+      "sourceName": "Kaitenranger_Black_HG_Vital_Dying_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Kaitenranger_Black_HG_Vital_Panic--ab8c679b52afd583",
+      "sourceName": "Kaitenranger_Black_HG_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_retreat",
+      "label": "状态 · 撤退",
+      "clip": "Kaitenranger_Black_HG_Vital_Retreat--f46c0743d055a093",
+      "sourceName": "Kaitenranger_Black_HG_Vital_Retreat",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

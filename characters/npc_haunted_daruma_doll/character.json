@@ -1,0 +1,107 @@
+{
+  "id": "npc_haunted_daruma_doll",
+  "name": "Haunted Daruma Doll",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Haunted_Daruma_Doll",
+    "haunted_daruma_doll"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Haunted_Daruma_Doll/Haunted_Daruma_Doll.prefab"
+  },
+  "animations": {
+    "idle": "Haunted_Daruma_Doll_Normal_Idle--625f9c3ce1fa74b",
+    "interact": "Haunted_Daruma_Doll_Appear--5143dca28bc22e6f"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Haunted_Daruma_Doll_Normal_Idle--625f9c3ce1fa74b",
+      "sourceName": "Haunted_Daruma_Doll_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Haunted_Daruma_Doll_Appear--5143dca28bc22e6f",
+      "sourceName": "Haunted_Daruma_Doll_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Haunted_Daruma_Doll_Exs--213c139de8d08736",
+      "sourceName": "Haunted_Daruma_Doll_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Haunted_Daruma_Doll_Move_End_Normal--fda0ff83cb798331",
+      "sourceName": "Haunted_Daruma_Doll_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Haunted_Daruma_Doll_Move_Ing--914178266a809c91",
+      "sourceName": "Haunted_Daruma_Doll_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Haunted_Daruma_Doll_Normal_Attack_Delay--7682cdb7a741d8e",
+      "sourceName": "Haunted_Daruma_Doll_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Haunted_Daruma_Doll_Normal_Attack_End--2c7a8ddf6cc57e0",
+      "sourceName": "Haunted_Daruma_Doll_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Haunted_Daruma_Doll_Normal_Attack_Ing--886433781cbeb17d",
+      "sourceName": "Haunted_Daruma_Doll_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Haunted_Daruma_Doll_Normal_Attack_Start--721845c5543f89a1",
+      "sourceName": "Haunted_Daruma_Doll_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Haunted_Daruma_Doll_Normal_Reload--bf9b79d6c73dba7c",
+      "sourceName": "Haunted_Daruma_Doll_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Haunted_Daruma_Doll_Vital_Death--fd5b2f120d5908a6",
+      "sourceName": "Haunted_Daruma_Doll_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Haunted_Daruma_Doll_Vital_Panic--548a1f958216488",
+      "sourceName": "Haunted_Daruma_Doll_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

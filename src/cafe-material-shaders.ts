@@ -2,6 +2,10 @@
 // Texture/color channels are data: sampling the image as ordinary RGB loses
 // masks, dissolves and premultiplied blend behavior.
 export const cafeMaterialShaders:Record<string,string>={
+ alwaysViewAdd:`
+vec4 tex=sourceTex(mainTex,fxUV*mainST.xy+mainST.zw)*_Color*particleColor;
+tex.a*=sourceTex(maskTex,fxUV*maskST.xy+maskST.zw).a;
+diffuseColor=tex;`,
  smokeDistortion:`
 vec2 offset=_Custom_Data_MainMask_Offset_Use!=0.?cd1.xy:fxTime*vec2(_Main_Speed_X,_Main_Speed_Y);
 vec2 distortion=sourceTex(distortTex,fxUV*distortST.xy+distortST.zw+fxTime*vec2(_Dis_Speed_X,_Dis_Speed_Y)+vec2(0.,1.)).rg*vec2(_Distortion_Power_X,_Distortion_Power_Y);

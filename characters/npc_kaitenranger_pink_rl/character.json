@@ -1,0 +1,226 @@
+{
+  "id": "npc_kaitenranger_pink_rl",
+  "name": "Kaitenranger Pink RL",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Kaitenranger_Pink_RL",
+    "kaitenranger_pink_rl"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Kaitenranger_Pink_RL/Kaitenranger_Pink_RL.prefab"
+  },
+  "animations": {
+    "idle": "Kaitenranger_Pink_RL_Normal_Idle--10766d15e5072a56",
+    "interact": "Kaitenranger_Pink_RL_Normal_Attack_Start--16dc68f1244f4e87"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Kaitenranger_Pink_RL_Normal_Idle--10766d15e5072a56",
+      "sourceName": "Kaitenranger_Pink_RL_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Kaitenranger_Pink_RL_Normal_Attack_Start--16dc68f1244f4e87",
+      "sourceName": "Kaitenranger_Pink_RL_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_insane_exs01",
+      "label": "Insane · Exs01",
+      "clip": "Kaitenranger_Pink_RL_Insane_Exs01--342a035a1b9106da",
+      "sourceName": "Kaitenranger_Pink_RL_Insane_Exs01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Kaitenranger_Pink_RL_Kneel_Attack_Delay--fa15c321ac514e8e",
+      "sourceName": "Kaitenranger_Pink_RL_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Kaitenranger_Pink_RL_Kneel_Attack_End--f7a8a85937fd6eae",
+      "sourceName": "Kaitenranger_Pink_RL_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Kaitenranger_Pink_RL_Kneel_Attack_Ing--7f266780b3d772b9",
+      "sourceName": "Kaitenranger_Pink_RL_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Kaitenranger_Pink_RL_Kneel_Attack_Start--c778f5318b697506",
+      "sourceName": "Kaitenranger_Pink_RL_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Kaitenranger_Pink_RL_Kneel_Idle--64fbb565586dc25f",
+      "sourceName": "Kaitenranger_Pink_RL_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Kaitenranger_Pink_RL_Kneel_Reload--d89f2a841d9cd267",
+      "sourceName": "Kaitenranger_Pink_RL_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Kaitenranger_Pink_RL_Move_End_Kneel--ca02da7281eb6a1b",
+      "sourceName": "Kaitenranger_Pink_RL_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Kaitenranger_Pink_RL_Move_End_Normal--2179eefc322eaa89",
+      "sourceName": "Kaitenranger_Pink_RL_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_stand",
+      "label": "移动 · 结束 · Stand",
+      "clip": "Kaitenranger_Pink_RL_Move_End_Stand--e7a4f994ec48391f",
+      "sourceName": "Kaitenranger_Pink_RL_Move_End_Stand",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Kaitenranger_Pink_RL_Move_Ing--d0555d0695268fd",
+      "sourceName": "Kaitenranger_Pink_RL_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Kaitenranger_Pink_RL_Normal_Attack_Delay--4933c1af3c394923",
+      "sourceName": "Kaitenranger_Pink_RL_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Kaitenranger_Pink_RL_Normal_Attack_End--13fb63b68321a1de",
+      "sourceName": "Kaitenranger_Pink_RL_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Kaitenranger_Pink_RL_Normal_Attack_Ing--4001bc32a696c7e",
+      "sourceName": "Kaitenranger_Pink_RL_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Kaitenranger_Pink_RL_Normal_Reload--735d98b8ac629506",
+      "sourceName": "Kaitenranger_Pink_RL_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_opcutin01",
+      "label": "OPcutin01",
+      "clip": "Kaitenranger_Pink_RL_OPcutin01--6bf4a8de8fb7c048",
+      "sourceName": "Kaitenranger_Pink_RL_OPcutin01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_opcutin02",
+      "label": "OPcutin02",
+      "clip": "Kaitenranger_Pink_RL_OPcutin02--a7336556b4776e98",
+      "sourceName": "Kaitenranger_Pink_RL_OPcutin02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public",
+      "label": "Public",
+      "clip": "Kaitenranger_Pink_RL_Public--541cde3ea1c40f92",
+      "sourceName": "Kaitenranger_Pink_RL_Public",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public02",
+      "label": "Public02",
+      "clip": "Kaitenranger_Pink_RL_Public02--a2413590054cb1d8",
+      "sourceName": "Kaitenranger_Pink_RL_Public02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_delay",
+      "label": "Stand · 攻击 · Delay",
+      "clip": "Kaitenranger_Pink_RL_Stand_Attack_Delay--aec9935bbb073191",
+      "sourceName": "Kaitenranger_Pink_RL_Stand_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_end",
+      "label": "Stand · 攻击 · 结束",
+      "clip": "Kaitenranger_Pink_RL_Stand_Attack_End--a5c9cb44e7fce1c2",
+      "sourceName": "Kaitenranger_Pink_RL_Stand_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_ing",
+      "label": "Stand · 攻击 · 持续",
+      "clip": "Kaitenranger_Pink_RL_Stand_Attack_Ing--af56359a59dc72f7",
+      "sourceName": "Kaitenranger_Pink_RL_Stand_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_start",
+      "label": "Stand · 攻击 · 开始",
+      "clip": "Kaitenranger_Pink_RL_Stand_Attack_Start--cc97093570d07561",
+      "sourceName": "Kaitenranger_Pink_RL_Stand_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_idle",
+      "label": "Stand · 待机",
+      "clip": "Kaitenranger_Pink_RL_Stand_Idle--d3e143ad4072c4cf",
+      "sourceName": "Kaitenranger_Pink_RL_Stand_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_reload",
+      "label": "Stand · 换弹",
+      "clip": "Kaitenranger_Pink_RL_Stand_Reload--6a5020693b2795a1",
+      "sourceName": "Kaitenranger_Pink_RL_Stand_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Kaitenranger_Pink_RL_Vital_Death--96452cb952a968e6",
+      "sourceName": "Kaitenranger_Pink_RL_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Kaitenranger_Pink_RL_Vital_Panic--52579b11e861f03c",
+      "sourceName": "Kaitenranger_Pink_RL_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

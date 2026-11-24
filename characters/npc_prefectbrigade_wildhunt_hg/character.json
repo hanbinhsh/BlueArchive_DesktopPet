@@ -1,0 +1,114 @@
+{
+  "id": "npc_prefectbrigade_wildhunt_hg",
+  "name": "PrefectBrigade Wildhunt HG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "PrefectBrigade_Wildhunt_HG",
+    "prefectbrigade_wildhunt_hg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/PrefectBrigade_Wildhunt_HG/PrefectBrigade_Wildhunt_HG.prefab"
+  },
+  "animations": {
+    "idle": "PrefectBrigade_Wildhunt_HG_Normal_Idle--43eacb712eb6f89b",
+    "interact": "PrefectBrigade_Wildhunt_HG_Appear--e2074d18c2ffb39a"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "PrefectBrigade_Wildhunt_HG_Normal_Idle--43eacb712eb6f89b",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "PrefectBrigade_Wildhunt_HG_Appear--e2074d18c2ffb39a",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_book_exs01",
+      "label": "Book · Exs01",
+      "clip": "PrefectBrigade_Wildhunt_HG_Book_Exs01--72256ee2f63513d5",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Book_Exs01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs01",
+      "label": "Exs01",
+      "clip": "PrefectBrigade_Wildhunt_HG_Exs01--545d8588793fb21a",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Exs01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "PrefectBrigade_Wildhunt_HG_Move_End_Normal--b4b0792e110f3730",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "PrefectBrigade_Wildhunt_HG_Move_Ing--cf8e94eaac30914",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "PrefectBrigade_Wildhunt_HG_Normal_Attack_Delay--1599b72dd6663060",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "PrefectBrigade_Wildhunt_HG_Normal_Attack_End--bc7201b6070817f8",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "PrefectBrigade_Wildhunt_HG_Normal_Attack_Ing--4c6e0c63700804e2",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "PrefectBrigade_Wildhunt_HG_Normal_Attack_Start--6a0e866b32e4b387",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "PrefectBrigade_Wildhunt_HG_Normal_Reload--5e870af3dd3be84a",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "PrefectBrigade_Wildhunt_HG_Vital_Death--b90f47518edb64bd",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "PrefectBrigade_Wildhunt_HG_Vital_Panic--f9be8d3afa9bcac7",
+      "sourceName": "PrefectBrigade_Wildhunt_HG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

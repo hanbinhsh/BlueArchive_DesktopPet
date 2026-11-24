@@ -1,0 +1,121 @@
+{
+  "id": "npc_en0007_original",
+  "name": "EN0007 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0007_Original",
+    "en0007_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0007_Original/EN0007_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0007_Original_Normal_Idle--598e077f3a9b9ea7",
+    "interact": "EN0007_Original_Appear--15eb73c12c2eaa22"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0007_Original_Normal_Idle--598e077f3a9b9ea7",
+      "sourceName": "EN0007_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0007_Original_Appear--15eb73c12c2eaa22",
+      "sourceName": "EN0007_Original_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_cutin",
+      "label": "Cutin",
+      "clip": "EN0007_Original_Cutin--58a30e956562d7ab",
+      "sourceName": "EN0007_Original_Cutin",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0007_Original_Exs1--a178b13035cdafe3",
+      "sourceName": "EN0007_Original_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0007_Original_Exs2--167cecf4db337cf8",
+      "sourceName": "EN0007_Original_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "EN0007_Original_Exs3--178bcc86762c5bb4",
+      "sourceName": "EN0007_Original_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "EN0007_Original_Normal_Attack_Delay--b9e6d9e0f63dfd89",
+      "sourceName": "EN0007_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0007_Original_Normal_Attack_End--c2794403279eafd4",
+      "sourceName": "EN0007_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "EN0007_Original_Normal_Attack_Ing--d888568aa560fb9",
+      "sourceName": "EN0007_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0007_Original_Normal_Attack_Start--a2598746218c2a36",
+      "sourceName": "EN0007_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "EN0007_Original_Normal_Reload--27485a1b21a0353f",
+      "sourceName": "EN0007_Original_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0007_Original_Vital_Death--b5bb539357fb7b60",
+      "sourceName": "EN0007_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "EN0007_Original_Vital_Groggy--72a95612670bf1f5",
+      "sourceName": "EN0007_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_hit",
+      "label": "状态 · Hit",
+      "clip": "EN0007_Original_Vital_Hit--1080e82561e00a8b",
+      "sourceName": "EN0007_Original_Vital_Hit",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

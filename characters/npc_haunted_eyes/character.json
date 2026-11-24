@@ -1,0 +1,65 @@
+{
+  "id": "npc_haunted_eyes",
+  "name": "Haunted Eyes",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Haunted_Eyes",
+    "haunted_eyes"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Haunted_Eyes/Haunted_Eyes.prefab"
+  },
+  "animations": {
+    "idle": "Haunted_Eyes_Normal_Idle--35aa894108d9beed",
+    "interact": "Haunted_Eyes_Appear--7d651b58260341c0"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Haunted_Eyes_Normal_Idle--35aa894108d9beed",
+      "sourceName": "Haunted_Eyes_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Haunted_Eyes_Appear--7d651b58260341c0",
+      "sourceName": "Haunted_Eyes_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Haunted_Eyes_Exs--1daa914b48a4fb67",
+      "sourceName": "Haunted_Eyes_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack",
+      "label": "常规 · 攻击",
+      "clip": "Haunted_Eyes_Normal_Attack--f0a6fc7da54a578d",
+      "sourceName": "Haunted_Eyes_Normal_Attack",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Haunted_Eyes_Vital_Death--fa6a8627ab4f151",
+      "sourceName": "Haunted_Eyes_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Haunted_Eyes_Vital_Panic--d79c0d1681fcd279",
+      "sourceName": "Haunted_Eyes_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "npc_binah_original",
+  "name": "比纳",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Binah_Original",
+    "binah_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Binah_Original/Binah_Original.prefab"
+  },
+  "animations": {
+    "idle": "Binah_Original_Idle--b8f4fa8f9c0b8ec2",
+    "interact": "Binah_Original_Intro02--d3541c8fb45ce33e"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Binah_Original_Idle--b8f4fa8f9c0b8ec2",
+      "sourceName": "Binah_Original_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Binah_Original_Intro02--d3541c8fb45ce33e",
+      "sourceName": "Binah_Original_Intro02",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs_01",
+      "label": "技能 · 01",
+      "clip": "Binah_Original_Exs_01--25acf039ae91569c",
+      "sourceName": "Binah_Original_Exs_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_02",
+      "label": "技能 · 02",
+      "clip": "Binah_Original_Exs_02--f13c33c4491299b3",
+      "sourceName": "Binah_Original_Exs_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03_end",
+      "label": "技能 · 03 · 结束",
+      "clip": "Binah_Original_Exs_03_End--5a793dfe4f127e1e",
+      "sourceName": "Binah_Original_Exs_03_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03_ing",
+      "label": "技能 · 03 · 持续",
+      "clip": "Binah_Original_Exs_03_Ing--638bc50386a0feab",
+      "sourceName": "Binah_Original_Exs_03_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03_start",
+      "label": "技能 · 03 · 开始",
+      "clip": "Binah_Original_Exs_03_Start--b216eef960c578d4",
+      "sourceName": "Binah_Original_Exs_03_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_intro_v2",
+      "label": "登场 · V2",
+      "clip": "Binah_Original_Intro_V2--3775439e5f539200",
+      "sourceName": "Binah_Original_Intro_V2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end",
+      "label": "移动 · 结束",
+      "clip": "Binah_Original_Move_End--91b1744d967deab",
+      "sourceName": "Binah_Original_Move_End",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Binah_Original_Move_Ing--ae60f06f06eb7c5",
+      "sourceName": "Binah_Original_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_start",
+      "label": "移动 · 开始",
+      "clip": "Binah_Original_Move_Start--96e5ae744a27cf63",
+      "sourceName": "Binah_Original_Move_Start",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack",
+      "label": "常规 · 攻击",
+      "clip": "Binah_Original_Normal_Attack--5bc668d48ec545a0",
+      "sourceName": "Binah_Original_Normal_Attack",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Binah_Original_Normal_Attack_End--2f196a4a1ce14a4",
+      "sourceName": "Binah_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Binah_Original_Normal_Attack_Ing--84140e8f01ec96be",
+      "sourceName": "Binah_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Binah_Original_Normal_Attack_Start--a7046aec3dd98c80",
+      "sourceName": "Binah_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ring_loop",
+      "label": "Ring · Loop",
+      "clip": "Binah_Original_Ring_Loop--dfa8fbd1494d4076",
+      "sourceName": "Binah_Original_Ring_Loop",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Binah_Original_Vital_Death--9223faedce70870a",
+      "sourceName": "Binah_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "Binah_Original_Vital_Groggy--ad61054298be4be3",
+      "sourceName": "Binah_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Binah_Original_Vital_Groggy_Death--8677a34dc060f11c",
+      "sourceName": "Binah_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -61,3 +61,29 @@ test('source active color-space flag converts particle RGB before material tint'
  assert.ok(Math.abs(material.color.r-.42808228)<1e-6);assert.equal(material.opacity,.4);
  material.userData.BA_cafeParticle.renderer.m_ApplyActiveColorSpace=false;particle.update(1,'test');assert.equal(material.color.r,1);mesh.geometry.dispose();material.dispose();
 });
+
+test('speed-dependent light gradients and particle rotation use the authored speed range',()=>{
+ const c=(scalar:number)=>({minMaxState:0,scalar});
+ const material=new THREE.MeshBasicMaterial();
+ const gradient={minMaxState:1,maxGradient:{m_NumColorKeys:2,m_NumAlphaKeys:0,ctime0:0,ctime1:65535,
+  key0:{r:1,g:0,b:0},key1:{r:0,g:0,b:1}}};
+ const curve={minMaxState:1,scalar:4,maxCurve:{m_Curve:[
+  {time:0,value:0,outSlope:1},{time:1,value:1,inSlope:1}
+ ]}};
+ material.userData.BA_cafeParticle={
+  clip:'test',control:{start:0,duration:2,speed:1,clipIn:0},burst:0,delay:c(0),
+  material:{queue:3000,shader:'test',floats:{},colors:{}},
+  particle:{
+   InitialModule:{startLifetime:c(2),startSpeed:c(2),startSize:c(1),startRotation:c(0),
+    startColor:{minMaxState:0,maxColor:{r:1,g:1,b:1,a:1}}},
+   ColorBySpeedModule:{enabled:true,range:{x:0,y:4},gradient},
+   RotationBySpeedModule:{enabled:true,range:{x:0,y:4},curve}
+  }
+ };
+ const geometry=new THREE.PlaneGeometry(1,1),mesh=new THREE.Mesh(geometry,material);
+ const particle=new CafeParticle(mesh,material,new Set());
+ particle.update(.5,'test');
+ assert.deepEqual(material.color.toArray(),[.5,0,.5]);
+ assert.ok(Math.abs(mesh.rotation.z+1)<1e-6);
+ geometry.dispose();material.dispose();
+});

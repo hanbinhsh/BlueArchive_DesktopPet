@@ -1,0 +1,121 @@
+{
+  "id": "npc_droid_yoheki_shield",
+  "name": "Droid Yoheki Shield",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Droid_Yoheki_Shield",
+    "droid_yoheki_shield"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Droid_Yoheki_Shield/Droid_Yoheki_Shield.prefab"
+  },
+  "animations": {
+    "idle": "Droid_Yoheki_Shield_Normal_Idle--b2e74261782beb26",
+    "interact": "Droid_Yoheki_Shield_Appear--bcfbff04c1bc8c37"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Droid_Yoheki_Shield_Normal_Idle--b2e74261782beb26",
+      "sourceName": "Droid_Yoheki_Shield_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Droid_Yoheki_Shield_Appear--bcfbff04c1bc8c37",
+      "sourceName": "Droid_Yoheki_Shield_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs_end",
+      "label": "技能 · 结束",
+      "clip": "Droid_Yoheki_Shield_Exs_End--4357befb80394a34",
+      "sourceName": "Droid_Yoheki_Shield_Exs_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_ing",
+      "label": "技能 · 持续",
+      "clip": "Droid_Yoheki_Shield_Exs_Ing--6fcb47dccdc5c58e",
+      "sourceName": "Droid_Yoheki_Shield_Exs_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_start",
+      "label": "技能 · 开始",
+      "clip": "Droid_Yoheki_Shield_Exs_Start--7f773a5858e3dbc2",
+      "sourceName": "Droid_Yoheki_Shield_Exs_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Droid_Yoheki_Shield_Move_End_Normal--9aeeb74769b8ede5",
+      "sourceName": "Droid_Yoheki_Shield_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Droid_Yoheki_Shield_Move_Ing--cd69c521d9402b51",
+      "sourceName": "Droid_Yoheki_Shield_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Droid_Yoheki_Shield_Normal_Attack_Delay--43c0066959be18fe",
+      "sourceName": "Droid_Yoheki_Shield_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Droid_Yoheki_Shield_Normal_Attack_End--9b6a6ae45d36908c",
+      "sourceName": "Droid_Yoheki_Shield_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Droid_Yoheki_Shield_Normal_Attack_Ing--94b4bd17bc6b1ac",
+      "sourceName": "Droid_Yoheki_Shield_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Droid_Yoheki_Shield_Normal_Attack_Start--cd32c43a24f87b3d",
+      "sourceName": "Droid_Yoheki_Shield_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Droid_Yoheki_Shield_Normal_Reload--58b3cef946582014",
+      "sourceName": "Droid_Yoheki_Shield_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Droid_Yoheki_Shield_Vital_Death--56cca537697b90b7",
+      "sourceName": "Droid_Yoheki_Shield_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Droid_Yoheki_Shield_Vital_Panic--7ea0af2d4e371816",
+      "sourceName": "Droid_Yoheki_Shield_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

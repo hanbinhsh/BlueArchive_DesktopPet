@@ -1,0 +1,128 @@
+{
+  "id": "npc_droid_yoheki_rl",
+  "name": "Droid Yoheki RL",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Droid_Yoheki_RL",
+    "droid_yoheki_rl"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Droid_Yoheki_RL/Droid_Yoheki_RL.prefab"
+  },
+  "animations": {
+    "idle": "Droid_Yoheki_RL_Normal_Idle--6b9b046d26c04339",
+    "interact": "Droid_Yoheki_RL_Appear--ad56684117ebae5f"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Droid_Yoheki_RL_Normal_Idle--6b9b046d26c04339",
+      "sourceName": "Droid_Yoheki_RL_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Droid_Yoheki_RL_Appear--ad56684117ebae5f",
+      "sourceName": "Droid_Yoheki_RL_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "Droid_Yoheki_RL_Ex01--770f24824500ea73",
+      "sourceName": "Droid_Yoheki_RL_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "Ex02",
+      "clip": "Droid_Yoheki_RL_Ex02--6729a7a8f1bec8e9",
+      "sourceName": "Droid_Yoheki_RL_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex03",
+      "label": "Ex03",
+      "clip": "Droid_Yoheki_RL_Ex03--5bcb72e30e5b2e4",
+      "sourceName": "Droid_Yoheki_RL_Ex03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex04",
+      "label": "Ex04",
+      "clip": "Droid_Yoheki_RL_Ex04--127b2a0b358a9c19",
+      "sourceName": "Droid_Yoheki_RL_Ex04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Droid_Yoheki_RL_Move_End_Normal--c56de1b6e1580d5",
+      "sourceName": "Droid_Yoheki_RL_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Droid_Yoheki_RL_Move_Ing--fd07b5c21e29544d",
+      "sourceName": "Droid_Yoheki_RL_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Droid_Yoheki_RL_Normal_Attack_Delay--51e1fe990626b4b5",
+      "sourceName": "Droid_Yoheki_RL_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Droid_Yoheki_RL_Normal_Attack_End--ba49378affce7b62",
+      "sourceName": "Droid_Yoheki_RL_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Droid_Yoheki_RL_Normal_Attack_Ing--9d7f45d7c126438a",
+      "sourceName": "Droid_Yoheki_RL_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Droid_Yoheki_RL_Normal_Attack_Start--dd71f40b46f5651a",
+      "sourceName": "Droid_Yoheki_RL_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Droid_Yoheki_RL_Normal_Reload--5a61a0e5d20705ec",
+      "sourceName": "Droid_Yoheki_RL_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Droid_Yoheki_RL_Vital_Death--b74f242ae194d611",
+      "sourceName": "Droid_Yoheki_RL_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Droid_Yoheki_RL_Vital_Panic--e79ea29228a6eadf",
+      "sourceName": "Droid_Yoheki_RL_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

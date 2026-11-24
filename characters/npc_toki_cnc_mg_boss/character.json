@@ -1,0 +1,254 @@
+{
+  "id": "npc_toki_cnc_mg_boss",
+  "name": "时 · 敌方机械装甲",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Toki_CNC_MG_Boss",
+    "toki_cnc_mg_boss",
+    "Toki CNC MG Boss"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Toki_CNC_MG_Boss/Toki_CNC_MG_Boss.prefab"
+  },
+  "animations": {
+    "idle": "Toki_CNC_MG_Boss_Normal_Idle--b549c39fc1337bd6",
+    "interact": "Toki_CNC_MG_Boss_Appear--738b69abda1d350c"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Toki_CNC_MG_Boss_Normal_Idle--b549c39fc1337bd6",
+      "sourceName": "Toki_CNC_MG_Boss_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Toki_CNC_MG_Boss_Appear--738b69abda1d350c",
+      "sourceName": "Toki_CNC_MG_Boss_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "Toki_CNC_MG_Boss_Ex01--e63d9cf10d18d321",
+      "sourceName": "Toki_CNC_MG_Boss_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01_rootmotion",
+      "label": "Ex01 · RootMotion",
+      "clip": "Toki_CNC_MG_Boss_Ex01_RootMotion--75921539956981bd",
+      "sourceName": "Toki_CNC_MG_Boss_Ex01_RootMotion",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Toki_CNC_MG_Boss_Move_End_Normal--967fb2285702e628",
+      "sourceName": "Toki_CNC_MG_Boss_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Toki_CNC_MG_Boss_Move_Ing--6a40cf63c7d9e28",
+      "sourceName": "Toki_CNC_MG_Boss_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Toki_CNC_MG_Boss_Normal_Attack_Delay--56298e77ee48f8c2",
+      "sourceName": "Toki_CNC_MG_Boss_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Toki_CNC_MG_Boss_Normal_Attack_End--7d2be84ae9157374",
+      "sourceName": "Toki_CNC_MG_Boss_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Toki_CNC_MG_Boss_Normal_Attack_Ing--7c209876da287763",
+      "sourceName": "Toki_CNC_MG_Boss_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Toki_CNC_MG_Boss_Normal_Attack_Start--2bdf48a3f174f63a",
+      "sourceName": "Toki_CNC_MG_Boss_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Toki_CNC_MG_Boss_Normal_Reload--ca68174a44050f6",
+      "sourceName": "Toki_CNC_MG_Boss_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_op",
+      "label": "OP",
+      "clip": "Toki_CNC_MG_Boss_OP--df75012614054739",
+      "sourceName": "Toki_CNC_MG_Boss_OP",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public01",
+      "label": "Public01",
+      "clip": "Toki_CNC_MG_Boss_Public01--1d21c08d5f57a1ce",
+      "sourceName": "Toki_CNC_MG_Boss_Public01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Toki_CNC_MG_Boss_Vital_Death--691da7cfb5fb9c33",
+      "sourceName": "Toki_CNC_MG_Boss_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Toki_CNC_MG_Boss_Vital_Panic--5ea9b16eb42ced1a",
+      "sourceName": "Toki_CNC_MG_Boss_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "CH0187_EyeMouth_Mouth_3",
+    "defaultTile": 401,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.125,
+      0.5
+    ],
+    "events": {
+      "Toki_CNC_MG_Boss_Ex01--e63d9cf10d18d321": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 0.20000002,
+          "tile": 503
+        },
+        {
+          "time": 1.2333333,
+          "tile": 604
+        },
+        {
+          "time": 2.7333336,
+          "tile": 503
+        },
+        {
+          "time": 4.6333337,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_OP--df75012614054739": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Normal_Idle--b549c39fc1337bd6": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Move_End_Normal--967fb2285702e628": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Move_Ing--6a40cf63c7d9e28": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Normal_Attack_Delay--56298e77ee48f8c2": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Vital_Panic--5ea9b16eb42ced1a": [
+        {
+          "time": 0,
+          "tile": 502
+        }
+      ],
+      "Toki_CNC_MG_Boss_Vital_Death--691da7cfb5fb9c33": [
+        {
+          "time": 0,
+          "tile": 503
+        },
+        {
+          "time": 0.8000001,
+          "tile": 305
+        }
+      ],
+      "Toki_CNC_MG_Boss_Normal_Reload--ca68174a44050f6": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Public01--1d21c08d5f57a1ce": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 0.86666673,
+          "tile": 503
+        },
+        {
+          "time": 3.3333335,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Normal_Attack_Start--2bdf48a3f174f63a": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Appear--738b69abda1d350c": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Ex01_RootMotion--75921539956981bd": [],
+      "Toki_CNC_MG_Boss_Normal_Attack_Ing--7c209876da287763": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Toki_CNC_MG_Boss_Normal_Attack_End--7d2be84ae9157374": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ]
+    }
+  }
+}

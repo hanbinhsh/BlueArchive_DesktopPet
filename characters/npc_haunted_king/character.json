@@ -1,0 +1,107 @@
+{
+  "id": "npc_haunted_king",
+  "name": "Haunted King",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Haunted_King",
+    "haunted_king"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Haunted_King/Haunted_King.prefab"
+  },
+  "animations": {
+    "idle": "Haunted_King_Normal_Idle--36ab2cddf84d2c57",
+    "interact": "Haunted_King_Appear--e626762e782e84d9"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Haunted_King_Normal_Idle--36ab2cddf84d2c57",
+      "sourceName": "Haunted_King_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Haunted_King_Appear--e626762e782e84d9",
+      "sourceName": "Haunted_King_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs_01",
+      "label": "技能 · 01",
+      "clip": "Haunted_King_Exs_01--dbd0146ce30eda25",
+      "sourceName": "Haunted_King_Exs_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_02",
+      "label": "技能 · 02",
+      "clip": "Haunted_King_Exs_02--5b6069790201261",
+      "sourceName": "Haunted_King_Exs_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Haunted_King_Move_End_Normal--edcfbe1c666e7d32",
+      "sourceName": "Haunted_King_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Haunted_King_Move_Ing--60f018b970879d54",
+      "sourceName": "Haunted_King_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Haunted_King_Normal_Attack_Delay--7e311ff16a1fbaa3",
+      "sourceName": "Haunted_King_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Haunted_King_Normal_Attack_End--704296ada8a99a7",
+      "sourceName": "Haunted_King_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Haunted_King_Normal_Attack_Ing--aa41c77a565685c3",
+      "sourceName": "Haunted_King_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Haunted_King_Normal_Attack_Start--7eadd7837e1ae5e6",
+      "sourceName": "Haunted_King_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Haunted_King_Vital_Death--47090264a27fd772",
+      "sourceName": "Haunted_King_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Haunted_King_Vital_Panic--17455972d8760e59",
+      "sourceName": "Haunted_King_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -21,3 +21,31 @@ test('old settings default to level pitch; full turns persist and invalid pitch 
  assert.equal(normalizeSettings({pitch:100}).pitch,100);
  assert.equal(normalizeSettings({pitch:-100}).pitch,-100);
 });
+
+test('a fixed clip locks the halo to the pet while following head movement',()=>{
+ const pet=new THREE.Group(),animatedParent=new THREE.Group(),head=new THREE.Object3D(),halo=new THREE.Object3D();
+ pet.add(animatedParent,head);animatedParent.add(halo);
+ const follow=new HaloFollower(halo,head,{
+  offset:[0,.4,0],rotation:[0,0,0,1],minOffset:[-.2,.2,-.2],maxOffset:[.2,.6,.2],
+  positionPower:.1,rotationPower:.07,fixYRotation:false,fixedRotationClips:['interact']
+ },pet);
+ head.rotation.x=.3;
+ follow.update(1/60,true);
+ const initial=halo.getWorldQuaternion(new THREE.Quaternion());
+ const position=halo.getWorldPosition(new THREE.Vector3());
+ follow.setClip('interact');
+ animatedParent.rotation.y=1.7;
+ head.rotation.y=2;
+ head.position.y=.2;
+ halo.rotation.z=.5;
+ follow.update(1/60,true);
+ assert.ok(initial.angleTo(halo.getWorldQuaternion(new THREE.Quaternion()))<1e-6);
+ assert.ok(position.distanceTo(halo.getWorldPosition(new THREE.Vector3()))>.15);
+ pet.rotation.z=.7;
+ follow.update(1/60,true);
+ const rotated=pet.quaternion.clone().multiply(initial);
+ assert.ok(rotated.angleTo(halo.getWorldQuaternion(new THREE.Quaternion()))<1e-6);
+ follow.setClip('idle');
+ follow.update(1/60,true);
+ assert.ok(halo.getWorldQuaternion(new THREE.Quaternion()).angleTo(head.getWorldQuaternion(new THREE.Quaternion()))<1e-6);
+});

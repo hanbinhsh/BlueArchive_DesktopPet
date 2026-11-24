@@ -1,0 +1,58 @@
+{
+  "id": "npc_en0011_subcore_yellow_03",
+  "name": "EN0011 SubCore Yellow 03",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0011_SubCore_Yellow_03",
+    "en0011_subcore_yellow_03"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0011_SubCore_Yellow_03/EN0011_SubCore_Yellow_03.prefab"
+  },
+  "animations": {
+    "idle": "EN0011_SubCore_Yellow_01_Normal_Idle--74237e83bef25dd9",
+    "interact": "EN0011_SubCore_Yellow_01_Exs_1_01--f88ab7470a43c57c"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0011_SubCore_Yellow_01_Normal_Idle--74237e83bef25dd9",
+      "sourceName": "EN0011_SubCore_Yellow_01_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_en0011_subcore_yellow_01_exs_1_01",
+      "label": "EN0011 · SubCore · Yellow · 01 · 技能 · 1 · 01",
+      "clip": "EN0011_SubCore_Yellow_01_Exs_1_01--f88ab7470a43c57c",
+      "sourceName": "EN0011_SubCore_Yellow_01_Exs_1_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_yellow_01_exs_1_02",
+      "label": "EN0011 · SubCore · Yellow · 01 · 技能 · 1 · 02",
+      "clip": "EN0011_SubCore_Yellow_01_Exs_1_02--e4b5bf1e39c1326",
+      "sourceName": "EN0011_SubCore_Yellow_01_Exs_1_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_yellow_01_vital_death",
+      "label": "EN0011 · SubCore · Yellow · 01 · 状态 · 倒下",
+      "clip": "EN0011_SubCore_Yellow_01_Vital_Death--8c92467147aea36e",
+      "sourceName": "EN0011_SubCore_Yellow_01_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_yellow_01_vital_hit",
+      "label": "EN0011 · SubCore · Yellow · 01 · 状态 · Hit",
+      "clip": "EN0011_SubCore_Yellow_01_Vital_Hit--a567f902574a6321",
+      "sourceName": "EN0011_SubCore_Yellow_01_Vital_Hit",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

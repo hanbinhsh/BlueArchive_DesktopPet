@@ -1,0 +1,163 @@
+{
+  "id": "npc_trident_odysseia_smg",
+  "name": "Trident Odysseia SMG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Trident_Odysseia_SMG",
+    "trident_odysseia_smg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Trident_Odysseia_SMG/Trident_Odysseia_SMG.prefab"
+  },
+  "animations": {
+    "idle": "Trident_Odysseia_SMG_Normal_Idle--abccfe35bb3317e1",
+    "interact": "Trident_Odysseia_SMG_Appear--df8791e81f0f7cf2"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Trident_Odysseia_SMG_Normal_Idle--abccfe35bb3317e1",
+      "sourceName": "Trident_Odysseia_SMG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Trident_Odysseia_SMG_Appear--df8791e81f0f7cf2",
+      "sourceName": "Trident_Odysseia_SMG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Trident_Odysseia_SMG_Exs--7e415aadc8f9ff90",
+      "sourceName": "Trident_Odysseia_SMG_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Trident_Odysseia_SMG_Kneel_Attack_Delay--9eeb327c3234634a",
+      "sourceName": "Trident_Odysseia_SMG_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Trident_Odysseia_SMG_Kneel_Attack_End--7863945df6d168c2",
+      "sourceName": "Trident_Odysseia_SMG_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Trident_Odysseia_SMG_Kneel_Attack_Ing--7fcd278a0b32cda4",
+      "sourceName": "Trident_Odysseia_SMG_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Trident_Odysseia_SMG_Kneel_Attack_Start--196f511027913ccd",
+      "sourceName": "Trident_Odysseia_SMG_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Trident_Odysseia_SMG_Kneel_Idle--ccf6295e494853c4",
+      "sourceName": "Trident_Odysseia_SMG_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Trident_Odysseia_SMG_Kneel_Reload--7feaf958989a2c5d",
+      "sourceName": "Trident_Odysseia_SMG_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Trident_Odysseia_SMG_Move_End_Kneel--b9c8e2fd78a0b674",
+      "sourceName": "Trident_Odysseia_SMG_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Trident_Odysseia_SMG_Move_End_Normal--e97db03355b124bf",
+      "sourceName": "Trident_Odysseia_SMG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Trident_Odysseia_SMG_Move_Ing--fca2e03b3359aa12",
+      "sourceName": "Trident_Odysseia_SMG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_jump",
+      "label": "移动 · 跳跃",
+      "clip": "Trident_Odysseia_SMG_Move_Jump--e81678fff942c90d",
+      "sourceName": "Trident_Odysseia_SMG_Move_Jump",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Trident_Odysseia_SMG_Normal_Attack_Delay--cd5fc1008d247c0c",
+      "sourceName": "Trident_Odysseia_SMG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Trident_Odysseia_SMG_Normal_Attack_End--fcce81b1453813f9",
+      "sourceName": "Trident_Odysseia_SMG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Trident_Odysseia_SMG_Normal_Attack_Ing--4e40b8152801c475",
+      "sourceName": "Trident_Odysseia_SMG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Trident_Odysseia_SMG_Normal_Attack_Start--6be327ff4a9d20e0",
+      "sourceName": "Trident_Odysseia_SMG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Trident_Odysseia_SMG_Normal_Reload--8cebfbea88ca4706",
+      "sourceName": "Trident_Odysseia_SMG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Trident_Odysseia_SMG_Vital_Death--b85afca168c636bf",
+      "sourceName": "Trident_Odysseia_SMG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Trident_Odysseia_SMG_Vital_Panic--f01f23051b755fbb",
+      "sourceName": "Trident_Odysseia_SMG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

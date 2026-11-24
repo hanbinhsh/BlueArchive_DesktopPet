@@ -1,0 +1,93 @@
+{
+  "id": "npc_en0005_choir",
+  "name": "EN0005 choir",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0005_choir",
+    "en0005_choir"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0005_choir/EN0005_choir.prefab"
+  },
+  "animations": {
+    "idle": "EN0005_choir_Normal_Idle--1294606e2f839fe4",
+    "interact": "EN0005_choir_Normal_Attack_Ing--e7d6c6b8227463fa"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0005_choir_Normal_Idle--1294606e2f839fe4",
+      "sourceName": "EN0005_choir_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0005_choir_Normal_Attack_Ing--e7d6c6b8227463fa",
+      "sourceName": "EN0005_choir_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_damaged",
+      "label": "Damaged",
+      "clip": "EN0005_choir_Damaged--ad7a5ad64a77fca",
+      "sourceName": "EN0005_choir_Damaged",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "EN0005_choir_Normal_Attack_Delay--3b6b3f997f0f55d9",
+      "sourceName": "EN0005_choir_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0005_choir_Normal_Attack_End--9b618f20de4733b5",
+      "sourceName": "EN0005_choir_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0005_choir_Normal_Attack_Start--8ed574b96e8f01f1",
+      "sourceName": "EN0005_choir_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_cutin_idle",
+      "label": "常规 · Cutin · 待机",
+      "clip": "EN0005_choir_Normal_Cutin_Idle--9b72171f1a0dcd69",
+      "sourceName": "EN0005_choir_Normal_Cutin_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "EN0005_choir_Normal_Reload--b5f094db1532809d",
+      "sourceName": "EN0005_choir_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0005_choir_Vital_Death--73bd482b436a208f",
+      "sourceName": "EN0005_choir_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "EN0005_choir_Vital_Panic--304cb29f140d02d3",
+      "sourceName": "EN0005_choir_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

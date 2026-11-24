@@ -33,6 +33,25 @@ def limit_births(schedule,initial,delay):
         heapq.heappush(ends,birth+life);result.append(row)
     return result
 
+
+def bounded_constant_births(rate, begin, end, lifetime, capacity, limit):
+    """Sample accepted births without generating rejected high-rate ones."""
+    index = math.floor(begin * rate) + 1
+    stop = math.ceil(end * rate)
+    gap = max(1, math.ceil((max(.0001, lifetime) - 1e-7) * rate))
+    active = min(gap, capacity)
+    if active < 1 or stop <= index:
+        return []
+    cycles, tail = divmod(stop - index, gap)
+    total = cycles * active + min(tail, active)
+    count = min(total, limit)
+    births = []
+    for sample in range(count):
+        occurrence = sample * total // count
+        cycle, slot = divmod(occurrence, active)
+        births.append((index + cycle * gap + slot) / rate)
+    return births
+
 def burst_times(burst, duration):
     """A zero cycle count repeats until emission stops, not zero emissions."""
     start=burst['time'];interval=burst['repeatInterval'];count=burst['cycleCount']

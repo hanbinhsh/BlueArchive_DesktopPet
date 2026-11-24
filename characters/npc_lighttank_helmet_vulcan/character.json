@@ -1,0 +1,107 @@
+{
+  "id": "npc_lighttank_helmet_vulcan",
+  "name": "LightTank Helmet Vulcan",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "LightTank_Helmet_Vulcan",
+    "lighttank_helmet_vulcan"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/LightTank_Helmet_Vulcan/LightTank_Helmet_Vulcan.prefab"
+  },
+  "animations": {
+    "idle": "LightTank_Helmet_Vulcan_Normal_Idle--13373be3a3f0b659",
+    "interact": "LightTank_Helmet_Vulcan_Appear--b0e2a45f51dc040"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "LightTank_Helmet_Vulcan_Normal_Idle--13373be3a3f0b659",
+      "sourceName": "LightTank_Helmet_Vulcan_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "LightTank_Helmet_Vulcan_Appear--b0e2a45f51dc040",
+      "sourceName": "LightTank_Helmet_Vulcan_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "LightTank_Helmet_Vulcan_Exs--116884153cc60e51",
+      "sourceName": "LightTank_Helmet_Vulcan_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "LightTank_Helmet_Vulcan_Move_End_Normal--6dda60856202e7d7",
+      "sourceName": "LightTank_Helmet_Vulcan_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "LightTank_Helmet_Vulcan_Move_Ing--9a6940412d2e01c7",
+      "sourceName": "LightTank_Helmet_Vulcan_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "LightTank_Helmet_Vulcan_Normal_Attack_Delay--303a6d142d1a43e1",
+      "sourceName": "LightTank_Helmet_Vulcan_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "LightTank_Helmet_Vulcan_Normal_Attack_End--9f73ab2eb3562cbe",
+      "sourceName": "LightTank_Helmet_Vulcan_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "LightTank_Helmet_Vulcan_Normal_Attack_Ing--1194855ec7e135d9",
+      "sourceName": "LightTank_Helmet_Vulcan_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "LightTank_Helmet_Vulcan_Normal_Attack_Start--d382eb179dd8fc9a",
+      "sourceName": "LightTank_Helmet_Vulcan_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "LightTank_Helmet_Vulcan_Normal_Reload--91d9c2ad513a3995",
+      "sourceName": "LightTank_Helmet_Vulcan_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_vital_panic",
+      "label": "常规 · 状态 · 惊慌",
+      "clip": "LightTank_Helmet_Vulcan_Normal_Vital_Panic--986c5df5bebbc329",
+      "sourceName": "LightTank_Helmet_Vulcan_Normal_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_destroy",
+      "label": "状态 · Destroy",
+      "clip": "LightTank_Helmet_Vulcan_Vital_Destroy--fe55e453dd103d2f",
+      "sourceName": "LightTank_Helmet_Vulcan_Vital_Destroy",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

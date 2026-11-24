@@ -1,0 +1,91 @@
+{
+  "id": "npc_en0004",
+  "name": "EN0004",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0004",
+    "en0004"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0004/EN0004.prefab"
+  },
+  "animations": {
+    "idle": "source-pose",
+    "interact": "EN0001_Ex01--45a4c17ccdcba2f"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "原版姿势",
+      "clip": "source-pose"
+    },
+    {
+      "id": "native_en0001_ex01",
+      "label": "EN0001 · Ex01",
+      "clip": "EN0001_Ex01--45a4c17ccdcba2f",
+      "sourceName": "EN0001_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0001_ex02_03",
+      "label": "EN0001 · Ex02 · 03",
+      "clip": "EN0001_Ex02_03--3500e9573334eb7",
+      "sourceName": "EN0001_Ex02_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0001_ex04_05",
+      "label": "EN0001 · Ex04 · 05",
+      "clip": "EN0001_Ex04_05--4f4a12abb1c9f16a",
+      "sourceName": "EN0001_Ex04_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0001_ex06_07",
+      "label": "EN0001 · Ex06 · 07",
+      "clip": "EN0001_Ex06_07--df7a6ec8d5d3a326",
+      "sourceName": "EN0001_Ex06_07",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0001_vital_panic",
+      "label": "EN0001 · 状态 · 惊慌",
+      "clip": "EN0001_Vital_Panic--af32e7b4fa3bf400",
+      "sourceName": "EN0001_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01_end",
+      "label": "Ex01 · 结束",
+      "clip": "EN0004_Ex01_End--5c31f853a09e9ccb",
+      "sourceName": "EN0004_Ex01_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01_ing",
+      "label": "Ex01 · 持续",
+      "clip": "EN0004_Ex01_Ing--8c9d2161431ed1ff",
+      "sourceName": "EN0004_Ex01_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01_start",
+      "label": "Ex01 · 开始",
+      "clip": "EN0004_Ex01_Start--ab2b2617000023d7",
+      "sourceName": "EN0004_Ex01_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vitaldeathgroggy",
+      "label": "VitalDeathGroggy",
+      "clip": "EN0004_VitalDeathGroggy--644dd105714b7846",
+      "sourceName": "EN0004_VitalDeathGroggy",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "modelKind": "other"
+}

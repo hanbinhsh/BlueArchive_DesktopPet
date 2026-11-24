@@ -1,0 +1,52 @@
+{
+  "id": "npc_battle_npc_np0184",
+  "name": "风香 · 被绑（剧情）",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 2.35619449,
+  "aliases": [
+    "Battle_NPC_NP0184",
+    "battle_npc_np0184",
+    "Battle NPC NP0184"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Battle_NPC_NP0184/Battle_NPC_NP0184.prefab"
+  },
+  "animations": {
+    "idle": "Battle_NPC_NP0184_Idle--2594d94fa5556d3",
+    "interact": "Battle_NPC_NP0184_Timeline_Zone06_Battle01_OP_01_01--23fc818280a759c6"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Battle_NPC_NP0184_Idle--2594d94fa5556d3",
+      "sourceName": "Battle_NPC_NP0184_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_timeline_zone06_battle01_op_01_01",
+      "label": "Timeline · Zone06 · Battle01 · OP · 01 · 01",
+      "clip": "Battle_NPC_NP0184_Timeline_Zone06_Battle01_OP_01_01--23fc818280a759c6",
+      "sourceName": "Battle_NPC_NP0184_Timeline_Zone06_Battle01_OP_01_01",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "Fuuka_Original_EyeMouth_Mouth_2",
+    "defaultTile": 704,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.5,
+      0.875
+    ],
+    "events": {
+      "Battle_NPC_NP0184_Timeline_Zone06_Battle01_OP_01_01--23fc818280a759c6": [],
+      "Battle_NPC_NP0184_Idle--2594d94fa5556d3": []
+    }
+  }
+}

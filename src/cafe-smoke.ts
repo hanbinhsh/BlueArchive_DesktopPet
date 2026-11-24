@@ -86,9 +86,12 @@ export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:an
  for(const [name,value] of Object.entries(spec.floats)){if(!/^_[A-Za-z0-9_]+$/.test(name))continue;uniforms[name]={value};declarations.push(`uniform float ${name};`);}
  for(const [name,value] of Object.entries(spec.colors)){if(!/^_[A-Za-z0-9_]+$/.test(name))continue;uniforms[name]={value:new THREE.Vector4(...value as [number,number,number,number])};declarations.push(`uniform vec4 ${name};`);}
  const white=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true;textures.add(white);
+ const hdrColor=spec.colors?._Color;
+ const hdrGlow=(spec.kind==='blend'||spec.kind==='add')&&Array.isArray(hdrColor)&&Math.max(hdrColor[0]||0,hdrColor[1]||0,hdrColor[2]||0)>=4;
  for(const name of ['main','mask','distort','dissolve']){
   const info=spec[`${name}Texture`];let texture=white;
-  if(info){const base=await parser.getDependency('texture',info.index);texture=info.srgb?base.clone():base;texture.colorSpace=info.srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(info.srgb)texture.needsUpdate=true;textures.add(texture);}
+  const decodeSrgb=!!info&&(!!info.srgb||(name==='main'&&hdrGlow));
+  if(info){const base=await parser.getDependency('texture',info.index);texture=decodeSrgb?base.clone():base;texture.colorSpace=decodeSrgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(decodeSrgb)texture.needsUpdate=true;textures.add(texture);}
   const rawST=info?.st;const st=rawST&&(rawST[0]!==0||rawST[1]!==0)?rawST:[1,1,0,0];
   uniforms[`${name}Tex`]={value:texture};uniforms[`${name}ST`]={value:new THREE.Vector4(...st as [number,number,number,number])};
  }
@@ -105,6 +108,7 @@ export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:an
  material.blending=THREE.CustomBlending;material.blendSrc=['cloud','blend','mask','distort','distortSoft','step','add'].includes(spec.kind)?THREE.OneFactor:THREE.SrcAlphaFactor;material.blendDst=pureAdditive?THREE.OneFactor:THREE.OneMinusSrcAlphaFactor;
  if(['channel','classic','distort1','step1','doubleSoft','doubleDistort','cloudNoDepth'].includes(spec.kind)){material.blendSrc=spec.floats._SrcBlend===1?THREE.OneFactor:THREE.SrcAlphaFactor;material.blendDst=spec.floats._DstBlend===1?THREE.OneFactor:THREE.OneMinusSrcAlphaFactor;}
  if(spec.kind==='add')material.blendDst=THREE.OneFactor;
+ if(spec.kind==='alwaysViewAdd'){material.blendDst=THREE.OneFactor;material.depthTest=false;}
  if(spec.kind==='multiply'){material.blendSrc=THREE.DstColorFactor;material.blendDst=THREE.ZeroFactor;}
  if(['unlit','unlitVC'].includes(spec.kind)){material.blendSrc=THREE.OneFactor;material.blendDst=THREE.ZeroFactor;}
  if(spec.kind==='matcap'){material.blendSrc=THREE.OneFactor;material.blendDst=THREE.ZeroFactor;}
@@ -117,7 +121,12 @@ export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:an
  material.onBeforeCompile=shader=>{
   Object.assign(shader.uniforms,uniforms);
   shader.vertexShader=(spec.kind==='channel'?'attribute vec2 fxSecondUV;':'')+'varying vec2 fxUV2;varying vec2 fxUV;varying float fxEyeDepth;\n'+shader.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nfxUV=vec2(uv.x,1.-uv.y);fxUV2='+ (spec.kind==='channel'?'vec2(fxSecondUV.x,1.-fxSecondUV.y);':'fxUV;')).replace('#include <project_vertex>','#include <project_vertex>\nfxEyeDepth=-mvPosition.z;');
-  if(['matcap','matcapBlend'].includes(spec.kind))shader.vertexShader='varying vec3 fxViewNormal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfxViewNormal=normalize(normalMatrix*normal);');
+  if(['matcap','matcapBlend'].includes(spec.kind))shader.vertexShader='varying vec3 fxViewNormal;\n'+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+   #if defined(USE_ENVMAP) || defined(USE_SKINNING)
+    fxViewNormal=normalize(transformedNormal);
+   #else
+    fxViewNormal=normalize(normalMatrix*normal);
+   #endif`);
   shader.fragmentShader=`varying vec2 fxUV2;varying vec2 fxUV;varying float fxEyeDepth;
 uniform float fxTime,fxUnitScale;uniform vec4 fxAtlas,cd1,cd2,mainST,maskST,distortST,dissolveST;
 uniform vec2 fxDepthSize,fxDepthRange;uniform sampler2D fxDepthTex,mainTex,maskTex,distortTex,dissolveTex;
@@ -135,9 +144,17 @@ ${(cafeMaterialShaders[spec.kind]||(spec.kind==='cloud'?cloud:spec.kind==='puff'
 ${pureAdditive?'':spec.kind==='step'?'diffuseColor.rgb*=(_Vertex_Alpha_Use!=0.?1.:particleColor.a);':''}
 ${spec.kind==='add'||pureAdditive?'diffuseColor.a=clamp(max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b),0.,1.);':''}`).replace('#include <color_fragment>','').replace('#include <premultiplied_alpha_fragment>','');
   if(['matcap','matcapBlend'].includes(spec.kind))shader.fragmentShader='varying vec3 fxViewNormal;\n'+shader.fragmentShader;
-  if(material.blendSrc===THREE.OneFactor&&material.blendDst===THREE.OneMinusSrcAlphaFactor)shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','float baScale=clamp(max(gl_FragColor.a,max(max(gl_FragColor.r,gl_FragColor.g),gl_FragColor.b)),1e-7,1.);\ngl_FragColor.rgb/=baScale;\n#include <colorspace_fragment>\ngl_FragColor.rgb*=baScale;');
+  if(material.blendSrc===THREE.OneFactor&&material.blendDst===THREE.OneMinusSrcAlphaFactor)shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','float baScale=clamp(max(gl_FragColor.a,max(max(gl_FragColor.r,gl_FragColor.g),gl_FragColor.b)),1e-7,1.);\ngl_FragColor.rgb/=baScale;\n#include <colorspace_fragment>\ngl_FragColor.rgb*=baScale;\ngl_FragColor.a=max(gl_FragColor.a,clamp(max(max(gl_FragColor.r,gl_FragColor.g),gl_FragColor.b),0.,1.));');
   else if(spec.kind==='add'||pureAdditive)shader.fragmentShader=shader.fragmentShader.replace('#include <colorspace_fragment>','float baAddA=clamp(max(max(gl_FragColor.r,gl_FragColor.g),gl_FragColor.b),0.,1.);\ngl_FragColor.rgb/=max(baAddA,1e-7);\n#include <colorspace_fragment>\ngl_FragColor.rgb*=baAddA;\ngl_FragColor.a=baAddA;');
  };
  material.customProgramCacheKey=()=>`BA-smoke-${spec.kind}-${declarations.join('|')}-${material.blendSrc}-${material.blendDst}`;material.needsUpdate=true;
- return (time:number)=>{uniforms.fxTime.value=time;for(const tr of material.userData.BA_cafeParticle?.propertyTracks||[]){const u=uniforms[tr.property];if(u){if(tr.category==='floats')u.value=spec.floats[tr.property];else u.value.fromArray(spec.colors[tr.property]);}}uniforms.fxAtlas.value.fromArray(material.userData.BA_uvFrame||[1,1,0,0]);const raw=material.userData.BA_customData||[[0,0,0,0],[0,0,0,0]],data=['step','twoStep'].includes(spec.kind)?particleShaderData(streams,raw):raw;uniforms.cd1.value.fromArray(data[0]);uniforms.cd2.value.fromArray(data[1]);};
+ return (time:number, clipTime=time)=>{uniforms.fxTime.value=time;for(const tr of material.userData.BA_cafeParticle?.propertyTracks||[]){const u=uniforms[tr.property];if(u){if(tr.category==='floats')u.value=spec.floats[tr.property];else u.value.fromArray(spec.colors[tr.property]);}}
+  for(const track of material.userData.BA_staticFxTracks||[]){
+   const uniform=uniforms[track.property];if(!uniform)continue;
+   const hi=track.times.findIndex((t:number)=>t>clipTime),right=hi<0?track.times.length-1:hi,left=Math.max(0,right-1);
+   const w=THREE.MathUtils.clamp((clipTime-track.times[left])/(track.times[right]-track.times[left]||1),0,1);
+   const value=THREE.MathUtils.lerp(track.values[left],track.values[right],w);
+   if(track.component===null)uniform.value=value;else uniform.value.setComponent(track.component,value);
+  }
+  uniforms.fxAtlas.value.fromArray(material.userData.BA_uvFrame||[1,1,0,0]);const raw=material.userData.BA_customData||[[0,0,0,0],[0,0,0,0]],data=['step','twoStep'].includes(spec.kind)?particleShaderData(streams,raw):raw;uniforms.cd1.value.fromArray(data[0]);uniforms.cd2.value.fromArray(data[1]);};
 }

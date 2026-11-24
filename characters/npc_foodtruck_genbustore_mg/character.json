@@ -1,0 +1,100 @@
+{
+  "id": "npc_foodtruck_genbustore_mg",
+  "name": "FoodTruck GenbuStore MG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "FoodTruck_GenbuStore_MG",
+    "foodtruck_genbustore_mg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/FoodTruck_GenbuStore_MG/FoodTruck_GenbuStore_MG.prefab"
+  },
+  "animations": {
+    "idle": "FoodTruck_GenbuStore_MG_Normal_Idle--bcb984b961f30029",
+    "interact": "FoodTruck_GenbuStore_MG_Appear--cb3182a5fd8a4d17"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "FoodTruck_GenbuStore_MG_Normal_Idle--bcb984b961f30029",
+      "sourceName": "FoodTruck_GenbuStore_MG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "FoodTruck_GenbuStore_MG_Appear--cb3182a5fd8a4d17",
+      "sourceName": "FoodTruck_GenbuStore_MG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "FoodTruck_GenbuStore_MG_Ex01--8c05243e05c22ead",
+      "sourceName": "FoodTruck_GenbuStore_MG_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "Ex02",
+      "clip": "FoodTruck_GenbuStore_MG_Ex02--a153f341137a9d15",
+      "sourceName": "FoodTruck_GenbuStore_MG_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "FoodTruck_GenbuStore_MG_Normal_Attack_Delay--b306f986681cd50d",
+      "sourceName": "FoodTruck_GenbuStore_MG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "FoodTruck_GenbuStore_MG_Normal_Attack_End--1d3dca0d7c73e3a2",
+      "sourceName": "FoodTruck_GenbuStore_MG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "FoodTruck_GenbuStore_MG_Normal_Attack_Ing--f4661eeb227de29a",
+      "sourceName": "FoodTruck_GenbuStore_MG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "FoodTruck_GenbuStore_MG_Normal_Attack_Start--3f7b051b93371a5e",
+      "sourceName": "FoodTruck_GenbuStore_MG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "FoodTruck_GenbuStore_MG_Normal_Reload--ce6d466194b0ad57",
+      "sourceName": "FoodTruck_GenbuStore_MG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "FoodTruck_GenbuStore_MG_Vital_Death--fa07ab8169cfc87d",
+      "sourceName": "FoodTruck_GenbuStore_MG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "FoodTruck_GenbuStore_MG_Vital_Panic--895fa164aadd507a",
+      "sourceName": "FoodTruck_GenbuStore_MG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

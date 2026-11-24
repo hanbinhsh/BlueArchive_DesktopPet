@@ -1,0 +1,321 @@
+{
+  "id": "npc_ch0213_enemy",
+  "name": "CH0213 Enemy",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "CH0213_Enemy",
+    "ch0213_enemy"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/CH0213_Enemy/CH0213_Enemy.prefab"
+  },
+  "animations": {
+    "idle": "CH0213_Enemy_Normal_Idle--6c31725403f85e3a",
+    "interact": "CH0213_Enemy_Appear--81eeb0bf9ae1bd68"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CH0213_Enemy_Normal_Idle--6c31725403f85e3a",
+      "sourceName": "CH0213_Enemy_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "CH0213_Enemy_Appear--81eeb0bf9ae1bd68",
+      "sourceName": "CH0213_Enemy_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "CH0213_Enemy_BattleReady--16e32ad31784335d",
+      "sourceName": "CH0213_Enemy_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "CH0213_Enemy_Ex01--28cd063100cdaa08",
+      "sourceName": "CH0213_Enemy_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "Ex02",
+      "clip": "CH0213_Enemy_Ex02--3bfd6d49b8013978",
+      "sourceName": "CH0213_Enemy_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "CH0213_Enemy_Move_End_Normal--da4f82fe4509b9db",
+      "sourceName": "CH0213_Enemy_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "CH0213_Enemy_Move_Ing--fdb9f1c265aeb8b1",
+      "sourceName": "CH0213_Enemy_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "CH0213_Enemy_Normal_Attack_Delay--93d2332a6b1dcf76",
+      "sourceName": "CH0213_Enemy_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "CH0213_Enemy_Normal_Attack_End--6af0d8b08c410388",
+      "sourceName": "CH0213_Enemy_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "CH0213_Enemy_Normal_Attack_Ing--941c9e69d0f63dca",
+      "sourceName": "CH0213_Enemy_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "CH0213_Enemy_Normal_Attack_Start--c64fdffd901a3e48",
+      "sourceName": "CH0213_Enemy_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "CH0213_Enemy_Normal_Reload--9afc372d2b2780ac",
+      "sourceName": "CH0213_Enemy_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "CH0213_Enemy_Vital_Death--107c669ee13d9c79",
+      "sourceName": "CH0213_Enemy_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "CH0213_Enemy_Vital_Panic--f46d03974e693694",
+      "sourceName": "CH0213_Enemy_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "CH0213_EyeMouth_Mouth_4",
+    "defaultTile": 607,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.875,
+      0.75
+    ],
+    "events": {
+      "CH0213_Enemy_Move_Ing--fdb9f1c265aeb8b1": [
+        {
+          "time": 0,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Move_End_Normal--da4f82fe4509b9db": [
+        {
+          "time": 0,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Normal_Attack_Start--c64fdffd901a3e48": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 0.33333334,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Normal_Reload--9afc372d2b2780ac": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 0.33333,
+          "tile": 704
+        },
+        {
+          "time": 2.066646,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Normal_Attack_Ing--941c9e69d0f63dca": [
+        {
+          "time": 0,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Normal_Attack_Delay--93d2332a6b1dcf76": [
+        {
+          "time": 0,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Vital_Panic--f46d03974e693694": [
+        {
+          "time": 0,
+          "tile": 607
+        }
+      ],
+      "CH0213_Enemy_Appear--81eeb0bf9ae1bd68": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 1.6666499,
+          "tile": 402
+        },
+        {
+          "time": 2.366643,
+          "tile": 604
+        },
+        {
+          "time": 3.3332999,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Vital_Death--107c669ee13d9c79": [
+        {
+          "time": 0,
+          "tile": 604
+        },
+        {
+          "time": 0.20000002,
+          "tile": 607
+        },
+        {
+          "time": 0.5,
+          "tile": 402
+        },
+        {
+          "time": 0.6666667,
+          "tile": 604
+        }
+      ],
+      "CH0213_Enemy_BattleReady--16e32ad31784335d": [
+        {
+          "time": 0,
+          "tile": 100
+        },
+        {
+          "time": 9.499905,
+          "tile": 704
+        },
+        {
+          "time": 9.66657,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Ex01--28cd063100cdaa08": [
+        {
+          "time": 0,
+          "tile": 100
+        },
+        {
+          "time": 0.39999598,
+          "tile": 705
+        },
+        {
+          "time": 0.99999,
+          "tile": 707
+        },
+        {
+          "time": 3.8332949,
+          "tile": 704
+        },
+        {
+          "time": 4.833285,
+          "tile": 704
+        },
+        {
+          "time": 6.33327,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Ex02--3bfd6d49b8013978": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 0.466662,
+          "tile": 704
+        },
+        {
+          "time": 0.599994,
+          "tile": 707
+        },
+        {
+          "time": 1.566651,
+          "tile": 704
+        },
+        {
+          "time": 2.33331,
+          "tile": 704
+        },
+        {
+          "time": 2.466642,
+          "tile": 707
+        },
+        {
+          "time": 2.966637,
+          "tile": 707
+        },
+        {
+          "time": 8.199918,
+          "tile": 704
+        },
+        {
+          "time": 9.033243,
+          "tile": 707
+        },
+        {
+          "time": 9.933234,
+          "tile": 707
+        }
+      ],
+      "CH0213_Enemy_Normal_Attack_End--6af0d8b08c410388": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 0.46666667,
+          "tile": 704
+        }
+      ],
+      "CH0213_Enemy_Normal_Idle--6c31725403f85e3a": [
+        {
+          "time": 0,
+          "tile": 707
+        }
+      ]
+    }
+  }
+}

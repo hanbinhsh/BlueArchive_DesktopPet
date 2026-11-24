@@ -30,6 +30,23 @@ test('later droplets sample the hose at their own birth time, not the bind pose'
  s.mesh.geometry.dispose();s.material.dispose();
 });
 
+test('fixed-Y emitters preserve their animated origin without inheriting its rotation at birth',()=>{
+ const root=new THREE.Group(),head=new THREE.Group(),billboard=new THREE.Group(),emitter=new THREE.Group();
+ head.name='head';root.add(head);head.add(billboard);billboard.add(emitter);
+ billboard.position.set(1,0,0);emitter.position.set(0,1,2);head.scale.setScalar(2);
+ billboard.userData.BA_fxBillboard={fixedY:true};
+ const faceAway=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2);
+ const clip=new THREE.AnimationClip('turn',1,[new THREE.QuaternionKeyframeTrack(
+  'head.quaternion',[0,1],[0,0,0,1,...faceAway.toArray()]
+ )]);
+ const sampler=new ParticleTransforms(root,[clip]);
+ const first=sampler.matrix(emitter,'turn',0);
+ const last=sampler.matrix(emitter,'turn',1);
+ const pos=new THREE.Vector3().setFromMatrixPosition(last);
+ assert.ok(pos.distanceTo(new THREE.Vector3(0,2,2))<1e-6);
+ assert.ok(first.elements.slice(0,12).every((value,index)=>Math.abs(value-last.elements[index])<1e-6));
+});
+
 test('local particles use animated gravity orientation and still follow their emitter',()=>{
  const s=setup(0),position=s.at(1);
  assert.ok(Math.abs(position.x-5)<1e-6);assert.ok(Math.abs(position.y-(10-9.8100004196167/2))<1e-5);

@@ -1,0 +1,100 @@
+{
+  "id": "npc_kether_decagram_vulcan_colour",
+  "name": "Kether Decagram Vulcan Colour",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Kether_Decagram_Vulcan_Colour",
+    "kether_decagram_vulcan_colour"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Kether_Decagram_Vulcan_Colour/Kether_Decagram_Vulcan_Colour.prefab"
+  },
+  "animations": {
+    "idle": "Kether_Decagram_Vulcan_Normal_Idle--2a8ca534a19168c6",
+    "interact": "Kether_Decagram_Vulcan_Appear--a817ba12dc300ba5"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Kether_Decagram_Vulcan_Normal_Idle--2a8ca534a19168c6",
+      "sourceName": "Kether_Decagram_Vulcan_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Kether_Decagram_Vulcan_Appear--a817ba12dc300ba5",
+      "sourceName": "Kether_Decagram_Vulcan_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_kether_decagram_vulcan_exs1",
+      "label": "Kether · Decagram · Vulcan · Exs1",
+      "clip": "Kether_Decagram_Vulcan_Exs1--1ead224f7e236284",
+      "sourceName": "Kether_Decagram_Vulcan_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kether_decagram_vulcan_move_ing",
+      "label": "Kether · Decagram · Vulcan · 移动 · 持续",
+      "clip": "Kether_Decagram_Vulcan_Move_Ing--8324c5061c22c654",
+      "sourceName": "Kether_Decagram_Vulcan_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_kether_decagram_vulcan_normal_attack_delay",
+      "label": "Kether · Decagram · Vulcan · 常规 · 攻击 · Delay",
+      "clip": "Kether_Decagram_Vulcan_Normal_Attack_Delay--b697cd5566296681",
+      "sourceName": "Kether_Decagram_Vulcan_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kether_decagram_vulcan_normal_reload",
+      "label": "Kether · Decagram · Vulcan · 常规 · 换弹",
+      "clip": "Kether_Decagram_Vulcan_Normal_Reload--e953581a54f3dcb3",
+      "sourceName": "Kether_Decagram_Vulcan_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Kether_Decagram_Vulcan_Colour_Normal_Attack_End--fbe6c686fee51c0d",
+      "sourceName": "Kether_Decagram_Vulcan_Colour_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Kether_Decagram_Vulcan_Colour_Normal_Attack_Ing--3b59e795310cfa28",
+      "sourceName": "Kether_Decagram_Vulcan_Colour_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Kether_Decagram_Vulcan_Colour_Normal_Attack_Start--1221c9121df4c103",
+      "sourceName": "Kether_Decagram_Vulcan_Colour_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Kether_Decagram_Vulcan_Colour_Vital_Death--1ffb001782bc765c",
+      "sourceName": "Kether_Decagram_Vulcan_Colour_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Kether_Decagram_Vulcan_Colour_Vital_Panic--be0b6aa6d34cb434",
+      "sourceName": "Kether_Decagram_Vulcan_Colour_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

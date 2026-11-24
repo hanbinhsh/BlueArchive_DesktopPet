@@ -51,8 +51,9 @@ void main(){
 
 export class ModelOutline{
  readonly meshes:THREE.Mesh[]=[];
- private materials:THREE.ShaderMaterial[]=[];
- constructor(root:THREE.Object3D){
+ private outlines:{ mesh:THREE.Mesh; material:THREE.ShaderMaterial; furniture:boolean }[]=[];
+ constructor(root:THREE.Object3D,isFurniture:(mesh:THREE.Mesh)=>boolean = ()=>false){
+  const silhouetteMaterials=new Set<THREE.Material>();
   const originals:THREE.Mesh[]=[];root.traverse(o=>{if((o as THREE.Mesh).isMesh&&!o.userData.BA_auxiliary)originals.push(o as THREE.Mesh);});
   for(const mesh of originals){
    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
@@ -73,15 +74,34 @@ void main(){
  gl_FragColor=vec4(0.,0.,0.,1.);
  #include <colorspace_fragment>
 }`});
-   if(clipStencil){material.stencilWrite=true;material.stencilRef=clipStencil;material.stencilFunc=THREE.EqualStencilFunc;material.stencilZPass=THREE.KeepStencilOp;}
+   if(clipStencil){material.userData.BA_clipStencil=clipStencil;material.stencilWrite=true;material.stencilRef=clipStencil;material.stencilFunc=THREE.EqualStencilFunc;material.stencilZPass=THREE.KeepStencilOp;material.stencilFail=THREE.KeepStencilOp;material.stencilZFail=THREE.KeepStencilOp;}
+   const silhouette=materials.every(m=>m.userData.BA_outlineSilhouette&&(!m.stencilWrite||silhouetteMaterials.has(m)));
+   if(silhouette){
+    // Sweeper bodies contain very thin, overlapping plates. Protect their
+    // visible surfaces before drawing the hull, retaining only its silhouette.
+    for(const original of materials){
+     original.stencilWrite=true;original.stencilRef=128;original.stencilWriteMask=128;
+     original.stencilZPass=THREE.ReplaceStencilOp;
+     silhouetteMaterials.add(original);
+    }
+    material.stencilWrite=true;material.stencilRef=128;material.stencilFuncMask=128;
+    material.stencilFunc=THREE.NotEqualStencilFunc;material.stencilWriteMask=0;material.depthWrite=false;
+   }
    let hull:THREE.Mesh;
    if((mesh as THREE.SkinnedMesh).isSkinnedMesh){const source=mesh as THREE.SkinnedMesh,skin=new THREE.SkinnedMesh(mesh.geometry,material);skin.bindMode=source.bindMode;skin.bind(source.skeleton,source.bindMatrix);hull=skin;}else hull=new THREE.Mesh(mesh.geometry,material);
-   hull.name=mesh.name+'__outline';hull.userData.BA_auxiliary=true;hull.userData.isOutline=true;hull.frustumCulled=false;hull.renderOrder=-1;
+   hull.name=mesh.name+'__outline';hull.userData.BA_auxiliary=true;hull.userData.isOutline=true;hull.frustumCulled=false;hull.renderOrder=silhouette?1000:-1;
    hull.morphTargetInfluences=mesh.morphTargetInfluences;hull.morphTargetDictionary=mesh.morphTargetDictionary;hull.visible=false;
    // Hulls are visual only; they must not enlarge picking or framing bounds.
-   hull.raycast=()=>{};mesh.add(hull);this.meshes.push(hull);this.materials.push(material);
+   hull.raycast=()=>{};mesh.add(hull);this.meshes.push(hull);
+   this.outlines.push({mesh:hull,material,furniture:isFurniture(mesh)});
   }
  }
- apply(enabled:boolean,width:number){for(const mesh of this.meshes)mesh.visible=enabled&&width>0;for(const m of this.materials)m.uniforms.outlineWidth.value=.002*width/100;}
- dispose(){for(const mesh of this.meshes)mesh.removeFromParent();for(const m of this.materials)m.dispose();this.meshes.length=this.materials.length=0;}
+ apply(enabled:boolean,width:number,furnitureEnabled=enabled,furnitureWidth=width){
+  for(const {mesh,material,furniture} of this.outlines){
+   const percent=furniture?furnitureWidth:width;
+   mesh.visible=(furniture?furnitureEnabled:enabled)&&percent>0;
+   material.uniforms.outlineWidth.value=.002*percent/100;
+  }
+ }
+ dispose(){for(const {mesh,material} of this.outlines){mesh.removeFromParent();material.dispose();}this.meshes.length=this.outlines.length=0;}
 }

@@ -1,0 +1,129 @@
+{
+  "id": "npc_armoredcar_wakamo_mg",
+  "name": "若藻 · 装甲车（首领）",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "ArmoredCar_Wakamo_MG",
+    "armoredcar_wakamo_mg",
+    "ArmoredCar Wakamo MG"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/ArmoredCar_Wakamo_MG/ArmoredCar_Wakamo_MG.prefab"
+  },
+  "animations": {
+    "idle": "ArmoredCar_Wakamo_MG_Normal_Idle--57d24f4bf610fe56",
+    "interact": "ArmoredCar_Wakamo_MG_Appear--51fadcdc5345e044"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "ArmoredCar_Wakamo_MG_Normal_Idle--57d24f4bf610fe56",
+      "sourceName": "ArmoredCar_Wakamo_MG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "ArmoredCar_Wakamo_MG_Appear--51fadcdc5345e044",
+      "sourceName": "ArmoredCar_Wakamo_MG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_armoredcar_wakamo_op",
+      "label": "ArmoredCar · Wakamo · OP",
+      "clip": "ArmoredCar_Wakamo_OP--95cc1e5f7be1774a",
+      "sourceName": "ArmoredCar_Wakamo_OP",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01",
+      "label": "EX01",
+      "clip": "ArmoredCar_Wakamo_MG_EX01--f139508735931707",
+      "sourceName": "ArmoredCar_Wakamo_MG_EX01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "EX02",
+      "clip": "ArmoredCar_Wakamo_MG_EX02--673421f59304e504",
+      "sourceName": "ArmoredCar_Wakamo_MG_EX02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex03",
+      "label": "EX03",
+      "clip": "ArmoredCar_Wakamo_MG_EX03--561e4568b52d91d0",
+      "sourceName": "ArmoredCar_Wakamo_MG_EX03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "ArmoredCar_Wakamo_MG_Move_End_Normal--e1d91c33b19faaa",
+      "sourceName": "ArmoredCar_Wakamo_MG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "ArmoredCar_Wakamo_MG_Move_Ing--20aab0ea49c4f91f",
+      "sourceName": "ArmoredCar_Wakamo_MG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "ArmoredCar_Wakamo_MG_Normal_Attack_Delay--50a98259086274db",
+      "sourceName": "ArmoredCar_Wakamo_MG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "ArmoredCar_Wakamo_MG_Normal_Attack_End--6deb4a692f81a4e",
+      "sourceName": "ArmoredCar_Wakamo_MG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "ArmoredCar_Wakamo_MG_Normal_Attack_Ing--c9903d83a132e500",
+      "sourceName": "ArmoredCar_Wakamo_MG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "ArmoredCar_Wakamo_MG_Normal_Attack_Start--a209e9584232706e",
+      "sourceName": "ArmoredCar_Wakamo_MG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "ArmoredCar_Wakamo_MG_Normal_Reload--50e74a8b6f5825d7",
+      "sourceName": "ArmoredCar_Wakamo_MG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "ArmoredCar_Wakamo_MG_Vital_Death--417e43eeb825664c",
+      "sourceName": "ArmoredCar_Wakamo_MG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "ArmoredCar_Wakamo_MG_Vital_Panic--b2c85792ecacca8",
+      "sourceName": "ArmoredCar_Wakamo_MG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

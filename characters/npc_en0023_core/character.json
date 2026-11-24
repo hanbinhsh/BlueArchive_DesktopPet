@@ -1,0 +1,198 @@
+{
+  "id": "npc_en0023_core",
+  "name": "EN0023 Core",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0023_Core",
+    "en0023_core"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0023_Core/EN0023_Core.prefab"
+  },
+  "animations": {
+    "idle": "EN0023_Core_Nomal_Idle--3d59b1c37ee726b9",
+    "interact": "EN0023_Core_Normal_Attack_Ing--ef4882cb3b8a89dc"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0023_Core_Nomal_Idle--3d59b1c37ee726b9",
+      "sourceName": "EN0023_Core_Nomal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0023_Core_Normal_Attack_Ing--ef4882cb3b8a89dc",
+      "sourceName": "EN0023_Core_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready_01",
+      "label": "战斗准备 · 01",
+      "clip": "EN0023_Core_BattleReady_01--9805940f2363e1ef",
+      "sourceName": "EN0023_Core_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_02",
+      "label": "战斗准备 · 02",
+      "clip": "EN0023_Core_BattleReady_02--9641143d757368e7",
+      "sourceName": "EN0023_Core_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_03",
+      "label": "战斗准备 · 03",
+      "clip": "EN0023_Core_BattleReady_03--e812b147338ddfa9",
+      "sourceName": "EN0023_Core_BattleReady_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_brakelever_01",
+      "label": "Cutin · BrakeLever · 01",
+      "clip": "EN0023_Core_Cutin_BrakeLever_01--4be200382cb5072a",
+      "sourceName": "EN0023_Core_Cutin_BrakeLever_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_brakelever_02",
+      "label": "Cutin · BrakeLever · 02",
+      "clip": "EN0023_Core_Cutin_BrakeLever_02--83ef186a42bfb251",
+      "sourceName": "EN0023_Core_Cutin_BrakeLever_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_brakelever_03",
+      "label": "Cutin · BrakeLever · 03",
+      "clip": "EN0023_Core_Cutin_BrakeLever_03--efe54ae1e1626001",
+      "sourceName": "EN0023_Core_Cutin_BrakeLever_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutinmesh_bg_01",
+      "label": "CutinMesh · BG · 01",
+      "clip": "EN0023_Core_CutinMesh_BG_01--1a773c89818f8671",
+      "sourceName": "EN0023_Core_CutinMesh_BG_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutinmesh_bg_02",
+      "label": "CutinMesh · BG · 02",
+      "clip": "EN0023_Core_CutinMesh_BG_02--ba01b9daaed28e6",
+      "sourceName": "EN0023_Core_CutinMesh_BG_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutinmesh_bg_03",
+      "label": "CutinMesh · BG · 03",
+      "clip": "EN0023_Core_CutinMesh_BG_03--3813a64e667b78fc",
+      "sourceName": "EN0023_Core_CutinMesh_BG_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_brakelever_public_01",
+      "label": "EN0023 · BrakeLever · Public · 01",
+      "clip": "EN0023_BrakeLever_Public_01--12ce8c84cc08e8ac",
+      "sourceName": "EN0023_BrakeLever_Public_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_brakelever_public_02",
+      "label": "EN0023 · BrakeLever · Public · 02",
+      "clip": "EN0023_BrakeLever_Public_02--f4dea35417665344",
+      "sourceName": "EN0023_BrakeLever_Public_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_brakelever_public_03",
+      "label": "EN0023 · BrakeLever · Public · 03",
+      "clip": "EN0023_BrakeLever_Public_03--d7546c132443f8a6",
+      "sourceName": "EN0023_BrakeLever_Public_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_brakelever_public_04",
+      "label": "EN0023 · BrakeLever · Public · 04",
+      "clip": "EN0023_BrakeLever_Public_04--bff1335ddcc5a346",
+      "sourceName": "EN0023_BrakeLever_Public_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_brakelever_public_05",
+      "label": "EN0023 · BrakeLever · Public · 05",
+      "clip": "EN0023_BrakeLever_Public_05--b66e654ac2ce4382",
+      "sourceName": "EN0023_BrakeLever_Public_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0023_brakelever_public_06",
+      "label": "EN0023 · BrakeLever · Public · 06",
+      "clip": "EN0023_BrakeLever_Public_06--e683dc4aaafeb225",
+      "sourceName": "EN0023_BrakeLever_Public_06",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0023_Core_Exs1--73c9e922feacf31b",
+      "sourceName": "EN0023_Core_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0023_Core_Exs2--10ccdbe1fc8883ed",
+      "sourceName": "EN0023_Core_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "EN0023_Core_Normal_Attack_Delay--7fc37246d16d2c02",
+      "sourceName": "EN0023_Core_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0023_Core_Normal_Attack_End--50c7276dc748b465",
+      "sourceName": "EN0023_Core_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0023_Core_Normal_Attack_Start--3c59ecbead74653a",
+      "sourceName": "EN0023_Core_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0023_Core_Vital_Death--822948c7f0ac0dcc",
+      "sourceName": "EN0023_Core_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "EN0023_Core_Vital_Groggy--68f607db3c8bc51c",
+      "sourceName": "EN0023_Core_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "EN0023_Core_Vital_Groggy_Death--758dd5e108562a33",
+      "sourceName": "EN0023_Core_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

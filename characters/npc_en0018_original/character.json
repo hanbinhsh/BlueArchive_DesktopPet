@@ -1,0 +1,185 @@
+{
+  "id": "npc_en0018_original",
+  "name": "EN0018 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 3.141592654,
+  "aliases": [
+    "EN0018_Original",
+    "en0018_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0018_Original/EN0018_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0018_Original_Normal_Idle--1aa7ec239488c817",
+    "interact": "EN0018_Original_Appearance--126ec9d669bd2089"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0018_Original_Normal_Idle--1aa7ec239488c817",
+      "sourceName": "EN0018_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_appearance",
+      "label": "Appearance",
+      "clip": "EN0018_Original_Appearance--126ec9d669bd2089",
+      "sourceName": "EN0018_Original_Appearance",
+      "category": "战斗"
+    },
+    {
+      "id": "native_appearance_fx",
+      "label": "Appearance · FX",
+      "clip": "EN0018_Original_Appearance_FX--6d9d2eb322187abd",
+      "sourceName": "EN0018_Original_Appearance_FX",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_idle_fx",
+      "label": "常规 · 待机 · FX",
+      "clip": "EN0018_Original_Normal_Idle_FX--7110121ede04974c",
+      "sourceName": "EN0018_Original_Normal_Idle_FX",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0018_Original_Vital_Death--dc61350b951b9e4a",
+      "sourceName": "EN0018_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death_fx",
+      "label": "状态 · 倒下 · FX",
+      "clip": "EN0018_Original_Vital_Death_FX--ed926743919ac135",
+      "sourceName": "EN0018_Original_Vital_Death_FX",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "EN0018_Original_EyeMouth_Mouth_3",
+    "defaultTile": 404,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.5,
+      0.5
+    ],
+    "events": {
+      "EN0018_Original_Vital_Death_FX--ed926743919ac135": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 0.10000001,
+          "tile": 101
+        }
+      ],
+      "EN0018_Original_Vital_Death--dc61350b951b9e4a": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 0.10000001,
+          "tile": 101
+        }
+      ],
+      "EN0018_Original_Appearance--126ec9d669bd2089": [
+        {
+          "time": 0,
+          "tile": 404
+        },
+        {
+          "time": 5.2000003,
+          "tile": 105
+        },
+        {
+          "time": 6.766667,
+          "tile": 707
+        }
+      ],
+      "EN0018_Original_Normal_Idle--1aa7ec239488c817": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 7.266667,
+          "tile": 403
+        },
+        {
+          "time": 7.566667,
+          "tile": 207
+        },
+        {
+          "time": 9.6,
+          "tile": 707
+        },
+        {
+          "time": 11.333334,
+          "tile": 404
+        },
+        {
+          "time": 20.333334,
+          "tile": 707
+        }
+      ],
+      "EN0018_Original_Appearance_FX--6d9d2eb322187abd": [
+        {
+          "time": 0,
+          "tile": 404
+        },
+        {
+          "time": 5.2000003,
+          "tile": 105
+        },
+        {
+          "time": 6.766667,
+          "tile": 707
+        }
+      ],
+      "EN0018_Original_Normal_Idle_FX--7110121ede04974c": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 7.266667,
+          "tile": 403
+        },
+        {
+          "time": 7.566667,
+          "tile": 207
+        },
+        {
+          "time": 9.6,
+          "tile": 707
+        },
+        {
+          "time": 11.333334,
+          "tile": 404
+        },
+        {
+          "time": 20.333334,
+          "tile": 707
+        }
+      ]
+    }
+  },
+  "framing": {
+    "actions": {
+      "native_appearance": {
+        "zoom": 0.65,
+        "centerY": 2.65
+      }
+    }
+  }
+}

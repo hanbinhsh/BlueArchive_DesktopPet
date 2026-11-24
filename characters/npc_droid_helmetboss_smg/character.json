@@ -1,0 +1,114 @@
+{
+  "id": "npc_droid_helmetboss_smg",
+  "name": "Droid HelmetBoss SMG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Droid_HelmetBoss_SMG",
+    "droid_helmetboss_smg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Droid_HelmetBoss_SMG/Droid_HelmetBoss_SMG.prefab"
+  },
+  "animations": {
+    "idle": "Droid_HelmetBoss_SMG_Normal_Idle--409f9fe5190b61a",
+    "interact": "Droid_HelmetBoss_SMG_Appear--4ecfcd55fe0cc0f3"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Droid_HelmetBoss_SMG_Normal_Idle--409f9fe5190b61a",
+      "sourceName": "Droid_HelmetBoss_SMG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Droid_HelmetBoss_SMG_Appear--4ecfcd55fe0cc0f3",
+      "sourceName": "Droid_HelmetBoss_SMG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs01",
+      "label": "Exs01",
+      "clip": "Droid_HelmetBoss_SMG_Exs01--fabe25b25fa56317",
+      "sourceName": "Droid_HelmetBoss_SMG_Exs01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02",
+      "label": "Exs02",
+      "clip": "Droid_HelmetBoss_SMG_Exs02--92d525eb47f2acac",
+      "sourceName": "Droid_HelmetBoss_SMG_Exs02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Droid_HelmetBoss_SMG_Move_End_Normal--20d25f7d80efe241",
+      "sourceName": "Droid_HelmetBoss_SMG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Droid_HelmetBoss_SMG_Move_Ing--22b71e253a19e4fb",
+      "sourceName": "Droid_HelmetBoss_SMG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Droid_HelmetBoss_SMG_Normal_Attack_Delay--f202309044d7f3a8",
+      "sourceName": "Droid_HelmetBoss_SMG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Droid_HelmetBoss_SMG_Normal_Attack_End--226cde6e118a80d0",
+      "sourceName": "Droid_HelmetBoss_SMG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Droid_HelmetBoss_SMG_Normal_Attack_Ing--d7102091be00594d",
+      "sourceName": "Droid_HelmetBoss_SMG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Droid_HelmetBoss_SMG_Normal_Attack_Start--ebe6b3918f624a9c",
+      "sourceName": "Droid_HelmetBoss_SMG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Droid_HelmetBoss_SMG_Normal_Reload--8e526e1717b8e4d5",
+      "sourceName": "Droid_HelmetBoss_SMG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Droid_HelmetBoss_SMG_Vital_Death--b31fca64f4bba3fc",
+      "sourceName": "Droid_HelmetBoss_SMG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Droid_HelmetBoss_SMG_Vital_Panic--499492d03f396faa",
+      "sourceName": "Droid_HelmetBoss_SMG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

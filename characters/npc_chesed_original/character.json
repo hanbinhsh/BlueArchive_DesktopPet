@@ -1,0 +1,86 @@
+{
+  "id": "npc_chesed_original",
+  "name": "切赛德",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Chesed_Original",
+    "chesed_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Chesed_Original/Chesed_Original.prefab"
+  },
+  "animations": {
+    "idle": "Chesed_Original_Idle--b7a2b0c3efe3c01d",
+    "interact": "Chesed_Original_Exs01--e62bf9931d556fdd"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Chesed_Original_Idle--b7a2b0c3efe3c01d",
+      "sourceName": "Chesed_Original_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Chesed_Original_Exs01--e62bf9931d556fdd",
+      "sourceName": "Chesed_Original_Exs01",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready_01",
+      "label": "战斗准备 · 01",
+      "clip": "Chesed_Original_BattleReady_01--5e5a5d5a52bea6ec",
+      "sourceName": "Chesed_Original_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_02",
+      "label": "战斗准备 · 02",
+      "clip": "Chesed_Original_BattleReady_02--6ca84fca3f3c1edf",
+      "sourceName": "Chesed_Original_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02",
+      "label": "Exs02",
+      "clip": "Chesed_Original_Exs02--8524083b9014a5c4",
+      "sourceName": "Chesed_Original_Exs02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs03",
+      "label": "Exs03",
+      "clip": "Chesed_Original_Exs03--c5a1cfe541087f77",
+      "sourceName": "Chesed_Original_Exs03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_groggy",
+      "label": "虚弱",
+      "clip": "Chesed_Original_Groggy--cc49e7b639257d3e",
+      "sourceName": "Chesed_Original_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Chesed_Original_Vital_Death--92ceeb8b8747b2b0",
+      "sourceName": "Chesed_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Chesed_Original_Vital_Groggy_Death--bb31800238dcaab1",
+      "sourceName": "Chesed_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

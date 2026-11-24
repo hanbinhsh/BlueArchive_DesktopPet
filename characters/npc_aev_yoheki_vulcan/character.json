@@ -1,0 +1,114 @@
+{
+  "id": "npc_aev_yoheki_vulcan",
+  "name": "AEV Yoheki Vulcan",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "AEV_Yoheki_Vulcan",
+    "aev_yoheki_vulcan"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/AEV_Yoheki_Vulcan/AEV_Yoheki_Vulcan.prefab"
+  },
+  "animations": {
+    "idle": "AEV_Yoheki_Vulcan_Normal_Idle--e08f19db8ffdc443",
+    "interact": "AEV_Yoheki_Vulcan_Appear--47ab25bd4f46b062"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "AEV_Yoheki_Vulcan_Normal_Idle--e08f19db8ffdc443",
+      "sourceName": "AEV_Yoheki_Vulcan_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "AEV_Yoheki_Vulcan_Appear--47ab25bd4f46b062",
+      "sourceName": "AEV_Yoheki_Vulcan_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "EX01",
+      "clip": "AEV_Yoheki_Vulcan_EX01--77422adafefe8632",
+      "sourceName": "AEV_Yoheki_Vulcan_EX01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "EX02",
+      "clip": "AEV_Yoheki_Vulcan_EX02--2c78242b95fc6a5e",
+      "sourceName": "AEV_Yoheki_Vulcan_EX02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "AEV_Yoheki_Vulcan_Move_End_Normal--1bd92c941b799295",
+      "sourceName": "AEV_Yoheki_Vulcan_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "AEV_Yoheki_Vulcan_Move_Ing--17db9b36d9b1449",
+      "sourceName": "AEV_Yoheki_Vulcan_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "AEV_Yoheki_Vulcan_Normal_Attack_Delay--dbc9f1c5de74094a",
+      "sourceName": "AEV_Yoheki_Vulcan_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "AEV_Yoheki_Vulcan_Normal_Attack_End--acc2259dc802774a",
+      "sourceName": "AEV_Yoheki_Vulcan_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "AEV_Yoheki_Vulcan_Normal_Attack_Ing--cbde2e60e3bee35e",
+      "sourceName": "AEV_Yoheki_Vulcan_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "AEV_Yoheki_Vulcan_Normal_Attack_Start--3b076b9f3d4a17c3",
+      "sourceName": "AEV_Yoheki_Vulcan_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "AEV_Yoheki_Vulcan_Normal_Reload--c8a353b376683ac7",
+      "sourceName": "AEV_Yoheki_Vulcan_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "AEV_Yoheki_Vulcan_Vital_Death--ce4d1dc707724c74",
+      "sourceName": "AEV_Yoheki_Vulcan_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "AEV_Yoheki_Vulcan_Vital_Panic--d587cae67f1d9b71",
+      "sourceName": "AEV_Yoheki_Vulcan_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

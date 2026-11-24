@@ -386,22 +386,6 @@
       ]
     }
   },
-  "framing": {
-    "actions": {
-      "original_exs_cutin_03": {
-        "zoom": 0.9212313289475106,
-        "centerY": 0.5074324365727862
-      },
-      "original_exs_cutin_04": {
-        "zoom": 0.5508499770319142,
-        "centerY": 1.5110073027209803
-      },
-      "original_exs_cutin_02": {
-        "zoom": 0.8945821027366794,
-        "centerY": 0.507432437098398
-      }
-    }
-  },
   "furniture": [
     {
       "id": "f211317_0",
@@ -622,5 +606,21 @@
         ]
       }
     ]
+  },
+  "framing": {
+    "actions": {
+      "original_exs_cutin_03": {
+        "zoom": 0.9212313289475106,
+        "centerY": 0.5074324365727862
+      },
+      "original_exs_cutin_04": {
+        "zoom": 0.5508499770319142,
+        "centerY": 1.5110073027209803
+      },
+      "original_exs_cutin_02": {
+        "zoom": 0.8945821027366794,
+        "centerY": 0.507432437098398
+      }
+    }
   }
 }

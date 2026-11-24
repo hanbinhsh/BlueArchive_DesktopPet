@@ -5,7 +5,7 @@
 import copy, hashlib, io, json, math, pathlib, random
 import numpy as np
 from PIL import Image
-from particle_emission import emission_times, burst_times, limit_births
+from particle_emission import emission_times, burst_times, limit_births, bounded_constant_births
 from glb import append_accessor, append_view
 from static_fx_meshes import attach_static_particles
 from fx_hierarchy import annotate, reparent
@@ -34,6 +34,7 @@ SHADER_KINDS = {
     'FX_SHADER_Step_0': 'step',
     'FX_SHADER_Multiplicative_0': 'multiply',
     'FX_SHADER_Additive_0': 'add',
+    'FX_SHADER_AlwaysView_Add': 'alwaysViewAdd',
     'FX_SHADER_Main_Add_Channel_Distort_1a': 'channel',
     'FX_SHADER_Main_Add_Channel_Distort_0': 'classic',
     'FX_SHADER_Matcap': 'matcap',
@@ -53,6 +54,7 @@ EXTRA_SHADERS = {
 
 ALLOWED_MODULES = [
     'InitialModule', 'SizeModule', 'RotationModule', 'ColorModule', 'UVModule',
+    'ColorBySpeedModule', 'RotationBySpeedModule',
     'VelocityModule', 'CustomDataModule', 'ShapeModule', 'ClampVelocityModule', 'SubModule',
 ]
 
@@ -307,8 +309,24 @@ def attach_effect(
                 seed = int.from_bytes(hashlib.sha256((n['path'] + str(p.get('randomSeed') or ctrl.get('seed', 0))).encode()).digest()[:4], 'little')
                 rng = random.Random(seed)
                 persistent = bool(ctrl.get('persistent')) or (bool(ctrl.get('existing')) and not ctrl.get('restartOnActivation', False))
-                length_sec = max(0.01, float(p.get('lengthInSec', 1.0)))
+                source_length = max(0.01, float(p.get('lengthInSec', 1.0)))
+                length_sec = source_length
                 sim_speed = max(0.01, float(p.get('simulationSpeed', 1.0)))
+                bursts = p['EmissionModule'].get('m_Bursts', [])
+                lifetime = p['InitialModule']['startLifetime']
+                periodic_burst = False
+                rate_curve = p['EmissionModule']['rateOverTime']
+                if persistent and p['looping'] and rate_curve['minMaxState'] == 0 and rate_curve['scalar'] == 0 and len(bursts) == 1:
+                    burst = bursts[0]
+                    interval = burst['repeatInterval']
+                    if (burst['cycleCount'] == 0 and burst['time'] == 0 and interval > 0
+                            and source_length / interval > 100000 and lifetime['minMaxState'] in (0, 3)):
+                        # One repeat window contains the complete live set of a
+                        # prewarmed emitter with an effectively infinite duration.
+                        max_life = lifetime['scalar'] if lifetime['minMaxState'] == 0 else max(lifetime['scalar'], lifetime['minScalar'])
+                        length_sec = interval * (math.ceil(max_life / interval) + 1)
+                        shaped = True
+                        periodic_burst = True
                 first_generation = -1 if p.get('prewarm') else 0
                 last_generation = max(1, math.ceil(((ctrl['duration'] * ctrl.get('speed', 1.0) + ctrl.get('clipIn', 0.0)) * sim_speed) / length_sec))
                 if persistent and shaped and p['looping']:
@@ -317,7 +335,7 @@ def attach_effect(
                         last_generation = max(1, math.ceil(max(lifetime['scalar'], lifetime['minScalar']) / length_sec) + 1)
                     else:
                         last_generation = min(last_generation, 3)
-                last_generation = min(last_generation, 12)
+                last_generation = first_generation + 1 if periodic_burst else min(last_generation, 12)
                 recycle_period = (last_generation - first_generation) * length_sec
                 generations = range(first_generation, last_generation) if shaped and p['looping'] else [0]
 
@@ -340,7 +358,16 @@ def attach_effect(
                     if persistent and shaped and p['looping']:
                         end = last_generation * length_sec
                     begin = -length_sec if p.get('prewarm') else 0
-                    for birth in emission_times(p['EmissionModule']['rateOverTime'], begin, end, length_sec, seed=seed):
+                    init = p['InitialModule']
+                    can_bound = (rate >= 100 and not schedule and not p.get('ringBufferMode', 0)
+                                 and p['EmissionModule']['rateOverTime']['minMaxState'] == 0
+                                 and init['startLifetime']['minMaxState'] == 0 and p['startDelay']['minMaxState'] == 0)
+                    if can_bound:
+                        births = bounded_constant_births(rate, begin, end, init['startLifetime']['scalar'],
+                                                         init['maxNumParticles'], max_particles_per_emitter)
+                    else:
+                        births = emission_times(p['EmissionModule']['rateOverTime'], begin, end, length_sec, seed=seed)
+                    for birth in births:
                         schedule.append((birth, 0, 1, rng.getrandbits(32)))
 
                 if any(b['cycleCount'] == 0 for b in p['EmissionModule'].get('m_Bursts', [])):
@@ -378,8 +405,8 @@ def attach_effect(
                         'simulationSpeed': sim_speed,
                         'simulationSpace': p.get('moveWithTransform', 0),
                         'renderer': {k: renderer.get(k, 0) for k in ['m_Enabled', 'm_RenderMode', 'm_RenderAlignment', 'm_SortingOrder', 'm_SortingFudge', 'm_LengthScale', 'm_VelocityScale', 'm_CameraVelocityScale', 'm_Flip', 'm_ApplyActiveColorSpace', 'm_VertexStreams', 'm_UseCustomVertexStreams']},
-                        'emissionPeriod': length_sec,
-                        'initialTime': (birth % length_sec) / length_sec,
+                        'emissionPeriod': source_length,
+                        'initialTime': (birth % source_length) / source_length,
                         'persistent': persistent,
                         'delay': curve(p['startDelay']),
                         'burst': birth,
@@ -453,11 +480,12 @@ def attach_effect(
                                 elif prop['m_Type'] in [2, 3]:
                                     fx['floats'].setdefault(prop['m_Name'], prop['m_DefValue[0]'])
                             SRGB_VISUAL_KINDS = {
-                                'blend', 'add', 'mask', 'distort', 'distortSoft', 'distort1', 'channel',
+                                'blend', 'add', 'alwaysViewAdd', 'mask', 'distort', 'distortSoft', 'distort1', 'channel',
                                 'doubleSoft', 'doubleDistort', 'step', 'step1', 'unlit', 'unlitVC', 'multiply',
                             }
                             for slot, key in [
                                 ('_Texture', 'mainTexture'), ('_MainTex', 'mainTexture'), ('_MainTexRGBA', 'mainTexture'),
+                                ('_FX_TEX_FocusLine', 'mainTexture'), ('_TextureSample0', 'maskTexture'),
                                 ('_FlowTexRGB', 'distortTexture'), ('_Tex_Main', 'mainTexture'), ('_Tex_MainRGB', 'mainTexture'),
                                 ('_Tex_DistortRG', 'distortTexture'), ('_Main_TexRGBA', 'mainTexture'), ('_Tex_Mask', 'maskTexture'),
                                 ('_Sub_Tex', 'maskTexture'), ('_Tex_Distort', 'distortTexture'), ('_Tex_RDistortGDissolve', 'dissolveTexture'),

@@ -1,0 +1,107 @@
+{
+  "id": "npc_arona",
+  "name": "阿洛娜",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Arona_Original_Gacha",
+    "arona"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/NPCs/Arona/Arona_Original_Gacha.prefab"
+  },
+  "animations": {
+    "idle": "Arona_Original_AroPla_Cacha_02_Idle--208c6c0590f51ef1",
+    "interact": "Arona_Original_AroPla_Cacha_02_Reaction--885f4c349d5346b0"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Arona_Original_AroPla_Cacha_02_Idle--208c6c0590f51ef1",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Arona_Original_AroPla_Cacha_02_Reaction--885f4c349d5346b0",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_Reaction",
+      "category": "常用"
+    },
+    {
+      "id": "native_anim",
+      "label": "Anim",
+      "clip": "Arona_Original_Gacha_Anim--2d0f654dd70108f6",
+      "sourceName": "Arona_Original_Gacha_Anim",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_aropla_cacha_01",
+      "label": "Arona · Original · AroPla · Cacha · 01",
+      "clip": "Arona_Original_AroPla_Cacha_01--8126545c316c188a",
+      "sourceName": "Arona_Original_AroPla_Cacha_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_aropla_cacha_02_blink",
+      "label": "Arona · Original · AroPla · Cacha · 02 · 眨眼",
+      "clip": "Arona_Original_AroPla_Cacha_02_Blink--3c88ce3f60ca5f28",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_Blink",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_aropla_cacha_02_blink_02",
+      "label": "Arona · Original · AroPla · Cacha · 02 · 眨眼 · 02",
+      "clip": "Arona_Original_AroPla_Cacha_02_Blink_02--603785f326b7e063",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_Blink_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_aropla_cacha_02_end",
+      "label": "Arona · Original · AroPla · Cacha · 02 · 结束",
+      "clip": "Arona_Original_AroPla_Cacha_02_End--768196cead8bd17e",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_aropla_cacha_02_move",
+      "label": "Arona · Original · AroPla · Cacha · 02 · 移动",
+      "clip": "Arona_Original_AroPla_Cacha_02_Move--7550f76eb17dcb5",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_Move",
+      "category": "移动"
+    },
+    {
+      "id": "native_arona_original_aropla_cacha_02_smile",
+      "label": "Arona · Original · AroPla · Cacha · 02 · 微笑",
+      "clip": "Arona_Original_AroPla_Cacha_02_Smile--847fcd50535f9dbb",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_Smile",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_aropla_cacha_02_start",
+      "label": "Arona · Original · AroPla · Cacha · 02 · 开始",
+      "clip": "Arona_Original_AroPla_Cacha_02_Start--39fb62369f0039d3",
+      "sourceName": "Arona_Original_AroPla_Cacha_02_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_sack_idle",
+      "label": "Arona · Original · Sack · 待机",
+      "clip": "Arona_Original_Sack_Idle--fca1e9811f655017",
+      "sourceName": "Arona_Original_Sack_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_arona_original_sack_open",
+      "label": "Arona · Original · Sack · Open",
+      "clip": "Arona_Original_Sack_Open--575cd9efffa7c8fb",
+      "sourceName": "Arona_Original_Sack_Open",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

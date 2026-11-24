@@ -1,0 +1,227 @@
+{
+  "id": "npc_dr_npc_0001",
+  "name": "宫子 · 泳装（骰子赛）",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "DR_NPC_0001",
+    "dr_npc_0001",
+    "DR NPC 0001"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/DR_NPC_0001/DR_NPC_0001.prefab"
+  },
+  "animations": {
+    "idle": "CH0215_DiceRace_Idle--551b7d0776b8af13",
+    "interact": "CH0215_DiceRace_Finish--5f29dd93895141ee"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CH0215_DiceRace_Idle--551b7d0776b8af13",
+      "sourceName": "CH0215_DiceRace_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_ch0184_dicerace_finish",
+      "label": "CH0184 · DiceRace · Finish",
+      "clip": "CH0184_DiceRace_Finish--29639aaa1c2e0886",
+      "sourceName": "CH0184_DiceRace_Finish",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0184_dicerace_run",
+      "label": "CH0184 · DiceRace · Run",
+      "clip": "CH0184_DiceRace_Run--ddd3037e998981d1",
+      "sourceName": "CH0184_DiceRace_Run",
+      "category": "移动"
+    },
+    {
+      "id": "native_ch0184_dicerace_run_end",
+      "label": "CH0184 · DiceRace · Run · 结束",
+      "clip": "CH0184_DiceRace_Run_End--4f941714f93fbb73",
+      "sourceName": "CH0184_DiceRace_Run_End",
+      "category": "移动"
+    },
+    {
+      "id": "native_ch0215_dicerace_finish",
+      "label": "CH0215 · DiceRace · Finish",
+      "clip": "CH0215_DiceRace_Finish--5f29dd93895141ee",
+      "sourceName": "CH0215_DiceRace_Finish",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0215_dicerace_idle",
+      "label": "CH0215 · DiceRace · 待机",
+      "clip": "CH0215_DiceRace_Idle--551b7d0776b8af13",
+      "sourceName": "CH0215_DiceRace_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0218_dicerace_reward",
+      "label": "CH0218 · DiceRace · Reward",
+      "clip": "CH0218_DiceRace_Reward--295c7a4b93150503",
+      "sourceName": "CH0218_DiceRace_Reward",
+      "category": "战斗"
+    }
+  ],
+  "note": "小游戏骰子赛的原版泳装模型，待机与单击使用该角色配置的动作。共用动作保留身体动画。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "CH0215_EyeMouth_Mouth_4",
+    "defaultTile": 401,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.125,
+      0.5
+    ],
+    "events": {
+      "CH0184_DiceRace_Run--ddd3037e998981d1": [
+        {
+          "time": 0,
+          "tile": 502
+        }
+      ],
+      "CH0184_DiceRace_Finish--29639aaa1c2e0886": [
+        {
+          "time": 0,
+          "tile": 503
+        },
+        {
+          "time": 0.8000001,
+          "tile": 502
+        },
+        {
+          "time": 1.5333334,
+          "tile": 404
+        },
+        {
+          "time": 1.7666668,
+          "tile": 707
+        },
+        {
+          "time": 2.4,
+          "tile": 704
+        }
+      ],
+      "CH0184_DiceRace_Run_End--4f941714f93fbb73": [
+        {
+          "time": 0,
+          "tile": 502
+        },
+        {
+          "time": 0.20000002,
+          "tile": 404
+        },
+        {
+          "time": 0.5666667,
+          "tile": 704
+        }
+      ],
+      "CH0184_DiceRace_Idle--72af8421835279fc": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 3.0000002,
+          "tile": 502
+        },
+        {
+          "time": 4.7,
+          "tile": 704
+        },
+        {
+          "time": 6.033334,
+          "tile": 402
+        },
+        {
+          "time": 7.8,
+          "tile": 704
+        }
+      ],
+      "CH0218_DiceRace_Reward--295c7a4b93150503": [
+        {
+          "time": 0,
+          "tile": 305
+        },
+        {
+          "time": 1.1666667,
+          "tile": 705
+        },
+        {
+          "time": 1.4333334,
+          "tile": 704
+        },
+        {
+          "time": 1.6666667,
+          "tile": 705
+        },
+        {
+          "time": 3.0666668,
+          "tile": 300
+        }
+      ],
+      "CH0215_DiceRace_Idle--551b7d0776b8af13": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 7.033334,
+          "tile": 402
+        },
+        {
+          "time": 7.6333337,
+          "tile": 604
+        },
+        {
+          "time": 8.8,
+          "tile": 402
+        },
+        {
+          "time": 12.366668,
+          "tile": 200
+        },
+        {
+          "time": 13.700001,
+          "tile": 602
+        },
+        {
+          "time": 16.866667,
+          "tile": 401
+        }
+      ],
+      "CH0215_DiceRace_Finish--5f29dd93895141ee": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 0.26666668,
+          "tile": 402
+        },
+        {
+          "time": 0.9333334,
+          "tile": 300
+        },
+        {
+          "time": 1.3000001,
+          "tile": 705
+        },
+        {
+          "time": 2.5666668,
+          "tile": 300
+        },
+        {
+          "time": 2.6000001,
+          "tile": 401
+        }
+      ]
+    }
+  }
+}

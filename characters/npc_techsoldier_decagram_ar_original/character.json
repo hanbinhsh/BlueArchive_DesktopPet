@@ -1,0 +1,142 @@
+{
+  "id": "npc_techsoldier_decagram_ar_original",
+  "name": "TechSoldier Decagram AR Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "TechSoldier_Decagram_AR_Original",
+    "techsoldier_decagram_ar_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/TechSoldier_Decagram_AR_Original/TechSoldier_Decagram_AR_Original.prefab"
+  },
+  "animations": {
+    "idle": "TechSoldier_Decagram_AR_Original_Normal_Idle--7dff6a80fdd2fec1",
+    "interact": "TechSoldier_Decagram_AR_Original_Appear--951f9d8dc8e77d88"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal_Idle--7dff6a80fdd2fec1",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "TechSoldier_Decagram_AR_Original_Appear--951f9d8dc8e77d88",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_appear_fix",
+      "label": "登场 · Fix",
+      "clip": "TechSoldier_Decagram_AR_Original_Appear_Fix--c124c2ad1590c847",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Appear_Fix",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "TechSoldier_Decagram_AR_Original_Exs--b7a0c5fb2d36cece",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "TechSoldier_Decagram_AR_Original_Move_End_Normal--26b5f46944e7f60a",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "TechSoldier_Decagram_AR_Original_Move_Ing--318c5446403a6ba3",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal01_attack_delay",
+      "label": "Normal01 · 攻击 · Delay",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Delay--607eab87e8b5a755",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal01_attack_end",
+      "label": "Normal01 · 攻击 · 结束",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_End--ae8b8f559fc58007",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal01_attack_ing",
+      "label": "Normal01 · 攻击 · 持续",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Ing--6c9f49cc376eea1c",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal01_attack_start",
+      "label": "Normal01 · 攻击 · 开始",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Start--2a80f8cf5ae112f0",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal01_reload",
+      "label": "Normal01 · 换弹",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal01_Reload--42d7dcdf03c0de7b",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal01_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal02_attack_ing",
+      "label": "Normal02 · 攻击 · 持续",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal02_Attack_Ing--d1ed517a7481a85c",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal02_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal02_attack_start",
+      "label": "Normal02 · 攻击 · 开始",
+      "clip": "TechSoldier_Decagram_AR_Original_Normal02_Attack_Start--a41eb1ac176440bb",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Normal02_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public01",
+      "label": "Public01",
+      "clip": "TechSoldier_Decagram_AR_Original_Public01--a1d961495ce1b597",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Public01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "TechSoldier_Decagram_AR_Original_Vital_Death--7fa0dafe43db882d",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death_fix",
+      "label": "状态 · 倒下 · Fix",
+      "clip": "TechSoldier_Decagram_AR_Original_Vital_Death_Fix--30b8f000a405cf5b",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Vital_Death_Fix",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "TechSoldier_Decagram_AR_Original_Vital_Panic--6af996de08ad395d",
+      "sourceName": "TechSoldier_Decagram_AR_Original_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

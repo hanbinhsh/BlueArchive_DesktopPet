@@ -1,0 +1,198 @@
+{
+  "id": "npc_hod_original",
+  "name": "霍德",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "HOD_Original",
+    "hod_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/HOD_Original/HOD_Original.prefab"
+  },
+  "animations": {
+    "idle": "HOD_TemporaryTower_Normal_Idle--559c1ca547f3a8bb",
+    "interact": "HOD_TemporaryTower_Appear--83259ccfeefcdae1"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "HOD_TemporaryTower_Normal_Idle--559c1ca547f3a8bb",
+      "sourceName": "HOD_TemporaryTower_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "HOD_TemporaryTower_Appear--83259ccfeefcdae1",
+      "sourceName": "HOD_TemporaryTower_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "HOD_Original_BattleReady--bef60fe520e8396f",
+      "sourceName": "HOD_Original_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "HOD_Original_Exs1--ada1a9166bb3508c",
+      "sourceName": "HOD_Original_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "HOD_Original_Exs2--ad0bb6ace80c7f72",
+      "sourceName": "HOD_Original_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "HOD_Original_Exs3--12f3e8e643fe4419",
+      "sourceName": "HOD_Original_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4",
+      "label": "Exs4",
+      "clip": "HOD_Original_Exs4--29795677c271b693",
+      "sourceName": "HOD_Original_Exs4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs5",
+      "label": "Exs5",
+      "clip": "HOD_Original_Exs5--6fa6f81338dd63a6",
+      "sourceName": "HOD_Original_Exs5",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_battleready",
+      "label": "HOD · TemporaryTower · 战斗准备",
+      "clip": "HOD_TemporaryTower_BattleReady--e5b4d1537af71910",
+      "sourceName": "HOD_TemporaryTower_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_exs",
+      "label": "HOD · TemporaryTower · 技能",
+      "clip": "HOD_TemporaryTower_Exs--4d8feabe33ea32d5",
+      "sourceName": "HOD_TemporaryTower_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_normal_attack_delay",
+      "label": "HOD · TemporaryTower · 常规 · 攻击 · Delay",
+      "clip": "HOD_TemporaryTower_Normal_Attack_Delay--51e22c328a9e8c6a",
+      "sourceName": "HOD_TemporaryTower_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_normal_attack_end",
+      "label": "HOD · TemporaryTower · 常规 · 攻击 · 结束",
+      "clip": "HOD_TemporaryTower_Normal_Attack_End--25188673d0c577e0",
+      "sourceName": "HOD_TemporaryTower_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_normal_attack_ing",
+      "label": "HOD · TemporaryTower · 常规 · 攻击 · 持续",
+      "clip": "HOD_TemporaryTower_Normal_Attack_Ing--7266afee2dc276e1",
+      "sourceName": "HOD_TemporaryTower_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_normal_attack_start",
+      "label": "HOD · TemporaryTower · 常规 · 攻击 · 开始",
+      "clip": "HOD_TemporaryTower_Normal_Attack_Start--493db26433b900ce",
+      "sourceName": "HOD_TemporaryTower_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_normal_reload",
+      "label": "HOD · TemporaryTower · 常规 · 换弹",
+      "clip": "HOD_TemporaryTower_Normal_Reload--cf3b94572bf13367",
+      "sourceName": "HOD_TemporaryTower_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_vital_death",
+      "label": "HOD · TemporaryTower · 状态 · 倒下",
+      "clip": "HOD_TemporaryTower_Vital_Death--48da98b4a4d8ac3d",
+      "sourceName": "HOD_TemporaryTower_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_temporarytower_vital_panic",
+      "label": "HOD · TemporaryTower · 状态 · 惊慌",
+      "clip": "HOD_TemporaryTower_Vital_Panic--f9be3650779ab3f8",
+      "sourceName": "HOD_TemporaryTower_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_idle",
+      "label": "待机",
+      "clip": "HOD_Original_Idle--97b6baa184afd61f",
+      "sourceName": "HOD_Original_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "HOD_Original_Normal_Attack_Delay--3e68fdb41e026e41",
+      "sourceName": "HOD_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "HOD_Original_Normal_Attack_End--b7a555aac29166c0",
+      "sourceName": "HOD_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "HOD_Original_Normal_Attack_Ing--67bba23c5ad29e41",
+      "sourceName": "HOD_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "HOD_Original_Normal_Attack_Start--79ea5bb307ea1cd6",
+      "sourceName": "HOD_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange",
+      "label": "Phasechange",
+      "clip": "HOD_Original_Phasechange--c4007aa8d88c79fb",
+      "sourceName": "HOD_Original_Phasechange",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "HOD_Original_Vital_Death--565a1bb706f6dcdc",
+      "sourceName": "HOD_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "HOD_Original_Vital_Groggy--1334b7ae22fe508a",
+      "sourceName": "HOD_Original_Vital_Groggy",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -1,0 +1,136 @@
+{
+  "id": "npc_whiterabbit_millennium_mg",
+  "name": "小雪 · 白兔战斗",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "WhiteRabbit_Millennium_MG",
+    "whiterabbit_millennium_mg",
+    "WhiteRabbit Millennium MG"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/WhiteRabbit_Millennium_MG/WhiteRabbit_Millennium_MG.prefab"
+  },
+  "animations": {
+    "idle": "WhiteRabbit_Millennium_MG_Normal_Idle--5ca4d89a32b4c50e",
+    "interact": "WhiteRabbit_Millennium_MG_Appear--9fadf60f33bc1112"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "WhiteRabbit_Millennium_MG_Normal_Idle--5ca4d89a32b4c50e",
+      "sourceName": "WhiteRabbit_Millennium_MG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "WhiteRabbit_Millennium_MG_Appear--9fadf60f33bc1112",
+      "sourceName": "WhiteRabbit_Millennium_MG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "WhiteRabbit_Millennium_MG_Exs1--37baf11612cf35de",
+      "sourceName": "WhiteRabbit_Millennium_MG_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "WhiteRabbit_Millennium_MG_Exs2--bf56cc6ac2ca709e",
+      "sourceName": "WhiteRabbit_Millennium_MG_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "WhiteRabbit_Millennium_MG_Exs3--13beb2f7888858b7",
+      "sourceName": "WhiteRabbit_Millennium_MG_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4",
+      "label": "Exs4",
+      "clip": "WhiteRabbit_Millennium_MG_Exs4--7e6c4ceb783517cc",
+      "sourceName": "WhiteRabbit_Millennium_MG_Exs4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "WhiteRabbit_Millennium_MG_Move_End_Normal--dc4f98b14f031c9d",
+      "sourceName": "WhiteRabbit_Millennium_MG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "WhiteRabbit_Millennium_MG_Move_Ing--f9adb11d7eff89f2",
+      "sourceName": "WhiteRabbit_Millennium_MG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "WhiteRabbit_Millennium_MG_Normal_Attack_Delay--dff0b8a317869037",
+      "sourceName": "WhiteRabbit_Millennium_MG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "WhiteRabbit_Millennium_MG_Normal_Attack_End--6addb01c7d580c41",
+      "sourceName": "WhiteRabbit_Millennium_MG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "WhiteRabbit_Millennium_MG_Normal_Attack_Ing--9d408e5a45e1b49d",
+      "sourceName": "WhiteRabbit_Millennium_MG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "WhiteRabbit_Millennium_MG_Normal_Attack_Start--db3c21cfef4ab76b",
+      "sourceName": "WhiteRabbit_Millennium_MG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "WhiteRabbit_Millennium_MG_Normal_Reload--15846b68a6b9aded",
+      "sourceName": "WhiteRabbit_Millennium_MG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public01",
+      "label": "Public01",
+      "clip": "WhiteRabbit_Millennium_MG_Public01--f714d959522cc02a",
+      "sourceName": "WhiteRabbit_Millennium_MG_Public01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "WhiteRabbit_Millennium_MG_Vital_Death--17821bb6af9301f3",
+      "sourceName": "WhiteRabbit_Millennium_MG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "WhiteRabbit_Millennium_MG_Vital_Panic--798f6de19f29c023",
+      "sourceName": "WhiteRabbit_Millennium_MG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

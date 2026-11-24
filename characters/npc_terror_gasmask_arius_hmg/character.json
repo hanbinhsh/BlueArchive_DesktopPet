@@ -1,0 +1,191 @@
+{
+  "id": "npc_terror_gasmask_arius_hmg",
+  "name": "Terror GasMask Arius HMG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Terror_GasMask_Arius_HMG",
+    "terror_gasmask_arius_hmg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Terror_GasMask_Arius_HMG/Terror_GasMask_Arius_HMG.prefab"
+  },
+  "animations": {
+    "idle": "Terror_GasMask_Arius_HMG_Normal_Idle--515bf62b4a5e6af0",
+    "interact": "Terror_GasMask_Arius_HMG_Normal_Callsign--c535d9d4a94cfcca"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Terror_GasMask_Arius_HMG_Normal_Idle--515bf62b4a5e6af0",
+      "sourceName": "Terror_GasMask_Arius_HMG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Terror_GasMask_Arius_HMG_Normal_Callsign--c535d9d4a94cfcca",
+      "sourceName": "Terror_GasMask_Arius_HMG_Normal_Callsign",
+      "category": "常用"
+    },
+    {
+      "id": "native_appear",
+      "label": "登场",
+      "clip": "Terror_GasMask_Arius_HMG_Appear--e59c60e19f17fb0",
+      "sourceName": "Terror_GasMask_Arius_HMG_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Terror_GasMask_Arius_HMG_Exs--fe778f0223b53dce",
+      "sourceName": "Terror_GasMask_Arius_HMG_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_callsign",
+      "label": "移动 · Callsign",
+      "clip": "Terror_GasMask_Arius_HMG_Move_Callsign--f40fd2ce55b79305",
+      "sourceName": "Terror_GasMask_Arius_HMG_Move_Callsign",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Terror_GasMask_Arius_HMG_Move_End_Normal--37fdd38d188f5484",
+      "sourceName": "Terror_GasMask_Arius_HMG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_stand",
+      "label": "移动 · 结束 · Stand",
+      "clip": "Terror_GasMask_Arius_HMG_Move_End_Stand--cf1d9241341ede40",
+      "sourceName": "Terror_GasMask_Arius_HMG_Move_End_Stand",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Terror_GasMask_Arius_HMG_Move_Ing--b9f1b6acb52ed391",
+      "sourceName": "Terror_GasMask_Arius_HMG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Terror_GasMask_Arius_HMG_Normal_Attack_Delay--f5c1c26d7c649ffa",
+      "sourceName": "Terror_GasMask_Arius_HMG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Terror_GasMask_Arius_HMG_Normal_Attack_End--49d29f0162f70237",
+      "sourceName": "Terror_GasMask_Arius_HMG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Terror_GasMask_Arius_HMG_Normal_Attack_Ing--8c2d1bc773442530",
+      "sourceName": "Terror_GasMask_Arius_HMG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Terror_GasMask_Arius_HMG_Normal_Attack_Start--9cd28fec3b568a2f",
+      "sourceName": "Terror_GasMask_Arius_HMG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Terror_GasMask_Arius_HMG_Normal_Reload--b99713cbfa03c945",
+      "sourceName": "Terror_GasMask_Arius_HMG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_delay",
+      "label": "Stand · 攻击 · Delay",
+      "clip": "Terror_GasMask_Arius_HMG_Stand_Attack_Delay--66b1a844cd4a3183",
+      "sourceName": "Terror_GasMask_Arius_HMG_Stand_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_end",
+      "label": "Stand · 攻击 · 结束",
+      "clip": "Terror_GasMask_Arius_HMG_Stand_Attack_End--e27c6d3b56e0756b",
+      "sourceName": "Terror_GasMask_Arius_HMG_Stand_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_ing",
+      "label": "Stand · 攻击 · 持续",
+      "clip": "Terror_GasMask_Arius_HMG_Stand_Attack_Ing--9f7947f32523dc7",
+      "sourceName": "Terror_GasMask_Arius_HMG_Stand_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_attack_start",
+      "label": "Stand · 攻击 · 开始",
+      "clip": "Terror_GasMask_Arius_HMG_Stand_Attack_Start--d92344a662d6ea16",
+      "sourceName": "Terror_GasMask_Arius_HMG_Stand_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_callsign",
+      "label": "Stand · Callsign",
+      "clip": "Terror_GasMask_Arius_HMG_Stand_Callsign--680f7d27e351d981",
+      "sourceName": "Terror_GasMask_Arius_HMG_Stand_Callsign",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_idle",
+      "label": "Stand · 待机",
+      "clip": "Terror_GasMask_Arius_HMG_Stand_Idle--39525aa654438e94",
+      "sourceName": "Terror_GasMask_Arius_HMG_Stand_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_stand_reload",
+      "label": "Stand · 换弹",
+      "clip": "Terror_GasMask_Arius_HMG_Stand_Reload--c754bf027bf9ac85",
+      "sourceName": "Terror_GasMask_Arius_HMG_Stand_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Terror_GasMask_Arius_HMG_Vital_Death--c693b678515565e",
+      "sourceName": "Terror_GasMask_Arius_HMG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_dying_ing",
+      "label": "状态 · Dying · 持续",
+      "clip": "Terror_GasMask_Arius_HMG_Vital_Dying_Ing--3eeb24e4671edd56",
+      "sourceName": "Terror_GasMask_Arius_HMG_Vital_Dying_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Terror_GasMask_Arius_HMG_Vital_Panic--784761283556dcc1",
+      "sourceName": "Terror_GasMask_Arius_HMG_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_retreat",
+      "label": "状态 · 撤退",
+      "clip": "Terror_GasMask_Arius_HMG_Vital_Retreat--5536c196250066bd",
+      "sourceName": "Terror_GasMask_Arius_HMG_Vital_Retreat",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

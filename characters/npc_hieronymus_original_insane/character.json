@@ -1,0 +1,114 @@
+{
+  "id": "npc_hieronymus_original_insane",
+  "name": "Hieronymus Original Insane",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Hieronymus_Original_Insane",
+    "hieronymus_original_insane"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Hieronymus_Original_Insane/Hieronymus_Original_Insane.prefab"
+  },
+  "animations": {
+    "idle": "Hieronymus_Original_Idle--bb5e7e00f6d82556",
+    "interact": "Hieronymus_Original_Exs01--9163ffdade5696e4"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Hieronymus_Original_Idle--bb5e7e00f6d82556",
+      "sourceName": "Hieronymus_Original_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Hieronymus_Original_Exs01--9163ffdade5696e4",
+      "sourceName": "Hieronymus_Original_Exs01",
+      "category": "常用"
+    },
+    {
+      "id": "native_hieronymus_original_exs02",
+      "label": "Hieronymus · Original · Exs02",
+      "clip": "Hieronymus_Original_Exs02--eb4cc9febdfac219",
+      "sourceName": "Hieronymus_Original_Exs02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_exs03",
+      "label": "Hieronymus · Original · Exs03",
+      "clip": "Hieronymus_Original_Exs03--95241db6256949ea",
+      "sourceName": "Hieronymus_Original_Exs03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_exs04",
+      "label": "Hieronymus · Original · Exs04",
+      "clip": "Hieronymus_Original_Exs04--967ddb2dfdabbb95",
+      "sourceName": "Hieronymus_Original_Exs04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_groggy",
+      "label": "Hieronymus · Original · 虚弱",
+      "clip": "Hieronymus_Original_Groggy--1ef7a9113255f313",
+      "sourceName": "Hieronymus_Original_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_normal_attack_delay",
+      "label": "Hieronymus · Original · 常规 · 攻击 · Delay",
+      "clip": "Hieronymus_Original_Normal_Attack_Delay--7a07600805457edc",
+      "sourceName": "Hieronymus_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_normal_attack_end",
+      "label": "Hieronymus · Original · 常规 · 攻击 · 结束",
+      "clip": "Hieronymus_Original_Normal_Attack_End--f2d70e141153a246",
+      "sourceName": "Hieronymus_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_normal_attack_ing",
+      "label": "Hieronymus · Original · 常规 · 攻击 · 持续",
+      "clip": "Hieronymus_Original_Normal_Attack_Ing--27af7fde401bed59",
+      "sourceName": "Hieronymus_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_normal_attack_start",
+      "label": "Hieronymus · Original · 常规 · 攻击 · 开始",
+      "clip": "Hieronymus_Original_Normal_Attack_Start--38e894f6a53bc359",
+      "sourceName": "Hieronymus_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_normal_reload",
+      "label": "Hieronymus · Original · 常规 · 换弹",
+      "clip": "Hieronymus_Original_Normal_Reload--7352fb30f1624f3e",
+      "sourceName": "Hieronymus_Original_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_vital_death",
+      "label": "Hieronymus · Original · 状态 · 倒下",
+      "clip": "Hieronymus_Original_Vital_Death--ae5c3520bffeba43",
+      "sourceName": "Hieronymus_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hieronymus_original_vital_groggy_death",
+      "label": "Hieronymus · Original · 状态 · 虚弱 · 倒下",
+      "clip": "Hieronymus_Original_Vital_Groggy_Death--88f4f742699ecdf8",
+      "sourceName": "Hieronymus_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

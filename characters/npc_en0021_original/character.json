@@ -1,0 +1,451 @@
+{
+  "id": "npc_en0021_original",
+  "name": "EN0021 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0021_Original",
+    "en0021_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0021_Original/EN0021_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0021_Original_Normal_Idle_01--468d380ff82c0335",
+    "interact": "EN0021_Original_Normal_Attack_Ing--a589dd6ab47c2116"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0021_Original_Normal_Idle_01--468d380ff82c0335",
+      "sourceName": "EN0021_Original_Normal_Idle_01",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0021_Original_Normal_Attack_Ing--a589dd6ab47c2116",
+      "sourceName": "EN0021_Original_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_3phasechange_01_01",
+      "label": "3PhaseChange · 01 · 01",
+      "clip": "EN0021_Original_3PhaseChange_01_01--d4de6cb7d42044a2",
+      "sourceName": "EN0021_Original_3PhaseChange_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_3phasechange_01_02",
+      "label": "3PhaseChange · 01 · 02",
+      "clip": "EN0021_Original_3PhaseChange_01_02--e32a5a9cccd12931",
+      "sourceName": "EN0021_Original_3PhaseChange_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_3phasechange_01_03",
+      "label": "3PhaseChange · 01 · 03",
+      "clip": "EN0021_Original_3PhaseChange_01_03--51c36653c54aa2a6",
+      "sourceName": "EN0021_Original_3PhaseChange_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_3phasechange_01_04",
+      "label": "3PhaseChange · 01 · 04",
+      "clip": "EN0021_Original_3PhaseChange_01_04--d93579baa3be8df8",
+      "sourceName": "EN0021_Original_3PhaseChange_01_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_3phasechange_01_05",
+      "label": "3PhaseChange · 01 · 05",
+      "clip": "EN0021_Original_3PhaseChange_01_05--2b4e248d6a53078c",
+      "sourceName": "EN0021_Original_3PhaseChange_01_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0331_3phasechange_01_01",
+      "label": "CH0331 · 3PhaseChange · 01 · 01",
+      "clip": "CH0331_3PhaseChange_01_01--77c601db034fabcd",
+      "sourceName": "CH0331_3PhaseChange_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0331_3phasechange_01_02",
+      "label": "CH0331 · 3PhaseChange · 01 · 02",
+      "clip": "CH0331_3PhaseChange_01_02--41bea87ced457899",
+      "sourceName": "CH0331_3PhaseChange_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0331_3phasechange_01_03",
+      "label": "CH0331 · 3PhaseChange · 01 · 03",
+      "clip": "CH0331_3PhaseChange_01_03--fa6093a70becd831",
+      "sourceName": "CH0331_3PhaseChange_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0331_3phasechange_01_04",
+      "label": "CH0331 · 3PhaseChange · 01 · 04",
+      "clip": "CH0331_3PhaseChange_01_04--789eb321bd97daca",
+      "sourceName": "CH0331_3PhaseChange_01_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0333_3phasechange_01_01",
+      "label": "CH0333 · 3PhaseChange · 01 · 01",
+      "clip": "CH0333_3PhaseChange_01_01--5326172c89a4b611",
+      "sourceName": "CH0333_3PhaseChange_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0333_3phasechange_01_02",
+      "label": "CH0333 · 3PhaseChange · 01 · 02",
+      "clip": "CH0333_3PhaseChange_01_02--cc8a3deafee5c2e9",
+      "sourceName": "CH0333_3PhaseChange_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0333_3phasechange_01_03",
+      "label": "CH0333 · 3PhaseChange · 01 · 03",
+      "clip": "CH0333_3PhaseChange_01_03--1c3994caabde2a64",
+      "sourceName": "CH0333_3PhaseChange_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0333_3phasechange_01_04",
+      "label": "CH0333 · 3PhaseChange · 01 · 04",
+      "clip": "CH0333_3PhaseChange_01_04--785ecd91df1125cc",
+      "sourceName": "CH0333_3PhaseChange_01_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0334_3phasechange_01_01",
+      "label": "CH0334 · 3PhaseChange · 01 · 01",
+      "clip": "CH0334_3PhaseChange_01_01--89c436e91acd9ca9",
+      "sourceName": "CH0334_3PhaseChange_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0334_3phasechange_01_02",
+      "label": "CH0334 · 3PhaseChange · 01 · 02",
+      "clip": "CH0334_3PhaseChange_01_02--25c784b9c7ef9ebe",
+      "sourceName": "CH0334_3PhaseChange_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0334_3phasechange_01_03",
+      "label": "CH0334 · 3PhaseChange · 01 · 03",
+      "clip": "CH0334_3PhaseChange_01_03--86bea5d7604f48b1",
+      "sourceName": "CH0334_3PhaseChange_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0334_3phasechange_01_04",
+      "label": "CH0334 · 3PhaseChange · 01 · 04",
+      "clip": "CH0334_3PhaseChange_01_04--5c341cf88e77c8fc",
+      "sourceName": "CH0334_3PhaseChange_01_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0335_3phasechange_01_01",
+      "label": "CH0335 · 3PhaseChange · 01 · 01",
+      "clip": "CH0335_3PhaseChange_01_01--d16fe5af83360e5f",
+      "sourceName": "CH0335_3PhaseChange_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0335_3phasechange_01_02",
+      "label": "CH0335 · 3PhaseChange · 01 · 02",
+      "clip": "CH0335_3PhaseChange_01_02--ef63a931c7537ac2",
+      "sourceName": "CH0335_3PhaseChange_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0335_3phasechange_01_03",
+      "label": "CH0335 · 3PhaseChange · 01 · 03",
+      "clip": "CH0335_3PhaseChange_01_03--b53ae637c8199183",
+      "sourceName": "CH0335_3PhaseChange_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0335_3phasechange_01_04",
+      "label": "CH0335 · 3PhaseChange · 01 · 04",
+      "clip": "CH0335_3PhaseChange_01_04--700648c795f5f99f",
+      "sourceName": "CH0335_3PhaseChange_01_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0337_3phasechange_01_01",
+      "label": "CH0337 · 3PhaseChange · 01 · 01",
+      "clip": "CH0337_3PhaseChange_01_01--ddb71ecba93eccfc",
+      "sourceName": "CH0337_3PhaseChange_01_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0337_3phasechange_01_02",
+      "label": "CH0337 · 3PhaseChange · 01 · 02",
+      "clip": "CH0337_3PhaseChange_01_02--350b2b7d13c943a7",
+      "sourceName": "CH0337_3PhaseChange_01_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0337_3phasechange_01_03",
+      "label": "CH0337 · 3PhaseChange · 01 · 03",
+      "clip": "CH0337_3PhaseChange_01_03--3fe2336552d6d2a7",
+      "sourceName": "CH0337_3PhaseChange_01_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ch0337_3phasechange_01_04",
+      "label": "CH0337 · 3PhaseChange · 01 · 04",
+      "clip": "CH0337_3PhaseChange_01_04--e7e764b81e4a2e1d",
+      "sourceName": "CH0337_3PhaseChange_01_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_01",
+      "label": "技能 · 01",
+      "clip": "EN0021_Original_Exs_01--ea35c009226ba7a3",
+      "sourceName": "EN0021_Original_Exs_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_02",
+      "label": "技能 · 02",
+      "clip": "EN0021_Original_Exs_02--711dafab777f495d",
+      "sourceName": "EN0021_Original_Exs_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_03",
+      "label": "技能 · 03",
+      "clip": "EN0021_Original_Exs_03--77b83c609c6bd988",
+      "sourceName": "EN0021_Original_Exs_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0021_Original_Normal_Attack_End--b545006b40c08d24",
+      "sourceName": "EN0021_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "EN0021_Original_Normal_Attack_Start--1de09e63fc0e4877",
+      "sourceName": "EN0021_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_idle_02",
+      "label": "常规 · 待机 · 02",
+      "clip": "EN0021_Original_Normal_Idle_02--85b562d641343c88",
+      "sourceName": "EN0021_Original_Normal_Idle_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_idle_03",
+      "label": "常规 · 待机 · 03",
+      "clip": "EN0021_Original_Normal_Idle_03--267a4f7d582ed8c5",
+      "sourceName": "EN0021_Original_Normal_Idle_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_idle_04",
+      "label": "常规 · 待机 · 04",
+      "clip": "EN0021_Original_Normal_Idle_04--b26ebf68abf4b32c",
+      "sourceName": "EN0021_Original_Normal_Idle_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0021_Original_Vital_Death--adc517a370a7730a",
+      "sourceName": "EN0021_Original_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other",
+  "mouth": {
+    "material": "EN0020_Original_EyeMouth_Mouth_4",
+    "defaultTile": 401,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.125,
+      0.5
+    ],
+    "events": {
+      "CH0335_3PhaseChange_01_02--ef63a931c7537ac2": [],
+      "EN0021_Original_Exs_01--ea35c009226ba7a3": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "CH0337_3PhaseChange_01_04--e7e764b81e4a2e1d": [
+        {
+          "time": 0,
+          "tile": 605
+        }
+      ],
+      "EN0021_Original_3PhaseChange_01_02--e32a5a9cccd12931": [],
+      "CH0337_3PhaseChange_01_01--ddb71ecba93eccfc": [
+        {
+          "time": 0,
+          "tile": 504
+        },
+        {
+          "time": 1.466652,
+          "tile": 305
+        },
+        {
+          "time": 3.133302,
+          "tile": 507
+        }
+      ],
+      "EN0021_Original_3PhaseChange_01_04--d93579baa3be8df8": [],
+      "EN0021_Original_3PhaseChange_01_01--d4de6cb7d42044a2": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "CH0335_3PhaseChange_01_01--d16fe5af83360e5f": [],
+      "CH0333_3PhaseChange_01_02--cc8a3deafee5c2e9": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 3.166635,
+          "tile": 605
+        }
+      ],
+      "CH0331_3PhaseChange_01_03--fa6093a70becd831": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 1.733316,
+          "tile": 402
+        },
+        {
+          "time": 2.433309,
+          "tile": 107
+        }
+      ],
+      "EN0021_Original_Normal_Attack_End--b545006b40c08d24": [],
+      "CH0335_3PhaseChange_01_03--b53ae637c8199183": [],
+      "EN0021_Original_Normal_Idle_04--b26ebf68abf4b32c": [],
+      "EN0021_Original_Normal_Attack_Ing--a589dd6ab47c2116": [],
+      "CH0334_3PhaseChange_01_01--89c436e91acd9ca9": [],
+      "CH0334_3PhaseChange_01_03--86bea5d7604f48b1": [],
+      "EN0021_Original_Normal_Idle_02--85b562d641343c88": [],
+      "CH0333_3PhaseChange_01_03--1c3994caabde2a64": [],
+      "EN0021_Original_Normal_Attack_Start--1de09e63fc0e4877": [],
+      "CH0334_3PhaseChange_01_02--25c784b9c7ef9ebe": [],
+      "EN0021_Original_Normal_Idle_03--267a4f7d582ed8c5": [],
+      "EN0021_Original_3PhaseChange_01_05--2b4e248d6a53078c": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "CH0337_3PhaseChange_01_02--350b2b7d13c943a7": [
+        {
+          "time": 0,
+          "tile": 504
+        },
+        {
+          "time": 1.466652,
+          "tile": 305
+        },
+        {
+          "time": 3.133302,
+          "tile": 507
+        }
+      ],
+      "CH0337_3PhaseChange_01_03--3fe2336552d6d2a7": [],
+      "CH0331_3PhaseChange_01_02--41bea87ced457899": [
+        {
+          "time": 0,
+          "tile": 107
+        },
+        {
+          "time": 1.833315,
+          "tile": 401
+        },
+        {
+          "time": 3.099969,
+          "tile": 107
+        }
+      ],
+      "EN0021_Original_Normal_Idle_01--468d380ff82c0335": [],
+      "EN0021_Original_3PhaseChange_01_03--51c36653c54aa2a6": [],
+      "CH0333_3PhaseChange_01_01--5326172c89a4b611": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 3.166635,
+          "tile": 605
+        }
+      ],
+      "CH0334_3PhaseChange_01_04--5c341cf88e77c8fc": [
+        {
+          "time": 0,
+          "tile": 107
+        }
+      ],
+      "CH0335_3PhaseChange_01_04--700648c795f5f99f": [],
+      "EN0021_Original_Exs_02--711dafab777f495d": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "EN0021_Original_Exs_03--77b83c609c6bd988": [],
+      "CH0331_3PhaseChange_01_01--77c601db034fabcd": [
+        {
+          "time": 0,
+          "tile": 107
+        }
+      ],
+      "CH0333_3PhaseChange_01_04--785ecd91df1125cc": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "CH0331_3PhaseChange_01_04--789eb321bd97daca": [
+        {
+          "time": 0,
+          "tile": 107
+        },
+        {
+          "time": 1.4666667,
+          "tile": 402
+        },
+        {
+          "time": 2.5000002,
+          "tile": 107
+        }
+      ],
+      "EN0021_Original_Vital_Death--adc517a370a7730a": [
+        {
+          "time": 0,
+          "tile": 107
+        }
+      ]
+    }
+  }
+}

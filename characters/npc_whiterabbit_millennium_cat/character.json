@@ -1,0 +1,51 @@
+{
+  "id": "npc_whiterabbit_millennium_cat",
+  "name": "WhiteRabbit Millennium Cat",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "WhiteRabbit_Millennium_Cat",
+    "whiterabbit_millennium_cat"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/WhiteRabbit_Millennium_Cat/WhiteRabbit_Millennium_Cat.prefab"
+  },
+  "animations": {
+    "idle": "WhiteRabbit_Millennium_Cat_Normal_Idle--fe26ea7f06a9894a",
+    "interact": "WhiteRabbit_Millennium_Cat_Spawn--737ffa2aea3a0bc7"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "WhiteRabbit_Millennium_Cat_Normal_Idle--fe26ea7f06a9894a",
+      "sourceName": "WhiteRabbit_Millennium_Cat_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_spawn",
+      "label": "Spawn",
+      "clip": "WhiteRabbit_Millennium_Cat_Spawn--737ffa2aea3a0bc7",
+      "sourceName": "WhiteRabbit_Millennium_Cat_Spawn",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "WhiteRabbit_Millennium_Cat_Vital_Death--b969d33591278d28",
+      "sourceName": "WhiteRabbit_Millennium_Cat_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "WhiteRabbit_Millennium_Cat_Vital_Panic--3da02712f8c1820",
+      "sourceName": "WhiteRabbit_Millennium_Cat_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

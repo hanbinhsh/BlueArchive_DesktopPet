@@ -161,6 +161,13 @@
       "clip": "CH0171_Enemy_Move_End_Kneel--77b78bb13da79579",
       "sourceName": "CH0171_Enemy_Move_End_Kneel",
       "category": "移动"
+    },
+    {
+      "id": "rabbit_of_caerbannog_op",
+      "label": "卡班诺兔篇 · 剧情开场",
+      "clip": "CH0171_Enemy_RabbitofCaerbannog_part2_OP--2cc9220cb69c596c",
+      "sourceName": "CH0171_Enemy_RabbitofCaerbannog_part2_OP",
+      "category": "剧情"
     }
   ],
   "mouth": {
@@ -283,5 +290,6 @@
         "volume": 0.65
       }
     ]
-  }
+  },
+  "note": "日服原版敌方模型与动作。原版资源没有可绑定的提起动作。"
 }

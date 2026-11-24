@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src file:">
+  <title>家具视频</title>
+  <style>
+    body { margin: 0; background: #10151c; color: #fff; font-family: system-ui, sans-serif; }
+    video { display: block; width: 100vw; height: 100vh; }
+    #error { position: absolute; inset: 40% 1rem auto; text-align: center; }
+  </style>
+</head>
+<body>
+  <video controls autoplay playsinline aria-label="家具视频"></video>
+  <p id="error" role="status" hidden>无法播放本地家具视频。</p>
+  <script type="module" src="furniture-video.js"></script>
+</body>
+</html>

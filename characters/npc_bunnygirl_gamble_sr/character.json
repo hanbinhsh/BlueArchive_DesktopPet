@@ -1,0 +1,149 @@
+{
+  "id": "npc_bunnygirl_gamble_sr",
+  "name": "BunnyGirl Gamble SR",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "BunnyGirl_Gamble_SR",
+    "bunnygirl_gamble_sr"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/BunnyGirl_Gamble_SR/BunnyGirl_Gamble_SR.prefab"
+  },
+  "animations": {
+    "idle": "BunnyGirl_Gamble_SR_Normal_Idle--d5c80d7852c12ffc",
+    "interact": "BunnyGirl_Gamble_SR_Normal_Attack_Ing--e172d63150065241"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "BunnyGirl_Gamble_SR_Normal_Idle--d5c80d7852c12ffc",
+      "sourceName": "BunnyGirl_Gamble_SR_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "BunnyGirl_Gamble_SR_Normal_Attack_Ing--e172d63150065241",
+      "sourceName": "BunnyGirl_Gamble_SR_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "BunnyGirl_Gamble_SR_Exs--28da1a41f51ae521",
+      "sourceName": "BunnyGirl_Gamble_SR_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "BunnyGirl_Gamble_SR_Kneel_Attack_Delay--86e43c0f7d7e992d",
+      "sourceName": "BunnyGirl_Gamble_SR_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "BunnyGirl_Gamble_SR_Kneel_Attack_End--5668fa40c75699dc",
+      "sourceName": "BunnyGirl_Gamble_SR_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "BunnyGirl_Gamble_SR_Kneel_Attack_Ing--cda394773cde9ae8",
+      "sourceName": "BunnyGirl_Gamble_SR_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "BunnyGirl_Gamble_SR_Kneel_Attack_Start--90f9fdc4e49cac84",
+      "sourceName": "BunnyGirl_Gamble_SR_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "BunnyGirl_Gamble_SR_Kneel_Idle--98fa14594acfa5a7",
+      "sourceName": "BunnyGirl_Gamble_SR_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "BunnyGirl_Gamble_SR_Kneel_Reload--3b48210a2ed6a112",
+      "sourceName": "BunnyGirl_Gamble_SR_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "BunnyGirl_Gamble_SR_Move_End_Kneel--3097df57ebdfcdf6",
+      "sourceName": "BunnyGirl_Gamble_SR_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "BunnyGirl_Gamble_SR_Move_End_Normal--92e4b1214df3e595",
+      "sourceName": "BunnyGirl_Gamble_SR_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "BunnyGirl_Gamble_SR_Move_Ing--58464c7aaefc2dd2",
+      "sourceName": "BunnyGirl_Gamble_SR_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "BunnyGirl_Gamble_SR_Normal_Attack_Delay--11ae839db62b0a13",
+      "sourceName": "BunnyGirl_Gamble_SR_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "BunnyGirl_Gamble_SR_Normal_Attack_End--688160b64e68d7ba",
+      "sourceName": "BunnyGirl_Gamble_SR_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "BunnyGirl_Gamble_SR_Normal_Attack_Start--d70219f08d19e192",
+      "sourceName": "BunnyGirl_Gamble_SR_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "BunnyGirl_Gamble_SR_Normal_Reload--5fc07b0ef29781aa",
+      "sourceName": "BunnyGirl_Gamble_SR_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "BunnyGirl_Gamble_SR_Vital_Death--3d91473cc5837a1d",
+      "sourceName": "BunnyGirl_Gamble_SR_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "BunnyGirl_Gamble_SR_Vital_Panic--b989990cc51d085b",
+      "sourceName": "BunnyGirl_Gamble_SR_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

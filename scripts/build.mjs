@@ -5,6 +5,10 @@ await build({ entryPoints: ['src/main.ts'], outfile: 'dist/main.cjs', bundle: tr
 await build({ entryPoints: ['src/preload.ts'], outfile: 'dist/preload.cjs', bundle: true, platform: 'node', external: ['electron'], format: 'cjs' });
 await build({ entryPoints: ['src/renderer.ts'], outfile: 'dist/renderer.js', bundle: true, platform: 'browser', format: 'esm' });
 await copyFile('src/index.html', 'dist/index.html');
+await build({entryPoints:['src/cafe-desktop.ts'],outfile:'dist/cafe-desktop.js',bundle:true,platform:'browser',format:'esm'});
+await copyFile('src/cafe-desktop.html','dist/cafe-desktop.html');
+await build({ entryPoints: ['src/furniture-video.ts'], outfile: 'dist/furniture-video.js', bundle: true, platform: 'browser', format: 'esm' });
+await copyFile('src/furniture-video.html', 'dist/furniture-video.html');
 
 await build({ entryPoints: ["src/panel-preload.ts"], outfile: "dist/panel-preload.cjs", bundle: true, platform: "node", external: ["electron"], format: "cjs" });
 await build({ entryPoints: ["src/panel.ts"], outfile: "dist/panel.js", bundle: true, platform: "browser", format: "esm" });

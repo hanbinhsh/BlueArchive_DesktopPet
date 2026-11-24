@@ -1,0 +1,149 @@
+{
+  "id": "npc_lore_kunekune_potal",
+  "name": "Lore KuneKune Potal 01",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Lore_KuneKune_Potal_01",
+    "lore_kunekune_potal"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Lore_KuneKune_Potal_01/Lore_KuneKune_Potal_01.prefab"
+  },
+  "animations": {
+    "idle": "Lore_KuneKune_Potal_03_Normal_Idle--1913d5c502908c30",
+    "interact": "Lore_KuneKune_Potal_02_Appear--d63fc6dfe85ea9b9"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Lore_KuneKune_Potal_03_Normal_Idle--1913d5c502908c30",
+      "sourceName": "Lore_KuneKune_Potal_03_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Lore_KuneKune_Potal_02_Appear--d63fc6dfe85ea9b9",
+      "sourceName": "Lore_KuneKune_Potal_02_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_appear",
+      "label": "登场",
+      "clip": "Lore_KuneKune_Potal_01_Appear--cd754cf15b78dc60",
+      "sourceName": "Lore_KuneKune_Potal_01_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "Lore_KuneKune_Potal_01_Ex01--fb45ecf6ae56b008",
+      "sourceName": "Lore_KuneKune_Potal_01_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex02",
+      "label": "Ex02",
+      "clip": "Lore_KuneKune_Potal_01_Ex02--490fd998945e42b4",
+      "sourceName": "Lore_KuneKune_Potal_01_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_nonepotal_01_vital_death",
+      "label": "Lore · KuneKune · NonePotal · 01 · 状态 · 倒下",
+      "clip": "Lore_KuneKune_NonePotal_01_Vital_Death--cf369fecaa977c8a",
+      "sourceName": "Lore_KuneKune_NonePotal_01_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_nonepotal_02_vital_death",
+      "label": "Lore · KuneKune · NonePotal · 02 · 状态 · 倒下",
+      "clip": "Lore_KuneKune_NonePotal_02_Vital_Death--8ed61a9fb5681ceb",
+      "sourceName": "Lore_KuneKune_NonePotal_02_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_nonepotal_03_vital_death",
+      "label": "Lore · KuneKune · NonePotal · 03 · 状态 · 倒下",
+      "clip": "Lore_KuneKune_NonePotal_03_Vital_Death--4897493bc81205f7",
+      "sourceName": "Lore_KuneKune_NonePotal_03_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_02_ex01",
+      "label": "Lore · KuneKune · Potal · 02 · Ex01",
+      "clip": "Lore_KuneKune_Potal_02_Ex01--a05c53d22375268a",
+      "sourceName": "Lore_KuneKune_Potal_02_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_02_ex02",
+      "label": "Lore · KuneKune · Potal · 02 · Ex02",
+      "clip": "Lore_KuneKune_Potal_02_Ex02--b9bf3f89d7d7d367",
+      "sourceName": "Lore_KuneKune_Potal_02_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_02_normal_idle",
+      "label": "Lore · KuneKune · Potal · 02 · 常规 · 待机",
+      "clip": "Lore_KuneKune_Potal_02_Normal_Idle--410b39620fc74a1c",
+      "sourceName": "Lore_KuneKune_Potal_02_Normal_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_02_vital_death",
+      "label": "Lore · KuneKune · Potal · 02 · 状态 · 倒下",
+      "clip": "Lore_KuneKune_Potal_02_Vital_Death--def8326c25e5107b",
+      "sourceName": "Lore_KuneKune_Potal_02_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_03_appear",
+      "label": "Lore · KuneKune · Potal · 03 · 登场",
+      "clip": "Lore_KuneKune_Potal_03_Appear--139f5febe87f25ea",
+      "sourceName": "Lore_KuneKune_Potal_03_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_03_ex01",
+      "label": "Lore · KuneKune · Potal · 03 · Ex01",
+      "clip": "Lore_KuneKune_Potal_03_Ex01--493594eed778aef5",
+      "sourceName": "Lore_KuneKune_Potal_03_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_03_ex02",
+      "label": "Lore · KuneKune · Potal · 03 · Ex02",
+      "clip": "Lore_KuneKune_Potal_03_Ex02--843513db86b98785",
+      "sourceName": "Lore_KuneKune_Potal_03_Ex02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_lore_kunekune_potal_03_vital_death",
+      "label": "Lore · KuneKune · Potal · 03 · 状态 · 倒下",
+      "clip": "Lore_KuneKune_Potal_03_Vital_Death--fb5112e458e07424",
+      "sourceName": "Lore_KuneKune_Potal_03_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_idle",
+      "label": "常规 · 待机",
+      "clip": "Lore_KuneKune_Potal_01_Normal_Idle--6fef70099d3ec0e3",
+      "sourceName": "Lore_KuneKune_Potal_01_Normal_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Lore_KuneKune_Potal_01_Vital_Death--73c5aed2b4164ace",
+      "sourceName": "Lore_KuneKune_Potal_01_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

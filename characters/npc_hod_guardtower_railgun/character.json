@@ -1,0 +1,79 @@
+{
+  "id": "npc_hod_guardtower_railgun",
+  "name": "HOD GuardTower Railgun",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "HOD_GuardTower_Railgun",
+    "hod_guardtower_railgun"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/HOD_GuardTower_Railgun/HOD_GuardTower_Railgun.prefab"
+  },
+  "animations": {
+    "idle": "HOD_GuardTower_Railgun_Normal_Idle--e8439dc6cb2f5388",
+    "interact": "HOD_GuardTower_Railgun_Normal_Attack_Start--c08fe36ddf90c516"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "HOD_GuardTower_Railgun_Normal_Idle--e8439dc6cb2f5388",
+      "sourceName": "HOD_GuardTower_Railgun_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "HOD_GuardTower_Railgun_Normal_Attack_Start--c08fe36ddf90c516",
+      "sourceName": "HOD_GuardTower_Railgun_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "HOD_GuardTower_Railgun_Normal_Attack_Delay--9853b65c5c98c423",
+      "sourceName": "HOD_GuardTower_Railgun_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "HOD_GuardTower_Railgun_Normal_Attack_End--e7cf6214026b88fd",
+      "sourceName": "HOD_GuardTower_Railgun_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "HOD_GuardTower_Railgun_Normal_Attack_Ing--90ad6f15179863a0",
+      "sourceName": "HOD_GuardTower_Railgun_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "HOD_GuardTower_Railgun_Normal_Reload--dcf49c092f0b283a",
+      "sourceName": "HOD_GuardTower_Railgun_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "HOD_GuardTower_Railgun_Vital_Death--f45e1767813cedf0",
+      "sourceName": "HOD_GuardTower_Railgun_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "HOD_GuardTower_Railgun_Vital_Panic--48659630485e911a",
+      "sourceName": "HOD_GuardTower_Railgun_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

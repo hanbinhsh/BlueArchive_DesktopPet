@@ -1,0 +1,100 @@
+{
+  "id": "npc_cook_genbustore_sg",
+  "name": "Cook GenbuStore SG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Cook_GenbuStore_SG",
+    "cook_genbustore_sg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Cook_GenbuStore_SG/Cook_GenbuStore_SG.prefab"
+  },
+  "animations": {
+    "idle": "Cook_GenbuStore_SG_Normal_Idle--d78230373f036cbf",
+    "interact": "Cook_GenbuStore_SG_Normal_Attack_Start--148c7a5c34806cc9"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Cook_GenbuStore_SG_Normal_Idle--d78230373f036cbf",
+      "sourceName": "Cook_GenbuStore_SG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Cook_GenbuStore_SG_Normal_Attack_Start--148c7a5c34806cc9",
+      "sourceName": "Cook_GenbuStore_SG_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Cook_GenbuStore_SG_Exs--1a3ad6156412a40f",
+      "sourceName": "Cook_GenbuStore_SG_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Cook_GenbuStore_SG_Move_End_Normal--2c8a53e62742582",
+      "sourceName": "Cook_GenbuStore_SG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Cook_GenbuStore_SG_Move_Ing--6fa86465514edec3",
+      "sourceName": "Cook_GenbuStore_SG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Cook_GenbuStore_SG_Normal_Attack_Delay--ca9282d414ba817e",
+      "sourceName": "Cook_GenbuStore_SG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Cook_GenbuStore_SG_Normal_Attack_End--cae3a4155be5bc35",
+      "sourceName": "Cook_GenbuStore_SG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Cook_GenbuStore_SG_Normal_Attack_Ing--415a02e01f8937f1",
+      "sourceName": "Cook_GenbuStore_SG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Cook_GenbuStore_SG_Normal_Reload--92a7235fbc4304a8",
+      "sourceName": "Cook_GenbuStore_SG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Cook_GenbuStore_SG_Vital_Death--90b3a5d2aa6a7a9e",
+      "sourceName": "Cook_GenbuStore_SG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Cook_GenbuStore_SG_Vital_Panic--a8149745b7e718",
+      "sourceName": "Cook_GenbuStore_SG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

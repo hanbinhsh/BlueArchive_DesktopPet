@@ -1,0 +1,72 @@
+{
+  "id": "npc_boxcat",
+  "name": "Boxcat 01 Terror Start",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Boxcat_01_Terror_Start",
+    "boxcat"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Boxcat_01_Terror_Start/Boxcat_01_Terror_Start.prefab"
+  },
+  "animations": {
+    "idle": "BoxCat_Normal_Idle--86fe91fc340634fb",
+    "interact": "BoxCat_Appear--34236c229cc24a1d"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "BoxCat_Normal_Idle--86fe91fc340634fb",
+      "sourceName": "BoxCat_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "BoxCat_Appear--34236c229cc24a1d",
+      "sourceName": "BoxCat_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_boxcat_start_death",
+      "label": "BoxCat · 开始 · 倒下",
+      "clip": "BoxCat_Start_Death--7d6208ed570d9177",
+      "sourceName": "BoxCat_Start_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_boxcat_start_idle",
+      "label": "BoxCat · 开始 · 待机",
+      "clip": "BoxCat_Start_Idle--63536ba31908830d",
+      "sourceName": "BoxCat_Start_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_boxcat_vital_death1",
+      "label": "BoxCat · 状态 · Death1",
+      "clip": "BoxCat_Vital_Death1--34854bb8167b0039",
+      "sourceName": "BoxCat_Vital_Death1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_boxcat_vital_death2",
+      "label": "Boxcat · 状态 · Death2",
+      "clip": "Boxcat_Vital_Death2--3b292487870c6c03",
+      "sourceName": "Boxcat_Vital_Death2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_boxcat_vital_death2_terror",
+      "label": "Boxcat · 状态 · Death2 · Terror",
+      "clip": "Boxcat_Vital_Death2_Terror--9c0c9b37d0b6beca",
+      "sourceName": "Boxcat_Vital_Death2_Terror",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

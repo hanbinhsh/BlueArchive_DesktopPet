@@ -1,0 +1,30 @@
+{
+  "id": "npc_battle_npc_np0185",
+  "name": "Battle NPC NP0185",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Battle_NPC_NP0185",
+    "battle_npc_np0185"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Battle_NPC_NP0185/Battle_NPC_NP0185.prefab"
+  },
+  "animations": {
+    "idle": "Battle_NPC_NP0185_Idle--60f53604d94f3ca6",
+    "interact": "source-pose-preview"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Battle_NPC_NP0185_Idle--60f53604d94f3ca6",
+      "sourceName": "Battle_NPC_NP0185_Idle",
+      "category": "常用"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -1,0 +1,163 @@
+{
+  "id": "npc_prefectbrigade_wildhunt_ar",
+  "name": "PrefectBrigade Wildhunt AR",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "PrefectBrigade_Wildhunt_AR",
+    "prefectbrigade_wildhunt_ar"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/PrefectBrigade_Wildhunt_AR/PrefectBrigade_Wildhunt_AR.prefab"
+  },
+  "animations": {
+    "idle": "PrefectBrigade_Wildhunt_AR_Normal_Idle--ff8c3ad65cfea02",
+    "interact": "PrefectBrigade_Wildhunt_AR_Appear--2aba00f100ecbdda"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "PrefectBrigade_Wildhunt_AR_Normal_Idle--ff8c3ad65cfea02",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "PrefectBrigade_Wildhunt_AR_Appear--2aba00f100ecbdda",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "PrefectBrigade_Wildhunt_AR_Exs--31a4ed9d3dbd2124",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_Delay--ae49790fc974b51d",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_End--db439b197095777b",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_Ing--f5de8a1584215b50",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_Start--3870bb18b5bc3b90",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "PrefectBrigade_Wildhunt_AR_Kneel_Idle--bf6d07752c0a9623",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "PrefectBrigade_Wildhunt_AR_Kneel_Reload--d2b5fe3fed78f62c",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "PrefectBrigade_Wildhunt_AR_Move_End_Kneel--75a483586a79104a",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "PrefectBrigade_Wildhunt_AR_Move_End_Normal--9e5d2d72efe06058",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "PrefectBrigade_Wildhunt_AR_Move_Ing--f7006fdde4308bb9",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_jump",
+      "label": "移动 · 跳跃",
+      "clip": "PrefectBrigade_Wildhunt_AR_Move_Jump--862b6f776dcc961e",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Move_Jump",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "PrefectBrigade_Wildhunt_AR_Normal_Attack_Delay--e977708be57bf0c8",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "PrefectBrigade_Wildhunt_AR_Normal_Attack_End--809bc8194362c2ca",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "PrefectBrigade_Wildhunt_AR_Normal_Attack_Ing--35a9520a178e376",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "PrefectBrigade_Wildhunt_AR_Normal_Attack_Start--9114f82c6a086624",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "PrefectBrigade_Wildhunt_AR_Normal_Reload--a3f2b8e1ea1e2590",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "PrefectBrigade_Wildhunt_AR_Vital_Death--b03e0dfdcdf098b5",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "PrefectBrigade_Wildhunt_AR_Vital_Panic--e31b70566f7c3bf0",
+      "sourceName": "PrefectBrigade_Wildhunt_AR_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

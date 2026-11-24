@@ -1,0 +1,170 @@
+{
+  "id": "npc_en0006_original",
+  "name": "EN0006 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0006_Original",
+    "en0006_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0006_Original/EN0006_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0006_Original_Normal_Idle_01--30021081283db4c2",
+    "interact": "EN0006_Original_BattleReady--da312491826b781a"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0006_Original_Normal_Idle_01--30021081283db4c2",
+      "sourceName": "EN0006_Original_Normal_Idle_01",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "EN0006_Original_BattleReady--da312491826b781a",
+      "sourceName": "EN0006_Original_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1_01",
+      "label": "Exs1 · 01",
+      "clip": "EN0006_Original_Exs1_01--475f1d6cbf2e28fe",
+      "sourceName": "EN0006_Original_Exs1_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1_02",
+      "label": "Exs1 · 02",
+      "clip": "EN0006_Original_Exs1_02--71ab0a77e8f68309",
+      "sourceName": "EN0006_Original_Exs1_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2_01",
+      "label": "Exs2 · 01",
+      "clip": "EN0006_Original_Exs2_01--e328ecd24526a21f",
+      "sourceName": "EN0006_Original_Exs2_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2_02",
+      "label": "Exs2 · 02",
+      "clip": "EN0006_Original_Exs2_02--2275453bd50c50d8",
+      "sourceName": "EN0006_Original_Exs2_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3_01",
+      "label": "Exs3 · 01",
+      "clip": "EN0006_Original_Exs3_01--4b403ab24b7b5eb8",
+      "sourceName": "EN0006_Original_Exs3_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3_02",
+      "label": "Exs3 · 02",
+      "clip": "EN0006_Original_Exs3_02--ac2b979d8670f670",
+      "sourceName": "EN0006_Original_Exs3_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4_02",
+      "label": "Exs4 · 02",
+      "clip": "EN0006_Original_Exs4_02--8389a8b8bd21e2e7",
+      "sourceName": "EN0006_Original_Exs4_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs5_02",
+      "label": "Exs5 · 02",
+      "clip": "EN0006_Original_Exs5_02--6b3be6105d319c6d",
+      "sourceName": "EN0006_Original_Exs5_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_01",
+      "label": "常规 · 攻击 · 01",
+      "clip": "EN0006_Original_Normal_Attack_01--a91ecf1a290c822e",
+      "sourceName": "EN0006_Original_Normal_Attack_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_02",
+      "label": "常规 · 攻击 · 02",
+      "clip": "EN0006_Original_Normal_Attack_02--ba42d7a48c2a6fd7",
+      "sourceName": "EN0006_Original_Normal_Attack_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_idle_02",
+      "label": "常规 · 待机 · 02",
+      "clip": "EN0006_Original_Normal_Idle_02--5720461bfce672af",
+      "sourceName": "EN0006_Original_Normal_Idle_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange",
+      "label": "Phasechange",
+      "clip": "EN0006_Original_Phasechange--432908268cc9e9b5",
+      "sourceName": "EN0006_Original_Phasechange",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_02",
+      "label": "Phasechange · 02",
+      "clip": "EN0006_Original_Phasechange_02--cb257865eb8c37ba",
+      "sourceName": "EN0006_Original_Phasechange_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death_01",
+      "label": "状态 · 倒下 · 01",
+      "clip": "EN0006_Original_Vital_Death_01--36b5613d6cdb6bf0",
+      "sourceName": "EN0006_Original_Vital_Death_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_01",
+      "label": "状态 · 虚弱 · 01",
+      "clip": "EN0006_Original_Vital_Groggy_01--af7a25404a50e7c",
+      "sourceName": "EN0006_Original_Vital_Groggy_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_01_nochain",
+      "label": "状态 · 虚弱 · 01 · nochain",
+      "clip": "EN0006_Original_Vital_Groggy_01_nochain--d1c54d680bb1ca1b",
+      "sourceName": "EN0006_Original_Vital_Groggy_01_nochain",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_02",
+      "label": "状态 · 虚弱 · 02",
+      "clip": "EN0006_Original_Vital_Groggy_02--80ddb54bedd24825",
+      "sourceName": "EN0006_Original_Vital_Groggy_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death_01",
+      "label": "状态 · 虚弱 · 倒下 · 01",
+      "clip": "EN0006_Original_Vital_Groggy_Death_01--7782cfd719c750cd",
+      "sourceName": "EN0006_Original_Vital_Groggy_Death_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death_01_nochain",
+      "label": "状态 · 虚弱 · 倒下 · 01 · nochain",
+      "clip": "EN0006_Original_Vital_Groggy_Death_01_nochain--6f6e2b2bf2b11a1a",
+      "sourceName": "EN0006_Original_Vital_Groggy_Death_01_nochain",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

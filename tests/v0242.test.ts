@@ -20,7 +20,8 @@ test('v0.2.42: empty furniture models have official Object_Idle animations, path
   const catalog: EmptyFurnitureRecord[] = JSON.parse(
     readFileSync(path.join(ROOT, 'furniture', 'catalog.json'), 'utf8'),
   );
-  assert.equal(catalog.length, 211);
+  assert.ok(catalog.length >= 1061, `expected the r97 catalog, got ${catalog.length} furniture entries`);
+  assert.equal(new Set(catalog.map(entry => entry.id)).size, catalog.length);
 
   let animatedCount = 0;
   let fxFurnitureCount = 0;
@@ -28,6 +29,9 @@ test('v0.2.42: empty furniture models have official Object_Idle animations, path
     const glb = readGlbJson(path.join(ROOT, 'furniture', 'models', entry.model));
     const idle = glb.animations.find((a: any) => a.name === 'idle');
     assert.ok(idle, `${entry.id} missing idle clip`);
+    assert.ok(idle.channels.length, `${entry.id} idle has no channels`);
+    assert.ok(glb.meshes.length && glb.images.length, `${entry.id} missing geometry or textures`);
+    assert.ok([...glb.images, ...glb.buffers].every((asset: { uri?: string }) => !asset.uri), `${entry.id} includes external assets`);
     if (idle.channels.length > 1) animatedCount++;
     const fxNodes = (glb.nodes || []).filter((n: any) => n.extras?.BA_cafeParticle);
     if (fxNodes.length > 0) fxFurnitureCount++;

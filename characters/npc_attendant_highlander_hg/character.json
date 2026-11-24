@@ -1,0 +1,156 @@
+{
+  "id": "npc_attendant_highlander_hg",
+  "name": "Attendant Highlander HG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Attendant_Highlander_HG",
+    "attendant_highlander_hg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Attendant_Highlander_HG/Attendant_Highlander_HG.prefab"
+  },
+  "animations": {
+    "idle": "Attendant_Highlander_HG_Normal_Idle--8a0ac77884a6a93a",
+    "interact": "Attendant_Highlander_HG_Appear--b16eef12a078e967"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Attendant_Highlander_HG_Normal_Idle--8a0ac77884a6a93a",
+      "sourceName": "Attendant_Highlander_HG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Attendant_Highlander_HG_Appear--b16eef12a078e967",
+      "sourceName": "Attendant_Highlander_HG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "Attendant_Highlander_HG_Ex01--84651b11ec5ceb8d",
+      "sourceName": "Attendant_Highlander_HG_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Attendant_Highlander_HG_Kneel_Attack_Delay--fdd8d72b1445e1c8",
+      "sourceName": "Attendant_Highlander_HG_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Attendant_Highlander_HG_Kneel_Attack_End--288352b44570a554",
+      "sourceName": "Attendant_Highlander_HG_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Attendant_Highlander_HG_Kneel_Attack_Ing--b3ed9bab69385912",
+      "sourceName": "Attendant_Highlander_HG_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Attendant_Highlander_HG_Kneel_Attack_Start--ee2cbbc3476500d1",
+      "sourceName": "Attendant_Highlander_HG_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Attendant_Highlander_HG_Kneel_Idle--4161175b53c8a73a",
+      "sourceName": "Attendant_Highlander_HG_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Attendant_Highlander_HG_Kneel_Reload--ae05181697259d70",
+      "sourceName": "Attendant_Highlander_HG_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Attendant_Highlander_HG_Move_End_Kneel--8aada55ef4707f7",
+      "sourceName": "Attendant_Highlander_HG_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Attendant_Highlander_HG_Move_End_Normal--248bab3daf8bbe14",
+      "sourceName": "Attendant_Highlander_HG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Attendant_Highlander_HG_Move_Ing--7203fb0d49456ed3",
+      "sourceName": "Attendant_Highlander_HG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Attendant_Highlander_HG_Normal_Attack_Delay--42585990b3a131be",
+      "sourceName": "Attendant_Highlander_HG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Attendant_Highlander_HG_Normal_Attack_End--bd50c4181b216efe",
+      "sourceName": "Attendant_Highlander_HG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Attendant_Highlander_HG_Normal_Attack_Ing--77d5e6551ebeab93",
+      "sourceName": "Attendant_Highlander_HG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Attendant_Highlander_HG_Normal_Attack_Start--dfc3a3c37caa646e",
+      "sourceName": "Attendant_Highlander_HG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Attendant_Highlander_HG_Normal_Reload--b45e99ed016b97e6",
+      "sourceName": "Attendant_Highlander_HG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Attendant_Highlander_HG_Vital_Death--cdeca174a0684d39",
+      "sourceName": "Attendant_Highlander_HG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Attendant_Highlander_HG_Vital_Panic--ce0549a3cdee4559",
+      "sourceName": "Attendant_Highlander_HG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "npc_battle_ch0079_statue_a",
+  "name": "Battle CH0079 Statue A",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Battle_CH0079_Statue_A",
+    "battle_ch0079_statue_a"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Battle_CH0079_Statue_A/Battle_CH0079_Statue_A.prefab"
+  },
+  "animations": {
+    "idle": "Battle_CH0079_Statue_A_Normal_Idle_01--41e03058b3e2cb16",
+    "interact": "Battle_CH0079_Statue_A_Vital_Death_01--842fb981a2355ff"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Battle_CH0079_Statue_A_Normal_Idle_01--41e03058b3e2cb16",
+      "sourceName": "Battle_CH0079_Statue_A_Normal_Idle_01",
+      "category": "常用"
+    },
+    {
+      "id": "native_vital_death_01",
+      "label": "状态 · 倒下 · 01",
+      "clip": "Battle_CH0079_Statue_A_Vital_Death_01--842fb981a2355ff",
+      "sourceName": "Battle_CH0079_Statue_A_Vital_Death_01",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

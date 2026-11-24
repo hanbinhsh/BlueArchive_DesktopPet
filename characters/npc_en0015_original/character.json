@@ -1,0 +1,219 @@
+{
+  "id": "npc_en0015_original",
+  "name": "EN0015 Original",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0015_Original",
+    "en0015_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0015_Original/EN0015_Original.prefab"
+  },
+  "animations": {
+    "idle": "EN0015_Original_Normal_Idle--c8ef1e47eb6f02f0",
+    "interact": "EN0015_Original_Normal_Attack_Start--94eb302d32c9bac2"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0015_Original_Normal_Idle--c8ef1e47eb6f02f0",
+      "sourceName": "EN0015_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0015_Original_Normal_Attack_Start--94eb302d32c9bac2",
+      "sourceName": "EN0015_Original_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready_01",
+      "label": "战斗准备 · 01",
+      "clip": "EN0015_Original_BattleReady_01--ef6a30fc84c0010c",
+      "sourceName": "EN0015_Original_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_02",
+      "label": "战斗准备 · 02",
+      "clip": "EN0015_Original_BattleReady_02--a40ac6aa1489ab65",
+      "sourceName": "EN0015_Original_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_03",
+      "label": "战斗准备 · 03",
+      "clip": "EN0015_Original_BattleReady_03--297772137b4cd615",
+      "sourceName": "EN0015_Original_BattleReady_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_04",
+      "label": "战斗准备 · 04",
+      "clip": "EN0015_Original_BattleReady_04--b9d23b56a2ca3dd2",
+      "sourceName": "EN0015_Original_BattleReady_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_05",
+      "label": "战斗准备 · 05",
+      "clip": "EN0015_Original_BattleReady_05--11d8de02cfe9f07",
+      "sourceName": "EN0015_Original_BattleReady_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_06",
+      "label": "战斗准备 · 06",
+      "clip": "EN0015_Original_BattleReady_06--1e2009aaa9008291",
+      "sourceName": "EN0015_Original_BattleReady_06",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0015_Original_Exs1--2e70d5150ae9c667",
+      "sourceName": "EN0015_Original_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0015_Original_Exs2--8ea8fce7a466fe8",
+      "sourceName": "EN0015_Original_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs3",
+      "label": "Exs3",
+      "clip": "EN0015_Original_Exs3--bdbe7f90db939b61",
+      "sourceName": "EN0015_Original_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs4",
+      "label": "Exs4",
+      "clip": "EN0015_Original_Exs4--5b5e557f744b6506",
+      "sourceName": "EN0015_Original_Exs4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs5",
+      "label": "Exs5",
+      "clip": "EN0015_Original_Exs5--8bea9914049a9940",
+      "sourceName": "EN0015_Original_Exs5",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs5_pin",
+      "label": "Exs5 · Pin",
+      "clip": "EN0015_Original_Exs5_Pin--146378033fc6e9f",
+      "sourceName": "EN0015_Original_Exs5_Pin",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs6",
+      "label": "Exs6",
+      "clip": "EN0015_Original_Exs6--15b55c93bd3b2b86",
+      "sourceName": "EN0015_Original_Exs6",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "EN0015_Original_Normal_Attack_End--2a72298432cd65e",
+      "sourceName": "EN0015_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "EN0015_Original_Normal_Attack_Ing--3c49b5ea608148f6",
+      "sourceName": "EN0015_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_01",
+      "label": "PhaseChange · 01",
+      "clip": "EN0015_Original_PhaseChange_01--c60e09d48c0d60ce",
+      "sourceName": "EN0015_Original_PhaseChange_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_02",
+      "label": "PhaseChange · 02",
+      "clip": "EN0015_Original_PhaseChange_02--9cc083fe4464f785",
+      "sourceName": "EN0015_Original_PhaseChange_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_03",
+      "label": "PhaseChange · 03",
+      "clip": "EN0015_Original_PhaseChange_03--c95f2ae2e6ea13fb",
+      "sourceName": "EN0015_Original_PhaseChange_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0015_Original_Vital_Death--faa9e077ba4a56e0",
+      "sourceName": "EN0015_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "EN0015_Original_Vital_Groggy--c4bc1edb8e8e748",
+      "sourceName": "EN0015_Original_Vital_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_hit",
+      "label": "状态 · Hit",
+      "clip": "EN0015_Original_Vital_Hit--7c9366f1368db356",
+      "sourceName": "EN0015_Original_Vital_Hit",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other",
+  "mouth": {
+    "material": "EN0015_Original_EyeMouth_Mouth_2",
+    "defaultTile": 401,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.125,
+      0.5
+    ],
+    "events": {
+      "EN0015_Original_BattleReady_01--ef6a30fc84c0010c": [],
+      "EN0015_Original_Vital_Death--faa9e077ba4a56e0": [],
+      "EN0015_Original_PhaseChange_03--c95f2ae2e6ea13fb": [],
+      "EN0015_Original_Normal_Idle--c8ef1e47eb6f02f0": [],
+      "EN0015_Original_PhaseChange_01--c60e09d48c0d60ce": [],
+      "EN0015_Original_Exs3--bdbe7f90db939b61": [],
+      "EN0015_Original_BattleReady_04--b9d23b56a2ca3dd2": [],
+      "EN0015_Original_BattleReady_02--a40ac6aa1489ab65": [],
+      "EN0015_Original_PhaseChange_02--9cc083fe4464f785": [],
+      "EN0015_Original_Normal_Attack_Start--94eb302d32c9bac2": [],
+      "EN0015_Original_Exs5--8bea9914049a9940": [],
+      "EN0015_Original_Exs6--15b55c93bd3b2b86": [],
+      "EN0015_Original_Normal_Attack_End--2a72298432cd65e": [],
+      "EN0015_Original_BattleReady_06--1e2009aaa9008291": [],
+      "EN0015_Original_BattleReady_03--297772137b4cd615": [],
+      "EN0015_Original_Exs1--2e70d5150ae9c667": [],
+      "EN0015_Original_Normal_Attack_Ing--3c49b5ea608148f6": [],
+      "EN0015_Original_Exs2--8ea8fce7a466fe8": [],
+      "EN0015_Original_Exs4--5b5e557f744b6506": [],
+      "EN0015_Original_BattleReady_05--11d8de02cfe9f07": [],
+      "EN0015_Original_Vital_Groggy--c4bc1edb8e8e748": [],
+      "EN0015_Original_Vital_Hit--7c9366f1368db356": [],
+      "EN0015_Original_Exs5_Pin--146378033fc6e9f": []
+    }
+  }
+}

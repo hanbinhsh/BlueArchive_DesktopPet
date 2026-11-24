@@ -1,5 +1,6 @@
 import { filterFurnitureCatalog, type FurnitureFilters } from './catalog';
 import type { FurnitureCatalogItem, PanelState } from './shared';
+import { setupFilterDisclosure } from './filter-disclosure';
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -8,6 +9,16 @@ let send: (name: string, value?: unknown) => Promise<boolean>;
 let occupancy: NonNullable<FurnitureFilters['occupancy']> = 'all';
 let lastKey = '';
 let optionsKey = '';
+const setExpansion = new Map<string, boolean>();
+
+const occupancyTabs = [
+  ['furnOccAll', 'all'],
+  ['furnOccEmpty', 'empty'],
+  ['furnOccEmptyOnly', 'empty-only'],
+  ['furnOccInteractive', 'interactive'],
+  ['furnOccSolo', 'solo'],
+  ['furnOccMulti', 'multi'],
+] as const;
 
 function syncSelectOptions(select: HTMLSelectElement, values: string[], allLabel: string) {
   const prev = select.value;
@@ -67,8 +78,12 @@ export function renderFurnitureOverview(value: PanelState) {
   syncFilterOptions(catalog);
 
   el<HTMLButtonElement>('overviewCloseFurniture').disabled = !state.furniture || (!state.ready && !state.error);
+  el<HTMLButtonElement>('locateFurniture').disabled = !state.furniture;
+  const clickLabel = state.settings.furnitureClickMode === 'interact'
+    ? state.furniture?.clickVideo ? '单击播放视频' : state.furniture?.clickAction ? '单击触发互动' : '单击重播'
+    : '单击重播';
   el('furnitureActiveStatus').textContent = state.furniture
-    ? `当前正在展示：${state.furniture.name}（拖动可移动场景，单击重播）`
+    ? state.playback ? state.furniture.name : `当前正在展示：${state.furniture.name}（拖动可移动场景，${clickLabel}）`
     : '浏览全部已适配的咖啡厅家具与探索场景，可选择无人状态、单人或多人同步互动。';
 
   const query = el<HTMLInputElement>('furnitureSearch').value.trim();
@@ -78,13 +93,9 @@ export function renderFurnitureOverview(value: PanelState) {
 
   const hasFilters = Boolean(query || occupancy !== 'all' || subCategory || school || club);
   el('resetFurnitureFilters').hidden = !hasFilters;
+  el('toggleFurnitureFilters').classList.toggle('filtered', hasFilters);
 
-  for (const [id, mode] of [
-    ['furnOccAll', 'all'],
-    ['furnOccEmpty', 'empty'],
-    ['furnOccSolo', 'solo'],
-    ['furnOccMulti', 'multi'],
-  ] as const) {
+  for (const [id, mode] of occupancyTabs) {
     el(id).setAttribute('aria-pressed', String(occupancy === mode));
   }
 
@@ -96,12 +107,18 @@ export function renderFurnitureOverview(value: PanelState) {
   lastKey = key;
 
   const filtered = filterFurnitureCatalog(catalog, { query, occupancy, subCategory, school, club });
-  const totalVariants = filtered.reduce((n, i) => n + i.variants.length + (i.hasEmpty ? 1 : 0), 0);
+  const totalVariants = filtered.reduce((n, i) => n + i.variants.length + (i.emptyVariants?.length || 0), 0);
   el('furnitureCatalogCount').textContent = `显示 ${filtered.length} / ${catalog.length} 件家具 · ${totalVariants} 种展示`;
 
   const root = el('furnitureCatalogGrid');
-  const frag = document.createDocumentFragment();
+  const sections = [
+    { title: '有角色互动', series: document.createDocumentFragment(), ungrouped: document.createDocumentFragment() },
+    { title: '仅无人展示', series: document.createDocumentFragment(), ungrouped: document.createDocumentFragment() },
+  ];
+  const sets = new Map<string, { grid: HTMLElement; count: HTMLElement }>();
   for (const item of filtered) {
+    const index = item.variants.length > 0 ? 0 : 1;
+    const { series, ungrouped } = sections[index];
     const card = document.createElement('article');
     card.className = 'furn-card';
     card.dataset.furnitureBase = item.id;
@@ -143,16 +160,16 @@ export function renderFurnitureOverview(value: PanelState) {
     const chips = document.createElement('div');
     chips.className = 'furn-chips';
 
-    if (item.hasEmpty) {
+    for (const display of item.emptyVariants || []) {
       const emptyBtn = document.createElement('button');
       emptyBtn.className = 'furn-chip empty-chip';
-      emptyBtn.dataset.emptyFurniture = item.id;
-      emptyBtn.textContent = '无人状态';
-      emptyBtn.setAttribute('aria-pressed', String(isEmptyActive(item.id)));
+      emptyBtn.dataset.emptyFurniture = display.id;
+      emptyBtn.textContent = display.label;
+      emptyBtn.setAttribute('aria-pressed', String(isEmptyActive(display.id)));
       emptyBtn.disabled = !state.ready;
       emptyBtn.onclick = () => {
         el('notice').textContent = `正在展示无人家具：${item.name}`;
-        void send('furniture-empty', item.id);
+        void send('furniture-empty', display.id);
       };
       chips.append(emptyBtn);
     }
@@ -176,10 +193,46 @@ export function renderFurnitureOverview(value: PanelState) {
     }
 
     card.append(chips);
-    frag.append(card);
+    if (!item.set) {
+      ungrouped.append(card);
+      continue;
+    }
+    const { id, name } = item.set;
+    const setKey = `${index}:${id}`;
+    let set = sets.get(setKey);
+    if (!set) {
+      const details = document.createElement('details');
+      details.className = 'furniture-set';
+      details.open = setExpansion.get(setKey) ?? !!query;
+      const summary = document.createElement('summary');
+      const title = document.createElement('span');
+      title.textContent = name;
+      const count = document.createElement('span');
+      count.className = 'tag';
+      summary.append(title, count);
+      summary.addEventListener('click', () => setExpansion.set(setKey, !details.open));
+      const grid = document.createElement('div');
+      grid.className = 'furniture-grid';
+      details.append(summary, grid);
+      set = { grid, count };
+      sets.set(setKey, set);
+      series.append(details);
+    }
+    set.grid.append(card);
   }
+  for (const { grid, count } of sets.values()) count.textContent = `${grid.childElementCount} 件`;
 
-  root.replaceChildren(frag);
+  root.replaceChildren();
+  const populated = sections.filter(({ series, ungrouped }) => series.childElementCount || ungrouped.childElementCount);
+  for (const { title, series, ungrouped } of populated) {
+    if (populated.length > 1) {
+      const heading = document.createElement('h2');
+      heading.className = 'catalog-section-heading';
+      heading.textContent = title;
+      root.append(heading);
+    }
+    root.append(series, ungrouped);
+  }
   if (!filtered.length) {
     const empty = document.createElement('p');
     empty.className = 'furn-empty';
@@ -188,28 +241,46 @@ export function renderFurnitureOverview(value: PanelState) {
   }
 }
 
+function resetFurnitureFilters() {
+  el<HTMLInputElement>('furnitureSearch').value = '';
+  el<HTMLSelectElement>('furnitureSubCategory').value = '';
+  el<HTMLSelectElement>('furnitureSchool').value = '';
+  el<HTMLSelectElement>('furnitureClub').value = '';
+  occupancy = 'all';
+  optionsKey = '';
+  renderFurnitureOverview(state);
+}
+
+function locateFurniture() {
+  if (!state.furniture) return;
+  const selector = '.furn-chip[aria-pressed="true"]';
+  const root = el('furnitureCatalogGrid');
+  let chip = root.querySelector<HTMLButtonElement>(selector);
+  if (!chip) {
+    resetFurnitureFilters();
+    chip = root.querySelector<HTMLButtonElement>(selector);
+  }
+  if (!chip) return;
+  const details = chip.closest('details');
+  if (details) details.open = true;
+  chip.scrollIntoView({ block: 'center' });
+  chip.classList.remove('locate-flash');
+  void chip.offsetWidth;
+  chip.classList.add('locate-flash');
+  chip.focus({ preventScroll: true });
+}
+
 export function setupFurnitureOverview(command: typeof send) {
   send = command;
+  setupFilterDisclosure('toggleFurnitureFilters');
+  el('locateFurniture').onclick = locateFurniture;
   el('overviewCloseFurniture').onclick = () => { void send('furniture', ''); };
   el('furnitureSearch').addEventListener('input', () => { if (state) renderFurnitureOverview(state); });
   el('furnitureSubCategory').addEventListener('change', () => { if (state) renderFurnitureOverview(state); });
   el('furnitureSchool').addEventListener('change', () => { optionsKey = ''; if (state) renderFurnitureOverview(state); });
   el('furnitureClub').addEventListener('change', () => { if (state) renderFurnitureOverview(state); });
-  for (const [id, mode] of [
-    ['furnOccAll', 'all'],
-    ['furnOccEmpty', 'empty'],
-    ['furnOccSolo', 'solo'],
-    ['furnOccMulti', 'multi'],
-  ] as const) {
+  for (const [id, mode] of occupancyTabs) {
     el(id).onclick = () => { occupancy = mode; if (state) renderFurnitureOverview(state); };
   }
-  el('resetFurnitureFilters').onclick = () => {
-    el<HTMLInputElement>('furnitureSearch').value = '';
-    el<HTMLSelectElement>('furnitureSubCategory').value = '';
-    el<HTMLSelectElement>('furnitureSchool').value = '';
-    el<HTMLSelectElement>('furnitureClub').value = '';
-    occupancy = 'all';
-    optionsKey = '';
-    if (state) renderFurnitureOverview(state);
-  };
+  el('resetFurnitureFilters').onclick = () => { if (state) resetFurnitureFilters(); };
 }

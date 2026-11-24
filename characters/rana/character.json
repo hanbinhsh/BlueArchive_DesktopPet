@@ -1,0 +1,275 @@
+{
+  "id": "rana",
+  "name": "拉娜 · 原版",
+  "model": "model.glb",
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Official JP r97 CH0322 prefab, original near-field rig, textures and animation events."
+  },
+  "scale": 1,
+  "yaw": 0,
+  "animations": {
+    "idle": "CH0322_Cafe_Idle--723c937ce412a867",
+    "interact": "CH0322_Cafe_Reaction--49903ebac450a29f"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CH0322_Cafe_Idle--723c937ce412a867"
+    },
+    {
+      "id": "interact",
+      "label": "咖啡厅互动",
+      "clip": "CH0322_Cafe_Reaction--49903ebac450a29f"
+    },
+    {
+      "id": "walk",
+      "label": "原地走路",
+      "clip": "CH0322_Cafe_Walk--9c3b95eb199cdcae"
+    },
+    {
+      "id": "pickup",
+      "label": "编队提起",
+      "clip": "CH0322_Formation_Pickup--fe1ddd47b9715639"
+    },
+    {
+      "id": "formation_idle",
+      "label": "编队待机",
+      "clip": "CH0322_Formation_Idle--1b686ea3b57d594a"
+    },
+    {
+      "id": "formation_random",
+      "label": "编队随机动作",
+      "clip": "CH0322_Formation_Random--2574f7c4611f753d"
+    },
+    {
+      "id": "tactical_start",
+      "label": "战斗开始",
+      "clip": "CH0322_Tactical_Start--c45e6fa86487af59"
+    },
+    {
+      "id": "cutin_1",
+      "label": "技能演出 · 1",
+      "clip": "CH0322_Exs_Cutin_01--887d8518893334cd"
+    },
+    {
+      "id": "cutin_2",
+      "label": "技能演出 · 2",
+      "clip": "CH0322_Exs_Cutin_02--3232e8f544423f4c"
+    },
+    {
+      "id": "cutin_3",
+      "label": "技能演出 · 3",
+      "clip": "CH0322_Exs_Cutin_03--4c9248029ebf955"
+    },
+    {
+      "id": "cutin_4",
+      "label": "技能演出 · 4",
+      "clip": "CH0322_Exs_Cutin_04--38c2013c6c7a861"
+    },
+    {
+      "id": "cutin_5",
+      "label": "技能演出 · 5",
+      "clip": "CH0322_Exs_Cutin_05--ebd786ff97bbc907"
+    }
+  ],
+  "mouth": {
+    "material": "CH0322_Mouth",
+    "defaultTile": 402,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.25,
+      0.5
+    ],
+    "events": {
+      "CH0322_Cafe_Idle--723c937ce412a867": [
+        {
+          "time": 0,
+          "tile": 602
+        }
+      ],
+      "CH0322_Cafe_Reaction--49903ebac450a29f": [
+        {
+          "time": 0,
+          "tile": 602
+        },
+        {
+          "time": 0.466662,
+          "tile": 202
+        },
+        {
+          "time": 1.99998,
+          "tile": 602
+        },
+        {
+          "time": 2.533308,
+          "tile": 602
+        },
+        {
+          "time": 4.433289,
+          "tile": 300
+        },
+        {
+          "time": 6.0332727,
+          "tile": 300
+        },
+        {
+          "time": 6.7,
+          "tile": 602
+        }
+      ],
+      "CH0322_Cafe_Walk--9c3b95eb199cdcae": [
+        {
+          "time": 0,
+          "tile": 602
+        }
+      ],
+      "CH0322_Formation_Pickup--fe1ddd47b9715639": [
+        {
+          "time": 0,
+          "tile": 402
+        },
+        {
+          "time": 0.166665,
+          "tile": 402
+        },
+        {
+          "time": 0.566661,
+          "tile": 200
+        },
+        {
+          "time": 1.699983,
+          "tile": 201
+        },
+        {
+          "time": 4.866618,
+          "tile": 200
+        },
+        {
+          "time": 9.433239,
+          "tile": 402
+        },
+        {
+          "time": 16.766499,
+          "tile": 402
+        }
+      ],
+      "CH0322_Formation_Idle--1b686ea3b57d594a": [
+        {
+          "time": 0,
+          "tile": 602
+        }
+      ],
+      "CH0322_Formation_Random--2574f7c4611f753d": [
+        {
+          "time": 0,
+          "tile": 402
+        }
+      ],
+      "CH0322_Tactical_Start--c45e6fa86487af59": [
+        {
+          "time": 0,
+          "tile": 602
+        },
+        {
+          "time": 0.6333334,
+          "tile": 300
+        }
+      ],
+      "CH0322_Exs_Cutin_01--887d8518893334cd": [
+        {
+          "time": 0,
+          "tile": 602
+        },
+        {
+          "time": 0.73333335,
+          "tile": 602
+        },
+        {
+          "time": 1,
+          "tile": 402
+        }
+      ],
+      "CH0322_Exs_Cutin_02--3232e8f544423f4c": [
+        {
+          "time": 0,
+          "tile": 200
+        },
+        {
+          "time": 1.4666667,
+          "tile": 200
+        }
+      ],
+      "CH0322_Exs_Cutin_03--4c9248029ebf955": [],
+      "CH0322_Exs_Cutin_04--38c2013c6c7a861": [
+        {
+          "time": 0,
+          "tile": 402
+        },
+        {
+          "time": 0.6666667,
+          "tile": 401
+        }
+      ],
+      "CH0322_Exs_Cutin_05--ebd786ff97bbc907": [
+        {
+          "time": 0,
+          "tile": 602
+        }
+      ]
+    }
+  },
+  "furniture": [
+    {
+      "id": "f211320_0",
+      "name": "コンピューター作業台",
+      "model": "f211320_0.glb",
+      "clip": "f211320_0",
+      "duration": 28.5,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 200
+        },
+        {
+          "time": 10.0,
+          "tile": 200
+        },
+        {
+          "time": 10.266664,
+          "tile": 300
+        },
+        {
+          "time": 12.833305,
+          "tile": 504
+        },
+        {
+          "time": 13.899961,
+          "tile": 300
+        },
+        {
+          "time": 15.0332828,
+          "tile": 300
+        },
+        {
+          "time": 17.33326,
+          "tile": 300
+        },
+        {
+          "time": 18.233251,
+          "tile": 200
+        },
+        {
+          "time": 18.5,
+          "tile": 200
+        }
+      ],
+      "yaw": 0.5340707511102649,
+      "sourceTimeline": "my_event097_computerbench",
+      "sourceGroup": "RequiredTrack_26017",
+      "sourceStudentTrack": "26017"
+    }
+  ]
+}

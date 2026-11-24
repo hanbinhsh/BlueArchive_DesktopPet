@@ -1,0 +1,107 @@
+{
+  "id": "npc_haunted_lantern",
+  "name": "Haunted Lantern",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Haunted_Lantern",
+    "haunted_lantern"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Haunted_Lantern/Haunted_Lantern.prefab"
+  },
+  "animations": {
+    "idle": "Haunted_Lantern_Normal_Idle--402ded23e23eef96",
+    "interact": "Haunted_Lantern_Appear--876e5ba958eb1e26"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Haunted_Lantern_Normal_Idle--402ded23e23eef96",
+      "sourceName": "Haunted_Lantern_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Haunted_Lantern_Appear--876e5ba958eb1e26",
+      "sourceName": "Haunted_Lantern_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Haunted_Lantern_Exs--20497ae23a1c6d99",
+      "sourceName": "Haunted_Lantern_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Haunted_Lantern_Move_End_Normal--d0b4715877303f8",
+      "sourceName": "Haunted_Lantern_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Haunted_Lantern_Move_Ing--ff6ff451a1ad835f",
+      "sourceName": "Haunted_Lantern_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Haunted_Lantern_Normal_Attack_Delay--a7e0ce35f0ec458f",
+      "sourceName": "Haunted_Lantern_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Haunted_Lantern_Normal_Attack_End--3cafd8168576453f",
+      "sourceName": "Haunted_Lantern_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Haunted_Lantern_Normal_Attack_Ing--e53e83790c24fa1e",
+      "sourceName": "Haunted_Lantern_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Haunted_Lantern_Normal_Attack_Start--f646483c9c629602",
+      "sourceName": "Haunted_Lantern_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Haunted_Lantern_Normal_Reload--a8e85f76cfdd316f",
+      "sourceName": "Haunted_Lantern_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Haunted_Lantern_Vital_Death--33df323ffb5626fb",
+      "sourceName": "Haunted_Lantern_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Haunted_Lantern_Vital_Panic--20519445a9da1e2c",
+      "sourceName": "Haunted_Lantern_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

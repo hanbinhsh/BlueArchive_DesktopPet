@@ -1,0 +1,156 @@
+{
+  "id": "npc_masked_kyogeki",
+  "name": "Masked Kyogeki",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Masked_Kyogeki",
+    "masked_kyogeki"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Masked_Kyogeki/Masked_Kyogeki.prefab"
+  },
+  "animations": {
+    "idle": "Masked_Kyogeki_Normal_Idle--8997f8efd988e724",
+    "interact": "Masked_Kyogeki_Appear--b8acbc9b1785d125"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Masked_Kyogeki_Normal_Idle--8997f8efd988e724",
+      "sourceName": "Masked_Kyogeki_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Masked_Kyogeki_Appear--b8acbc9b1785d125",
+      "sourceName": "Masked_Kyogeki_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_ex01",
+      "label": "EX01",
+      "clip": "Masked_Kyogeki_EX01--81f6f246fcb21da3",
+      "sourceName": "Masked_Kyogeki_EX01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Masked_Kyogeki_Kneel_Attack_Delay--b368815648350fbe",
+      "sourceName": "Masked_Kyogeki_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Masked_Kyogeki_Kneel_Attack_End--49225e7105a0201a",
+      "sourceName": "Masked_Kyogeki_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Masked_Kyogeki_Kneel_Attack_Ing--ce601b76a828c574",
+      "sourceName": "Masked_Kyogeki_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Masked_Kyogeki_Kneel_Attack_Start--1378d093b0d21b13",
+      "sourceName": "Masked_Kyogeki_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Masked_Kyogeki_Kneel_Idle--37bf58fc39e572f0",
+      "sourceName": "Masked_Kyogeki_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Masked_Kyogeki_Kneel_Reload--dd3b439bd47dcb88",
+      "sourceName": "Masked_Kyogeki_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Masked_Kyogeki_Move_End_Kneel--f4bf637ca3fcb9ce",
+      "sourceName": "Masked_Kyogeki_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Masked_Kyogeki_Move_End_Normal--e54760c09f43eac4",
+      "sourceName": "Masked_Kyogeki_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Masked_Kyogeki_Move_Ing--d4fefb50bd696853",
+      "sourceName": "Masked_Kyogeki_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Masked_Kyogeki_Normal_Attack_Delay--241a50fdcf2ed284",
+      "sourceName": "Masked_Kyogeki_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Masked_Kyogeki_Normal_Attack_End--6ef829c3102c0799",
+      "sourceName": "Masked_Kyogeki_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Masked_Kyogeki_Normal_Attack_Ing--885d803b05f32423",
+      "sourceName": "Masked_Kyogeki_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Masked_Kyogeki_Normal_Attack_Start--6cff670c062a00bc",
+      "sourceName": "Masked_Kyogeki_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Masked_Kyogeki_Normal_Reload--68bd9fb1318fcd7f",
+      "sourceName": "Masked_Kyogeki_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Masked_Kyogeki_Vital_Death--2d1fa30a52b6be",
+      "sourceName": "Masked_Kyogeki_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Masked_Kyogeki_Vital_Panic--7ca7f4a6150a1641",
+      "sourceName": "Masked_Kyogeki_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

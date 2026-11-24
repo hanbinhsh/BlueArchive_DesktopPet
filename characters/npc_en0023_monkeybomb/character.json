@@ -1,0 +1,51 @@
+{
+  "id": "npc_en0023_monkeybomb",
+  "name": "EN0023 MonkeyBomb",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0023_MonkeyBomb",
+    "en0023_monkeybomb"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0023_MonkeyBomb/EN0023_MonkeyBomb.prefab"
+  },
+  "animations": {
+    "idle": "EN0023_MonkeyBomb_Normal_Idle--5f7647335d6b85fc",
+    "interact": "EN0023_MonkeyBomb_Appear--3ba82d882d35b26b"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0023_MonkeyBomb_Normal_Idle--5f7647335d6b85fc",
+      "sourceName": "EN0023_MonkeyBomb_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0023_MonkeyBomb_Appear--3ba82d882d35b26b",
+      "sourceName": "EN0023_MonkeyBomb_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_appear_root",
+      "label": "登场 · Root",
+      "clip": "EN0023_MonkeyBomb_Appear_Root--543ede0c4ff91046",
+      "sourceName": "EN0023_MonkeyBomb_Appear_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0023_MonkeyBomb_Vital_Death--483b9bcc6da58a0f",
+      "sourceName": "EN0023_MonkeyBomb_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

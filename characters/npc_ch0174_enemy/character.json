@@ -1,0 +1,291 @@
+{
+  "id": "npc_ch0174_enemy",
+  "name": "音葵 · 敌方",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "CH0174_Enemy",
+    "ch0174_enemy"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/CH0174_Enemy/CH0174_Enemy.prefab"
+  },
+  "animations": {
+    "idle": "CH0174_Enemy_Normal_Idle--e03c13a222890b9",
+    "interact": "CH0174_Enemy_Appear--a658a522dcccf084"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CH0174_Enemy_Normal_Idle--e03c13a222890b9",
+      "sourceName": "CH0174_Enemy_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "CH0174_Enemy_Appear--a658a522dcccf084",
+      "sourceName": "CH0174_Enemy_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_drone_appear",
+      "label": "Drone · 登场",
+      "clip": "CH0174_Enemy_Drone_Appear--6789ae466a397a14",
+      "sourceName": "CH0174_Enemy_Drone_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_ex01",
+      "label": "Drone · Ex01",
+      "clip": "CH0174_Enemy_Drone_Ex01--d4622e4f1a0f3c58",
+      "sourceName": "CH0174_Enemy_Drone_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_move_end_normal",
+      "label": "Drone · 移动 · 结束 · 常规",
+      "clip": "CH0174_Enemy_Drone_Move_End_Normal--d3099a32a3adebcf",
+      "sourceName": "CH0174_Enemy_Drone_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_drone_move_ing",
+      "label": "Drone · 移动 · 持续",
+      "clip": "CH0174_Enemy_Drone_Move_Ing--d81e4d62531954f1",
+      "sourceName": "CH0174_Enemy_Drone_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_drone_normal_attack_delay",
+      "label": "Drone · 常规 · 攻击 · Delay",
+      "clip": "CH0174_Enemy_Drone_Normal_Attack_Delay--bda474d914457447",
+      "sourceName": "CH0174_Enemy_Drone_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_normal_attack_end",
+      "label": "Drone · 常规 · 攻击 · 结束",
+      "clip": "CH0174_Enemy_Drone_Normal_Attack_End--6da701780b5019a1",
+      "sourceName": "CH0174_Enemy_Drone_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_normal_attack_ing",
+      "label": "Drone · 常规 · 攻击 · 持续",
+      "clip": "CH0174_Enemy_Drone_Normal_Attack_Ing--322d97b5131ec9f8",
+      "sourceName": "CH0174_Enemy_Drone_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_normal_attack_start",
+      "label": "Drone · 常规 · 攻击 · 开始",
+      "clip": "CH0174_Enemy_Drone_Normal_Attack_Start--94d2b0bbc35dde31",
+      "sourceName": "CH0174_Enemy_Drone_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_normal_idle",
+      "label": "Drone · 常规 · 待机",
+      "clip": "CH0174_Enemy_Drone_Normal_Idle--522d39d4af66ee53",
+      "sourceName": "CH0174_Enemy_Drone_Normal_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_normal_reload",
+      "label": "Drone · 常规 · 换弹",
+      "clip": "CH0174_Enemy_Drone_Normal_Reload--c8d3462a397d80f1",
+      "sourceName": "CH0174_Enemy_Drone_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_vital_death",
+      "label": "Drone · 状态 · 倒下",
+      "clip": "CH0174_Enemy_Drone_Vital_Death--65c5a561f2f430f",
+      "sourceName": "CH0174_Enemy_Drone_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_drone_vital_panic",
+      "label": "Drone · 状态 · 惊慌",
+      "clip": "CH0174_Enemy_Drone_Vital_Panic--dd674ab9c8573b86",
+      "sourceName": "CH0174_Enemy_Drone_Vital_Panic",
+      "category": "战斗"
+    },
+    {
+      "id": "native_ex01",
+      "label": "Ex01",
+      "clip": "CH0174_Enemy_Ex01--b563850fe280c5cb",
+      "sourceName": "CH0174_Enemy_Ex01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "CH0174_Enemy_Kneel_Attack_Delay--fc9fcd9a3631d718",
+      "sourceName": "CH0174_Enemy_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "CH0174_Enemy_Kneel_Attack_End--2f6a6f7c85051a88",
+      "sourceName": "CH0174_Enemy_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "CH0174_Enemy_Kneel_Attack_Ing--6c56daf7e550f21c",
+      "sourceName": "CH0174_Enemy_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "CH0174_Enemy_Kneel_Attack_Start--35b196458b1f0c6b",
+      "sourceName": "CH0174_Enemy_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "CH0174_Enemy_Kneel_Idle--6d22422bd6ac2a49",
+      "sourceName": "CH0174_Enemy_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "CH0174_Enemy_Kneel_Reload--ea304d2c501dd7db",
+      "sourceName": "CH0174_Enemy_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "CH0174_Enemy_Move_End_Kneel--47ded877a798bcc2",
+      "sourceName": "CH0174_Enemy_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "CH0174_Enemy_Move_End_Normal--e0be4cbb216340d0",
+      "sourceName": "CH0174_Enemy_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "CH0174_Enemy_Move_Ing--67fd2ac35d0b79e4",
+      "sourceName": "CH0174_Enemy_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "CH0174_Enemy_Normal_Attack_Delay--47245933b22f15b3",
+      "sourceName": "CH0174_Enemy_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "CH0174_Enemy_Normal_Attack_End--1c0d4cc38fa9f032",
+      "sourceName": "CH0174_Enemy_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "CH0174_Enemy_Normal_Attack_Ing--fc024fe2ba8ca54f",
+      "sourceName": "CH0174_Enemy_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "CH0174_Enemy_Normal_Attack_Start--7fcf511889a2fcc2",
+      "sourceName": "CH0174_Enemy_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "CH0174_Enemy_Normal_Reload--64fc683179ba66f2",
+      "sourceName": "CH0174_Enemy_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_rabbitofcaerbannog_part2_op",
+      "label": "RabbitofCaerbannog · part2 · OP",
+      "clip": "CH0174_Enemy_RabbitofCaerbannog_part2_OP--729c1819c75b6e23",
+      "sourceName": "CH0174_Enemy_RabbitofCaerbannog_part2_OP",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "CH0174_Enemy_Vital_Death--3914d7cff28dbfb3",
+      "sourceName": "CH0174_Enemy_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "CH0174_Enemy_Vital_Panic--dacba45e5a764535",
+      "sourceName": "CH0174_Enemy_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "CH0174_Enemy_EyeMouth_Mouth_3",
+    "defaultTile": 401,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.125,
+      0.5
+    ],
+    "events": {
+      "CH0174_Enemy_Kneel_Reload--ea304d2c501dd7db": [],
+      "CH0174_Enemy_Move_End_Normal--e0be4cbb216340d0": [],
+      "CH0174_Enemy_Kneel_Attack_Delay--fc9fcd9a3631d718": [],
+      "CH0174_Enemy_Vital_Panic--dacba45e5a764535": [],
+      "CH0174_Enemy_Normal_Attack_Ing--fc024fe2ba8ca54f": [],
+      "CH0174_Enemy_Drone_Ex01--d4622e4f1a0f3c58": [],
+      "CH0174_Enemy_Ex01--b563850fe280c5cb": [],
+      "CH0174_Enemy_Appear--a658a522dcccf084": [],
+      "CH0174_Enemy_Normal_Idle--e03c13a222890b9": [],
+      "CH0174_Enemy_Normal_Attack_End--1c0d4cc38fa9f032": [],
+      "CH0174_Enemy_Kneel_Attack_End--2f6a6f7c85051a88": [],
+      "CH0174_Enemy_Kneel_Attack_Start--35b196458b1f0c6b": [],
+      "CH0174_Enemy_Vital_Death--3914d7cff28dbfb3": [],
+      "CH0174_Enemy_Normal_Attack_Delay--47245933b22f15b3": [],
+      "CH0174_Enemy_Move_End_Kneel--47ded877a798bcc2": [],
+      "CH0174_Enemy_Normal_Reload--64fc683179ba66f2": [],
+      "CH0174_Enemy_Move_Ing--67fd2ac35d0b79e4": [],
+      "CH0174_Enemy_Kneel_Attack_Ing--6c56daf7e550f21c": [],
+      "CH0174_Enemy_Kneel_Idle--6d22422bd6ac2a49": [],
+      "CH0174_Enemy_RabbitofCaerbannog_part2_OP--729c1819c75b6e23": [],
+      "CH0174_Enemy_Normal_Attack_Start--7fcf511889a2fcc2": [],
+      "CH0174_Enemy_Drone_Vital_Panic--dd674ab9c8573b86": [],
+      "CH0174_Enemy_Drone_Move_Ing--d81e4d62531954f1": [],
+      "CH0174_Enemy_Drone_Move_End_Normal--d3099a32a3adebcf": [],
+      "CH0174_Enemy_Drone_Normal_Reload--c8d3462a397d80f1": [],
+      "CH0174_Enemy_Drone_Vital_Death--65c5a561f2f430f": [],
+      "CH0174_Enemy_Drone_Normal_Idle--522d39d4af66ee53": [],
+      "CH0174_Enemy_Drone_Normal_Attack_Delay--bda474d914457447": [],
+      "CH0174_Enemy_Drone_Normal_Attack_Start--94d2b0bbc35dde31": [],
+      "CH0174_Enemy_Drone_Normal_Attack_Ing--322d97b5131ec9f8": [],
+      "CH0174_Enemy_Drone_Appear--6789ae466a397a14": [],
+      "CH0174_Enemy_Drone_Normal_Attack_End--6da701780b5019a1": []
+    }
+  }
+}

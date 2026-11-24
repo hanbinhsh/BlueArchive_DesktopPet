@@ -1,0 +1,114 @@
+{
+  "id": "npc_enemytss_aparche_blackmarket",
+  "name": "EnemyTSS Aparche Blackmarket",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EnemyTSS_Aparche_Blackmarket",
+    "enemytss_aparche_blackmarket"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EnemyTSS_Aparche_Blackmarket/EnemyTSS_Aparche_Blackmarket.prefab"
+  },
+  "animations": {
+    "idle": "EnemyTSS_Aparche_Blackmarket_Normal_Idle--39feb467d6933661",
+    "interact": "EnemyTSS_Aparche_Blackmarket_Normal_attack_Start--c20b1a47ca85df6d"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Normal_Idle--39feb467d6933661",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Normal_attack_Start--c20b1a47ca85df6d",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Normal_attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_appearance_level",
+      "label": "Appearance · Level",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Appearance_Level--8ab2101c2e393180",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Appearance_Level",
+      "category": "战斗"
+    },
+    {
+      "id": "native_destroy",
+      "label": "Destroy",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Destroy--ac7449559b25066a",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Destroy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exit",
+      "label": "Exit",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Exit--bcac03e16bfa1c7b",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Exit",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Exs--19994fd6e119220d",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end",
+      "label": "移动 · 结束",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Move_End--7102be46561455e3",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Move_End",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Move_Ing--fc9d3ad607c65714",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_start",
+      "label": "移动 · 开始",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Move_Start--441cac25f25b6835",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Move_Start",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · attack · Delay",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Normal_attack_Delay--b2ca8ff188c65557",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Normal_attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · attack · 结束",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Normal_attack_End--85c986bec5ad8478",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Normal_attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · attack · 持续",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Normal_attack_Ing--61cbeb0aab73da88",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Normal_attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "EnemyTSS_Aparche_Blackmarket_Vital_Panic--bbd820cde05ab98b",
+      "sourceName": "EnemyTSS_Aparche_Blackmarket_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -1,0 +1,100 @@
+{
+  "id": "npc_schoolgirl03_sukebanswim_mg",
+  "name": "SchoolGirl03 SukebanSwim MG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "SchoolGirl03_SukebanSwim_MG",
+    "schoolgirl03_sukebanswim_mg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/SchoolGirl03_SukebanSwim_MG/SchoolGirl03_SukebanSwim_MG.prefab"
+  },
+  "animations": {
+    "idle": "SchoolGirl03_SukebanSwim_MG_Normal_Idle--25e9414133fa58bc",
+    "interact": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_Start--aa495d2862da994a"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Normal_Idle--25e9414133fa58bc",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_Start--aa495d2862da994a",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_Start",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Exs--1fba89022583c9e5",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Move_End_Normal--cf2d8afb98591430",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Move_Ing--a624dba5322ce8f5",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_Delay--94585a3994749102",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_End--5ffda7cd3bdb7c8d",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_Ing--278ad83c1e42a5bf",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Normal_Reload--203237d165a11f1",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Vital_Death--622dfa0ab440a7e",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "SchoolGirl03_SukebanSwim_MG_Vital_Panic--ed7dedfe8236d3b3",
+      "sourceName": "SchoolGirl03_SukebanSwim_MG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

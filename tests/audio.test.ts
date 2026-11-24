@@ -63,11 +63,11 @@ test('validateCharacter validates action and furniture audio schedules', () => {
   assert.throws(() => validateCharacter(badAction), /动作音效配置无效/);
 });
 
-test('all 295 character manifests validate and reference valid Ogg Vorbis files without emotion collisions', () => {
+test('all installed character manifests validate and reference valid Ogg Vorbis files without emotion collisions', () => {
   const root = path.resolve('characters');
   const audioRoot = path.resolve('audio');
   const dirs = readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory());
-  assert.ok(dirs.length >= 295);
+  assert.ok(dirs.length >= 296);
   assert.ok(!dirs.some(d => d.name === 'midori_battle' || d.name === 'momoi_battle'), 'Duplicate Midori/Momoi battle dirs must remain removed');
   const checkedClips = new Set<string>();
   let charsWithVoice = 0;

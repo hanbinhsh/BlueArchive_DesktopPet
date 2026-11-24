@@ -1,0 +1,283 @@
+{
+  "id": "npc_kaito_trinity_hg",
+  "name": "Kaito Trinity HG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Kaito_Trinity_HG",
+    "kaito_trinity_hg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Kaito_Trinity_HG/Kaito_Trinity_HG.prefab"
+  },
+  "animations": {
+    "idle": "Kaito_Trinity_HG_Normal_Idle--1dcf82424940a5f4",
+    "interact": "Kaito_Trinity_HG_Appear--6200f75872b04bf0"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Kaito_Trinity_HG_Normal_Idle--1dcf82424940a5f4",
+      "sourceName": "Kaito_Trinity_HG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Kaito_Trinity_HG_Appear--6200f75872b04bf0",
+      "sourceName": "Kaito_Trinity_HG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Kaito_Trinity_HG_Exs--c80666c290d4af4d",
+      "sourceName": "Kaito_Trinity_HG_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_rootmotion",
+      "label": "技能 · RootMotion",
+      "clip": "Kaito_Trinity_HG_Exs_RootMotion--6f7011e401427cf9",
+      "sourceName": "Kaito_Trinity_HG_Exs_RootMotion",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Kaito_Trinity_HG_Kneel_Attack_Delay--48a8a46f541f4827",
+      "sourceName": "Kaito_Trinity_HG_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Kaito_Trinity_HG_Kneel_Attack_End--49f8f3e4393cc7aa",
+      "sourceName": "Kaito_Trinity_HG_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Kaito_Trinity_HG_Kneel_Attack_Ing--63bbf3ac9c086174",
+      "sourceName": "Kaito_Trinity_HG_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Kaito_Trinity_HG_Kneel_Attack_Start--12d844f6371f1a5e",
+      "sourceName": "Kaito_Trinity_HG_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Kaito_Trinity_HG_Kneel_Idle--1d1930a3542b94b3",
+      "sourceName": "Kaito_Trinity_HG_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Kaito_Trinity_HG_Kneel_Reload--768e2964b42bfc92",
+      "sourceName": "Kaito_Trinity_HG_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Kaito_Trinity_HG_Move_End_Kneel--73627cb50fb724ca",
+      "sourceName": "Kaito_Trinity_HG_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Kaito_Trinity_HG_Move_End_Normal--2e5cc12c7f12b5ac",
+      "sourceName": "Kaito_Trinity_HG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Kaito_Trinity_HG_Move_Ing--13cae5f93e46dfc4",
+      "sourceName": "Kaito_Trinity_HG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Kaito_Trinity_HG_Normal_Attack_Delay--d44d7494ef710270",
+      "sourceName": "Kaito_Trinity_HG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Kaito_Trinity_HG_Normal_Attack_End--22b5b3e0fe2805e1",
+      "sourceName": "Kaito_Trinity_HG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Kaito_Trinity_HG_Normal_Attack_Ing--1ce7f25d1e1caa28",
+      "sourceName": "Kaito_Trinity_HG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Kaito_Trinity_HG_Normal_Attack_Start--221bf72cf0a09103",
+      "sourceName": "Kaito_Trinity_HG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Kaito_Trinity_HG_Normal_Reload--491174c83ae02e3c",
+      "sourceName": "Kaito_Trinity_HG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_op",
+      "label": "OP",
+      "clip": "Kaito_Trinity_HG_OP--3e1fa570ac09cf76",
+      "sourceName": "Kaito_Trinity_HG_OP",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public01",
+      "label": "Public01",
+      "clip": "Kaito_Trinity_HG_Public01--1858a6284c0aae21",
+      "sourceName": "Kaito_Trinity_HG_Public01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public02",
+      "label": "Public02",
+      "clip": "Kaito_Trinity_HG_Public02--ce81461d310612d0",
+      "sourceName": "Kaito_Trinity_HG_Public02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public02_rootmotion",
+      "label": "Public02 · RootMotion",
+      "clip": "Kaito_Trinity_HG_Public02_RootMotion--404c25ed8ee0ab3",
+      "sourceName": "Kaito_Trinity_HG_Public02_RootMotion",
+      "category": "战斗"
+    },
+    {
+      "id": "native_st_attack_ing",
+      "label": "ST · 攻击 · 持续",
+      "clip": "Kaito_Trinity_HG_ST_Attack_Ing--2a1815c4c8b593c7",
+      "sourceName": "Kaito_Trinity_HG_ST_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_st_death",
+      "label": "ST · 倒下",
+      "clip": "Kaito_Trinity_HG_ST_Death--b74dec01f6bb7626",
+      "sourceName": "Kaito_Trinity_HG_ST_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_st_idle",
+      "label": "ST · 待机",
+      "clip": "Kaito_Trinity_HG_ST_Idle--bc9e3b3ad6af834a",
+      "sourceName": "Kaito_Trinity_HG_ST_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_st_move_ing",
+      "label": "ST · 移动 · 持续",
+      "clip": "Kaito_Trinity_HG_ST_Move_Ing--ac33043b5fc426bc",
+      "sourceName": "Kaito_Trinity_HG_ST_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_st_public01",
+      "label": "ST · Public01",
+      "clip": "Kaito_Trinity_HG_ST_Public01--a10c8b0b02ffe0b0",
+      "sourceName": "Kaito_Trinity_HG_ST_Public01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_st_public02",
+      "label": "ST · Public02",
+      "clip": "Kaito_Trinity_HG_ST_Public02--ea0d9d409e412527",
+      "sourceName": "Kaito_Trinity_HG_ST_Public02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_st_public03",
+      "label": "ST · Public03",
+      "clip": "Kaito_Trinity_HG_ST_Public03--fb17a880233b359c",
+      "sourceName": "Kaito_Trinity_HG_ST_Public03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Kaito_Trinity_HG_Vital_Death--2e3053f0f7d64124",
+      "sourceName": "Kaito_Trinity_HG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Kaito_Trinity_HG_Vital_Panic--8b4a865a9a6de3c3",
+      "sourceName": "Kaito_Trinity_HG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "Kaito_Trinity_HG_EyeMouth_Mouth_2",
+    "defaultTile": 704,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.5,
+      0.875
+    ],
+    "events": {
+      "Kaito_Trinity_HG_ST_Public02--ea0d9d409e412527": [],
+      "Kaito_Trinity_HG_Normal_Attack_Delay--d44d7494ef710270": [],
+      "Kaito_Trinity_HG_ST_Public03--fb17a880233b359c": [],
+      "Kaito_Trinity_HG_Public02--ce81461d310612d0": [],
+      "Kaito_Trinity_HG_Exs--c80666c290d4af4d": [],
+      "Kaito_Trinity_HG_ST_Idle--bc9e3b3ad6af834a": [],
+      "Kaito_Trinity_HG_ST_Death--b74dec01f6bb7626": [],
+      "Kaito_Trinity_HG_ST_Move_Ing--ac33043b5fc426bc": [],
+      "Kaito_Trinity_HG_ST_Public01--a10c8b0b02ffe0b0": [],
+      "Kaito_Trinity_HG_Vital_Panic--8b4a865a9a6de3c3": [],
+      "Kaito_Trinity_HG_Kneel_Attack_Start--12d844f6371f1a5e": [],
+      "Kaito_Trinity_HG_Move_Ing--13cae5f93e46dfc4": [],
+      "Kaito_Trinity_HG_Public01--1858a6284c0aae21": [],
+      "Kaito_Trinity_HG_Normal_Attack_Ing--1ce7f25d1e1caa28": [],
+      "Kaito_Trinity_HG_Kneel_Idle--1d1930a3542b94b3": [],
+      "Kaito_Trinity_HG_Normal_Idle--1dcf82424940a5f4": [],
+      "Kaito_Trinity_HG_Normal_Attack_Start--221bf72cf0a09103": [],
+      "Kaito_Trinity_HG_Normal_Attack_End--22b5b3e0fe2805e1": [],
+      "Kaito_Trinity_HG_Public02_RootMotion--404c25ed8ee0ab3": [],
+      "Kaito_Trinity_HG_ST_Attack_Ing--2a1815c4c8b593c7": [],
+      "Kaito_Trinity_HG_Vital_Death--2e3053f0f7d64124": [],
+      "Kaito_Trinity_HG_Move_End_Normal--2e5cc12c7f12b5ac": [],
+      "Kaito_Trinity_HG_OP--3e1fa570ac09cf76": [],
+      "Kaito_Trinity_HG_Kneel_Attack_Delay--48a8a46f541f4827": [],
+      "Kaito_Trinity_HG_Normal_Reload--491174c83ae02e3c": [],
+      "Kaito_Trinity_HG_Kneel_Attack_End--49f8f3e4393cc7aa": [],
+      "Kaito_Trinity_HG_Appear--6200f75872b04bf0": [],
+      "Kaito_Trinity_HG_Kneel_Attack_Ing--63bbf3ac9c086174": [],
+      "Kaito_Trinity_HG_Exs_RootMotion--6f7011e401427cf9": [],
+      "Kaito_Trinity_HG_Move_End_Kneel--73627cb50fb724ca": [],
+      "Kaito_Trinity_HG_Kneel_Reload--768e2964b42bfc92": []
+    }
+  }
+}

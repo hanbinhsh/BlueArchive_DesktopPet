@@ -1,0 +1,135 @@
+{
+  "id": "npc_shiro_original",
+  "name": "白",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Shiro_Original",
+    "shiro_original"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Shiro_Original/Shiro_Original.prefab"
+  },
+  "animations": {
+    "idle": "Shiro_Original_Normal_Idle--e02d8bb1bf53a823",
+    "interact": "Shiro_Original_Normal_Attack_Ing--f78c985b0fc6e311"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Shiro_Original_Normal_Idle--e02d8bb1bf53a823",
+      "sourceName": "Shiro_Original_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Shiro_Original_Normal_Attack_Ing--f78c985b0fc6e311",
+      "sourceName": "Shiro_Original_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "Shiro_Original_BattleReady--e0bf134a09d3f8d8",
+      "sourceName": "Shiro_Original_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_damaged",
+      "label": "Damaged",
+      "clip": "Shiro_Original_Damaged--79f9fb561eb6fb8a",
+      "sourceName": "Shiro_Original_Damaged",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "Shiro_Original_Exs1--7ce6bbdec6f1d482",
+      "sourceName": "Shiro_Original_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "Shiro_Original_Exs2--9de7a421e2665ed3",
+      "sourceName": "Shiro_Original_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_groggy",
+      "label": "虚弱",
+      "clip": "Shiro_Original_Groggy--5acc695bb6aa26c3",
+      "sourceName": "Shiro_Original_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_left_ing",
+      "label": "移动 · Left · 持续",
+      "clip": "Shiro_Original_Move_Left_Ing--2ead1ba739863ae",
+      "sourceName": "Shiro_Original_Move_Left_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_left_root",
+      "label": "移动 · Left · Root",
+      "clip": "Shiro_Original_Move_Left_Root--a2a4f0daeff78e18",
+      "sourceName": "Shiro_Original_Move_Left_Root",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_right_ing",
+      "label": "移动 · Right · 持续",
+      "clip": "Shiro_Original_Move_Right_Ing--699befc51dbb5010",
+      "sourceName": "Shiro_Original_Move_Right_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_right_root",
+      "label": "移动 · Right · Root",
+      "clip": "Shiro_Original_Move_Right_Root--23c303c0ab8fcca2",
+      "sourceName": "Shiro_Original_Move_Right_Root",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Shiro_Original_Normal_Attack_Delay--f352064cfc9c3a3d",
+      "sourceName": "Shiro_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Shiro_Original_Normal_Attack_End--19c9133c79c8b7c0",
+      "sourceName": "Shiro_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Shiro_Original_Normal_Attack_Start--51fcbea017b87441",
+      "sourceName": "Shiro_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Shiro_Original_Vital_Death--9a10143c6d6b54cd",
+      "sourceName": "Shiro_Original_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Shiro_Original_Vital_Groggy_Death--dcdf28ebc70c0cc5",
+      "sourceName": "Shiro_Original_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

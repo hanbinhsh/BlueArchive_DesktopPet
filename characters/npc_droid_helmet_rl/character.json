@@ -1,0 +1,107 @@
+{
+  "id": "npc_droid_helmet_rl",
+  "name": "Droid Helmet RL",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Droid_Helmet_RL",
+    "droid_helmet_rl"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Droid_Helmet_RL/Droid_Helmet_RL.prefab"
+  },
+  "animations": {
+    "idle": "Droid_Helmet_RL_Normal_Idle--4ccb8b749d28e580",
+    "interact": "Droid_Helmet_RL_Appear--6ace4b5719e1f83b"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Droid_Helmet_RL_Normal_Idle--4ccb8b749d28e580",
+      "sourceName": "Droid_Helmet_RL_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Droid_Helmet_RL_Appear--6ace4b5719e1f83b",
+      "sourceName": "Droid_Helmet_RL_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Droid_Helmet_RL_Exs--89a538c2002756e7",
+      "sourceName": "Droid_Helmet_RL_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Droid_Helmet_RL_Move_End_Normal--1296a3f4b9847bfa",
+      "sourceName": "Droid_Helmet_RL_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Droid_Helmet_RL_Move_Ing--847a27e8e3e689fc",
+      "sourceName": "Droid_Helmet_RL_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_norma_attack_delay",
+      "label": "Norma · 攻击 · Delay",
+      "clip": "Droid_Helmet_RL_Norma_Attack_Delay--76140bb71324b9a4",
+      "sourceName": "Droid_Helmet_RL_Norma_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Droid_Helmet_RL_Normal_Attack_End--bd7ca283346bf5ce",
+      "sourceName": "Droid_Helmet_RL_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Droid_Helmet_RL_Normal_Attack_Ing--1aa13cb1e45e78e6",
+      "sourceName": "Droid_Helmet_RL_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Droid_Helmet_RL_Normal_Attack_Start--d47250e60d1b6b2c",
+      "sourceName": "Droid_Helmet_RL_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Droid_Helmet_RL_Normal_Reload--3da31417f4197ce3",
+      "sourceName": "Droid_Helmet_RL_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Droid_Helmet_RL_Vital_Death--796686e400cd97c8",
+      "sourceName": "Droid_Helmet_RL_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Droid_Helmet_RL_Vital_Panic--52f9f2b5381e9f76",
+      "sourceName": "Droid_Helmet_RL_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

@@ -1,0 +1,121 @@
+{
+  "id": "npc_hod_colour",
+  "name": "霍德 · 色彩",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "HOD_Colour",
+    "hod_colour"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/HOD_Colour/HOD_Colour.prefab"
+  },
+  "animations": {
+    "idle": "HOD_Original_Idle--97b6baa184afd61f",
+    "interact": "HOD_Colour_TemporaryTower_Appear--d613ae5b8a5832a"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "HOD_Original_Idle--97b6baa184afd61f",
+      "sourceName": "HOD_Original_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "HOD_Colour_TemporaryTower_Appear--d613ae5b8a5832a",
+      "sourceName": "HOD_Colour_TemporaryTower_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_hod_original_exs1",
+      "label": "HOD · Original · Exs1",
+      "clip": "HOD_Original_Exs1--ada1a9166bb3508c",
+      "sourceName": "HOD_Original_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_exs2",
+      "label": "HOD · Original · Exs2",
+      "clip": "HOD_Original_Exs2--ad0bb6ace80c7f72",
+      "sourceName": "HOD_Original_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_exs3",
+      "label": "HOD · Original · Exs3",
+      "clip": "HOD_Original_Exs3--12f3e8e643fe4419",
+      "sourceName": "HOD_Original_Exs3",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_exs4",
+      "label": "HOD · Original · Exs4",
+      "clip": "HOD_Original_Exs4--29795677c271b693",
+      "sourceName": "HOD_Original_Exs4",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_exs5",
+      "label": "HOD · Original · Exs5",
+      "clip": "HOD_Original_Exs5--6fa6f81338dd63a6",
+      "sourceName": "HOD_Original_Exs5",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_normal_attack_delay",
+      "label": "HOD · Original · 常规 · 攻击 · Delay",
+      "clip": "HOD_Original_Normal_Attack_Delay--3e68fdb41e026e41",
+      "sourceName": "HOD_Original_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_normal_attack_end",
+      "label": "HOD · Original · 常规 · 攻击 · 结束",
+      "clip": "HOD_Original_Normal_Attack_End--b7a555aac29166c0",
+      "sourceName": "HOD_Original_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_normal_attack_ing",
+      "label": "HOD · Original · 常规 · 攻击 · 持续",
+      "clip": "HOD_Original_Normal_Attack_Ing--67bba23c5ad29e41",
+      "sourceName": "HOD_Original_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_hod_original_normal_attack_start",
+      "label": "HOD · Original · 常规 · 攻击 · 开始",
+      "clip": "HOD_Original_Normal_Attack_Start--79ea5bb307ea1cd6",
+      "sourceName": "HOD_Original_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_temporarytower_vital_death",
+      "label": "TemporaryTower · 状态 · 倒下",
+      "clip": "HOD_Colour_TemporaryTower_Vital_Death--6045b1228e09ae4d",
+      "sourceName": "HOD_Colour_TemporaryTower_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "HOD_Colour_Vital_Death--b0ff0e4115a3918d",
+      "sourceName": "HOD_Colour_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy",
+      "label": "状态 · 虚弱",
+      "clip": "HOD_Colour_Vital_Groggy--25621fdab94bf2a2",
+      "sourceName": "HOD_Colour_Vital_Groggy",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

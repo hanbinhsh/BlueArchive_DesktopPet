@@ -1,5 +1,28 @@
 import { Box3, BufferGeometry, Mesh, Object3D, SkinnedMesh, Vector3 } from 'three';
 
+export type CameraFrame = [zoom: number, centerX: number, centerY: number];
+export type ClipFraming = CameraFrame | CameraFrame[];
+export const defaultCameraFrame: CameraFrame = [1, 0, 1];
+
+export function sampleCamera(frames: CameraFrame[], phase: number): CameraFrame {
+  const index = Math.max(0, Math.min(1, phase)) * (frames.length - 1);
+  const start = frames[Math.floor(index)], end = frames[Math.ceil(index)], t = index % 1;
+  return [start[0] + (end[0]-start[0])*t, start[1] + (end[1]-start[1])*t, start[2] + (end[2]-start[2])*t];
+}
+
+export function fitViewport(box: Box3): CameraFrame {
+  if (box.isEmpty()) return defaultCameraFrame;
+  // Small margin for outlines, rounding and motion between sampled poses.
+  const halfWidth = 1.40, halfHeight = 1.35;
+  const width = box.max.x - box.min.x, height = box.max.y - box.min.y;
+  const zoom = Math.min(1, 2 * halfWidth / width, 2 * halfHeight / height);
+  const recenter = (min: number, max: number, half: number, defaultCenter: number) => {
+    const low = max - half / zoom, high = min + half / zoom;
+    return low > high ? (min + max) / 2 : Math.max(low, Math.min(high, defaultCenter));
+  };
+  return [zoom, recenter(box.min.x, box.max.x, halfWidth, 0), recenter(box.min.y, box.max.y, halfHeight, 1)];
+}
+
 const rigidParts = new WeakMap<BufferGeometry, number[][] | null>();
 function rigidGroups(geometry: BufferGeometry): number[][] | null {
   if (rigidParts.has(geometry)) return rigidParts.get(geometry)!;
@@ -30,7 +53,7 @@ export function visiblePoseBounds(root: Object3D, minExtent = 0, updateMatrices 
   const result = new Box3(), size = new Vector3();
   root.traverseVisible(object => {
     const mesh = object as Mesh;
-    if (!mesh.isMesh || mesh.userData.BA_auxiliary) return;
+    if (!mesh.isMesh || mesh.userData.BA_auxiliary || mesh.userData.BA_framingIgnore) return;
     // One renderer can contain several independent props. A collapsed bomb
     // parked far away must not enlarge the bounds of the still-visible prop.
     const groups = minExtent && (mesh as SkinnedMesh).isSkinnedMesh ? rigidGroups(mesh.geometry) : null;

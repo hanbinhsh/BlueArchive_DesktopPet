@@ -1,0 +1,30 @@
+{
+  "id": "npc_bgnpc_sportsfesta_05_idle_01",
+  "name": "BGNPC SportsFesta 05 Idle 01",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "BGNPC_SportsFesta_05_Idle_01",
+    "bgnpc_sportsfesta"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/NPCs/BGNPC_SportsFesta/Prefab/BGNPC_SportsFesta_05_Idle_01.prefab"
+  },
+  "animations": {
+    "idle": "BGNPC_SportsFesta_Idle_01--93078b0e89e019c7",
+    "interact": "source-pose-preview"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "BGNPC_SportsFesta_Idle_01--93078b0e89e019c7",
+      "sourceName": "BGNPC_SportsFesta_Idle_01",
+      "category": "常用"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

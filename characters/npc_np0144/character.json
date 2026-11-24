@@ -1,0 +1,39 @@
+{
+  "id": "npc_np0144",
+  "name": "NP0144",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "NP0144",
+    "np0144"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/NP0144/NP0144.prefab"
+  },
+  "animations": {
+    "idle": "source-pose",
+    "interact": "source-pose-preview"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "原版姿势",
+      "clip": "source-pose"
+    }
+  ],
+  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "modelKind": "sd",
+  "mouth": {
+    "material": "NP0144_Mouth_Mouth_1",
+    "defaultTile": 305,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.625,
+      0.375
+    ],
+    "events": {}
+  }
+}

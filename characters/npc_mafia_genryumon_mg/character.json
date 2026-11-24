@@ -1,0 +1,107 @@
+{
+  "id": "npc_mafia_genryumon_mg",
+  "name": "Mafia Genryumon MG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Mafia_Genryumon_MG",
+    "mafia_genryumon_mg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Mafia_Genryumon_MG/Mafia_Genryumon_MG.prefab"
+  },
+  "animations": {
+    "idle": "Mafia_Genryumon_MG_Normal_Idle--f498396ed3cefd77",
+    "interact": "Mafia_Genryumon_MG_Appear--2eb6892a0827c291"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Mafia_Genryumon_MG_Normal_Idle--f498396ed3cefd77",
+      "sourceName": "Mafia_Genryumon_MG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Mafia_Genryumon_MG_Appear--2eb6892a0827c291",
+      "sourceName": "Mafia_Genryumon_MG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Mafia_Genryumon_MG_Exs--87b737c4c66923c2",
+      "sourceName": "Mafia_Genryumon_MG_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Mafia_Genryumon_MG_Move_End_Normal--edc72e018eae8b01",
+      "sourceName": "Mafia_Genryumon_MG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Mafia_Genryumon_MG_Move_Ing--ebeda7b695616121",
+      "sourceName": "Mafia_Genryumon_MG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Mafia_Genryumon_MG_Normal_Attack_Delay--406a016cff13d843",
+      "sourceName": "Mafia_Genryumon_MG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Mafia_Genryumon_MG_Normal_Attack_End--40492b89cb9480dd",
+      "sourceName": "Mafia_Genryumon_MG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Mafia_Genryumon_MG_Normal_Attack_Ing--2348865da14ac436",
+      "sourceName": "Mafia_Genryumon_MG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Mafia_Genryumon_MG_Normal_Attack_Start--d90f73950be2ce93",
+      "sourceName": "Mafia_Genryumon_MG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Mafia_Genryumon_MG_Normal_Reload--a6874c3a1009c45e",
+      "sourceName": "Mafia_Genryumon_MG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Mafia_Genryumon_MG_Vital_Death--83644ae7f8d7c656",
+      "sourceName": "Mafia_Genryumon_MG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Mafia_Genryumon_MG_Vital_Panic--2f88e0fb486f4b37",
+      "sourceName": "Mafia_Genryumon_MG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

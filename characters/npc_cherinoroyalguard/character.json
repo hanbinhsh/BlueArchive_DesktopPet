@@ -1,0 +1,37 @@
+{
+  "id": "npc_cherinoroyalguard",
+  "name": "切里诺的卫兵",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "CherinoRoyalGuard_Mesh",
+    "cherinoroyalguard"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/NPCs/CherinoRoyalGuard/Model/CherinoRoyalGuard_Mesh.prefab"
+  },
+  "animations": {
+    "idle": "CherinoRoyalGuard_Exs_Idle--64803de92892b08e",
+    "interact": "CherinoRoyalGuard_Exs_Start--f73d6c720e1a9ba2"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CherinoRoyalGuard_Exs_Idle--64803de92892b08e",
+      "sourceName": "CherinoRoyalGuard_Exs_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs_start",
+      "label": "技能 · 开始",
+      "clip": "CherinoRoyalGuard_Exs_Start--f73d6c720e1a9ba2",
+      "sourceName": "CherinoRoyalGuard_Exs_Start",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

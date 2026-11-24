@@ -1,0 +1,28 @@
+{
+  "id": "npc_field_field_npc_cat3",
+  "name": "NPC Field NPC Cat3",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "NPC_Field_NPC_Cat3",
+    "field_field_npc_cat3"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Field/NPC/NPC_Field_NPC_Cat3.prefab"
+  },
+  "animations": {
+    "idle": "source-pose",
+    "interact": "source-pose-preview"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "原版姿势",
+      "clip": "source-pose"
+    }
+  ],
+  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "modelKind": "other"
+}

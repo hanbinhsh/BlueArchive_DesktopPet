@@ -1,0 +1,51 @@
+{
+  "id": "npc_chesed_colour",
+  "name": "切赛德 · 色彩",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Chesed_Colour",
+    "chesed_colour"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Chesed_Colour/Chesed_Colour.prefab"
+  },
+  "animations": {
+    "idle": "Chesed_Original_Idle--b7a2b0c3efe3c01d",
+    "interact": "Chesed_Colour_Groggy--b3baeb0261916fbe"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Chesed_Original_Idle--b7a2b0c3efe3c01d",
+      "sourceName": "Chesed_Original_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_groggy",
+      "label": "虚弱",
+      "clip": "Chesed_Colour_Groggy--b3baeb0261916fbe",
+      "sourceName": "Chesed_Colour_Groggy",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Chesed_Colour_Vital_Death--be4c1cc13b5578a",
+      "sourceName": "Chesed_Colour_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_groggy_death",
+      "label": "状态 · 虚弱 · 倒下",
+      "clip": "Chesed_Colour_Vital_Groggy_Death--48c369d17191461e",
+      "sourceName": "Chesed_Colour_Vital_Groggy_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

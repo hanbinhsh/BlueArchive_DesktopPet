@@ -1,0 +1,93 @@
+{
+  "id": "npc_en0023_brakelever",
+  "name": "EN0023 BrakeLever",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0023_BrakeLever",
+    "en0023_brakelever"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0023_BrakeLever/EN0023_BrakeLever.prefab"
+  },
+  "animations": {
+    "idle": "EN0023_BrakeLever_Normal03_Idle--e68092abe3cc92c2",
+    "interact": "EN0023_BrakeLever_Normal01_Idle--7e63525bc9c6fc48"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0023_BrakeLever_Normal03_Idle--e68092abe3cc92c2",
+      "sourceName": "EN0023_BrakeLever_Normal03_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_normal01_idle",
+      "label": "Normal01 · 待机",
+      "clip": "EN0023_BrakeLever_Normal01_Idle--7e63525bc9c6fc48",
+      "sourceName": "EN0023_BrakeLever_Normal01_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal02_idle",
+      "label": "Normal02 · 待机",
+      "clip": "EN0023_BrakeLever_Normal02_Idle--d9987807bc16a9d4",
+      "sourceName": "EN0023_BrakeLever_Normal02_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal04_idle",
+      "label": "Normal04 · 待机",
+      "clip": "EN0023_BrakeLever_Normal04_Idle--1ede4b7592a24abc",
+      "sourceName": "EN0023_BrakeLever_Normal04_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_01",
+      "label": "Public · 01",
+      "clip": "EN0023_BrakeLever_Public_01--12ce8c84cc08e8ac",
+      "sourceName": "EN0023_BrakeLever_Public_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_02",
+      "label": "Public · 02",
+      "clip": "EN0023_BrakeLever_Public_02--f4dea35417665344",
+      "sourceName": "EN0023_BrakeLever_Public_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_03",
+      "label": "Public · 03",
+      "clip": "EN0023_BrakeLever_Public_03--d7546c132443f8a6",
+      "sourceName": "EN0023_BrakeLever_Public_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_04",
+      "label": "Public · 04",
+      "clip": "EN0023_BrakeLever_Public_04--bff1335ddcc5a346",
+      "sourceName": "EN0023_BrakeLever_Public_04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_05",
+      "label": "Public · 05",
+      "clip": "EN0023_BrakeLever_Public_05--b66e654ac2ce4382",
+      "sourceName": "EN0023_BrakeLever_Public_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_public_06",
+      "label": "Public · 06",
+      "clip": "EN0023_BrakeLever_Public_06--e683dc4aaafeb225",
+      "sourceName": "EN0023_BrakeLever_Public_06",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

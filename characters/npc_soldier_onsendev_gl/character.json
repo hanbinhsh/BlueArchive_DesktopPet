@@ -1,0 +1,163 @@
+{
+  "id": "npc_soldier_onsendev_gl",
+  "name": "Soldier OnsenDev GL",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Soldier_OnsenDev_GL",
+    "soldier_onsendev_gl"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Soldier_OnsenDev_GL/Soldier_OnsenDev_GL.prefab"
+  },
+  "animations": {
+    "idle": "Soldier_OnsenDev_GL_Normal_Idle--29cc6e05dc73d676",
+    "interact": "Soldier_OnsenDev_GL_Normal_Callsign--a31572b08e83bc8c"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Soldier_OnsenDev_GL_Normal_Idle--29cc6e05dc73d676",
+      "sourceName": "Soldier_OnsenDev_GL_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Soldier_OnsenDev_GL_Normal_Callsign--a31572b08e83bc8c",
+      "sourceName": "Soldier_OnsenDev_GL_Normal_Callsign",
+      "category": "常用"
+    },
+    {
+      "id": "native_appear",
+      "label": "登场",
+      "clip": "Soldier_OnsenDev_GL_Appear--6b5b00ac7b254439",
+      "sourceName": "Soldier_OnsenDev_GL_Appear",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Soldier_OnsenDev_GL_Exs--74f2e9d232968169",
+      "sourceName": "Soldier_OnsenDev_GL_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Soldier_OnsenDev_GL_Kneel_Attack_Delay--d59dc6e32a28f6a3",
+      "sourceName": "Soldier_OnsenDev_GL_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Soldier_OnsenDev_GL_Kneel_Attack_End--ebf0f1236cbc754",
+      "sourceName": "Soldier_OnsenDev_GL_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Soldier_OnsenDev_GL_Kneel_Attack_Ing--18580a4e5bf84c46",
+      "sourceName": "Soldier_OnsenDev_GL_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Soldier_OnsenDev_GL_Kneel_Attack_Start--53b4e5b6e79e6ad9",
+      "sourceName": "Soldier_OnsenDev_GL_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Soldier_OnsenDev_GL_Kneel_Idle--63ff234d5464de26",
+      "sourceName": "Soldier_OnsenDev_GL_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Soldier_OnsenDev_GL_Kneel_Reload--6deb8ca8b853b35d",
+      "sourceName": "Soldier_OnsenDev_GL_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Soldier_OnsenDev_GL_Move_End_Kneel--88a29b257cbad228",
+      "sourceName": "Soldier_OnsenDev_GL_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Soldier_OnsenDev_GL_Move_End_Normal--c7c5d5deabe5e945",
+      "sourceName": "Soldier_OnsenDev_GL_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Soldier_OnsenDev_GL_Move_Ing--c6308b8e95deb339",
+      "sourceName": "Soldier_OnsenDev_GL_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Soldier_OnsenDev_GL_Normal_Attack_Delay--71b8f3af99d4b0c0",
+      "sourceName": "Soldier_OnsenDev_GL_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Soldier_OnsenDev_GL_Normal_Attack_End--ce754173ffffc236",
+      "sourceName": "Soldier_OnsenDev_GL_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Soldier_OnsenDev_GL_Normal_Attack_Ing--68cd2a9dc95089b1",
+      "sourceName": "Soldier_OnsenDev_GL_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Soldier_OnsenDev_GL_Normal_Attack_Start--4efc200168934e0a",
+      "sourceName": "Soldier_OnsenDev_GL_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Soldier_OnsenDev_GL_Normal_Reload--e31020c84e89cb32",
+      "sourceName": "Soldier_OnsenDev_GL_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Soldier_OnsenDev_GL_Vital_Death--ab77e10ce6c02910",
+      "sourceName": "Soldier_OnsenDev_GL_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Soldier_OnsenDev_GL_Vital_Panic--1d83c0c5df420838",
+      "sourceName": "Soldier_OnsenDev_GL_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

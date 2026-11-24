@@ -41,14 +41,32 @@ async function receive(r:PlaybackRequest){
  }catch(e){if(current!==generation)return;loading=false;api.playbackEvent(r.token,'error',String(e));window.petDiagnostics.error=String(e);message.textContent='动作加载失败：'+String(e);status.hidden=false;prune();}
 }
 api.onPlayback(r=>void receive(r));
-api.onSettings(s=>{settings=s;view?.audio.syncSettings(s);view?.orientation(s,roaming,false);resize();});
+api.onSettings(s=>{const modeChanged=settings?.viewportManual!==s.viewportManual;settings=s;view?.audio.syncSettings(s);view?.orientation(s,roaming,false);if(modeChanged)view?.frameCamera(s,true);resize();});
 api.onRoam(direction=>{if(!view||(direction&&gesture)||(!direction&&!roaming))return;roaming=direction;view.orientation(settings,direction,true);view.play(direction?'walk':'idle',settings,true);api.activity(direction?'walk':'idle');});
 function direct(id:string){if(!view)return;request=undefined;generation++;loading=false;view.play(id,settings,id==='idle'||(id==='pickup'&&!!gesture?.moved));api.activity(id);}
 api.onAction(id=>{if(!gesture?.moved)direct(id);});
 api.onCursor(p=>{cursor.x=p.x;cursor.y=p.y;if(!gesture){mouse.set(p.x/innerWidth*2-1,1-p.y/innerHeight*2);hitTest();}});
 api.onVisibility(v=>{visible=v;last=performance.now();frameClock.reset();if(!v){view?.audio.stop();finishGesture(false);}});
 function touch(){if(roaming){roaming=0;view?.orientation(settings,0,true);direct('idle');}api.touch();}
-function finishGesture(click:boolean){if(!gesture)return;const old=gesture;gesture=null;if(canvas.hasPointerCapture(old.pointerId))canvas.releasePointerCapture(old.pointerId);if(old.moved&&!old.rotate){api.drag(false);if(!view?.furniture)direct('idle');}if(click&&!old.moved){if(view?.furniture){if(!request?.step||request.continuous)view.play(view.actionId,settings,true);}else{api.activity('manual');direct('interact');}}hitTest();}
+function finishGesture(click:boolean){
+ if(!gesture)return;
+ const old=gesture;gesture=null;
+ if(canvas.hasPointerCapture(old.pointerId))canvas.releasePointerCapture(old.pointerId);
+ const furniture=view?.furniture;
+ if(old.moved&&!old.rotate){
+  api.drag(false);
+  if(!furniture)direct('idle');
+ }
+ if(click&&!old.moved){
+  if(!furniture){
+   api.activity('manual');direct('interact');
+  }else if(!loading&&(!request?.step||request.continuous)){
+   if(settings.furnitureClickMode==='interact'&&(furniture.clickAction||furniture.clickVideo))api.furnitureClick(furniture.id);
+   else view?.play(view.actionId,settings,true);
+  }
+ }
+ hitTest();
+}
 canvas.addEventListener('pointerdown',e=>{updateMouse(e);hitTest();if(e.button!==0||!ready||!hit)return;touch();gesture={x:e.screenX,y:e.screenY,yaw:settings.yaw,pitch:settings.pitch,roll:settings.roll,rotate:e.shiftKey||e.ctrlKey||e.altKey,axis:e.altKey?'z':e.ctrlKey?'x':'y',moved:false,pointerId:e.pointerId};canvas.setPointerCapture(e.pointerId);api.hit(true);});
 window.addEventListener('pointermove',e=>{updateMouse(e);if(gesture){const dx=e.screenX-gesture.x,dy=e.screenY-gesture.y;if(!gesture.moved&&Math.hypot(dx,dy)>=4){gesture.moved=true;if(!gesture.rotate){api.drag(true);if(!view?.furniture)direct(view?.actions.has('pickup')?'pickup':'idle');}}if(gesture.rotate&&gesture.moved){if(gesture.axis==='x')settings.pitch=gesture.pitch+dy*.012;else if(gesture.axis==='z')settings.roll=gesture.roll+dx*.012;else settings.yaw=gesture.yaw+dx*.012;view?.orientation(settings,0,false);api.rotate(settings.yaw,settings.pitch,settings.roll);}}else hitTest();});
 window.addEventListener('mousemove',e=>{if(!gesture){updateMouse(e);hitTest();}});

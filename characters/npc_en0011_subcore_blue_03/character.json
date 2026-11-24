@@ -1,0 +1,58 @@
+{
+  "id": "npc_en0011_subcore_blue_03",
+  "name": "EN0011 SubCore Blue 03",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0011_SubCore_Blue_03",
+    "en0011_subcore_blue_03"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0011_SubCore_Blue_03/EN0011_SubCore_Blue_03.prefab"
+  },
+  "animations": {
+    "idle": "EN0011_SubCore_Blue_01_Normal_Idle--3d6f4c0293345781",
+    "interact": "EN0011_SubCore_Blue_01_Exs_1_01--de781abd4e6d5729"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0011_SubCore_Blue_01_Normal_Idle--3d6f4c0293345781",
+      "sourceName": "EN0011_SubCore_Blue_01_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_en0011_subcore_blue_01_exs_1_01",
+      "label": "EN0011 · SubCore · Blue · 01 · 技能 · 1 · 01",
+      "clip": "EN0011_SubCore_Blue_01_Exs_1_01--de781abd4e6d5729",
+      "sourceName": "EN0011_SubCore_Blue_01_Exs_1_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_blue_01_exs_1_02",
+      "label": "EN0011 · SubCore · Blue · 01 · 技能 · 1 · 02",
+      "clip": "EN0011_SubCore_Blue_01_Exs_1_02--d132ada85585cb",
+      "sourceName": "EN0011_SubCore_Blue_01_Exs_1_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_blue_01_vital_death",
+      "label": "EN0011 · SubCore · Blue · 01 · 状态 · 倒下",
+      "clip": "EN0011_SubCore_Blue_01_Vital_Death--63357a739ca019ca",
+      "sourceName": "EN0011_SubCore_Blue_01_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_subcore_blue_01_vital_hit",
+      "label": "EN0011 · SubCore · Blue · 01 · 状态 · Hit",
+      "clip": "EN0011_SubCore_Blue_01_Vital_Hit--caae933a7fcf569d",
+      "sourceName": "EN0011_SubCore_Blue_01_Vital_Hit",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

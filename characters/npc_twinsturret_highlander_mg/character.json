@@ -1,0 +1,164 @@
+{
+  "id": "npc_twinsturret_highlander_mg",
+  "name": "光与望 · 双子炮塔",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0.2792526803190927,
+  "aliases": [
+    "TwinsTurret_highlander_MG",
+    "twinsturret_highlander_mg",
+    "TwinsTurret highlander MG"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/TwinsTurret_highlander_MG/TwinsTurret_highlander_MG.prefab"
+  },
+  "animations": {
+    "idle": "TwinsTurret_highlander_MG_Normal_Idle--6e45c2f76cc215e3",
+    "interact": "TwinsTurret_highlander_MG_Normal_Attack_Ing--fde44ab1da6ebc56"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "TwinsTurret_highlander_MG_Normal_Idle--6e45c2f76cc215e3",
+      "sourceName": "TwinsTurret_highlander_MG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "TwinsTurret_highlander_MG_Normal_Attack_Ing--fde44ab1da6ebc56",
+      "sourceName": "TwinsTurret_highlander_MG_Normal_Attack_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs01",
+      "label": "Exs01",
+      "clip": "TwinsTurret_highlander_MG_Exs01--30a1543697cfdce7",
+      "sourceName": "TwinsTurret_highlander_MG_Exs01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02",
+      "label": "Exs02",
+      "clip": "TwinsTurret_highlander_MG_Exs02--989081f5bac9aeb7",
+      "sourceName": "TwinsTurret_highlander_MG_Exs02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs02_root",
+      "label": "Exs02 · Root",
+      "clip": "TwinsTurret_highlander_MG_Exs02_Root--2a5a6bdf13e1a178",
+      "sourceName": "TwinsTurret_highlander_MG_Exs02_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs03",
+      "label": "Exs03",
+      "clip": "TwinsTurret_highlander_MG_Exs03--222f311c096111df",
+      "sourceName": "TwinsTurret_highlander_MG_Exs03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs03_root",
+      "label": "Exs03 · Root",
+      "clip": "TwinsTurret_highlander_MG_Exs03_Root--c3ceeac48c594304",
+      "sourceName": "TwinsTurret_highlander_MG_Exs03_Root",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs04",
+      "label": "Exs04",
+      "clip": "TwinsTurret_highlander_MG_Exs04--5fdd4add5b1709ee",
+      "sourceName": "TwinsTurret_highlander_MG_Exs04",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "TwinsTurret_highlander_MG_Normal_Attack_Delay--2bfb886098b136e8",
+      "sourceName": "TwinsTurret_highlander_MG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "TwinsTurret_highlander_MG_Normal_Attack_End--49bb0acf1a58b82e",
+      "sourceName": "TwinsTurret_highlander_MG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "TwinsTurret_highlander_MG_Normal_Attack_Start--77a19e832fea5d44",
+      "sourceName": "TwinsTurret_highlander_MG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_op_cutin",
+      "label": "OP · Cutin",
+      "clip": "TwinsTurret_highlander_MG_OP_Cutin--343f82e7fff67ffe",
+      "sourceName": "TwinsTurret_highlander_MG_OP_Cutin",
+      "category": "战斗"
+    },
+    {
+      "id": "native_op_train_cutin",
+      "label": "OP · Train · Cutin",
+      "clip": "TwinsTurret_highlander_MG_OP_Train_Cutin--5803e94aa84a1998",
+      "sourceName": "TwinsTurret_highlander_MG_OP_Train_Cutin",
+      "category": "战斗"
+    },
+    {
+      "id": "native_phasechange_cutin",
+      "label": "Phasechange · Cutin",
+      "clip": "TwinsTurret_highlander_MG_Phasechange_Cutin--dd24a8a602fe89e2",
+      "sourceName": "TwinsTurret_highlander_MG_Phasechange_Cutin",
+      "category": "战斗"
+    },
+    {
+      "id": "native_reload",
+      "label": "换弹",
+      "clip": "TwinsTurret_highlander_MG_Reload--68094990dee82c9c",
+      "sourceName": "TwinsTurret_highlander_MG_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "TwinsTurret_highlander_MG_Vital_Death--b739d34077307d36",
+      "sourceName": "TwinsTurret_highlander_MG_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other",
+  "mouth": {
+    "material": "CH0243_EyeMouth_Mouth_2",
+    "defaultTile": 305,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.625,
+      0.375
+    ],
+    "events": {
+      "TwinsTurret_highlander_MG_Normal_Attack_Ing--fde44ab1da6ebc56": [],
+      "TwinsTurret_highlander_MG_Phasechange_Cutin--dd24a8a602fe89e2": [],
+      "TwinsTurret_highlander_MG_Exs03_Root--c3ceeac48c594304": [],
+      "TwinsTurret_highlander_MG_Vital_Death--b739d34077307d36": [],
+      "TwinsTurret_highlander_MG_Exs02--989081f5bac9aeb7": [],
+      "TwinsTurret_highlander_MG_Exs03--222f311c096111df": [],
+      "TwinsTurret_highlander_MG_Exs02_Root--2a5a6bdf13e1a178": [],
+      "TwinsTurret_highlander_MG_Normal_Attack_Delay--2bfb886098b136e8": [],
+      "TwinsTurret_highlander_MG_Exs01--30a1543697cfdce7": [],
+      "TwinsTurret_highlander_MG_OP_Cutin--343f82e7fff67ffe": [],
+      "TwinsTurret_highlander_MG_Normal_Attack_End--49bb0acf1a58b82e": [],
+      "TwinsTurret_highlander_MG_OP_Train_Cutin--5803e94aa84a1998": [],
+      "TwinsTurret_highlander_MG_Exs04--5fdd4add5b1709ee": [],
+      "TwinsTurret_highlander_MG_Reload--68094990dee82c9c": [],
+      "TwinsTurret_highlander_MG_Normal_Idle--6e45c2f76cc215e3": [],
+      "TwinsTurret_highlander_MG_Normal_Attack_Start--77a19e832fea5d44": []
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "npc_en0011_subcore_red_01",
+  "name": "EN0011 SubCore Red 01",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0011_SubCore_Red_01",
+    "en0011_subcore_red_01"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0011_SubCore_Red_01/EN0011_SubCore_Red_01.prefab"
+  },
+  "animations": {
+    "idle": "EN0011_SubCore_Red_01_Normal_Idle--6144a2535432af20",
+    "interact": "EN0011_Original_01_Battle_Ready_SubCore_Red_02--c572f720bce5de44"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0011_SubCore_Red_01_Normal_Idle--6144a2535432af20",
+      "sourceName": "EN0011_SubCore_Red_01_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_en0011_original_01_battle_ready_subcore_red_02",
+      "label": "EN0011 · Original · 01 · Battle · Ready · SubCore · Red · 02",
+      "clip": "EN0011_Original_01_Battle_Ready_SubCore_Red_02--c572f720bce5de44",
+      "sourceName": "EN0011_Original_01_Battle_Ready_SubCore_Red_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_en0011_original_01_battle_ready_subcore_red_03",
+      "label": "EN0011 · Original · 01 · Battle · Ready · SubCore · Red · 03",
+      "clip": "EN0011_Original_01_Battle_Ready_SubCore_Red_03--89de707ffd4886fd",
+      "sourceName": "EN0011_Original_01_Battle_Ready_SubCore_Red_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_1_01",
+      "label": "技能 · 1 · 01",
+      "clip": "EN0011_SubCore_Red_01_Exs_1_01--68f8f59114284cca",
+      "sourceName": "EN0011_SubCore_Red_01_Exs_1_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs_1_02",
+      "label": "技能 · 1 · 02",
+      "clip": "EN0011_SubCore_Red_01_Exs_1_02--84de64f9885b71a9",
+      "sourceName": "EN0011_SubCore_Red_01_Exs_1_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0011_SubCore_Red_01_Vital_Death--ae91f4c11d8477ca",
+      "sourceName": "EN0011_SubCore_Red_01_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_hit",
+      "label": "状态 · Hit",
+      "clip": "EN0011_SubCore_Red_01_Vital_Hit--e024fe640a2c2aaf",
+      "sourceName": "EN0011_SubCore_Red_01_Vital_Hit",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

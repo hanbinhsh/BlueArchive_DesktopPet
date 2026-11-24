@@ -14,6 +14,13 @@ for (const dir of readdirSync(root, { withFileTypes: true }).filter(d => d.isDir
   const gltf = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString('utf8'));
   if ([...(gltf.images || []), ...(gltf.buffers || [])].some(x => x.uri)) throw new Error('External resources are forbidden');
   const animations = (gltf.animations || []).map(a => ({ name: a.name, channels: a.channels.length }));
+  for (const scene of gltf.scenes || []) {
+    const bubble = scene.extras?.BA_reactionBubble;
+    if (bubble && (!gltf.nodes?.[bubble.anchor] || !animations.some(a => a.name === bubble.clip) ||
+        !bubble.layers?.length || bubble.layers.some(layer => !gltf.textures?.[layer.index]))) {
+      throw new Error(`Invalid café reaction bubble for ${manifest.id}`);
+    }
+  }
   for (const role of ['idle', 'interact']) if (!animations.some(a => a.name === manifest.animations[role] && a.channels > 0)) throw new Error(`Missing ${role} animation`);
   for (const action of manifest.actions || []) if (!animations.some(a => a.name === action.clip && a.channels > 0)) throw new Error(`Missing menu action ${action.id}`);
   for (const events of [...Object.values(manifest.audio || {}), ...(manifest.furniture || []).map(f => f.audio || [])]) {

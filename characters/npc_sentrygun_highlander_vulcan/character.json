@@ -1,0 +1,79 @@
+{
+  "id": "npc_sentrygun_highlander_vulcan",
+  "name": "SentryGun Highlander Vulcan",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "SentryGun_Highlander_Vulcan",
+    "sentrygun_highlander_vulcan"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/SentryGun_Highlander_Vulcan/SentryGun_Highlander_Vulcan.prefab"
+  },
+  "animations": {
+    "idle": "SentryGun_Highlander_Vulcan_Normal_Idle--2f92499e766f2df3",
+    "interact": "SentryGun_Highlander_Vulcan_Appear--7137b6d07e0edb42"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "SentryGun_Highlander_Vulcan_Normal_Idle--2f92499e766f2df3",
+      "sourceName": "SentryGun_Highlander_Vulcan_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "SentryGun_Highlander_Vulcan_Appear--7137b6d07e0edb42",
+      "sourceName": "SentryGun_Highlander_Vulcan_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "SentryGun_Highlander_Vulcan_Normal_Attack_Delay--fbc0121cebba7140",
+      "sourceName": "SentryGun_Highlander_Vulcan_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "SentryGun_Highlander_Vulcan_Normal_Attack_End--7831970ce24e9ae0",
+      "sourceName": "SentryGun_Highlander_Vulcan_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "SentryGun_Highlander_Vulcan_Normal_Attack_Ing--137f824229136e83",
+      "sourceName": "SentryGun_Highlander_Vulcan_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "SentryGun_Highlander_Vulcan_Normal_Attack_Start--e6ccb544e76dd43",
+      "sourceName": "SentryGun_Highlander_Vulcan_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "SentryGun_Highlander_Vulcan_Normal_Reload--4c03da50c98ee7c",
+      "sourceName": "SentryGun_Highlander_Vulcan_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "SentryGun_Highlander_Vulcan_Vital_Death--ed18dc946a19356e",
+      "sourceName": "SentryGun_Highlander_Vulcan_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

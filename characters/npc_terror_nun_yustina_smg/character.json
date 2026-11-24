@@ -1,0 +1,163 @@
+{
+  "id": "npc_terror_nun_yustina_smg",
+  "name": "Terror Nun Yustina SMG",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "Terror_Nun_Yustina_SMG",
+    "terror_nun_yustina_smg"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/Terror_Nun_Yustina_SMG/Terror_Nun_Yustina_SMG.prefab"
+  },
+  "animations": {
+    "idle": "Terror_Nun_Yustina_SMG_Normal_Idle--17cd81028942c80",
+    "interact": "Terror_Nun_Yustina_SMG_Appear--f37da8475c6c0318"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Terror_Nun_Yustina_SMG_Normal_Idle--17cd81028942c80",
+      "sourceName": "Terror_Nun_Yustina_SMG_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Terror_Nun_Yustina_SMG_Appear--f37da8475c6c0318",
+      "sourceName": "Terror_Nun_Yustina_SMG_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "Terror_Nun_Yustina_SMG_Exs--3f23ef0787f6c343",
+      "sourceName": "Terror_Nun_Yustina_SMG_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "Terror_Nun_Yustina_SMG_Kneel_Attack_Delay--28747c8f4bad1da1",
+      "sourceName": "Terror_Nun_Yustina_SMG_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "Terror_Nun_Yustina_SMG_Kneel_Attack_End--f610d3baa47e3dfd",
+      "sourceName": "Terror_Nun_Yustina_SMG_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "Terror_Nun_Yustina_SMG_Kneel_Attack_Ing--edda28bfd7ba151d",
+      "sourceName": "Terror_Nun_Yustina_SMG_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "Terror_Nun_Yustina_SMG_Kneel_Attack_Start--adc968c16c89ff0c",
+      "sourceName": "Terror_Nun_Yustina_SMG_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "Terror_Nun_Yustina_SMG_Kneel_Idle--85f4e059824048bb",
+      "sourceName": "Terror_Nun_Yustina_SMG_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "Terror_Nun_Yustina_SMG_Kneel_Reload--7d2c18e5a1d427c3",
+      "sourceName": "Terror_Nun_Yustina_SMG_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "Terror_Nun_Yustina_SMG_Move_End_Kneel--d47f1066f80332b",
+      "sourceName": "Terror_Nun_Yustina_SMG_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "Terror_Nun_Yustina_SMG_Move_End_Normal--5d654ce934da4a9e",
+      "sourceName": "Terror_Nun_Yustina_SMG_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "Terror_Nun_Yustina_SMG_Move_Ing--c9e5968885c22b45",
+      "sourceName": "Terror_Nun_Yustina_SMG_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_jump",
+      "label": "移动 · 跳跃",
+      "clip": "Terror_Nun_Yustina_SMG_Move_Jump--fd495c073b24227b",
+      "sourceName": "Terror_Nun_Yustina_SMG_Move_Jump",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "Terror_Nun_Yustina_SMG_Normal_Attack_Delay--888c6c9262341d9a",
+      "sourceName": "Terror_Nun_Yustina_SMG_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "Terror_Nun_Yustina_SMG_Normal_Attack_End--e23263822ffc1ac5",
+      "sourceName": "Terror_Nun_Yustina_SMG_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "Terror_Nun_Yustina_SMG_Normal_Attack_Ing--c5355cf186663a86",
+      "sourceName": "Terror_Nun_Yustina_SMG_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "Terror_Nun_Yustina_SMG_Normal_Attack_Start--e2ac04793965358a",
+      "sourceName": "Terror_Nun_Yustina_SMG_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "Terror_Nun_Yustina_SMG_Normal_Reload--9e4057700df322d4",
+      "sourceName": "Terror_Nun_Yustina_SMG_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "Terror_Nun_Yustina_SMG_Vital_Death--bdbdea2d079dfd76",
+      "sourceName": "Terror_Nun_Yustina_SMG_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "Terror_Nun_Yustina_SMG_Vital_Panic--a7b7e56c964a349e",
+      "sourceName": "Terror_Nun_Yustina_SMG_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}

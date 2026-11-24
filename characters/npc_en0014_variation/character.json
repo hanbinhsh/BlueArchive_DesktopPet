@@ -1,0 +1,72 @@
+{
+  "id": "npc_en0014_variation",
+  "name": "EN0014 Variation",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "EN0014_Variation",
+    "en0014_variation"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/EN0014_Variation/EN0014_Variation.prefab"
+  },
+  "animations": {
+    "idle": "EN0014_Variation_Normal_Idle--b6e5e16caa4e2aa7",
+    "interact": "EN0014_Variation_Appear--6596c1b92b112f69"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "EN0014_Variation_Normal_Idle--b6e5e16caa4e2aa7",
+      "sourceName": "EN0014_Variation_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "EN0014_Variation_Appear--6596c1b92b112f69",
+      "sourceName": "EN0014_Variation_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs1",
+      "label": "Exs1",
+      "clip": "EN0014_Variation_Exs1--ae07c832a3c8abb1",
+      "sourceName": "EN0014_Variation_Exs1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_exs2",
+      "label": "Exs2",
+      "clip": "EN0014_Variation_Exs2--1c6662ca090e7953",
+      "sourceName": "EN0014_Variation_Exs2",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack",
+      "label": "常规 · 攻击",
+      "clip": "EN0014_Variation_Normal_Attack--5f3f6a03e77d5306",
+      "sourceName": "EN0014_Variation_Normal_Attack",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "EN0014_Variation_Normal_Reload--f8646d5d614953a1",
+      "sourceName": "EN0014_Variation_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "EN0014_Variation_Vital_Death--48aa4012270f7c14",
+      "sourceName": "EN0014_Variation_Vital_Death",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "other"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "npc_droidthin_hippie_sr",
+  "name": "DroidThin Hippie SR",
+  "model": "model.glb",
+  "scale": 1,
+  "yaw": 0,
+  "aliases": [
+    "DroidThin_Hippie_SR",
+    "droidthin_hippie_sr"
+  ],
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Assets/_MX/AddressableAsset/Character/DroidThin_Hippie_SR/DroidThin_Hippie_SR.prefab"
+  },
+  "animations": {
+    "idle": "DroidThin_Hippie_SR_Normal_Idle--523af6875193ce71",
+    "interact": "DroidThin_Hippie_SR_Appear--ff980bc6ddded225"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "DroidThin_Hippie_SR_Normal_Idle--523af6875193ce71",
+      "sourceName": "DroidThin_Hippie_SR_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "DroidThin_Hippie_SR_Appear--ff980bc6ddded225",
+      "sourceName": "DroidThin_Hippie_SR_Appear",
+      "category": "常用"
+    },
+    {
+      "id": "native_exs",
+      "label": "技能",
+      "clip": "DroidThin_Hippie_SR_Exs--8c7a1c7bf77df712",
+      "sourceName": "DroidThin_Hippie_SR_Exs",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_delay",
+      "label": "蹲姿 · 攻击 · Delay",
+      "clip": "DroidThin_Hippie_SR_Kneel_Attack_Delay--b06a1ef558cd411b",
+      "sourceName": "DroidThin_Hippie_SR_Kneel_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_end",
+      "label": "蹲姿 · 攻击 · 结束",
+      "clip": "DroidThin_Hippie_SR_Kneel_Attack_End--bf0795959506117b",
+      "sourceName": "DroidThin_Hippie_SR_Kneel_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_ing",
+      "label": "蹲姿 · 攻击 · 持续",
+      "clip": "DroidThin_Hippie_SR_Kneel_Attack_Ing--3de2ffccf0951ca",
+      "sourceName": "DroidThin_Hippie_SR_Kneel_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_attack_start",
+      "label": "蹲姿 · 攻击 · 开始",
+      "clip": "DroidThin_Hippie_SR_Kneel_Attack_Start--3e032f0df8d0a58d",
+      "sourceName": "DroidThin_Hippie_SR_Kneel_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_idle",
+      "label": "蹲姿 · 待机",
+      "clip": "DroidThin_Hippie_SR_Kneel_Idle--fdbe769789cfa6db",
+      "sourceName": "DroidThin_Hippie_SR_Kneel_Idle",
+      "category": "战斗"
+    },
+    {
+      "id": "native_kneel_reload",
+      "label": "蹲姿 · 换弹",
+      "clip": "DroidThin_Hippie_SR_Kneel_Reload--b9cf590c1ed6b9c0",
+      "sourceName": "DroidThin_Hippie_SR_Kneel_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_move_end_kneel",
+      "label": "移动 · 结束 · 蹲姿",
+      "clip": "DroidThin_Hippie_SR_Move_End_Kneel--8bfe2eea85cc5dbc",
+      "sourceName": "DroidThin_Hippie_SR_Move_End_Kneel",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "DroidThin_Hippie_SR_Move_End_Normal--42ecb99d3a9354e6",
+      "sourceName": "DroidThin_Hippie_SR_Move_End_Normal",
+      "category": "移动"
+    },
+    {
+      "id": "native_move_ing",
+      "label": "移动 · 持续",
+      "clip": "DroidThin_Hippie_SR_Move_Ing--4053f0c1fc7505e7",
+      "sourceName": "DroidThin_Hippie_SR_Move_Ing",
+      "category": "移动"
+    },
+    {
+      "id": "native_normal_attack_delay",
+      "label": "常规 · 攻击 · Delay",
+      "clip": "DroidThin_Hippie_SR_Normal_Attack_Delay--7201cab0dce812bb",
+      "sourceName": "DroidThin_Hippie_SR_Normal_Attack_Delay",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "DroidThin_Hippie_SR_Normal_Attack_End--ca5af529f216da44",
+      "sourceName": "DroidThin_Hippie_SR_Normal_Attack_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "DroidThin_Hippie_SR_Normal_Attack_Ing--10a1f6f6a36d2b55",
+      "sourceName": "DroidThin_Hippie_SR_Normal_Attack_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "DroidThin_Hippie_SR_Normal_Attack_Start--358a39d5a5417ec2",
+      "sourceName": "DroidThin_Hippie_SR_Normal_Attack_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "native_normal_reload",
+      "label": "常规 · 换弹",
+      "clip": "DroidThin_Hippie_SR_Normal_Reload--b027ad0c3aec0a6b",
+      "sourceName": "DroidThin_Hippie_SR_Normal_Reload",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "DroidThin_Hippie_SR_Vital_Death--cb5713e17d5884ea",
+      "sourceName": "DroidThin_Hippie_SR_Vital_Death",
+      "category": "战斗"
+    },
+    {
+      "id": "native_vital_panic",
+      "label": "状态 · 惊慌",
+      "clip": "DroidThin_Hippie_SR_Vital_Panic--cd353f1b775083a5",
+      "sourceName": "DroidThin_Hippie_SR_Vital_Panic",
+      "category": "战斗"
+    }
+  ],
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
+  "modelKind": "sd"
+}
