@@ -3,6 +3,7 @@ import {SceneView} from './scene-view';
 import {FrameClock} from './frame-clock';
 import {CafeVisitors} from './cafe-visitors';
 import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef} from './cafe-layout';
+import {isShadowCasterMesh} from './ba-lighting';
 import type {Settings,FurnitureCatalogItem} from './shared';
 
 type Portal={holes:{mesh:T.Mesh;bias:number}[]; holeAncestors:Set<T.Object3D>; covers:T.Mesh[]; interiors:T.Mesh[]; interiorAncestors:Set<T.Object3D>};
@@ -96,14 +97,31 @@ export class CafeScene {
  private depthClearMat:T.ShaderMaterial;
  private depthClearScene=new T.Scene();
  private depthClearMesh:T.Mesh;
+ private sunLight:T.DirectionalLight;
+ private shadowGroup=new T.Group();
+ private shadowMat:T.ShadowMaterial;
+ private shadowKey='';
  frames=0;
  constructor(readonly canvas:HTMLCanvasElement,private api:CafeApi,public settings:Settings,catalog:FurnitureCatalogItem[],
    private editor:boolean,private change:()=>void,private audio?:(actor:string,clip:string)=>Promise<ArrayBuffer|null>){
   this.renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,stencil:true,preserveDrawingBuffer:true,powerPreference:'low-power'});
   this.renderer.setClearColor(0,0); this.renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  this.renderer.shadowMap.enabled=!!settings.shadows;
+  this.renderer.shadowMap.type=T.PCFSoftShadowMap;
   this.catalog=new Map(catalog.map(i=>[i.id,i]));
   this.scene.add(new T.HemisphereLight(0xffffff,0xcbd5e1,2.3));
-  const light=new T.DirectionalLight(0xffffff,2);light.position.set(-3,6,6);this.scene.add(light);
+  this.sunLight=new T.DirectionalLight(0xffffff,2);
+  this.sunLight.position.set(5,20,11);
+  this.sunLight.castShadow=!!settings.shadows;
+  this.sunLight.shadow.mapSize.set(1024,1024);
+  this.sunLight.shadow.bias=-.0005;
+  this.sunLight.shadow.normalBias=.03;
+  this.sunLight.shadow.camera.near=2;
+  this.sunLight.shadow.camera.far=55;
+  this.scene.add(this.sunLight);
+  this.shadowMat=new T.ShadowMaterial({color:0x3b5888,opacity:.24,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+  this.shadowGroup.visible=!!settings.shadows;
+  this.scene.add(this.shadowGroup);
   this.selection.visible=false;this.scene.add(this.selection);
   this.holeMaskMat=new T.ShaderMaterial({
    uniforms:{uBiasNdc:{value:0}},
@@ -135,7 +153,20 @@ export class CafeScene {
    api:this.api,camera:this.camera,get settings(){return self.settings;},catalog:this.catalog,editor:this.editor,audio:this.audio,
    blockedCells:()=>this.blockedCells(),
    isRoomReady:()=>this.isRoomReady(),
-   itemWorldCenter:id=>{const p=this.parts.get(id);if(!p||p.box.isEmpty())return undefined;const b=p.box.clone().applyMatrix4(p.object.matrixWorld);const c=b.getCenter(new T.Vector3());return {x:c.x,z:c.z};},
+   itemWorldCenter:id=>{
+    const p=this.parts.get(id);if(!p||p.box.isEmpty())return undefined;
+    const item=this.layout?.items.find(i=>i.id===id);
+    if(item&&item.mount!=='floor'&&this.layout){
+     const halfW=this.layout.width*cell/2,halfD=this.layout.depth*cell/2;
+     const pad=cell*.5;
+     const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
+     if(item.mount==='left'){
+      return {x:clamp(p.object.position.x+pad,-halfW+pad,halfW-pad),z:clamp(p.object.position.z,-halfD+pad,halfD-pad)};
+     }
+     return {x:clamp(p.object.position.x,-halfW+pad,halfW-pad),z:clamp(p.object.position.z+pad,-halfD+pad,halfD-pad)};
+    }
+    const b=p.box.clone().applyMatrix4(p.object.matrixWorld);const c=b.getCenter(new T.Vector3());return {x:c.x,z:c.z};
+   },
    overrideFurniture:(itemId,actor,interaction)=>{this.overrides.set(itemId,{actor,interaction});if(this.layout)this.applyLayout(this.layout,false);},
    clearFurnitureOverride:itemId=>{if(this.overrides.delete(itemId)&&this.layout)this.applyLayout(this.layout,false);},
    onPat:actor=>this.api.cafePat(actor),
@@ -265,8 +296,50 @@ export class CafeScene {
   }
   if(syncVisitors)this.visitors.sync(layout);
   this.visitors.onRoomUpdated();
+  this.updateShadowReceivers(layout);
   this.updateBackgroundPose();
   this.pump();this.highlight(this.selected);
+ }
+ private clearShadowReceivers(){
+  for(const child of [...this.shadowGroup.children]){
+   child.removeFromParent();
+   if((child as T.Mesh).isMesh)(child as T.Mesh).geometry.dispose();
+  }
+ }
+ private updateShadowReceivers(layout:CafeLayout){
+  const wallH=layout.open?0:Math.max(3.6,this.parts.get('@left')?.box.max.y||0,this.parts.get('@right')?.box.max.y||0);
+  const key=[layout.width,layout.depth,layout.open,layout.openFloor,Math.round(wallH*20)].join(':');
+  if(this.shadowKey===key)return;
+  this.shadowKey=key;
+  this.clearShadowReceivers();
+  const W=layout.width*cell,D=layout.depth*cell;
+  const half=Math.max(W,D)*.78+2.5;
+  Object.assign(this.sunLight.shadow.camera,{left:-half,right:half,top:half,bottom:-half});
+  this.sunLight.shadow.camera.updateProjectionMatrix();
+  if(!layout.open||layout.openFloor){
+   const floor=new T.Mesh(new T.PlaneGeometry(W,D),this.shadowMat);
+   floor.rotation.x=-Math.PI/2;
+   floor.position.y=.003;
+   floor.receiveShadow=true;
+   floor.renderOrder=2;
+   floor.userData.BA_auxiliary=true;
+   this.shadowGroup.add(floor);
+  }
+  if(!layout.open){
+   const left=new T.Mesh(new T.PlaneGeometry(D,wallH),this.shadowMat);
+   left.rotation.y=Math.PI/2;
+   left.position.set(-W/2+.008,wallH/2,0);
+   left.receiveShadow=true;
+   left.renderOrder=2;
+   left.userData.BA_auxiliary=true;
+   this.shadowGroup.add(left);
+   const right=new T.Mesh(new T.PlaneGeometry(W,wallH),this.shadowMat);
+   right.position.set(0,wallH/2,-D/2+.008);
+   right.receiveShadow=true;
+   right.renderOrder=2;
+   right.userData.BA_auxiliary=true;
+   this.shadowGroup.add(right);
+  }
  }
  private clearGrid(){if(this.grid){this.grid.removeFromParent();this.grid.geometry.dispose();this.grid.material.dispose();this.grid=undefined;}}
  private pump(){while(!this.disposed&&this.busy<4&&this.queue.length)this.queue.shift()!();}
@@ -351,6 +424,18 @@ export class CafeScene {
     else p.baseBox.copy(p.box);
     p.object.add(view.root);p.object.updateWorldMatrix(true,true);
     this.setupPortal(p,s.item);
+    const isFlatCarpet=s.item?.mount==='floor'&&p.box.max.y<=.14;
+    if(!isFlatCarpet){
+     const skipPortal=new Set<T.Object3D>([
+      ...(p.portal?.holes.map(h=>h.mesh)||[]),
+      ...(p.portal?.covers||[]),
+      ...(p.portal?.interiors||[]),
+     ]);
+     view.root.traverse(o=>{
+      const mesh=o as T.Mesh;
+      if(mesh.isMesh&&!skipPortal.has(mesh)&&isShadowCasterMesh(mesh))mesh.castShadow=true;
+     });
+    }
    }
    this.visitors.onPartSwapped(s.id);
    this.highlight(this.selected);
@@ -524,6 +609,7 @@ export class CafeScene {
   const extent=new T.Box3();for(const x of [-halfW-pad,halfW])for(const y of [-.3,top])for(const z of [-halfD-pad,halfD])extent.expandByPoint(new T.Vector3(x,y,z).applyMatrix4(this.camera.matrixWorldInverse));
   const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w);
   Object.assign(this.camera,{left:-v*w/h,right:v*w/h,top:v,bottom:-v});this.camera.updateProjectionMatrix();
+  this.updateShadowReceivers(this.layout);
   this.updateBackgroundPose();
   // renderer.setSize() clears the WebGL drawing buffer; repaint synchronously in the same frame
   // so Chromium/Windows DWM never composites a blank transparent flash during wheel resize.
@@ -543,6 +629,11 @@ export class CafeScene {
   if(this.disposed||!this.layout||this.rendering)return;
   this.rendering=true;
   try{
+  const shadowsOn=!!this.settings.shadows;
+  this.renderer.shadowMap.enabled=shadowsOn;
+  this.renderer.shadowMap.autoUpdate=false;
+  this.sunLight.castShadow=shadowsOn;
+  this.shadowGroup.visible=shadowsOn;
   const views=[...this.parts.values()].map(p=>p.view).filter((v):v is SceneView=>!!v&&!!v.root.parent);
   for(const v of views)v.update(dt,this.unitSettings(v.character.id),zero,0,false);
   if(dt>0)this.visitors.update(dt,zero);
@@ -583,6 +674,7 @@ export class CafeScene {
     for(const v of views)v.roomMirrors(this.renderer,this.scene,this.camera);
 
     // Pass 1: Normal room (background, solid walls, floor, normal furniture, portal frames, visitors).
+    this.renderer.shadowMap.needsUpdate=shadowsOn;
     this.renderer.autoClear=true;
     this.renderer.render(this.scene,this.camera);
 
@@ -768,7 +860,8 @@ export class CafeScene {
  dispose(){
   this.disposed=true;cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();window.removeEventListener('resize',this.onWindowResize);this.queue=[];this.visitors.dispose();
   for(const [id,p] of this.parts)this.remove(id,p);
-  this.clearGrid();this.clearOob();this.selection.dispose();this.target?.dispose();
+  this.clearGrid();this.clearOob();this.clearShadowReceivers();this.selection.dispose();this.target?.dispose();
+  this.shadowMat.dispose();
   this.holeMaskMat.dispose();this.holeSealMat.dispose();this.depthClearMat.dispose();
   this.depthClearMesh.geometry.dispose();
   this.renderer.dispose();this.renderer.forceContextLoss();

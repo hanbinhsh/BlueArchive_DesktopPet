@@ -6,6 +6,8 @@ import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '
 import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-presets';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
+import * as THREE from 'three';
+import {isEligibleForBaToon, isFaceMaterialName, isShadowCasterMesh} from '../src/ba-lighting';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
   return {
@@ -186,6 +188,34 @@ test('rememberLastScene defaults to true and validates lastFurniture and cafeWal
   assert.equal(bad.lastFurniture, '');
   assert.equal(bad.cafeWalkSpeed, 2.5);
   assert.equal(normalizeSettings({cafeWalkSpeed: 0.05}).cafeWalkSpeed, 0.4);
+  assert.equal(def.lighting, true);
+  assert.equal(def.shadows, true);
+  assert.equal(normalizeSettings({lighting: false, shadows: false}).lighting, false);
+  assert.equal(normalizeSettings({lighting: false, shadows: false}).shadows, false);
+});
+
+test('BA toon lighting and shadow caster filters keep faces gentle and exclude FX/auxiliary meshes', () => {
+  assert.equal(isFaceMaterialName('CH0100_Face'), true);
+  assert.equal(isFaceMaterialName('student_eyes_mat'), true);
+  assert.equal(isFaceMaterialName('CH0100_Body'), false);
+
+  const solid = new THREE.MeshBasicMaterial({color: 0xffffff});
+  assert.equal(isEligibleForBaToon(solid), true);
+  const fx = new THREE.MeshBasicMaterial({color: 0xffffff});
+  fx.userData.BA_waterFx = {};
+  assert.equal(isEligibleForBaToon(fx), false);
+  const translucent = new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.5});
+  assert.equal(isEligibleForBaToon(translucent), false);
+  const alphaCutout = new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, alphaTest: 0.5});
+  assert.equal(isEligibleForBaToon(alphaCutout), true);
+
+  const solidMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), solid);
+  assert.equal(isShadowCasterMesh(solidMesh), true);
+  const auxMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), solid);
+  auxMesh.userData.BA_auxiliary = true;
+  assert.equal(isShadowCasterMesh(auxMesh), false);
+  const fxMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), fx);
+  assert.equal(isShadowCasterMesh(fxMesh), false);
 });
 
 test('centered empty furniture GLBs have zero stray prefab/animation XZ offset', () => {

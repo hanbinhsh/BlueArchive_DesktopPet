@@ -19,6 +19,7 @@ import { updateFxBillboard } from './fx-billboard';
 import { attachPoolWater } from './pool-water';
 import { PlanarMirror } from './mirror-surface';
 import { AudioPlayer } from './audio-player';
+import { attachBaToonLighting,createBaLightUniforms,createContactShadowMesh,type BaLightUniforms } from './ba-lighting';
 type Tracks = {node:number;keys:[number,boolean][]}[];
 const npcFrames=npcFraming as unknown as Record<string,Record<string,ClipFraming>>;
 const isCameraPath=(frame:ClipFraming):frame is CameraFrame[]=>Array.isArray(frame[0]);
@@ -32,6 +33,8 @@ export class SceneView {
  private halos:HaloFollower[]=[];private vis=new Map<number,THREE.Object3D>();private defaults:Record<string,boolean>={};private tracks:Record<string,Tracks>={};private idleTracks:Tracks=[];
  private fxUpdates:((time:number,clipTime?:number)=>void)[]=[];private mouthLooped=false;private ambientLoopOffset=0;
  private particles:CafeParticle[]=[];private outline?:ModelOutline;
+ private baLight:BaLightUniforms=createBaLightUniforms(true);
+ private contactShadow?:THREE.Mesh;
  private trails:CafeTrail[]=[];
  private mirrors:PlanarMirror[]=[];
  private billboards:THREE.Object3D[]=[];
@@ -140,6 +143,21 @@ export class SceneView {
   for(const material of this.materials){for(const update of [await attachPoolWater(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachWaterFx(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachCafeSmoke(material as THREE.MeshBasicMaterial,gltf.parser,this.textures,this.depth)])if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){const update=attachLiquidReceiver(material,gltf.scene);if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){const update=await attachColourMaterial(material as THREE.MeshBasicMaterial,gltf.parser,this.textures);if(update)this.fxUpdates.push(update);}
+  this.baLight.uBaLightEnabled.value=settings.lighting?1:0;
+  const furnRoots=new Set(gltf.scene.children.filter(o=>o.name.startsWith('furniture_')));
+  const isFurnNode=(o:THREE.Object3D)=>{
+   if(furniture?.standalone)return true;
+   if(!furniture)return false;
+   for(let n:THREE.Object3D|null=o;n&&n!==gltf.scene;n=n.parent)if(furnRoots.has(n))return true;
+   return false;
+  };
+  const charMats=new Set<THREE.Material>();
+  gltf.scene.traverse(o=>{
+   const mesh=o as THREE.Mesh;if(!mesh.isMesh||isFurnNode(mesh))return;
+   const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+   for(const m of mats)charMats.add(m);
+  });
+  for(const material of this.materials)attachBaToonLighting(material,{isCharacter:charMats.has(material)},this.baLight);
   const extras=json.scenes?.[0]?.extras||{},visibility=extras.BA_pet_visibility;
   if(visibility){this.defaults=visibility.defaults;this.tracks=visibility.clips;const indices=new Set<number>(Object.keys(this.defaults).map(Number));for(const t of Object.values(this.tracks))for(const tr of t)indices.add(tr.node);for(const i of indices)this.vis.set(i,await gltf.parser.getDependency('node',i));}
   for(const h of [extras.BA_halo_follow,...(extras.BA_halo_follow_extra||[])].filter(Boolean))this.halos.push(new HaloFollower(await gltf.parser.getDependency('node',h.node),await gltf.parser.getDependency('node',h.target),h,this.root));
@@ -202,6 +220,10 @@ export class SceneView {
    }
    return false;
   });
+  if(!this.roomCamera&&!furniture){
+   const disc=createContactShadowMesh(.44,.7);
+   if(disc){disc.visible=!!settings.shadows;this.scene.add(disc);this.contactShadow=disc;this.geometries.add(disc.geometry);this.materials.add(disc.material as THREE.Material);}
+  }
   this.mixer.addEventListener('finished',e=>{if(e.action===this.active)this.finished=true;});
   this.mixer.addEventListener('loop',e=>{if(e.action===this.active){this.mouthLooped=true;this.ambientLoopOffset+=e.loopDelta*e.action.getClip().duration;this.audio.onLoop();}});
   this.orientation(settings,0,false);this.play(furniture?.id||'idle',settings,true);this.frameCamera(settings,true);this.resize(settings.viewportManual?settings.viewportSize:settings.size,settings.viewportManual?Math.max(40,Math.round(settings.size*settings.modelScale/100)):settings.size);this.scene.updateMatrixWorld(true);
@@ -310,6 +332,8 @@ export class SceneView {
  hold(){this.active.paused=true;this.audio.stop(false);}
  update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean){
   this.outline?.apply(s.outline,s.outlineWidth,s.furnitureOutline,s.furnitureOutlineWidth);
+  this.baLight.uBaLightEnabled.value=s.lighting?1:0;
+  if(this.contactShadow)this.contactShadow.visible=!!s.shadows;
   const modelSize=s.viewportManual?Math.max(40,Math.round(s.size*s.modelScale/100)):s.size;
   const footPxPerSec=Math.max(20,this.walkStrideWorld*(modelSize/2)*this.camera.zoom);
   const roamRate=Math.max(0.22,Math.min(2.5,s.roamSpeed/footPxPerSec));

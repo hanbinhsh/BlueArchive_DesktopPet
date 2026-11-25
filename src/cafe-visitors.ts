@@ -2,6 +2,7 @@ import * as T from 'three';
 import { SceneView } from './scene-view';
 import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layout';
 import { matchingCafeVisitors } from './cafe-presets';
+import { createContactShadowMesh, isShadowCasterMesh } from './ba-lighting';
 import type { FurnitureCatalogItem, FurnitureParticipantVariant, Settings } from './shared';
 
 const IDLE_LINES = [
@@ -48,6 +49,7 @@ interface Visitor {
   hearts: Array<{ sprite: T.Sprite; age: number; vx: number; vy: number }>;
   loading: boolean;
   placed: boolean;
+  shadow?: T.Mesh;
 }
 
 interface ActiveGroup {
@@ -227,11 +229,17 @@ export class CafeVisitors {
       const obj = new T.Group();
       obj.position.set(wx, 0, wz);
       obj.visible = ready;
+      const shadow = createContactShadowMesh(0.28, 0.85);
+      if (shadow) {
+        shadow.visible = !!this.host.settings.shadows;
+        obj.add(shadow);
+      }
       this.group.add(obj);
       const visitor: Visitor = {
         actor,
         name: actor,
         object: obj,
+        shadow,
         state: 'idle',
         timer: 1.5 + Math.random() * 3,
         gx: spot[0],
@@ -451,6 +459,10 @@ export class CafeVisitors {
       view.root.position.set(0, 0, 0);
       view.root.rotation.set(0, payload.character.yaw || 0, 0);
       view.root.scale.setScalar(1);
+      view.root.traverse(o => {
+        const mesh = o as T.Mesh;
+        if (mesh.isMesh && isShadowCasterMesh(mesh)) mesh.castShadow = true;
+      });
       v.object.add(view.root);
       v.object.rotation.y = v.yaw;
       view.play('idle', settings, true);
@@ -593,7 +605,7 @@ export class CafeVisitors {
     if (!this.layout) return false;
     const candidates: Array<{ item: CafeItem; entry: FurnitureCatalogItem }> = [];
     for (const item of this.layout.items) {
-      if (item.mount !== 'floor' || this.groups.has(item.id)) continue;
+      if ((this.layout.open && item.mount !== 'floor') || this.groups.has(item.id)) continue;
       const entry = this.host.catalog.get(item.base);
       if (!entry?.variants.length) continue;
       if (entry.variants.some(vr => vr.participants.some(pt => pt.characterId === v.actor))) {
@@ -954,6 +966,7 @@ export class CafeVisitors {
         }
       }
 
+      if (v.shadow) v.shadow.visible = !!this.host.settings.shadows;
       if (v.object.visible) {
         v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group');
       }
@@ -1001,6 +1014,11 @@ export class CafeVisitors {
     for (const h of v.hearts) {
       h.sprite.removeFromParent();
       (h.sprite.material as T.SpriteMaterial).dispose();
+    }
+    if (v.shadow) {
+      v.shadow.removeFromParent();
+      v.shadow.geometry.dispose();
+      (v.shadow.material as T.Material).dispose();
     }
     v.object.removeFromParent();
     v.view?.dispose();
