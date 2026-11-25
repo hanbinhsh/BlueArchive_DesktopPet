@@ -26,6 +26,41 @@ export interface CafePreset {
 
 export const cafePresets: CafePreset[] = rawPresets as CafePreset[];
 
+// Collect matching interactive students for a room's furniture items up to `limit`.
+// Pass 1 covers the primary variant of each distinct furniture base first so later
+// items (like f4106 龟背竹白色花盆 -> tsukuyo) are not crowded out by earlier multi-variant items;
+// Pass 2 fills remaining slots with alternate variants' participants.
+export function matchingCafeVisitors(
+  items: ReadonlyArray<{ base: string }>,
+  catalog: Map<string, FurnitureCatalogItem> | ReadonlyArray<FurnitureCatalogItem>,
+  limit = 8,
+): string[] {
+  const byId = catalog instanceof Map ? catalog : new Map(catalog.map(i => [i.id, i]));
+  const distinctBases: FurnitureCatalogItem[] = [];
+  const seenBase = new Set<string>();
+  for (const item of items) {
+    if (seenBase.has(item.base)) continue;
+    seenBase.add(item.base);
+    const entry = byId.get(item.base);
+    if (entry?.variants.length) distinctBases.push(entry);
+  }
+  const chosen: string[] = [];
+  const push = (id: string) => {
+    if (id && !chosen.includes(id) && chosen.length < limit) chosen.push(id);
+  };
+  for (const entry of distinctBases) {
+    for (const p of entry.variants[0]?.participants || []) push(p.characterId);
+    if (chosen.length >= limit) return chosen;
+  }
+  for (const entry of distinctBases) {
+    for (const v of entry.variants.slice(1)) {
+      for (const p of v.participants) push(p.characterId);
+      if (chosen.length >= limit) return chosen;
+    }
+  }
+  return chosen;
+}
+
 export function buildPresetLayout(
   presetId: string,
   catalog: FurnitureCatalogItem[],
@@ -36,7 +71,6 @@ export function buildPresetLayout(
   const byId = new Map(catalog.map(i => [i.id, i]));
   const usedActors = new Set<string>();
   const items: CafeItem[] = [];
-  const suggestedVisitors: string[] = [];
 
   for (const raw of preset.items) {
     const entry = byId.get(raw.base);
@@ -45,13 +79,9 @@ export function buildPresetLayout(
     let actor = '';
     let interaction = '';
     if (entry.variants.length) {
-      // Collect matching characters for visit mode suggestions, and optionally populate in fixed mode.
       for (const v of entry.variants) {
         const part = v.participants[0];
         if (!part) continue;
-        if (!suggestedVisitors.includes(part.characterId) && suggestedVisitors.length < 6) {
-          suggestedVisitors.push(part.characterId);
-        }
         if (mode === 'fixed' && !actor && usedActors.size < 6 && !usedActors.has(part.characterId)) {
           actor = part.characterId;
           interaction = part.furnitureId;
@@ -93,6 +123,6 @@ export function buildPresetLayout(
     snap: true,
     items,
     mode,
-    visitors: mode === 'visit' ? suggestedVisitors.slice(0, 5) : [],
+    visitors: mode === 'visit' ? matchingCafeVisitors(items, byId, 8) : [],
   };
 }

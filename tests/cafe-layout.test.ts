@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '../src/cafe-layout';
-import {cafePresets, buildPresetLayout} from '../src/cafe-presets';
+import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-presets';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
 
@@ -131,6 +131,14 @@ test('all 20 official cafe presets are 100% official BA templates and build vali
       assert.ok(built.items.length > 0, `preset ${preset.id} should contain furniture`);
     }
   }
+  // Verify official-01 (咖啡厅系列) includes Tsukuyo (月咏, f4106 龟背竹白色花盆) & all 7 interactive students in visit mode
+  const cafe01Visit = buildPresetLayout('official-01', catalog, 'visit');
+  assert.ok(cafe01Visit, 'official-01 should build in visit mode');
+  const visitors = cafe01Visit.visitors || [];
+  for (const expected of ['kokona', 'ako', 'fubuki', 'mari', 'misaki', 'saori', 'tsukuyo']) {
+    assert.ok(visitors.includes(expected), `official-01 visit visitors should include ${expected}, got ${JSON.stringify(visitors)}`);
+  }
+  assert.deepEqual(matchingCafeVisitors(cafe01Visit.items, catalog, 8), visitors);
 });
 
 test('diving pool and recessed portal wall furniture GLBs use BA_clipStencil=7 without bogus BA_liquidReceiver', () => {

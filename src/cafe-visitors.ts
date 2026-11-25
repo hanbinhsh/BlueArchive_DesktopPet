@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { SceneView } from './scene-view';
 import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layout';
+import { matchingCafeVisitors } from './cafe-presets';
 import type { FurnitureCatalogItem, FurnitureParticipantVariant, Settings } from './shared';
 
 const IDLE_LINES = [
@@ -179,18 +180,8 @@ export class CafeVisitors {
     };
     for (const id of layout.visitors || []) push(id);
     if (!chosen.length) {
-      // Auto-invite students (including multi-person partners) who match interactive furniture in the room first
-      for (const item of layout.items) {
-        const entry = this.host.catalog.get(item.base);
-        for (const v of entry?.variants || []) {
-          for (const p of v.participants) {
-            push(p.characterId);
-            if (chosen.length >= 5) break;
-          }
-          if (chosen.length >= 5) break;
-        }
-        if (chosen.length >= 5) break;
-      }
+      // Auto-invite all matching interactive students for the room's furniture (up to 8)
+      for (const id of matchingCafeVisitors(layout.items, this.host.catalog, 8)) push(id);
       if (chosen.length < 3) {
         for (const entry of this.host.catalog.values()) {
           for (const v of entry.variants) {

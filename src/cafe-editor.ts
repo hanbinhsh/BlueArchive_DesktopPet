@@ -1,13 +1,14 @@
 import {CafeScene} from './cafe-scene';
 import {cafeItem,newCafe,cell,type CafeItem,type CafeLayout} from './cafe-layout';
-import {cafePresets,buildPresetLayout} from './cafe-presets';
+import {cafePresets,buildPresetLayout,matchingCafeVisitors} from './cafe-presets';
+import {CafeHoverPreview} from './cafe-preview';
 import {filterFurnitureCatalog,type FurnitureFilters} from './catalog';
 import type {PanelState,FurnitureCatalogItem} from './shared';
 
 const node=<T extends HTMLElement=HTMLElement>(suffix:string)=>document.getElementById('cafe'+suffix) as T;
 const input=(k:string)=>node<HTMLInputElement>(k);
 const select=(k:string)=>node<HTMLSelectElement>(k);
-let state:PanelState, draft:CafeLayout, baseline='', selected='', scene:CafeScene|undefined;
+let state:PanelState, draft:CafeLayout, baseline='', selected='', scene:CafeScene|undefined, hoverPreview:CafeHoverPreview|undefined;
 let past:CafeLayout[]=[], future:CafeLayout[]=[];
 let command:(name:string,value?:unknown)=>Promise<boolean>;
 const page=()=>document.getElementById('page-cafe')!;
@@ -64,9 +65,14 @@ function library(){
  for(const [name,items] of groups){
   const group=document.createElement('details'),heading=document.createElement('summary');heading.textContent=name+' · '+items.length;group.append(heading);
   const fill=()=>{if(group.childElementCount>1||!group.open)return;
-   for(const item of items){const b=document.createElement('button');b.textContent=item.name;b.dataset.addFurniture=item.id;b.onclick=()=>edit(()=>{
-    const added=cafeItem(item);draft.items.push(added);selected=added.id;
-   });group.append(b);}
+   for(const item of items){const b=document.createElement('button');b.type='button';b.textContent=item.name;b.dataset.addFurniture=item.id;
+    b.onpointerenter=()=>hoverPreview?.showFurniture(item,b);
+    b.onpointerleave=()=>hoverPreview?.hide();
+    b.onfocus=()=>hoverPreview?.showFurniture(item,b);
+    b.onblur=()=>hoverPreview?.hide();
+    b.onclick=()=>edit(()=>{
+     const added=cafeItem(item);draft.items.push(added);selected=added.id;
+    });group.append(b);}
   };
   group.ontoggle=fill;group.open=!!query;fill();root.append(group);
  }
@@ -103,6 +109,12 @@ function renderVisitors(){
   seenVisitors=optKey;
   addSel.replaceChildren(...sdChars.map(c=>new Option(c.name,c.id)));
  }
+ const autoBtn=node<HTMLButtonElement>('AutoVisitorsBtn');
+ if(autoBtn){
+  const matched=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
+  autoBtn.disabled=!matched.length;
+  autoBtn.title=matched.length?`将当前房间内有互动家具的学生（${matched.length} 位）加入来访名单`:'当前房间内暂无角色互动家具';
+ }
  const list=node('VisitorList');list.replaceChildren();
  const bonds=state.cafes?.bonds||{};
  const visitors=draft.visitors||[];
@@ -111,13 +123,18 @@ function renderVisitors(){
   list.append(empty);
   return;
  }
- const byId=new Map(state.characters.map(c=>[c.id,c.name]));
+ const byChar=new Map(state.characters.map(c=>[c.id,c]));
  for(const id of visitors){
-  const chip=document.createElement('span');chip.className='cafe-visitor-chip';
-  const name=document.createElement('span');name.textContent=byId.get(id)||id;
+  const ch=byChar.get(id);
+  const chip=document.createElement('span');chip.className='cafe-visitor-chip';chip.dataset.visitorId=id;
+  if(ch){
+   chip.onpointerenter=()=>hoverPreview?.showCharacter(ch,chip,bonds[id]||0);
+   chip.onpointerleave=()=>hoverPreview?.hide();
+  }
+  const name=document.createElement('span');name.textContent=ch?.name||id;
   const bond=document.createElement('span');bond.className='bond';bond.textContent='♥ '+(bonds[id]||0);
   const rm=document.createElement('button');rm.type='button';rm.textContent='×';rm.title='移出来访名单';
-  rm.onclick=()=>edit(()=>{draft.visitors=(draft.visitors||[]).filter(v=>v!==id);});
+  rm.onclick=()=>{hoverPreview?.hide();edit(()=>{draft.visitors=(draft.visitors||[]).filter(v=>v!==id);});};
   chip.append(name,bond,rm);list.append(chip);
  }
 }
@@ -166,6 +183,7 @@ function freshCanvas(){
  return next;
 }
 function destroyScene(){
+ hoverPreview?.releaseGpu();
  if(!scene)return;
  const s=scene;scene=undefined;drag=undefined;orbit=undefined;
  s.dispose();
@@ -192,6 +210,9 @@ function canSwitch(){return !dirty()||confirm('当前布局尚未保存，放弃
 export function setupCafeEditor(send:typeof command){
  command=send;
  ensurePresets();
+ hoverPreview=new CafeHoverPreview(ref=>window.panel.cafeAsset(ref),()=>state.settings);
+ node('Library').addEventListener('scroll',()=>hoverPreview?.hide(),{passive:true});
+ page().addEventListener('scroll',()=>hoverPreview?.hide(),{passive:true});
  (window as unknown as {cafeEditorDiagnostics?:()=>unknown}).cafeEditorDiagnostics=()=>scene?.diagnostics();
  document.addEventListener('visibilitychange',()=>scene?.pause(document.hidden));
  new MutationObserver(()=>{if(page().hidden){stopLive();destroyScene();}else activate();}).observe(page(),{attributes:true,attributeFilter:['hidden']});
@@ -229,7 +250,23 @@ export function setupCafeEditor(send:typeof command){
  }
  input('Snap').onchange=()=>edit(()=>{draft.snap=input('Snap').checked;});input('OpenFloor').onchange=()=>edit(()=>{draft.openFloor=input('OpenFloor').checked;});
  select('Style').onchange=()=>edit(()=>{draft.open=select('Style').value==='open';});
- select('Mode').onchange=()=>edit(()=>{draft.mode=select('Mode').value as 'fixed'|'visit';});
+ select('Mode').onchange=()=>edit(()=>{
+  const next=select('Mode').value as 'fixed'|'visit';
+  draft.mode=next;
+  if(next==='visit'&&!(draft.visitors?.length)){
+   draft.visitors=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
+  }
+ });
+ const previewSelectedVisitor=(anchor:HTMLElement)=>{
+  const id=select('AddVisitor').value;
+  const ch=state?.characters.find(c=>c.id===id);
+  if(ch)hoverPreview?.showCharacter(ch,anchor,state.cafes?.bonds?.[id]||0);
+ };
+ select('AddVisitor').onpointerenter=()=>previewSelectedVisitor(select('AddVisitor'));
+ select('AddVisitor').onpointerleave=()=>hoverPreview?.hide();
+ select('AddVisitor').onchange=()=>{if(select('AddVisitor').matches(':hover'))previewSelectedVisitor(select('AddVisitor'));};
+ node('AddVisitorBtn').onpointerenter=()=>previewSelectedVisitor(node('AddVisitorBtn'));
+ node('AddVisitorBtn').onpointerleave=()=>hoverPreview?.hide();
  node('AddVisitorBtn').onclick=()=>{
   const id=select('AddVisitor').value;if(!id)return;
   edit(()=>{
@@ -238,6 +275,30 @@ export function setupCafeEditor(send:typeof command){
    draft.visitors=list;
   });
  };
+ node('AutoVisitorsBtn').onclick=()=>{
+  const matched=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
+  if(!matched.length)return;
+  edit(()=>{
+   const list=draft.visitors?[...draft.visitors]:[];
+   for(const id of matched){
+    if(!list.includes(id)&&list.length<8)list.push(id);
+   }
+   if(list.length>=8){
+    const matchedSet=new Set(matched);
+    for(const id of matched){
+     if(list.includes(id))continue;
+     const idx=list.findIndex(v=>!matchedSet.has(v));
+     if(idx>=0)list[idx]=id;
+    }
+   }
+   draft.visitors=list;
+  });
+ };
+ select('Items').onpointerenter=()=>{
+  const item=current();const entry=item?base(item.base):undefined;
+  if(entry)hoverPreview?.showFurniture(entry,select('Items'));
+ };
+ select('Items').onpointerleave=()=>hoverPreview?.hide();
  input('WalkSpeed').oninput=()=>{
   const v=Math.round(Math.max(0.4,Math.min(2.5,input('WalkSpeed').valueAsNumber||1))*10)/10;
   node('WalkSpeedVal').textContent=v.toFixed(1)+'×';
