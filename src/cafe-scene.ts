@@ -570,119 +570,123 @@ export class CafeScene {
     this.renderer.setRenderTarget(this.target);try{this.renderer.render(this.scene,this.camera);}finally{for(const m of hidden)m.visible=true;this.renderer.setRenderTarget(null);}
     for(const v of views)v.roomDepth(this.target.depthTexture!,sz,this.camera);
    }
-   for(const v of views)v.roomMirrors(this.renderer,this.scene,this.camera);
-
    const hasPortals=portals.length>0;
    const overlayVis=this.visitors.overlayGroup.visible;
    const selVis=this.selection.visible;
-   if(hasPortals){
+   const anyOverlay=(overlayVis&&this.visitors.overlayGroup.children.length>0)||selVis||this.oobHelpers.length>0;
+   if(hasPortals||anyOverlay){
     this.visitors.overlayGroup.visible=false;
     this.selection.visible=false;
     for(const h of this.oobHelpers)h.visible=false;
    }
+   try{
+    for(const v of views)v.roomMirrors(this.renderer,this.scene,this.camera);
 
-   // Pass 1: Normal room (background, solid walls, floor, normal furniture, portal frames, visitors).
-   this.renderer.autoClear=true;
-   this.renderer.render(this.scene,this.camera);
+    // Pass 1: Normal room (background, solid walls, floor, normal furniture, portal frames, visitors).
+    this.renderer.autoClear=true;
+    this.renderer.render(this.scene,this.camera);
 
-   // Pass 2: Depth-tested portal windows sorted front-to-back.
-   if(hasPortals){
-    const camDir=this.camera.getWorldDirection(new T.Vector3());
-    const rel=new T.Vector3();
-    portals.sort((a,b)=>{
-     const da=rel.copy(a.object.position).sub(this.camera.position).dot(camDir);
-     const db=rel.copy(b.object.position).sub(this.camera.position).dot(camDir);
-     return da-db;
-    });
-    const rootVis=new Map<T.Object3D,boolean>();
-    for(const child of this.scene.children){
-     if((child as T.Light).isLight)continue;
-     rootVis.set(child,child.visible);
-     child.visible=false;
-    }
-    this.renderer.autoClear=false;
-    const depthSpan=Math.max(1,this.camera.far-this.camera.near);
-    try{
-     for(const p of portals){
-      const portal=p.portal!;
-      if(!portal.holes.length||!portal.interiors.length)continue;
-      const activeHoles=portal.holes.filter(h=>savedHoleVis.get(h.mesh));
-      if(!activeHoles.length)continue;
-
-      // Helper to render only activeHoles directly in scene (preserving SkinnedMesh bone matrices!).
-      const renderHoles=(mat:T.ShaderMaterial,applyBias:boolean)=>{
-       p.object.visible=true;
-       const holeSet=new Set<T.Object3D>(activeHoles.map(h=>h.mesh));
-       const hidden=new Map<T.Mesh,boolean>();
-       p.object.traverse(o=>{
-        const mesh=o as T.Mesh;
-        if(!mesh.isMesh||holeSet.has(mesh)||portal.holeAncestors.has(mesh))return;
-        if(mesh.visible){hidden.set(mesh,true);mesh.visible=false;}
+    // Pass 2 & Pass 3: Depth-tested portal windows, then overlays (bubbles, hearts, selection, OOB) always on top.
+    if(hasPortals||anyOverlay){
+     const rootVis=new Map<T.Object3D,boolean>();
+     for(const child of this.scene.children){
+      if((child as T.Light).isLight)continue;
+      rootVis.set(child,child.visible);
+      child.visible=false;
+     }
+     this.renderer.autoClear=false;
+     try{
+      if(hasPortals){
+       const camDir=this.camera.getWorldDirection(new T.Vector3());
+       const rel=new T.Vector3();
+       portals.sort((a,b)=>{
+        const da=rel.copy(a.object.position).sub(this.camera.position).dot(camDir);
+        const db=rel.copy(b.object.position).sub(this.camera.position).dot(camDir);
+        return da-db;
        });
-       const origMats=new Map<T.Mesh,T.Material|T.Material[]>();
-       try{
-        for(const {mesh,bias} of activeHoles){
-         if(applyBias)this.holeMaskMat.uniforms.uBiasNdc.value=(bias*2)/depthSpan;
-         origMats.set(mesh,mesh.material);
-         mesh.material=mat;
-         mesh.visible=true;
+       const depthSpan=Math.max(1,this.camera.far-this.camera.near);
+       for(const p of portals){
+        const portal=p.portal!;
+        if(!portal.holes.length||!portal.interiors.length)continue;
+        const activeHoles=portal.holes.filter(h=>savedHoleVis.get(h.mesh));
+        if(!activeHoles.length)continue;
+
+        // Helper to render only activeHoles directly in scene (preserving SkinnedMesh bone matrices!).
+        const renderHoles=(mat:T.ShaderMaterial,applyBias:boolean)=>{
+         p.object.visible=true;
+         const holeSet=new Set<T.Object3D>(activeHoles.map(h=>h.mesh));
+         const hidden=new Map<T.Mesh,boolean>();
+         p.object.traverse(o=>{
+          const mesh=o as T.Mesh;
+          if(!mesh.isMesh||holeSet.has(mesh)||portal.holeAncestors.has(mesh))return;
+          if(mesh.visible){hidden.set(mesh,true);mesh.visible=false;}
+         });
+         const origMats=new Map<T.Mesh,T.Material|T.Material[]>();
+         try{
+          for(const {mesh,bias} of activeHoles){
+           if(applyBias)this.holeMaskMat.uniforms.uBiasNdc.value=(bias*2)/depthSpan;
+           origMats.set(mesh,mesh.material);
+           mesh.material=mat;
+           mesh.visible=true;
+           this.renderer.render(this.scene,this.camera);
+           mesh.visible=false;
+           mesh.material=origMats.get(mesh)!;
+           origMats.delete(mesh);
+          }
+         }finally{
+          for(const [mesh,m] of origMats){mesh.material=m;mesh.visible=false;}
+          for(const [mesh] of hidden)mesh.visible=true;
+          p.object.visible=false;
+         }
+        };
+
+        // 2a: Stamp unobstructed, front-facing portal opening into stencil=7 using Pass 1 depth buffer.
+        this.renderer.state.buffers.stencil.setMask(0xff);
+        this.renderer.clearStencil();
+        renderHoles(this.holeMaskMat,true);
+
+        // 2b: Clear depth buffer to far plane strictly inside stencil==7.
+        this.renderer.render(this.depthClearScene,this.camera);
+
+        // 2c: Render recessed portal interiors (characters, outlines, room box, particles) clipped to stencil==7.
+        p.object.visible=true;
+        const intSet=new Set<T.Object3D>(portal.interiors);
+        const hiddenFrame=new Map<T.Mesh,boolean>();
+        p.object.traverse(o=>{
+         const mesh=o as T.Mesh;
+         if(!mesh.isMesh||intSet.has(mesh)||portal.interiorAncestors.has(mesh))return;
+         if(mesh.visible){hiddenFrame.set(mesh,true);mesh.visible=false;}
+        });
+        for(const mesh of portal.interiors)mesh.visible=savedIntVis.get(mesh)??true;
+        try{
          this.renderer.render(this.scene,this.camera);
-         mesh.visible=false;
-         mesh.material=origMats.get(mesh)!;
-         origMats.delete(mesh);
+        }finally{
+         for(const mesh of portal.interiors)mesh.visible=false;
+         for(const [mesh] of hiddenFrame)mesh.visible=true;
+         p.object.visible=false;
         }
-       }finally{
-        for(const [mesh,m] of origMats){mesh.material=m;mesh.visible=false;}
-        for(const [mesh] of hidden)mesh.visible=true;
-        p.object.visible=false;
+
+        // 2d: Re-seal portal window depth at hole plane so farther portals cannot bleed through.
+        renderHoles(this.holeSealMat,false);
        }
-      };
-
-      // 2a: Stamp unobstructed, front-facing portal opening into stencil=7 using Pass 1 depth buffer.
-      this.renderer.state.buffers.stencil.setMask(0xff);
-      this.renderer.clearStencil();
-      renderHoles(this.holeMaskMat,true);
-
-      // 2b: Clear depth buffer to far plane strictly inside stencil==7.
-      this.renderer.render(this.depthClearScene,this.camera);
-
-      // 2c: Render recessed portal interiors (characters, outlines, room box, particles) clipped to stencil==7.
-      p.object.visible=true;
-      const intSet=new Set<T.Object3D>(portal.interiors);
-      const hiddenFrame=new Map<T.Mesh,boolean>();
-      p.object.traverse(o=>{
-       const mesh=o as T.Mesh;
-       if(!mesh.isMesh||intSet.has(mesh)||portal.interiorAncestors.has(mesh))return;
-       if(mesh.visible){hiddenFrame.set(mesh,true);mesh.visible=false;}
-      });
-      for(const mesh of portal.interiors)mesh.visible=savedIntVis.get(mesh)??true;
-      try{
-       this.renderer.render(this.scene,this.camera);
-      }finally{
-       for(const mesh of portal.interiors)mesh.visible=false;
-       for(const [mesh] of hiddenFrame)mesh.visible=true;
-       p.object.visible=false;
       }
 
-      // 2d: Re-seal portal window depth at hole plane so farther portals cannot bleed through.
-      renderHoles(this.holeSealMat,false);
+      // Pass 3: Overlays (visitor speech bubbles, hearts, selection & OOB helpers) always cleanly on top of water/FX/portals.
+      if(anyOverlay){
+       this.visitors.overlayGroup.visible=overlayVis;
+       this.selection.visible=selVis;
+       for(const h of this.oobHelpers)h.visible=true;
+       this.renderer.render(this.scene,this.camera);
+      }
+     }finally{
+      for(const [child,v] of rootVis)child.visible=v;
+      this.renderer.autoClear=true;
      }
-
-     // Pass 3: Overlays (visitor speech bubbles, hearts, selection & OOB helpers) cleanly on top.
-     const anyOverlay=(overlayVis&&this.visitors.overlayGroup.children.length>0)||selVis||this.oobHelpers.length>0;
-     if(anyOverlay){
-      this.visitors.overlayGroup.visible=overlayVis;
-      this.selection.visible=selVis;
-      for(const h of this.oobHelpers)h.visible=true;
-      this.renderer.render(this.scene,this.camera);
-     }
-    }finally{
-     for(const [child,v] of rootVis)child.visible=v;
-     this.visitors.overlayGroup.visible=overlayVis;
-     this.selection.visible=selVis;
-     for(const h of this.oobHelpers)h.visible=true;
-     this.renderer.autoClear=true;
     }
+   }finally{
+    this.visitors.overlayGroup.visible=overlayVis;
+    this.selection.visible=selVis;
+    for(const h of this.oobHelpers)h.visible=true;
    }
   }finally{
    for(const [mesh,v] of savedHoleVis)mesh.visible=v;
@@ -740,9 +744,20 @@ export class CafeScene {
   const list:string[]=[];const boxes:{id:string;box:T.Box3}[]=[];
   for(const p of this.parts.values())if(p.warning)list.push(p.name+' · '+p.warning);
   for(const i of this.layout?.items||[]){const p=this.parts.get(i.id);if(!p)continue;
-   const b=p.box.clone().applyMatrix4(p.object.matrixWorld);
    if(this.isOutOfBounds(i,p))list.push(p.name+' · 超出房间范围');
-   if(i.mount==='floor'&&!b.isEmpty()){b.expandByScalar(-.015);if(!b.isEmpty()&&boxes.some(other=>b.intersectsBox(other.box)))list.push(p.name+' · 与其他家具重叠');boxes.push({id:i.id,box:b});}
+   if(i.mount==='floor'){
+    const isCarpet=this.catalog.get(i.base)?.subCategory==='FloorDecoration';
+    const foot=(!p.baseBox.isEmpty()?p.baseBox:p.box).clone().applyMatrix4(p.object.matrixWorld);
+    const isFlat=!foot.isEmpty()&&(foot.max.y-foot.min.y)<.08;
+    if(!isCarpet&&!isFlat&&!foot.isEmpty()){
+     const ix=Math.min(.08,(foot.max.x-foot.min.x)*.25);
+     const iy=Math.min(.015,(foot.max.y-foot.min.y)*.25);
+     const iz=Math.min(.08,(foot.max.z-foot.min.z)*.25);
+     foot.min.x+=ix;foot.max.x-=ix;foot.min.y+=iy;foot.max.y-=iy;foot.min.z+=iz;foot.max.z-=iz;
+     if(!foot.isEmpty()&&boxes.some(other=>foot.intersectsBox(other.box)))list.push(p.name+' · 与其他家具重叠');
+     boxes.push({id:i.id,box:foot});
+    }
+   }
   }return list;
  }
  diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,activeGroups:this.visitors.groupDiagnostics(),visitors:this.visitors.diagnostics(),units:[...this.parts].map(([id,p])=>({id,warning:p.warning,children:p.object.children.length,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
