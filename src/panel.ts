@@ -1,4 +1,5 @@
 import {renderCafeEditor,setupCafeEditor} from './cafe-editor';
+import {CafeHoverPreview} from './cafe-preview';
 import {setupViewSettings,renderViewSettings} from './view-settings';
 import {characterFamily,characterGroup,characterVariantLabel,sortActions,compareActionNames} from './library';
 import {filterCharacters,groupCharacterRoster} from './catalog';
@@ -175,10 +176,22 @@ function renderFurniture() {
   const root = el('furniture');
   const content = document.createDocumentFragment();
   el('furnitureHint').textContent = state.furniture ? `正在播放：${state.furniture.name}。拖动移动整组场景，单击从头播放。自动活动暂停。` : state.character?.furniture?.length ? '选择家具，循环播放对应的原版互动动作。' : '当前服装暂无已适配的家具互动。';
+  const actor = state.settings.character;
+  const charName = state.character?.name || '';
   for (const item of [...(state.character?.furniture || [])].sort((a,b)=>state.settings.actionSort==='source'?0:compareActionNames(a.name,b.name))) {
     const row = document.createElement('div'); row.className = 'action';
     const button = document.createElement('button'); button.className = 'play'; button.dataset.furniture = item.id; button.textContent = item.name;
     button.disabled = !state.ready; button.setAttribute('aria-pressed', String(state.furniture?.id === item.id));
+    const showPreview = () => hoverPreview.showAsset({
+      key: `inter:${actor}:${item.id}`,
+      title: item.name,
+      meta: charName,
+      ref: { actor, interaction: item.id },
+    }, button);
+    button.onpointerenter = showPreview;
+    button.onpointerleave = () => hoverPreview.hide();
+    button.onfocus = showPreview;
+    button.onblur = () => hoverPreview.hide();
     button.onclick = () => { void command('furniture', item.id); }; row.append(button); content.append(row);
     if (item.note) { const note = document.createElement('p'); note.textContent = item.note; content.append(note); }
   }
@@ -246,11 +259,15 @@ for (const key of ['eyeFollow', 'randomIdle', 'randomInterval', 'roaming', 'roam
 for (const [button, action, label] of [['testRandom','test-random','随机动作'],['testWalk','test-walk','走动'],['stopTest','stop-test','停止']] as const) {
  el(button).onclick = () => { el('notice').textContent = `测试：${label}`; void command(action); };
 }
+const hoverPreview = new CafeHoverPreview(ref => api.cafeAsset(ref), () => state.settings);
+document.querySelector('aside')?.addEventListener('scroll', () => hoverPreview.hide(), { passive: true });
+document.querySelector('nav')?.addEventListener('click', () => hoverPreview.hide());
+document.addEventListener('visibilitychange', () => { if (document.hidden) hoverPreview.hide(); });
 setupSettings(command,value=>api.dirty(value));
 setupViewSettings(command);
-setupFurnitureOverview(command);
+setupFurnitureOverview(command, hoverPreview);
 setupCharacterDetails(api);
-setupCafeEditor(command);
+setupCafeEditor(command, hoverPreview);
 api.onState(render);
 void api.state().then(render).catch(e => { el('error').textContent = String(e); });
 

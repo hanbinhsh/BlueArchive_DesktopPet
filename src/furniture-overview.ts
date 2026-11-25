@@ -1,11 +1,13 @@
 import { filterFurnitureCatalog, type FurnitureFilters } from './catalog';
 import type { FurnitureCatalogItem, PanelState } from './shared';
 import { setupFilterDisclosure } from './filter-disclosure';
+import type { CafeHoverPreview } from './cafe-preview';
 
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 let state: PanelState;
 let send: (name: string, value?: unknown) => Promise<boolean>;
+let hoverPreview: CafeHoverPreview | undefined;
 let occupancy: NonNullable<FurnitureFilters['occupancy']> = 'all';
 let lastKey = '';
 let optionsKey = '';
@@ -145,6 +147,8 @@ export function renderFurnitureOverview(value: PanelState) {
       badges.append(b);
     }
     head.append(title, badges);
+    head.onpointerenter = () => hoverPreview?.showFurniture(item, card);
+    head.onpointerleave = () => hoverPreview?.hide();
     card.append(head);
 
     if (item.schools.length || item.clubs.length) {
@@ -167,6 +171,16 @@ export function renderFurnitureOverview(value: PanelState) {
       emptyBtn.textContent = display.label;
       emptyBtn.setAttribute('aria-pressed', String(isEmptyActive(display.id)));
       emptyBtn.disabled = !state.ready;
+      const showEmpty = () => hoverPreview?.showAsset({
+        key: 'empty:' + display.id,
+        title: item.name,
+        meta: display.label,
+        ref: { empty: display.id },
+      }, emptyBtn);
+      emptyBtn.onpointerenter = showEmpty;
+      emptyBtn.onpointerleave = () => hoverPreview?.hide();
+      emptyBtn.onfocus = showEmpty;
+      emptyBtn.onblur = () => hoverPreview?.hide();
       emptyBtn.onclick = () => {
         el('notice').textContent = `正在展示无人家具：${item.name}`;
         void send('furniture-empty', display.id);
@@ -183,9 +197,23 @@ export function renderFurnitureOverview(value: PanelState) {
       if (v.note) btn.title = v.note;
       btn.setAttribute('aria-pressed', String(isVariantActive(v)));
       btn.disabled = !state.ready;
+      const pickParticipant = () => v.participants.find(p => p.characterId === state.settings.character) || v.participants[0];
+      const showVariant = () => {
+        const chosen = pickParticipant();
+        if (!chosen) return;
+        hoverPreview?.showAsset({
+          key: `inter:${chosen.characterId}:${chosen.furnitureId}`,
+          title: item.name,
+          meta: v.label,
+          ref: { actor: chosen.characterId, interaction: chosen.furnitureId },
+        }, btn);
+      };
+      btn.onpointerenter = showVariant;
+      btn.onpointerleave = () => hoverPreview?.hide();
+      btn.onfocus = showVariant;
+      btn.onblur = () => hoverPreview?.hide();
       btn.onclick = () => {
-        const currentMatch = v.participants.find(p => p.characterId === state.settings.character);
-        const chosen = currentMatch || v.participants[0];
+        const chosen = pickParticipant();
         el('notice').textContent = `正在打开：${item.name}（${v.label}）`;
         void send('furniture-open', { characterId: chosen.characterId, furnitureId: chosen.furnitureId });
       };
@@ -270,8 +298,10 @@ function locateFurniture() {
   chip.focus({ preventScroll: true });
 }
 
-export function setupFurnitureOverview(command: typeof send) {
+export function setupFurnitureOverview(command: typeof send, preview?: CafeHoverPreview) {
   send = command;
+  hoverPreview = preview;
+  el('page-furniture').addEventListener('scroll', () => hoverPreview?.hide(), { passive: true });
   setupFilterDisclosure('toggleFurnitureFilters');
   el('locateFurniture').onclick = locateFurniture;
   el('overviewCloseFurniture').onclick = () => { void send('furniture', ''); };

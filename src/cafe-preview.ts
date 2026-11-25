@@ -93,10 +93,6 @@ export class CafeHoverPreview {
   }
 
   showFurniture(item: FurnitureCatalogItem, anchor: HTMLElement) {
-    clearTimeout(this.timer);
-    const token = ++this.gen;
-    this.el.classList.remove('is-character');
-    this.titleEl.textContent = item.name;
     const parts: string[] = [];
     if (item.set?.name) parts.push(item.set.name);
     else if (item.subCategoryLabel) parts.push(item.subCategoryLabel);
@@ -104,24 +100,49 @@ export class CafeHoverPreview {
       const names = [...new Set(item.variants.flatMap(v => v.participants.map(p => p.characterName.split(' · ')[0])))];
       parts.push('互动：' + names.slice(0, 3).join(' / ') + (names.length > 3 ? '…' : ''));
     }
-    this.metaEl.textContent = parts.join(' · ');
+    let ref: CafeRef | undefined;
+    let key = 'furn:' + item.id;
+    if (item.emptyVariants?.length) {
+      ref = { empty: item.emptyVariants[0].id };
+      key = 'empty:' + item.emptyVariants[0].id;
+    } else if (item.variants.length) {
+      const p = item.variants[0].participants[0];
+      if (p) {
+        ref = { actor: p.characterId, interaction: p.furnitureId };
+        key = `inter:${p.characterId}:${p.furnitureId}`;
+      }
+    }
+    this.showAsset({ key, title: item.name, meta: parts.join(' · '), ref }, anchor);
+  }
+
+  showAsset(opts: { key: string; title: string; meta?: string; ref?: CafeRef }, anchor: HTMLElement) {
+    clearTimeout(this.timer);
+    const token = ++this.gen;
+    this.el.classList.remove('is-character');
+    this.titleEl.textContent = opts.title;
+    this.metaEl.textContent = opts.meta || '';
     this.metaEl.hidden = !this.metaEl.textContent;
     this.place(anchor, false);
     this.el.hidden = false;
 
-    const cached = this.cache.get(item.id);
+    const cached = this.cache.get(opts.key);
     if (cached) {
-      // Refresh LRU position
-      this.cache.delete(item.id);
-      this.cache.set(item.id, cached);
+      this.cache.delete(opts.key);
+      this.cache.set(opts.key, cached);
       this.setImage(cached);
       return;
     }
 
+    if (!opts.ref) {
+      this.setImage(null, '暂无预览');
+      return;
+    }
+
+    const ref = opts.ref;
     this.setImage(null, '生成预览…');
     this.timer = window.setTimeout(() => {
       if (this.gen !== token) return;
-      this.renderQueue = this.renderQueue.then(() => this.renderFurniture(item, token)).catch(() => {});
+      this.renderQueue = this.renderQueue.then(() => this.renderAsset(opts.key, ref, token)).catch(() => {});
     }, 100);
   }
 
@@ -144,23 +165,12 @@ export class CafeHoverPreview {
     return this.renderer;
   }
 
-  private async renderFurniture(item: FurnitureCatalogItem, token: number) {
-    if (this.cache.has(item.id)) {
-      if (this.gen === token) this.setImage(this.cache.get(item.id)!);
+  private async renderAsset(cacheKey: string, ref: CafeRef, token: number) {
+    if (this.cache.has(cacheKey)) {
+      if (this.gen === token) this.setImage(this.cache.get(cacheKey)!);
       return;
     }
     if (this.gen !== token) return;
-    let ref: CafeRef | undefined;
-    if (item.emptyVariants?.length) {
-      ref = { empty: item.emptyVariants[0].id };
-    } else if (item.variants.length) {
-      const p = item.variants[0].participants[0];
-      if (p) ref = { actor: p.characterId, interaction: p.furnitureId };
-    }
-    if (!ref) {
-      if (this.gen === token) this.setImage(null, '暂无预览');
-      return;
-    }
     let view: SceneView | undefined;
     try {
       const payload = await this.fetchAsset(ref);
@@ -188,7 +198,7 @@ export class CafeHoverPreview {
         const oldest = this.cache.keys().next().value;
         if (oldest) this.cache.delete(oldest);
       }
-      this.cache.set(item.id, dataUrl);
+      this.cache.set(cacheKey, dataUrl);
       if (this.gen === token) this.setImage(dataUrl);
     } catch {
       if (this.gen === token) this.setImage(null, '预览不可用');

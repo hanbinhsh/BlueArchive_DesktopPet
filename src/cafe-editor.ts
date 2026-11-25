@@ -267,7 +267,7 @@ function freshCanvas(){
  return next;
 }
 function destroyScene(){
- hoverPreview?.releaseGpu();
+ hoverPreview?.hide();
  if(!scene)return;
  const s=scene;scene=undefined;drag=undefined;orbit=undefined;
  s.dispose();
@@ -291,10 +291,10 @@ async function save(){
  if(draft.id===snapshot.id){baseline=JSON.stringify(snapshot);status();updateList();}return true;
 }
 function canSwitch(){return !dirty()||confirm('当前布局尚未保存，放弃这些修改？');}
-export function setupCafeEditor(send:typeof command){
+export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  command=send;
  ensurePresets();
- hoverPreview=new CafeHoverPreview(ref=>window.panel.cafeAsset(ref),()=>state.settings);
+ hoverPreview=preview||new CafeHoverPreview(ref=>window.panel.cafeAsset(ref),()=>state.settings);
  node('Library').addEventListener('scroll',()=>hoverPreview?.hide(),{passive:true});
  page().addEventListener('scroll',()=>hoverPreview?.hide(),{passive:true});
  (window as unknown as {cafeEditorDiagnostics?:()=>unknown}).cafeEditorDiagnostics=()=>scene?.diagnostics();
