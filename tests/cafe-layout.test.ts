@@ -7,7 +7,7 @@ import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
 import * as THREE from 'three';
-import {isEligibleForBaToon, isFaceMaterialName, isShadowCasterMesh} from '../src/ba-lighting';
+import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles} from '../src/ba-lighting';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
   return {
@@ -190,17 +190,32 @@ test('rememberLastScene defaults to true and validates lastFurniture and cafeWal
   assert.equal(normalizeSettings({cafeWalkSpeed: 0.05}).cafeWalkSpeed, 0.4);
   assert.equal(def.lighting, true);
   assert.equal(def.shadows, true);
+  assert.equal(def.lightAzimuth, 24);
+  assert.equal(def.lightElevation, 59);
+  assert.equal(def.shadowOpacity, 24);
   assert.equal(normalizeSettings({lighting: false, shadows: false}).lighting, false);
   assert.equal(normalizeSettings({lighting: false, shadows: false}).shadows, false);
+  assert.equal(normalizeSettings({lightAzimuth: -250, lightElevation: 5, shadowOpacity: 99}).lightAzimuth, -180);
+  assert.equal(normalizeSettings({lightAzimuth: -250, lightElevation: 5, shadowOpacity: 99}).lightElevation, 15);
+  assert.equal(normalizeSettings({lightAzimuth: -250, lightElevation: 5, shadowOpacity: 99}).shadowOpacity, 60);
 });
 
-test('BA toon lighting and shadow caster filters keep faces gentle and exclude FX/auxiliary meshes', () => {
+test('BA toon lighting and shadow caster filters keep faces gentle, protect halos, and exclude FX/auxiliary meshes', () => {
   assert.equal(isFaceMaterialName('CH0100_Face'), true);
   assert.equal(isFaceMaterialName('student_eyes_mat'), true);
   assert.equal(isFaceMaterialName('CH0100_Body'), false);
+  assert.equal(isHaloName('Shiroko_Original_Halo'), true);
+  assert.equal(isHaloName('HaloRoot'), true);
+  assert.equal(isHaloName('CH0100_Body'), false);
+
+  const dir = lightDirectionFromAngles(24, 59);
+  assert.ok(Math.abs(dir.length() - 1) < 1e-6);
+  assert.ok(dir.x > 0 && dir.y > 0.8 && dir.z > 0);
 
   const solid = new THREE.MeshBasicMaterial({color: 0xffffff});
   assert.equal(isEligibleForBaToon(solid), true);
+  const haloMat = new THREE.MeshBasicMaterial({name: 'Shiroko_Original_Halo', color: 0x66ccff});
+  assert.equal(isEligibleForBaToon(haloMat), false);
   const fx = new THREE.MeshBasicMaterial({color: 0xffffff});
   fx.userData.BA_waterFx = {};
   assert.equal(isEligibleForBaToon(fx), false);
@@ -211,6 +226,14 @@ test('BA toon lighting and shadow caster filters keep faces gentle and exclude F
 
   const solidMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), solid);
   assert.equal(isShadowCasterMesh(solidMesh), true);
+  const haloMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), haloMat);
+  haloMesh.name = 'Shiroko_Original_Halo';
+  assert.equal(isShadowCasterMesh(haloMesh), false);
+  const haloGroup = new THREE.Group();
+  haloGroup.name = 'HaloRoot';
+  const haloChild = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), solid);
+  haloGroup.add(haloChild);
+  assert.equal(isShadowCasterMesh(haloChild), false);
   const auxMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), solid);
   auxMesh.userData.BA_auxiliary = true;
   assert.equal(isShadowCasterMesh(auxMesh), false);

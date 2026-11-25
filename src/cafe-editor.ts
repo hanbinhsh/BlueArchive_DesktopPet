@@ -234,6 +234,20 @@ function ensurePresets(){
   presetSel.selectedIndex=0;
  }
 }
+function renderLighting(){
+ if(!state)return;
+ const s=state.settings;
+ const lit=s.lighting!==false,sh=s.shadows!==false;
+ const az=Math.round(s.lightAzimuth??24),el=Math.round(s.lightElevation??59),op=Math.round(s.shadowOpacity??24);
+ input('Lighting').checked=lit;
+ input('Shadows').checked=sh;
+ input('LightAzimuth').value=String(az);node('LightAzimuthVal').textContent=az+'°';
+ input('LightElevation').value=String(el);node('LightElevationVal').textContent=el+'°';
+ input('ShadowOpacity').value=String(op);node('ShadowOpacityVal').textContent=op+'%';
+ input('LightAzimuth').disabled=!lit&&!sh;
+ input('LightElevation').disabled=!lit&&!sh;
+ input('ShadowOpacity').disabled=!sh;
+}
 function draw(){
  ensurePresets();
  if(!scene||!draft)return;
@@ -249,7 +263,7 @@ function draw(){
  const feather=draft.bgFeather??30,blur=draft.bgBlur??25;
  input('BgFeather').value=String(feather);input('BgFeather').disabled=bgDisabled;node('BgFeatherVal').textContent=feather+'%';
  input('BgBlur').value=String(blur);input('BgBlur').disabled=bgDisabled;node('BgBlurVal').textContent=blur+'%';
- updateList();renderVisitors();library();inspector();scene.setLayout(draft);scene.highlight(selected);notice();status();pushLive(true);
+ updateList();renderVisitors();renderLighting();library();inspector();scene.setLayout(draft);scene.highlight(selected);notice();status();pushLive(true);
 }
 function syncStoredView(){
  if(!scene||orbit||!livePreview||!state?.cafes)return;
@@ -283,7 +297,7 @@ function activate(){
 }
 export function renderCafeEditor(value:PanelState){
  state=value;ensurePresets();if(page().hidden)return;
- if(!scene){activate();return;}scene.settings=value.settings;syncStoredView();updateList();renderVisitors();
+ if(!scene){activate();return;}scene.settings=value.settings;syncStoredView();updateList();renderVisitors();renderLighting();
 }
 async function save(){
  const snapshot=structuredClone(draft);
@@ -334,16 +348,54 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  }
  input('Snap').onchange=()=>edit(()=>{draft.snap=input('Snap').checked;});input('OpenFloor').onchange=()=>edit(()=>{draft.openFloor=input('OpenFloor').checked;});
  select('Style').onchange=()=>edit(()=>{draft.open=select('Style').value==='open';});
- const setSettingsTab=(tab:'room'|'visitors')=>{
+ const setSettingsTab=(tab:'room'|'visitors'|'lighting')=>{
   hoverPreview?.hide();
-  const isRoom=tab==='room';
-  node('TabRoom').setAttribute('aria-selected',isRoom?'true':'false');
-  node('TabVisitors').setAttribute('aria-selected',isRoom?'false':'true');
-  node('PanelRoom').hidden=!isRoom;
-  node('PanelVisitors').hidden=isRoom;
+  for(const [id,panelId,key] of [['TabRoom','PanelRoom','room'],['TabVisitors','PanelVisitors','visitors'],['TabLighting','PanelLighting','lighting']] as const){
+   const active=tab===key;
+   node(id).setAttribute('aria-selected',active?'true':'false');
+   node(panelId).hidden=!active;
+  }
  };
  node('TabRoom').onclick=()=>setSettingsTab('room');
  node('TabVisitors').onclick=()=>setSettingsTab('visitors');
+ node('TabLighting').onclick=()=>setSettingsTab('lighting');
+ const syncLightingPreview=(patch:Partial<PanelState['settings']>)=>{
+  if(state)state={...state,settings:{...state.settings,...patch}};
+  if(scene)scene.settings={...scene.settings,...patch};
+  renderLighting();
+ };
+ input('Lighting').onchange=()=>{
+  const v=input('Lighting').checked;
+  syncLightingPreview({lighting:v});
+  void command('settings',{lighting:v});
+ };
+ input('Shadows').onchange=()=>{
+  const v=input('Shadows').checked;
+  syncLightingPreview({shadows:v});
+  void command('settings',{shadows:v});
+ };
+ for(const [ui,key,min,max,unit] of [
+  ['LightAzimuth','lightAzimuth',-180,180,'°'],
+  ['LightElevation','lightElevation',15,85,'°'],
+  ['ShadowOpacity','shadowOpacity',5,60,'%'],
+ ] as const){
+  const readVal=()=>Math.max(min,Math.min(max,Math.round(input(ui).valueAsNumber||0)));
+  input(ui).oninput=()=>{
+   const v=readVal();
+   node(ui+'Val').textContent=v+unit;
+   syncLightingPreview({[key]:v});
+  };
+  input(ui).onchange=()=>{
+   const v=readVal();
+   syncLightingPreview({[key]:v});
+   void command('settings',{[key]:v});
+  };
+ }
+ node('ResetLighting').onclick=()=>{
+  const patch={lighting:true,shadows:true,lightAzimuth:24,lightElevation:59,shadowOpacity:24};
+  syncLightingPreview(patch);
+  void command('settings',patch);
+ };
  node('VisitorLibrary').addEventListener('scroll',()=>hoverPreview?.hide(),{passive:true});
  node('EnableVisitBtn').onclick=()=>edit(()=>{
   draft.mode='visit';

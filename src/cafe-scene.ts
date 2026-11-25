@@ -3,7 +3,7 @@ import {SceneView} from './scene-view';
 import {FrameClock} from './frame-clock';
 import {CafeVisitors} from './cafe-visitors';
 import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef} from './cafe-layout';
-import {isShadowCasterMesh} from './ba-lighting';
+import {isShadowCasterMesh,lightDirectionFromAngles} from './ba-lighting';
 import type {Settings,FurnitureCatalogItem} from './shared';
 
 type Portal={holes:{mesh:T.Mesh;bias:number}[]; holeAncestors:Set<T.Object3D>; covers:T.Mesh[]; interiors:T.Mesh[]; interiorAncestors:Set<T.Object3D>};
@@ -633,6 +633,8 @@ export class CafeScene {
   this.renderer.shadowMap.enabled=shadowsOn;
   this.renderer.shadowMap.autoUpdate=false;
   this.sunLight.castShadow=shadowsOn;
+  lightDirectionFromAngles(this.settings.lightAzimuth,this.settings.lightElevation,this.sunLight.position).multiplyScalar(24);
+  this.shadowMat.opacity=(this.settings.shadowOpacity??24)/100;
   this.shadowGroup.visible=shadowsOn;
   const views=[...this.parts.values()].map(p=>p.view).filter((v):v is SceneView=>!!v&&!!v.root.parent);
   for(const v of views)v.update(dt,this.unitSettings(v.character.id),zero,0,false);

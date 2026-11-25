@@ -5,25 +5,59 @@ export interface BaLightUniforms {
   uBaLightDir: { value: THREE.Vector3 };
 }
 
-// World-space sun direction matching CafeScene's directional shadow light (5, 20, 11).
-// Positive X and Z ensures both left (+X) and right (+Z) cafe walls face the light and receive soft drop shadows.
-export const BA_SUN_DIRECTION = new THREE.Vector3(5, 20, 11).normalize();
+export const DEFAULT_LIGHT_AZIMUTH = 24;
+export const DEFAULT_LIGHT_ELEVATION = 59;
+export const DEFAULT_SHADOW_OPACITY = 24;
 
-export function createBaLightUniforms(enabled = true): BaLightUniforms {
+export function lightDirectionFromAngles(
+  azimuthDeg = DEFAULT_LIGHT_AZIMUTH,
+  elevationDeg = DEFAULT_LIGHT_ELEVATION,
+  out = new THREE.Vector3(),
+): THREE.Vector3 {
+  const az = THREE.MathUtils.degToRad(Number.isFinite(azimuthDeg) ? azimuthDeg : DEFAULT_LIGHT_AZIMUTH);
+  const el = THREE.MathUtils.degToRad(
+    Math.max(10, Math.min(89, Number.isFinite(elevationDeg) ? elevationDeg : DEFAULT_LIGHT_ELEVATION)),
+  );
+  const c = Math.cos(el);
+  return out.set(Math.sin(az) * c, Math.sin(el), Math.cos(az) * c).normalize();
+}
+
+// Default world-space sun direction (~(5, 20.6, 11.3)).
+// Positive X and Z ensures both left (+X) and right (+Z) cafe walls face the light and receive soft drop shadows.
+export const BA_SUN_DIRECTION = lightDirectionFromAngles(DEFAULT_LIGHT_AZIMUTH, DEFAULT_LIGHT_ELEVATION);
+
+export function createBaLightUniforms(
+  enabled = true,
+  azimuthDeg = DEFAULT_LIGHT_AZIMUTH,
+  elevationDeg = DEFAULT_LIGHT_ELEVATION,
+): BaLightUniforms {
   return {
     uBaLightEnabled: { value: enabled ? 1 : 0 },
-    uBaLightDir: { value: BA_SUN_DIRECTION.clone() },
+    uBaLightDir: { value: lightDirectionFromAngles(azimuthDeg, elevationDeg) },
   };
 }
 
-const FACE_MAT_RE = /(?:^|[_-])(face|eye|eyes|mouth|brow|eyebrow|cheek|blush|halo|expression)(?:$|[_-])/i;
+const FACE_MAT_RE = /(?:^|[_-])(face|eye|eyes|mouth|brow|eyebrow|cheek|blush|expression)(?:$|[_-])/i;
+const HALO_NAME_RE = /halo/i;
 
 export function isFaceMaterialName(name: string): boolean {
   return FACE_MAT_RE.test(name || '');
 }
 
+export function isHaloName(name: string): boolean {
+  return HALO_NAME_RE.test(name || '');
+}
+
+export function isHaloObject(obj: THREE.Object3D | null): boolean {
+  for (let n: THREE.Object3D | null = obj; n; n = n.parent) {
+    if (isHaloName(n.name)) return true;
+  }
+  return false;
+}
+
 export function isEligibleForBaToon(material: THREE.Material): material is THREE.MeshBasicMaterial {
   if (!(material instanceof THREE.MeshBasicMaterial)) return false;
+  if (isHaloName(material.name)) return false;
   const ud = material.userData || {};
   if (
     ud.BA_toonLit ||
@@ -53,7 +87,7 @@ export function attachBaToonLighting(
   const isFace = opts.isFace ?? (opts.isCharacter && isFaceMaterialName(material.name));
   const faceFactor = isFace ? 1.0 : opts.isCharacter ? 0.0 : 0.25;
   const rimStrength = isFace ? 0.02 : opts.isCharacter ? 0.09 : 0.02;
-  const key = `BA-toon-v1-${opts.isCharacter ? (isFace ? 'face' : 'char') : 'furn'}`;
+  const key = `BA-toon-v2-${opts.isCharacter ? (isFace ? 'face' : 'char') : 'furn'}`;
 
   material.userData.BA_toonLit = true;
   material.onBeforeCompile = (shader) => {
@@ -68,14 +102,16 @@ export function attachBaToonLighting(
         '#include <begin_vertex>',
         `#include <begin_vertex>
 #if defined( USE_ENVMAP ) || defined( USE_SKINNING )
-  vBaViewNormal = normalize( transformedNormal );
+  vec3 baVN = transformedNormal;
 #else
   vec3 baN = normal;
   #ifdef USE_INSTANCING
     baN = mat3( instanceMatrix ) * baN;
   #endif
-  vBaViewNormal = normalize( normalMatrix * baN );
-#endif`,
+  vec3 baVN = normalMatrix * baN;
+#endif
+float baVNLen = length( baVN );
+vBaViewNormal = baVNLen > 1e-4 ? baVN / baVNLen : vec3( 0.0 );`,
       );
 
     shader.fragmentShader =
@@ -88,8 +124,9 @@ uniform float uBaRimStrength;
       shader.fragmentShader.replace(
         '#include <alphatest_fragment>',
         `#include <alphatest_fragment>
-if ( uBaLightEnabled > 0.5 ) {
-  vec3 baN = normalize( gl_FrontFacing ? vBaViewNormal : -vBaViewNormal );
+float baNLen = length( vBaViewNormal );
+if ( uBaLightEnabled > 0.5 && baNLen > 0.5 ) {
+  vec3 baN = ( gl_FrontFacing ? vBaViewNormal : -vBaViewNormal ) / baNLen;
   vec3 baL = normalize( ( viewMatrix * vec4( uBaLightDir, 0.0 ) ).xyz );
   float baNdl = dot( baN, baL );
   float baRamp = smoothstep( -0.20, 0.22, baNdl );
@@ -149,9 +186,10 @@ export function createContactShadowMesh(radius = 0.28, opacity = 0.85): THREE.Me
 }
 
 export function isShadowCasterMesh(mesh: THREE.Mesh): boolean {
-  if (mesh.userData.BA_auxiliary) return false;
+  if (mesh.userData.BA_auxiliary || isHaloObject(mesh)) return false;
   const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
   return mats.some((m) => {
+    if (isHaloName(m.name)) return false;
     const ud = m.userData || {};
     if (
       ud.BA_cafeParticle ||

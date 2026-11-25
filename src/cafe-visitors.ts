@@ -966,7 +966,11 @@ export class CafeVisitors {
         }
       }
 
-      if (v.shadow) v.shadow.visible = !!this.host.settings.shadows;
+      if (v.shadow) {
+        v.shadow.visible = !!this.host.settings.shadows;
+        const sm = v.shadow.material as T.MeshBasicMaterial;
+        sm.opacity = Math.min(1, 0.85 * ((this.host.settings.shadowOpacity ?? 24) / 24));
+      }
       if (v.object.visible) {
         v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group');
       }
