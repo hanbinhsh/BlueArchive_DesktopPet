@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {CafeParticle,particleAge,particleShape,particleRandom,unityCurve} from '../src/cafe-particles';
+import {CafeParticle,particleAge,particleLoopWaves,particleShape,particleRandom,unityCurve} from '../src/cafe-particles';
 test('ring buffers preserve a water surface past its six second particle lifetime',()=>{
  assert.equal(particleAge(26,6,2),2);
  assert.ok(particleAge(26,6,1)<6);
@@ -86,4 +86,45 @@ test('speed-dependent light gradients and particle rotation use the authored spe
  assert.deepEqual(material.color.toArray(),[.5,0,.5]);
  assert.ok(Math.abs(mesh.rotation.z+1)<1e-6);
  geometry.dispose();material.dispose();
+});
+
+test('looping emitters whose lifetime exceeds period expand into overlapping continuous waves without mid-life truncation',()=>{
+ const c=(scalar:number)=>({minMaxState:0,scalar});
+ const steamSpec={
+  clip:'idle',loop:true,persistent:true,period:1,emissionPeriod:1,burst:0,delay:c(0),seed:1439114380,
+  control:{start:0,duration:30,clipIn:0,speed:1},
+  material:{queue:3000,shader:'test',floats:{},colors:{}},
+  particle:{
+   InitialModule:{maxNumParticles:1000,startLifetime:c(2.5),startSpeed:c(0),startSize:c(.25),startRotation:c(0),startColor:{minMaxState:0,maxColor:{r:1,g:1,b:1,a:1}}},
+   ColorModule:{enabled:true,gradient:{minMaxState:1,maxGradient:{m_NumColorKeys:2,m_NumAlphaKeys:4,ctime0:0,ctime1:65535,atime0:0,atime1:13107,atime2:26214,atime3:65535,key0:{r:1,g:1,b:1,a:0},key1:{r:1,g:1,b:1,a:1},key2:{r:1,g:1,b:1,a:1},key3:{r:1,g:1,b:1,a:0}}}},
+   VelocityModule:{enabled:true,x:c(0),y:c(.4),z:c(0),speedModifier:c(1)},
+  },
+ };
+ const plan=particleLoopWaves(steamSpec,1);
+ assert.deepEqual(plan,{waves:3,period:3,offsets:[0,-1,-2]});
+
+ // Verify maxNumParticles=1 (e.g. f203301 turntable) extends cycle without spawning overlapping clones
+ const singleCap=particleLoopWaves({...steamSpec,particle:{InitialModule:{maxNumParticles:1,startLifetime:c(5)}}},1);
+ assert.deepEqual(singleCap,{waves:1,period:5,offsets:[0]});
+
+ // Verify non-persistent clip uses positive wave offsets so clones never appear before t=0
+ const nonPers=particleLoopWaves({...steamSpec,persistent:false,particle:{InitialModule:{maxNumParticles:9,startLifetime:c(2)}}},2);
+ assert.deepEqual(nonPers,{waves:2,period:2,offsets:[0,1]});
+
+ // Simulate wave 0 across t=0..3s and confirm smooth fade-out past t=1s (no abrupt drop at t=1.0)
+ const mat=new THREE.MeshBasicMaterial();
+ mat.userData.BA_cafeParticle={...steamSpec,period:plan.period};
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);
+ const p=new CafeParticle(mesh,mat,new Set());
+ p.update(.95,'idle',undefined,undefined,.95);
+ const opBefore=mat.opacity,yBefore=mesh.position.y;
+ p.update(1.05,'idle',undefined,undefined,1.05);
+ const opAfter=mat.opacity,yAfter=mesh.position.y;
+ assert.ok(opBefore>.95&&opAfter>.95,`steam opacity must not jump at t=1s (${opBefore} -> ${opAfter})`);
+ assert.ok(yAfter>yBefore,`steam must keep rising past t=1s (${yBefore} -> ${yAfter})`);
+ p.update(2.45,'idle',undefined,undefined,2.45);
+ assert.ok(mat.opacity<.05,`steam must fade out smoothly before death (${mat.opacity})`);
+ p.update(2.6,'idle',undefined,undefined,2.6);
+ assert.equal(mesh.visible,false);
+ mesh.geometry.dispose();mat.dispose();
 });

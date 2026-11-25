@@ -9,7 +9,7 @@ import { attachWaterFx } from './furniture-fx';
 import { attachCafeSmoke,type CafeDepth } from './cafe-smoke';
 import { ModelOutline } from './model-outline';
 import { attachColourMaterial } from './colour-material';
-import { CafeParticle } from './cafe-particles';
+import { CafeParticle,particleLoopWaves } from './cafe-particles';
 import { ParticleTransforms } from './particle-transforms';
 import { CafeTrail } from './cafe-trails';
 import { attachLiquidReceiver } from './liquid-receiver';
@@ -66,6 +66,7 @@ export class SceneView {
   const gltf=await new GLTFLoader().parseAsync(model,'');this.root.add(gltf.scene);this.scene.add(this.root);
   this.scene.matrixWorldAutoUpdate=false;this.camera.position.set(0,1,8);this.camera.lookAt(0,1,0);
   let particleTransforms:ParticleTransforms|undefined;
+  const pendingParticles:{mesh:THREE.Mesh;material:THREE.MeshBasicMaterial}[]=[];
   gltf.scene.traverse(o=>{
    if(o.userData.BA_fxBillboard)this.billboards.push(o);
    if((o as THREE.Bone).isBone)this.bones++;
@@ -78,7 +79,7 @@ export class SceneView {
     if(m.userData.BA_smokeFx?.kind==='channel')mesh.geometry.setAttribute('fxSecondUV',mesh.geometry.getAttribute('uv1')||new THREE.BufferAttribute(new Float32Array(mesh.geometry.getAttribute('position').count*2),2));
     if(['cloud','doubleSoft','distortSoft'].includes(m.userData.BA_smokeFx?.kind))this.softParticles.push(mesh);
     if(m.userData.BA_cafeParticle||m.userData.BA_cafeTrail)particleTransforms??=new ParticleTransforms(gltf.scene,gltf.animations);
-    if(m.userData.BA_cafeParticle){this.particles.push(new CafeParticle(mesh,m as THREE.MeshBasicMaterial,this.textures,gltf.scene,particleTransforms));this.fxMeshes.push(mesh);}
+    if(m.userData.BA_cafeParticle){pendingParticles.push({mesh,material:m as THREE.MeshBasicMaterial});}
     if(m.userData.BA_cafeTrail){this.trails.push(new CafeTrail(mesh,m as THREE.MeshBasicMaterial,mesh.parent!,gltf.scene,particleTransforms!));this.fxMeshes.push(mesh);}
     if(furniture&&m.userData.BA_mirrorSurface){this.mirrors.push(new PlanarMirror(mesh,typeof m.userData.BA_mirrorSurface==='object'?m.userData.BA_mirrorSurface:{}));break;}
     if(furniture&&m.userData.BA_clipStencil){m.stencilWrite=true;m.stencilRef=m.userData.BA_clipStencil;m.stencilFunc=THREE.EqualStencilFunc;m.stencilZPass=THREE.KeepStencilOp;}
@@ -89,6 +90,46 @@ export class SceneView {
    mesh.userData.BA_auxiliary||=(!!furniture&&mats.every(m=>(furniture.standalone?m.userData.BA_stencil?.mode==='mask':!!m.userData.BA_stencil)||!!m.userData.BA_maskedFx))||mats.every(m=>!!m.userData.BA_cafeParticle||!!m.userData.BA_cafeTrail);
    if(!mesh.userData.BA_auxiliary)this.hitMeshes.push(mesh);
   });
+  const siblingCounts=new Map<string,number>();
+  for(const {material} of pendingParticles){
+   const sp=material.userData.BA_cafeParticle;
+   const key=`${sp.clip}|${sp.sourceName||''}`;
+   siblingCounts.set(key,(siblingCounts.get(key)||0)+1);
+  }
+  for(const {mesh,material} of pendingParticles){
+   const sp=material.userData.BA_cafeParticle;
+   const key=`${sp.clip}|${sp.sourceName||''}`;
+   const plan=particleLoopWaves(sp,siblingCounts.get(key)||1);
+   if(plan.period>sp.period)sp.period=plan.period;
+   this.particles.push(new CafeParticle(mesh,material,this.textures,gltf.scene,particleTransforms));
+   this.fxMeshes.push(mesh);
+   for(let k=1;k<plan.waves;k++){
+    const cloneMat=material.clone();
+    const cloneSpec={
+     ...sp,
+     burst:(sp.burst||0)+plan.offsets[k],
+     period:plan.period,
+     seed:sp.seed!==undefined?((sp.seed+Math.imul(k,2654435761))>>>0):undefined,
+     material:sp.propertyTracks?.length?structuredClone(sp.material):sp.material,
+    };
+    cloneMat.userData={
+     ...material.userData,
+     BA_cafeParticle:cloneSpec,
+     ...(material.userData.BA_smokeFx?{BA_smokeFx:sp.propertyTracks?.length?structuredClone(material.userData.BA_smokeFx):{...material.userData.BA_smokeFx}}:{}),
+     ...(material.userData.BA_waterFx?{BA_waterFx:sp.propertyTracks?.length?structuredClone(material.userData.BA_waterFx):{...material.userData.BA_waterFx}}:{}),
+    };
+    this.materials.add(cloneMat);
+    const cloneMesh=new THREE.Mesh(mesh.geometry,cloneMat);
+    cloneMesh.name=`${mesh.name}__wave${k}`;
+    cloneMesh.renderOrder=mesh.renderOrder;
+    cloneMesh.frustumCulled=false;
+    cloneMesh.userData={...mesh.userData,BA_auxiliary:true};
+    mesh.parent?.add(cloneMesh);
+    if(this.softParticles.includes(mesh))this.softParticles.push(cloneMesh);
+    this.particles.push(new CafeParticle(cloneMesh,cloneMat,this.textures,gltf.scene,particleTransforms));
+    this.fxMeshes.push(cloneMesh);
+   }
+  }
   const particleByName=new Map(this.particles.map(p=>[p.name,p]));
   gltf.scene.traverse(o=>{
    const spawn=o.userData.BA_subEmitter;if(!spawn)return;

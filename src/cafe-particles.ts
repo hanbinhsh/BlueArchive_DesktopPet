@@ -70,6 +70,38 @@ export function particleAge(age:number,life:number,mode:number,range={x:0,y:1}){
  return age;
 }
 
+function maxCurveValue(c:any):number{
+ if(!c)return 0;
+ const curveMax=(v:any)=>Math.max(...(v?.m_Curve||[{value:1}]).map((k:{value:number})=>k.value));
+ switch(c.minMaxState){
+  case 1:return (c.scalar??0)*curveMax(c.maxCurve);
+  case 2:return Math.max((c.minScalar??0)*curveMax(c.minCurve),(c.scalar??0)*curveMax(c.maxCurve));
+  case 3:return Math.max(c.minScalar??0,c.scalar??0);
+  default:return c.scalar??0;
+ }
+}
+
+// Unity looping emitters whose particle lifetime exceeds the emission period keep
+// earlier particles alive while spawning new waves every `period` seconds (up to
+// maxNumParticles). Expanding into `waves` staggered slots with `cyclePeriod =
+// ceil(maxLife / period) * period` prevents `age %= period` from truncating steam
+// or glow particles mid-flight.
+export function particleLoopWaves(spec:any,siblingCount=1){
+ const period=spec?.period||0;
+ if(!spec?.loop||period<=0||spec.ringMode)return {waves:1,period,offsets:[0]};
+ const maxLife=maxCurveValue(spec.particle?.InitialModule?.startLifetime);
+ if(maxLife<=period+1e-4)return {waves:1,period,offsets:[0]};
+ const needed=Math.ceil((maxLife-1e-4)/period);
+ const maxNum=spec.particle?.InitialModule?.maxNumParticles;
+ const maxWaves=Number.isFinite(maxNum)&&maxNum>0?Math.max(1,Math.floor(maxNum/Math.max(1,siblingCount))):needed;
+ const waves=Math.min(needed,maxWaves);
+ const cyclePeriod=needed*period;
+ const sign=spec.persistent?-1:1;
+ const offsets:number[]=[];
+ for(let k=0;k<waves;k++)offsets.push(k===0?0:sign*k*period);
+ return {waves,period:cyclePeriod,offsets};
+}
+
 function safeSource(spec:any){return spec.sourceName||'';}
 export class CafeParticle{
  get name(){return this.mesh.name;}
