@@ -94,49 +94,133 @@ function inspector(){
  if(xText)xText.textContent=item.mount==='left'?'贴墙偏移（格）':item.mount==='right'?'沿墙位置（格）':'横向（格）';
  if(zText)zText.textContent=item.mount==='right'?'贴墙偏移（格）':item.mount==='left'?'沿墙位置（格）':'纵向（格）';
 }
+function syncVisitorLibrarySelection(){
+ const lib=node('VisitorLibrary');if(!lib||!draft)return;
+ const invited=new Set(draft.visitors||[]);
+ for(const btn of lib.querySelectorAll<HTMLButtonElement>('button[data-visitor-pick]')){
+  const id=btn.dataset.visitorPick||'';
+  btn.setAttribute('aria-pressed',invited.has(id)?'true':'false');
+ }
+}
+function renderVisitorLibrary(allMatching:Set<string>){
+ const lib=node('VisitorLibrary');if(!lib||!draft||!state)return;
+ const query=input('VisitorSearch').value.trim().toLowerCase();
+ const filter=select('VisitorFilter').value;
+ const sdChars=state.characters.filter(c=>c.modelKind!=='other').sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'));
+ const invited=new Set(draft.visitors||[]);
+ const key=JSON.stringify([query,filter,sdChars.length,[...allMatching].sort(),filter==='selected'?[...invited].sort():[]]);
+ if(key===seenVisitors){syncVisitorLibrarySelection();return;}
+ seenVisitors=key;
+ const matchesQuery=(c:PanelState['characters'][number])=>{
+  if(!query)return true;
+  const hay=[c.name,c.id,c.school||'',c.club||'',...(c.aliases||[]),...(c.tags||[])].join(' ').toLowerCase();
+  return hay.includes(query);
+ };
+ const filtered=sdChars.filter(c=>{
+  if(!matchesQuery(c))return false;
+  if(filter==='interactive'&&!allMatching.has(c.id))return false;
+  if(filter==='selected'&&!invited.has(c.id))return false;
+  return true;
+ });
+ lib.replaceChildren();
+ if(!filtered.length){
+  const empty=document.createElement('p');empty.className='cafe-hint';empty.textContent='没有匹配的学生';
+  lib.append(empty);
+  return;
+ }
+ const bonds=state.cafes?.bonds||{};
+ const makeGroup=(title:string,chars:PanelState['characters'],openByDefault:boolean)=>{
+  const group=document.createElement('details'),heading=document.createElement('summary');
+  heading.textContent=`${title} · ${chars.length}`;
+  group.append(heading);
+  const fill=()=>{
+   if(group.childElementCount>1||!group.open)return;
+   const grid=document.createElement('div');grid.className='cafe-visitor-grid';
+   for(const ch of chars){
+    const b=document.createElement('button');b.type='button';b.className='cafe-visitor-btn';
+    b.dataset.visitorPick=ch.id;
+    b.setAttribute('aria-pressed',invited.has(ch.id)?'true':'false');
+    const label=document.createElement('span');label.textContent=ch.name;b.append(label);
+    if(allMatching.has(ch.id)){const badge=document.createElement('small');badge.textContent='互动';b.append(badge);}
+    b.onpointerenter=()=>hoverPreview?.showCharacter(ch,b,bonds[ch.id]||0);
+    b.onpointerleave=()=>hoverPreview?.hide();
+    b.onfocus=()=>hoverPreview?.showCharacter(ch,b,bonds[ch.id]||0);
+    b.onblur=()=>hoverPreview?.hide();
+    b.onclick=()=>edit(()=>{
+     const list=draft.visitors?[...draft.visitors]:[];
+     const idx=list.indexOf(ch.id);
+     if(idx>=0)list.splice(idx,1);
+     else if(list.length<8)list.push(ch.id);
+     draft.visitors=list;
+    });
+    grid.append(b);
+   }
+   group.append(grid);
+  };
+  group.ontoggle=fill;
+  group.open=openByDefault||!!query||!!filter;
+  fill();
+  lib.append(group);
+ };
+ if(filter!=='selected'){
+  const interactiveChars=filtered.filter(c=>allMatching.has(c.id));
+  if(interactiveChars.length)makeGroup('房间可互动学生',interactiveChars,true);
+ }
+ if(filter!=='interactive'){
+  const bySchool=new Map<string,PanelState['characters']>();
+  for(const ch of filtered){
+   const school=ch.school||'其他';
+   const arr=bySchool.get(school)||[];arr.push(ch);bySchool.set(school,arr);
+  }
+  const sortedSchools=[...bySchool.keys()].sort((a,b)=>a==='其他'?1:b==='其他'?-1:a.localeCompare(b,'zh-CN'));
+  for(const school of sortedSchools){
+   makeGroup(school,bySchool.get(school)!,filter==='selected');
+  }
+ }
+}
 function renderVisitors(){
- const panel=document.getElementById('cafeVisitorPanel');if(!panel||!draft)return;
+ if(!draft||!state)return;
  const isVisit=(draft.mode||'fixed')==='visit';
- panel.hidden=!isVisit;
- if(!isVisit)return;
+ const modeNote=document.getElementById('cafeVisitorModeNote');
+ if(modeNote)modeNote.hidden=isVisit;
  const speed=state.settings.cafeWalkSpeed??1;
  input('WalkSpeed').value=String(speed);
  node('WalkSpeedVal').textContent=speed.toFixed(1)+'×';
- const addSel=select('AddVisitor');
- const sdChars=state.characters.filter(c=>c.modelKind!=='other').sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'));
- const optKey=String(sdChars.length);
- if(seenVisitors!==optKey){
-  seenVisitors=optKey;
-  addSel.replaceChildren(...sdChars.map(c=>new Option(c.name,c.id)));
- }
+ const allMatchingList=matchingCafeVisitors(draft.items,state.furnitureCatalog,Infinity);
+ const allMatchingSet=new Set(allMatchingList);
  const autoBtn=node<HTMLButtonElement>('AutoVisitorsBtn');
  if(autoBtn){
-  const matched=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
-  autoBtn.disabled=!matched.length;
-  autoBtn.title=matched.length?`将当前房间内有互动家具的学生（${matched.length} 位）加入来访名单`:'当前房间内暂无角色互动家具';
+  const addCount=Math.min(8,allMatchingList.length);
+  autoBtn.disabled=!allMatchingList.length;
+  autoBtn.title=allMatchingList.length?`将当前房间内有互动家具的学生（共 ${allMatchingList.length} 位，最多加入 ${addCount} 位）加入来访名单`:'当前房间内暂无角色互动家具';
  }
+ const visitors=draft.visitors||[];
+ const clearBtn=node<HTMLButtonElement>('ClearVisitorsBtn');
+ if(clearBtn)clearBtn.disabled=!visitors.length;
+ const countEl=document.getElementById('cafeVisitorCount');
+ if(countEl)countEl.textContent=`已选 ${visitors.length} / 8`;
  const list=node('VisitorList');list.replaceChildren();
  const bonds=state.cafes?.bonds||{};
- const visitors=draft.visitors||[];
  if(!visitors.length){
-  const empty=document.createElement('span');empty.className='cafe-visitor-chip';empty.textContent='自动邀请房间内有互动的学生';
+  const empty=document.createElement('span');empty.className='cafe-visitor-chip';empty.textContent='未指定名单（自动邀请房间内有互动的学生）';
   list.append(empty);
-  return;
- }
- const byChar=new Map(state.characters.map(c=>[c.id,c]));
- for(const id of visitors){
-  const ch=byChar.get(id);
-  const chip=document.createElement('span');chip.className='cafe-visitor-chip';chip.dataset.visitorId=id;
-  if(ch){
-   chip.onpointerenter=()=>hoverPreview?.showCharacter(ch,chip,bonds[id]||0);
-   chip.onpointerleave=()=>hoverPreview?.hide();
+ }else{
+  const byChar=new Map(state.characters.map(c=>[c.id,c]));
+  for(const id of visitors){
+   const ch=byChar.get(id);
+   const chip=document.createElement('span');chip.className='cafe-visitor-chip';chip.dataset.visitorId=id;
+   if(ch){
+    chip.onpointerenter=()=>hoverPreview?.showCharacter(ch,chip,bonds[id]||0);
+    chip.onpointerleave=()=>hoverPreview?.hide();
+   }
+   const name=document.createElement('span');name.textContent=ch?.name||id;
+   const bond=document.createElement('span');bond.className='bond';bond.textContent='♥ '+(bonds[id]||0);
+   const rm=document.createElement('button');rm.type='button';rm.textContent='×';rm.title='移出来访名单';
+   rm.onclick=()=>{hoverPreview?.hide();edit(()=>{draft.visitors=(draft.visitors||[]).filter(v=>v!==id);});};
+   chip.append(name,bond,rm);list.append(chip);
   }
-  const name=document.createElement('span');name.textContent=ch?.name||id;
-  const bond=document.createElement('span');bond.className='bond';bond.textContent='♥ '+(bonds[id]||0);
-  const rm=document.createElement('button');rm.type='button';rm.textContent='×';rm.title='移出来访名单';
-  rm.onclick=()=>{hoverPreview?.hide();edit(()=>{draft.visitors=(draft.visitors||[]).filter(v=>v!==id);});};
-  chip.append(name,bond,rm);list.append(chip);
  }
+ renderVisitorLibrary(allMatchingSet);
 }
 function ensurePresets(){
  const presetSel=select('Preset');if(!presetSel)return;
@@ -250,6 +334,24 @@ export function setupCafeEditor(send:typeof command){
  }
  input('Snap').onchange=()=>edit(()=>{draft.snap=input('Snap').checked;});input('OpenFloor').onchange=()=>edit(()=>{draft.openFloor=input('OpenFloor').checked;});
  select('Style').onchange=()=>edit(()=>{draft.open=select('Style').value==='open';});
+ const setSettingsTab=(tab:'room'|'visitors')=>{
+  hoverPreview?.hide();
+  const isRoom=tab==='room';
+  node('TabRoom').setAttribute('aria-selected',isRoom?'true':'false');
+  node('TabVisitors').setAttribute('aria-selected',isRoom?'false':'true');
+  node('PanelRoom').hidden=!isRoom;
+  node('PanelVisitors').hidden=isRoom;
+ };
+ node('TabRoom').onclick=()=>setSettingsTab('room');
+ node('TabVisitors').onclick=()=>setSettingsTab('visitors');
+ node('VisitorLibrary').addEventListener('scroll',()=>hoverPreview?.hide(),{passive:true});
+ node('EnableVisitBtn').onclick=()=>edit(()=>{
+  draft.mode='visit';
+  if(!(draft.visitors?.length))draft.visitors=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
+ });
+ node('ClearVisitorsBtn').onclick=()=>edit(()=>{draft.visitors=[];});
+ input('VisitorSearch').oninput=()=>renderVisitors();
+ select('VisitorFilter').onchange=()=>renderVisitors();
  select('Mode').onchange=()=>edit(()=>{
   const next=select('Mode').value as 'fixed'|'visit';
   draft.mode=next;
@@ -257,24 +359,6 @@ export function setupCafeEditor(send:typeof command){
    draft.visitors=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
   }
  });
- const previewSelectedVisitor=(anchor:HTMLElement)=>{
-  const id=select('AddVisitor').value;
-  const ch=state?.characters.find(c=>c.id===id);
-  if(ch)hoverPreview?.showCharacter(ch,anchor,state.cafes?.bonds?.[id]||0);
- };
- select('AddVisitor').onpointerenter=()=>previewSelectedVisitor(select('AddVisitor'));
- select('AddVisitor').onpointerleave=()=>hoverPreview?.hide();
- select('AddVisitor').onchange=()=>{if(select('AddVisitor').matches(':hover'))previewSelectedVisitor(select('AddVisitor'));};
- node('AddVisitorBtn').onpointerenter=()=>previewSelectedVisitor(node('AddVisitorBtn'));
- node('AddVisitorBtn').onpointerleave=()=>hoverPreview?.hide();
- node('AddVisitorBtn').onclick=()=>{
-  const id=select('AddVisitor').value;if(!id)return;
-  edit(()=>{
-   const list=draft.visitors?[...draft.visitors]:[];
-   if(!list.includes(id)&&list.length<8)list.push(id);
-   draft.visitors=list;
-  });
- };
  node('AutoVisitorsBtn').onclick=()=>{
   const matched=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
   if(!matched.length)return;
