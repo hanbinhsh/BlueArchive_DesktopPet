@@ -134,6 +134,7 @@ export class CafeScene {
   this.visitors=new CafeVisitors({
    api:this.api,camera:this.camera,get settings(){return self.settings;},catalog:this.catalog,editor:this.editor,audio:this.audio,
    blockedCells:()=>this.blockedCells(),
+   isRoomReady:()=>this.isRoomReady(),
    itemWorldCenter:id=>{const p=this.parts.get(id);if(!p||p.box.isEmpty())return undefined;const b=p.box.clone().applyMatrix4(p.object.matrixWorld);const c=b.getCenter(new T.Vector3());return {x:c.x,z:c.z};},
    overrideFurniture:(itemId,actor,interaction)=>{this.overrides.set(itemId,{actor,interaction});if(this.layout)this.applyLayout(this.layout,false);},
    clearFurnitureOverride:itemId=>{if(this.overrides.delete(itemId)&&this.layout)this.applyLayout(this.layout,false);},
@@ -145,18 +146,36 @@ export class CafeScene {
   window.addEventListener('resize',this.onWindowResize);
   this.frame=requestAnimationFrame(this.draw);
  }
+ private isRoomReady(){
+  if(!this.layout)return false;
+  for(const i of this.layout.items){
+   if(i.mount!=='floor')continue;
+   const p=this.parts.get(i.id);
+   if(p&&p.box.isEmpty()&&!p.warning)return false;
+  }
+  return true;
+ }
  private blockedCells(){
   const blocked=new Set<string>();
   if(!this.layout)return blocked;
   const W=this.layout.width,D=this.layout.depth;
   for(const i of this.layout.items){
    if(i.mount!=='floor')continue;
-   const p=this.parts.get(i.id);if(!p||p.box.isEmpty())continue;
+   const p=this.parts.get(i.id);
+   if(!p||p.box.isEmpty()){
+    // Reserve the furniture's anchor cell while its GLB is still loading.
+    const gx=Math.max(0,Math.min(W-1,Math.floor(i.x+W/2)));
+    const gz=Math.max(0,Math.min(D-1,Math.floor(i.z+D/2)));
+    blocked.add(`${gx},${gz}`);
+    continue;
+   }
    const b=p.box.clone().applyMatrix4(p.object.matrixWorld);
    if(b.max.y<=.14)continue; // Rugs and flat floor mats remain walkable
-   const minX=Math.max(0,Math.floor((b.min.x+.06)/cell+W/2)),maxX=Math.min(W-1,Math.floor((b.max.x-.06)/cell+W/2));
-   const minZ=Math.max(0,Math.floor((b.min.z+.06)/cell+D/2)),maxZ=Math.min(D-1,Math.floor((b.max.z-.06)/cell+D/2));
-   for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++)blocked.add(`${x},${z}`);
+   const minX=Math.max(0,Math.floor((b.min.x+.04)/cell+W/2)),maxX=Math.min(W-1,Math.floor((b.max.x-.04)/cell+W/2));
+   const minZ=Math.max(0,Math.floor((b.min.z+.04)/cell+D/2)),maxZ=Math.min(D-1,Math.floor((b.max.z-.04)/cell+D/2));
+   if(minX<=maxX&&minZ<=maxZ){
+    for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++)blocked.add(`${x},${z}`);
+   }
   }
   return blocked;
  }
@@ -201,7 +220,7 @@ export class CafeScene {
     p={key,object:new T.Group(),box:new T.Box3(),warning:'',name:s.name};this.parts.set(s.id,p);this.scene.add(p.object);
     const part=p;
     this.queue.push(()=>{if(this.parts.get(s.id)!==part)return;this.busy++;
-     void this.load(s,part).finally(()=>{this.busy--;this.pump();this.change();});});
+     void this.load(s,part).finally(()=>{this.busy--;this.visitors.onRoomUpdated();this.pump();this.change();});});
    }
    if(s.item)this.place(p,s.item);
   }
@@ -219,6 +238,7 @@ export class CafeScene {
    this.resize();
   }
   if(syncVisitors)this.visitors.sync(layout);
+  this.visitors.onRoomUpdated();
   this.updateBackgroundPose();
   this.pump();this.highlight(this.selected);
  }
@@ -255,6 +275,7 @@ export class CafeScene {
        if(!own)return;
       }
       const skinned=mesh as T.SkinnedMesh;
+      if(skinned.isSkinnedMesh&&skinned.skeleton)skinned.skeleton.update();
       const shape=skinned.isSkinnedMesh?skinned:mesh.geometry;
       shape.computeBoundingBox();
       if(shape.boundingBox)box.union(shape.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
@@ -656,7 +677,7 @@ export class CafeScene {
    if(i.mount==='floor'&&!b.isEmpty()){b.expandByScalar(-.015);if(!b.isEmpty()&&boxes.some(other=>b.intersectsBox(other.box)))list.push(p.name+' · 与其他家具重叠');boxes.push({id:i.id,box:b});}
   }return list;
  }
- diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,visitors:this.visitors.diagnostics(),units:[...this.parts].map(([id,p])=>({id,warning:p.warning,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
+ diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,visitors:this.visitors.diagnostics(),units:[...this.parts].map(([id,p])=>({id,warning:p.warning,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
  private remove(id:string,p:Part){
   this.parts.delete(id);p.object.removeFromParent();
   p.object.traverse(o=>{

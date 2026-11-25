@@ -46,6 +46,7 @@ interface Visitor {
   bubbleCooldown: number;
   hearts: Array<{ sprite: T.Sprite; age: number; vx: number; vy: number }>;
   loading: boolean;
+  placed: boolean;
 }
 
 export interface VisitorHost {
@@ -56,6 +57,7 @@ export interface VisitorHost {
   editor: boolean;
   audio?: (actor: string, clip: string) => Promise<ArrayBuffer | null>;
   blockedCells(): Set<string>;
+  isRoomReady?(): boolean;
   itemWorldCenter(id: string): { x: number; z: number } | undefined;
   overrideFurniture(itemId: string, actor: string, interaction: string): void;
   clearFurnitureOverride(itemId: string): void;
@@ -208,16 +210,24 @@ export class CafeVisitors {
         if (v && v.targetItemId === itemId) this.leaveInteraction(v);
       }
     }
+    const ready = this.host.isRoomReady ? this.host.isRoomReady() : true;
     const blocked = this.host.blockedCells();
-    const spawnCells = this.freeCells(blocked);
+    const spawnPool = ready ? this.mainWalkableCells(blocked) : [];
+    const taken = new Set<string>();
+    for (const v of this.visitors.values()) if (v.placed) taken.add(cellKey(v.gx, v.gz));
     for (const actor of wanted) {
       if (this.visitors.has(actor)) continue;
-      const spot = spawnCells.length
-        ? spawnCells[Math.floor(Math.random() * spawnCells.length)]
-        : [Math.floor(layout.width / 2), Math.floor(layout.depth / 2)] as [number, number];
+      let spot: [number, number] = [Math.floor(layout.width / 2), Math.floor(layout.depth / 2)];
+      if (ready && spawnPool.length) {
+        const distinct = spawnPool.filter(([x, z]) => !taken.has(cellKey(x, z)));
+        const choices = distinct.length ? distinct : spawnPool;
+        spot = choices[Math.floor(Math.random() * choices.length)];
+        taken.add(cellKey(spot[0], spot[1]));
+      }
       const [wx, wz] = this.gridToWorld(spot[0], spot[1]);
       const obj = new T.Group();
       obj.position.set(wx, 0, wz);
+      obj.visible = ready;
       this.group.add(obj);
       const visitor: Visitor = {
         actor,
@@ -235,9 +245,87 @@ export class CafeVisitors {
         bubbleCooldown: 5 + Math.random() * 10,
         hearts: [],
         loading: true,
+        placed: ready,
       };
       this.visitors.set(actor, visitor);
       void this.loadVisitor(visitor);
+    }
+  }
+
+  onRoomUpdated() {
+    if (!this.layout || this.layout.mode !== 'visit') return;
+    if (this.host.isRoomReady && !this.host.isRoomReady()) return;
+    const blocked = this.host.blockedCells();
+    const walkable = this.mainWalkableCells(blocked);
+    const walkableSet = new Set(walkable.map(([x, z]) => cellKey(x, z)));
+    const taken = new Set<string>();
+    for (const v of this.visitors.values()) {
+      if (v.placed && !blocked.has(cellKey(v.gx, v.gz)) && (!walkableSet.size || walkableSet.has(cellKey(v.gx, v.gz)))) {
+        taken.add(cellKey(v.gx, v.gz));
+      }
+    }
+    for (const v of this.visitors.values()) {
+      if (!v.placed) {
+        const distinct = walkable.filter(([x, z]) => !taken.has(cellKey(x, z)));
+        const choices = distinct.length ? distinct : walkable;
+        if (choices.length) {
+          const spot = choices[Math.floor(Math.random() * choices.length)];
+          this.teleportVisitor(v, spot[0], spot[1]);
+          taken.add(cellKey(spot[0], spot[1]));
+        }
+        v.placed = true;
+        if (v.state !== 'interact') v.object.visible = true;
+      } else if (v.state !== 'interact') {
+        this.ensureSafeCell(v, blocked, walkable, walkableSet, taken);
+      }
+    }
+  }
+
+  private teleportVisitor(v: Visitor, gx: number, gz: number) {
+    const [wx, wz] = this.gridToWorld(gx, gz);
+    v.gx = gx;
+    v.gz = gz;
+    v.x = wx;
+    v.z = wz;
+    v.object.position.set(wx, 0, wz);
+    v.path = [];
+  }
+
+  private ensureSafeCell(
+    v: Visitor,
+    blocked: Set<string>,
+    walkable?: Array<[number, number]>,
+    walkableSet?: Set<string>,
+    taken?: Set<string>,
+  ) {
+    const key = cellKey(v.gx, v.gz);
+    const inBlocked = blocked.has(key);
+    const isolated = !!walkableSet && walkableSet.size > 0 && !walkableSet.has(key);
+    if (!inBlocked && !isolated) return;
+    const pool = walkable ?? this.mainWalkableCells(blocked);
+    if (!pool.length) return;
+    let best: [number, number] | undefined;
+    let bestScore = Infinity;
+    for (const [cx, cz] of pool) {
+      const penalty = taken?.has(cellKey(cx, cz)) ? 2.5 : 0;
+      const score = Math.hypot(cx - v.gx, cz - v.gz) + penalty;
+      if (score < bestScore) {
+        bestScore = score;
+        best = [cx, cz];
+      }
+    }
+    if (!best) return;
+    this.teleportVisitor(v, best[0], best[1]);
+    taken?.add(cellKey(best[0], best[1]));
+    if (v.state === 'walk') {
+      if (v.targetItemId && this.reservedItems.get(v.targetItemId) === v.actor) {
+        this.reservedItems.delete(v.targetItemId);
+      }
+      v.targetItemId = undefined;
+      v.targetInteraction = undefined;
+      v.state = 'idle';
+      v.timer = 0.8 + Math.random() * 1.5;
+      if (v.view) v.view.play('idle', this.visitorSettings(v.actor), true);
     }
   }
 
@@ -280,21 +368,66 @@ export class CafeVisitors {
     }
   }
 
-  private freeCells(blocked: Set<string>): Array<[number, number]> {
+  private mainWalkableCells(blocked: Set<string>): Array<[number, number]> {
     if (!this.layout) return [];
-    const free: Array<[number, number]> = [];
-    for (let x = 0; x < this.layout.width; x++) {
-      for (let z = 0; z < this.layout.depth; z++) {
-        if (!blocked.has(cellKey(x, z))) free.push([x, z]);
+    const W = this.layout.width, D = this.layout.depth;
+    const seen = new Set<string>();
+    let largest: Array<[number, number]> = [];
+    const dirs: Array<[number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    for (let x = 0; x < W; x++) {
+      for (let z = 0; z < D; z++) {
+        const k = cellKey(x, z);
+        if (blocked.has(k) || seen.has(k)) continue;
+        const comp: Array<[number, number]> = [];
+        const q: Array<[number, number]> = [[x, z]];
+        seen.add(k);
+        while (q.length) {
+          const [cx, cz] = q.shift()!;
+          comp.push([cx, cz]);
+          for (const [dx, dz] of dirs) {
+            const nx = cx + dx, nz = cz + dz;
+            if (nx < 0 || nz < 0 || nx >= W || nz >= D) continue;
+            const nk = cellKey(nx, nz);
+            if (blocked.has(nk) || seen.has(nk)) continue;
+            seen.add(nk);
+            q.push([nx, nz]);
+          }
+        }
+        if (comp.length > largest.length) largest = comp;
       }
     }
-    return free;
+    return largest;
+  }
+
+  private reachableFrom(start: [number, number], blocked: Set<string>): Array<[number, number]> {
+    if (!this.layout) return [];
+    const W = this.layout.width, D = this.layout.depth;
+    const sk = cellKey(start[0], start[1]);
+    if (blocked.has(sk)) return [];
+    const seen = new Set<string>([sk]);
+    const out: Array<[number, number]> = [];
+    const q: Array<[number, number]> = [start];
+    const dirs: Array<[number, number]> = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+    while (q.length) {
+      const [cx, cz] = q.shift()!;
+      out.push([cx, cz]);
+      for (const [dx, dz] of dirs) {
+        const nx = cx + dx, nz = cz + dz;
+        if (nx < 0 || nz < 0 || nx >= W || nz >= D) continue;
+        const nk = cellKey(nx, nz);
+        if (blocked.has(nk) || seen.has(nk)) continue;
+        seen.add(nk);
+        q.push([nx, nz]);
+      }
+    }
+    return out;
   }
 
   private findPath(start: [number, number], goal: [number, number], blocked: Set<string>): Array<[number, number]> {
     if (!this.layout) return [];
     const W = this.layout.width, D = this.layout.depth;
     if (start[0] === goal[0] && start[1] === goal[1]) return [];
+    if (blocked.has(cellKey(goal[0], goal[1]))) return [];
     const gScore = new Map<string, number>();
     const cameFrom = new Map<string, string>();
     const open: Array<{ x: number; z: number; f: number }> = [{ x: start[0], z: start[1], f: 0 }];
@@ -305,7 +438,7 @@ export class CafeVisitors {
       [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414],
     ];
     let iter = 0;
-    while (open.length && iter++ < 600) {
+    while (open.length && iter++ < 1600) {
       let bestIdx = 0;
       for (let i = 1; i < open.length; i++) if (open[i].f < open[bestIdx].f) bestIdx = i;
       const cur = open.splice(bestIdx, 1)[0];
@@ -325,7 +458,7 @@ export class CafeVisitors {
         const nx = cur.x + dx, nz = cur.z + dz;
         if (nx < 0 || nz < 0 || nx >= W || nz >= D) continue;
         const nk = cellKey(nx, nz);
-        if (blocked.has(nk) && !(nx === goal[0] && nz === goal[1])) continue;
+        if (blocked.has(nk)) continue;
         if (dx !== 0 && dz !== 0 && (blocked.has(cellKey(cur.x + dx, cur.z)) || blocked.has(cellKey(cur.x, cur.z + dz)))) continue;
         const ng = cg + cost;
         if (ng < (gScore.get(nk) ?? Infinity)) {
@@ -338,7 +471,10 @@ export class CafeVisitors {
     return [];
   }
 
-  private chooseTargetFurniture(v: Visitor, blocked: Set<string>): { item: CafeItem; interaction: string; approach: [number, number] } | undefined {
+  private chooseTargetFurniture(
+    v: Visitor,
+    blocked: Set<string>,
+  ): { item: CafeItem; interaction: string; approach: [number, number]; path: Array<[number, number]> } | undefined {
     if (!this.layout) return undefined;
     const candidates: Array<{ item: CafeItem; interaction: string }> = [];
     for (const item of this.layout.items) {
@@ -354,28 +490,26 @@ export class CafeVisitors {
       }
     }
     if (!candidates.length) return undefined;
-    // Shuffle candidates
     for (let i = candidates.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
     }
-    const free = this.freeCells(blocked);
-    if (!free.length) return undefined;
+    const reachable = this.reachableFrom([v.gx, v.gz], blocked);
+    if (!reachable.length) return undefined;
     for (const cand of candidates) {
       const center = this.host.itemWorldCenter(cand.item.id);
       if (!center) continue;
       const [fx, fz] = this.worldToGrid(center.x, center.z);
-      // Find nearest free cell around the furniture
-      let bestCell: [number, number] | undefined;
-      let bestDist = Infinity;
-      for (const [cx, cz] of free) {
-        const dist = Math.hypot(cx - fx, cz - fz);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestCell = [cx, cz];
-        }
+      // Sort reachable free cells nearest to the furniture so we never pick an unreachable pocket.
+      const ranked = reachable
+        .map(([cx, cz]) => ({ cell: [cx, cz] as [number, number], dist: Math.hypot(cx - fx, cz - fz) }))
+        .sort((a, b) => a.dist - b.dist);
+      for (const entry of ranked.slice(0, 6)) {
+        const [ax, az] = entry.cell;
+        if (v.gx === ax && v.gz === az) return { ...cand, approach: entry.cell, path: [] };
+        const path = this.findPath([v.gx, v.gz], entry.cell, blocked);
+        if (path.length) return { ...cand, approach: entry.cell, path };
       }
-      if (bestCell) return { ...cand, approach: bestCell };
     }
     return undefined;
   }
@@ -389,9 +523,10 @@ export class CafeVisitors {
       v.targetItemId = undefined;
       v.targetInteraction = undefined;
     }
-    v.object.visible = true;
+    v.object.visible = v.placed;
     v.state = 'idle';
     v.timer = 2.5 + Math.random() * 3.5;
+    if (v.placed) this.ensureSafeCell(v, this.host.blockedCells());
     if (v.view) {
       const s = this.visitorSettings(v.actor);
       v.view.play('idle', s, true);
@@ -473,6 +608,10 @@ export class CafeVisitors {
 
   update(dt: number, zero: { x: number; y: number }) {
     if (!this.layout || this.layout.mode !== 'visit') return;
+    const roomReady = !this.host.isRoomReady || this.host.isRoomReady();
+    if (roomReady && [...this.visitors.values()].some(v => !v.placed)) {
+      this.onRoomUpdated();
+    }
     const blocked = this.host.blockedCells();
     for (const v of this.visitors.values()) {
       // Update bubbles
@@ -501,13 +640,16 @@ export class CafeVisitors {
         }
       }
 
-      if (!v.view) continue;
+      if (!v.view || !v.placed) continue;
+      if (v.state !== 'interact' && blocked.has(cellKey(v.gx, v.gz))) {
+        this.ensureSafeCell(v, blocked);
+      }
       const s = this.visitorSettings(v.actor);
       if (v.object.visible) {
         v.view.update(dt, s, zero, 0, v.state === 'idle');
       }
 
-      // Periodic idle/walk speech bubbles
+      // Periodic idle/walk speech bubbles (silent text bubble, matching official BA Cafe; voice plays on pat/tap).
       if (v.state === 'idle' || v.state === 'walk') {
         v.bubbleCooldown -= dt;
         if (v.bubbleCooldown <= 0 && !v.bubble) {
@@ -544,6 +686,21 @@ export class CafeVisitors {
           }
         } else {
           const [txCell, tzCell] = v.path[0];
+          const diagBlocked = txCell !== v.gx && tzCell !== v.gz
+            && (blocked.has(cellKey(txCell, v.gz)) || blocked.has(cellKey(v.gx, tzCell)));
+          if (blocked.has(cellKey(txCell, tzCell)) || diagBlocked) {
+            // Re-plan cleanly if a waypoint became blocked by newly loaded or moved furniture.
+            if (v.targetItemId && this.reservedItems.get(v.targetItemId) === v.actor) {
+              this.reservedItems.delete(v.targetItemId);
+            }
+            v.targetItemId = undefined;
+            v.targetInteraction = undefined;
+            v.path = [];
+            v.state = 'idle';
+            v.timer = 0.4 + Math.random() * 0.6;
+            v.view.play('idle', s, true);
+            continue;
+          }
           const [tx, tz] = this.gridToWorld(txCell, tzCell);
           const dx = tx - v.x, dz = tz - v.z;
           const dist = Math.hypot(dx, dz);
@@ -565,27 +722,24 @@ export class CafeVisitors {
         // idle state
         v.timer -= dt;
         if (v.timer <= 0) {
-          // 55% chance try walking to an available matching interactive furniture
+          // 58% chance try walking to an available matching interactive furniture
           let planned = false;
           if (Math.random() < 0.58) {
             const target = this.chooseTargetFurniture(v, blocked);
             if (target) {
-              const path = this.findPath([v.gx, v.gz], target.approach, blocked);
-              if (path.length || (v.gx === target.approach[0] && v.gz === target.approach[1])) {
-                this.reservedItems.set(target.item.id, v.actor);
-                v.targetItemId = target.item.id;
-                v.targetInteraction = target.interaction;
-                v.path = path;
-                v.state = 'walk';
-                if (path.length && v.view.actions.has('walk')) v.view.play('walk', s, true);
-                planned = true;
-              }
+              this.reservedItems.set(target.item.id, v.actor);
+              v.targetItemId = target.item.id;
+              v.targetInteraction = target.interaction;
+              v.path = target.path;
+              v.state = 'walk';
+              if (target.path.length && v.view.actions.has('walk')) v.view.play('walk', s, true);
+              planned = true;
             }
           }
           if (!planned) {
-            const free = this.freeCells(blocked);
-            if (free.length > 1) {
-              const dest = free[Math.floor(Math.random() * free.length)];
+            const reachable = this.reachableFrom([v.gx, v.gz], blocked).filter(([cx, cz]) => cx !== v.gx || cz !== v.gz);
+            if (reachable.length) {
+              const dest = reachable[Math.floor(Math.random() * reachable.length)];
               const path = this.findPath([v.gx, v.gz], dest, blocked);
               if (path.length) {
                 v.path = path;
@@ -606,12 +760,17 @@ export class CafeVisitors {
   }
 
   diagnostics() {
+    const blocked = this.host.blockedCells();
     return [...this.visitors.values()].map(v => ({
       actor: v.actor,
       state: v.state,
+      placed: v.placed,
+      cell: [v.gx, v.gz],
+      inBlocked: v.placed && v.state !== 'interact' && blocked.has(cellKey(v.gx, v.gz)),
       pos: [+v.x.toFixed(2), +v.z.toFixed(2)],
       targetItemId: v.targetItemId || '',
       hasBubble: !!v.bubble,
+      audio: v.view?.audio.diagnostics(),
     }));
   }
 
