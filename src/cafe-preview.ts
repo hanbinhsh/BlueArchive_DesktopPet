@@ -45,11 +45,11 @@ export class CafeHoverPreview {
     document.body.append(this.el);
   }
 
-  private place(anchor: HTMLElement) {
+  private place(anchor: HTMLElement, isCharacter: boolean) {
     const r = anchor.getBoundingClientRect();
     const pad = 10;
-    const w = 186;
-    const h = 232;
+    const w = isCharacter ? 176 : 186;
+    const h = isCharacter ? 300 : 232;
     let left = r.right + pad;
     if (left + w > window.innerWidth - 8) left = r.left - w - pad;
     if (left < 8) left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left));
@@ -81,19 +81,21 @@ export class CafeHoverPreview {
   showCharacter(char: CharacterSummary, anchor: HTMLElement, bond?: number) {
     clearTimeout(this.timer);
     this.gen++;
+    this.el.classList.add('is-character');
     this.titleEl.textContent = char.name;
     const parts = [char.school, char.club].filter(Boolean);
     if (bond !== undefined) parts.push(`♥ ${bond}`);
     this.metaEl.textContent = parts.join(' · ') || '来访学生';
     this.metaEl.hidden = !this.metaEl.textContent;
     this.setImage(char.thumbnail || null, '暂无立绘');
-    this.place(anchor);
+    this.place(anchor, true);
     this.el.hidden = false;
   }
 
   showFurniture(item: FurnitureCatalogItem, anchor: HTMLElement) {
     clearTimeout(this.timer);
     const token = ++this.gen;
+    this.el.classList.remove('is-character');
     this.titleEl.textContent = item.name;
     const parts: string[] = [];
     if (item.set?.name) parts.push(item.set.name);
@@ -104,7 +106,7 @@ export class CafeHoverPreview {
     }
     this.metaEl.textContent = parts.join(' · ');
     this.metaEl.hidden = !this.metaEl.textContent;
-    this.place(anchor);
+    this.place(anchor, false);
     this.el.hidden = false;
 
     const cached = this.cache.get(item.id);

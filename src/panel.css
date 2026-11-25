@@ -79,8 +79,10 @@ select{color:var(--text);background-color:var(--surface)}select option{color:var
 .cafe-inspector-row input{min-width:0;width:100%}
 .cafe-inspector-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:0 0 auto}
 .cafe-hover-preview{position:fixed;z-index:9999;pointer-events:none;width:186px;padding:10px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 28px #10283b33;display:flex;flex-direction:column;gap:6px}
-.cafe-hover-media{width:164px;height:158px;border-radius:8px;background:var(--subtle);display:grid;place-items:center;overflow:hidden}
-.cafe-hover-media img{width:100%;height:100%;object-fit:contain;display:block}
+.cafe-hover-media{width:164px;height:158px;padding:6px;border-radius:8px;background:var(--subtle);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cafe-hover-preview.is-character{width:176px}
+.cafe-hover-preview.is-character .cafe-hover-media{width:154px;height:224px;padding:8px}
+.cafe-hover-media img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 .cafe-hover-placeholder{font-size:11px;color:var(--muted)}
 .cafe-hover-title{font-size:12px;font-weight:600;color:var(--text);line-height:1.35;word-break:break-word}
 .cafe-hover-meta{font-size:11px;color:var(--muted);line-height:1.35;word-break:break-word}
