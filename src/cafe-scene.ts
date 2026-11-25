@@ -6,7 +6,7 @@ import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef} from './ca
 import type {Settings,FurnitureCatalogItem} from './shared';
 
 type Portal={holes:{mesh:T.Mesh;bias:number}[]; holeAncestors:Set<T.Object3D>; covers:T.Mesh[]; interiors:T.Mesh[]; interiorAncestors:Set<T.Object3D>};
-type Part={key:string; loadGen:number; object:T.Group; view?:SceneView; box:T.Box3; warning:string; name:string; portal?:Portal};
+type Part={key:string; loadGen:number; object:T.Group; view?:SceneView; box:T.Box3; baseBox:T.Box3; warning:string; name:string; portal?:Portal};
 type Spec={id:string; name:string; ref:CafeRef; fallback?:string; item?:CafeItem; surface?:'floor'|'left'|'right'|'corner'|'background'};
 const zero={x:0,y:0};
 const shellId=(type:string)=>'@'+type;
@@ -233,9 +233,9 @@ export class CafeScene {
    const key=JSON.stringify([s.ref,s.fallback,s.surface&&[layout.width,layout.depth]]);
    let p=this.parts.get(s.id);
    let needsLoad=false,priority=false;
-   if(!p){
-    p={key,loadGen:1,object:new T.Group(),box:new T.Box3(),warning:'',name:s.name};
-    this.parts.set(s.id,p);this.scene.add(p.object);
+    if(!p){
+     p={key,loadGen:1,object:new T.Group(),box:new T.Box3(),baseBox:new T.Box3(),warning:'',name:s.name};
+     this.parts.set(s.id,p);this.scene.add(p.object);
     needsLoad=true;
    }else if(p.key!==key){
     // Keep the currently visible model intact while the replacement loads so swaps never flash blank.
@@ -298,11 +298,13 @@ export class CafeScene {
    view.root.position.set(0,0,0);view.root.rotation.set(0,0,0);view.root.scale.set(1,1,1);
    view.root.updateMatrixWorld(true);
    let measured:T.Box3|undefined;
+   let measuredBase:T.Box3|undefined;
    if(!s.surface){
-    // Measure furniture footprint while view.root is detached at world origin so
-    // SkinnedMesh.computeBoundingBox() never bakes p.object's transform into p.box.
+    // Measure full visual bounds (p.box) and floor-contact footprint (p.baseBox, y<=0.45m)
+    // while view.root is detached at world origin so SkinnedMesh.computeBoundingBox() never
+    // bakes p.object's transform into local bounds, and overhanging foliage doesn't trip OOB.
     const measure=(skipStencil:boolean)=>{
-     const box=new T.Box3();
+     const box=new T.Box3(),base=new T.Box3(),v=new T.Vector3(),meshBox=new T.Box3();
      view!.root.traverseVisible(o=>{const mesh=o as T.Mesh;if(!mesh.isMesh||mesh.userData.BA_auxiliary)return;
       if(skipStencil){const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];if(mats.every(m=>!!m.userData.BA_stencil))return;}
       if(!view!.furniture?.standalone){
@@ -313,13 +315,29 @@ export class CafeScene {
       if(skinned.isSkinnedMesh&&skinned.skeleton)skinned.skeleton.update();
       const shape=skinned.isSkinnedMesh?skinned:mesh.geometry;
       shape.computeBoundingBox();
-      if(shape.boundingBox)box.union(shape.boundingBox.clone().applyMatrix4(mesh.matrixWorld));
+      if(shape.boundingBox){
+       meshBox.copy(shape.boundingBox).applyMatrix4(mesh.matrixWorld);
+       box.union(meshBox);
+       if(meshBox.max.y<=.45){
+        base.union(meshBox);
+       }else if(meshBox.min.y<=.45){
+        const pos=mesh.geometry.getAttribute('position');
+        if(pos){
+         for(let i=0;i<pos.count;i++){
+          v.fromBufferAttribute(pos,i);
+          if(skinned.isSkinnedMesh)skinned.applyBoneTransform(i,v);
+          v.applyMatrix4(mesh.matrixWorld);
+          if(v.y<=.45)base.expandByPoint(v);
+         }
+        }
+       }
+      }
      });
-     return box;
+     return {box,base};
     };
-    const bounds=measure(true);
-    if(bounds.isEmpty())bounds.copy(measure(false));
-    measured=bounds;
+    const res=measure(true);
+    if(res.box.isEmpty()){const fallback=measure(false);res.box.copy(fallback.box);res.base.copy(fallback.base);}
+    measured=res.box;measuredBase=res.base;
    }
    // Atomic in-place swap: replace old view & attach new view in one synchronous tick (zero blank flash).
    this.clearPartContent(p);
@@ -329,6 +347,8 @@ export class CafeScene {
    }else{
     if(measured&&!measured.isEmpty())p.box.copy(measured);
     if(p.box.isEmpty())p.box.set(new T.Vector3(-.3,0,-.3),new T.Vector3(.3,.6,.3));
+    if(measuredBase&&!measuredBase.isEmpty())p.baseBox.copy(measuredBase);
+    else p.baseBox.copy(p.box);
     p.object.add(view.root);p.object.updateWorldMatrix(true,true);
     this.setupPortal(p,s.item);
    }
@@ -699,10 +719,10 @@ export class CafeScene {
   if(this.overrides.has(id)){void this.visitors.patFurniture(id);return;}
   const v=this.parts.get(id)?.view;if(v?.furniture)v.play(v.furniture.id,this.unitSettings(v.character.id),true);
  }
- private isOutOfBounds(i:CafeItem,p:Part,worldBox?:T.Box3){
-  const b=worldBox||p.box.clone().applyMatrix4(p.object.matrixWorld);
+ private isOutOfBounds(i:CafeItem,p:Part){
+  const foot=(i.mount==='floor'&&!p.baseBox.isEmpty()?p.baseBox:p.box).clone().applyMatrix4(p.object.matrixWorld);
   return Math.abs(i.x)>this.layout.width/2||Math.abs(i.z)>this.layout.depth/2||
-   (!b.isEmpty()&&i.mount==='floor'&&(b.min.x< -this.layout.width*cell/2-.05||b.max.x>this.layout.width*cell/2+.05||b.min.z< -this.layout.depth*cell/2-.05||b.max.z>this.layout.depth*cell/2+.05));
+   (!foot.isEmpty()&&i.mount==='floor'&&(foot.min.x< -this.layout.width*cell/2-.08||foot.max.x>this.layout.width*cell/2+.08||foot.min.z< -this.layout.depth*cell/2-.08||foot.max.z>this.layout.depth*cell/2+.08));
  }
  private clearOob(){for(const h of this.oobHelpers){h.removeFromParent();h.dispose();}this.oobHelpers=[];}
  highlight(id:string){
@@ -712,8 +732,7 @@ export class CafeScene {
   if(this.editor&&this.layout){
    for(const i of this.layout.items){
     const part=this.parts.get(i.id);if(!part||part.box.isEmpty())continue;
-    const b=part.box.clone().applyMatrix4(part.object.matrixWorld);
-    if(this.isOutOfBounds(i,part,b)){const helper=new T.Box3Helper(b,new T.Color(0xdc2626));this.scene.add(helper);this.oobHelpers.push(helper);}
+    if(this.isOutOfBounds(i,part)){const b=part.box.clone().applyMatrix4(part.object.matrixWorld);const helper=new T.Box3Helper(b,new T.Color(0xdc2626));this.scene.add(helper);this.oobHelpers.push(helper);}
    }
   }
  }
@@ -722,7 +741,7 @@ export class CafeScene {
   for(const p of this.parts.values())if(p.warning)list.push(p.name+' · '+p.warning);
   for(const i of this.layout?.items||[]){const p=this.parts.get(i.id);if(!p)continue;
    const b=p.box.clone().applyMatrix4(p.object.matrixWorld);
-   if(this.isOutOfBounds(i,p,b))list.push(p.name+' · 超出房间范围');
+   if(this.isOutOfBounds(i,p))list.push(p.name+' · 超出房间范围');
    if(i.mount==='floor'&&!b.isEmpty()){b.expandByScalar(-.015);if(!b.isEmpty()&&boxes.some(other=>b.intersectsBox(other.box)))list.push(p.name+' · 与其他家具重叠');boxes.push({id:i.id,box:b});}
   }return list;
  }

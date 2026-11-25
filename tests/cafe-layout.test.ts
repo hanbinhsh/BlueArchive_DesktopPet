@@ -179,3 +179,43 @@ test('rememberLastScene defaults to true and validates lastFurniture and cafeWal
   assert.equal(bad.cafeWalkSpeed, 2.5);
   assert.equal(normalizeSettings({cafeWalkSpeed: 0.05}).cafeWalkSpeed, 0.4);
 });
+
+test('centered empty furniture GLBs have zero stray prefab/animation XZ offset', () => {
+  const root = path.resolve(__dirname, '..');
+  const readGlb = (rel: string) => {
+    const buf = fs.readFileSync(path.join(root, rel));
+    const jsonLen = buf.readUInt32LE(12);
+    const json = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+    const binOff = 20 + jsonLen;
+    const binLen = buf.readUInt32LE(binOff);
+    const bin = buf.subarray(binOff + 8, binOff + 8 + binLen);
+    return {json, bin};
+  };
+  const checks = [
+    {file: 'furniture/models/f1105.glb', node: 'my_cafe_01_b_flowerpot_Mesh'},
+    {file: 'furniture/models/f101020.glb', node: 'my_trophy_EN0006_city_bronze'},
+    {file: 'furniture/models/f101021.glb', node: 'my_trophy_EN0006_city_silver'},
+    {file: 'furniture/models/f101022.glb', node: 'my_trophy_EN0006_city_gold'},
+    {file: 'furniture/models/f101023.glb', node: 'my_trophy_EN0006_city_platinum'},
+    {file: 'furniture/models/f200301.glb', node: 'my_event02_trinityfountain'},
+  ];
+  for (const {file, node: nodeName} of checks) {
+    const {json, bin} = readGlb(file);
+    const idx = (json.nodes || []).findIndex((n: {name?: string}) => n.name === nodeName);
+    assert.ok(idx >= 0, `${file} missing node ${nodeName}`);
+    const t = json.nodes[idx].translation || [0, 0, 0];
+    assert.ok(Math.hypot(t[0], t[2]) < 0.01, `${file} node ${nodeName} XZ translation should be centered, got ${JSON.stringify(t)}`);
+    for (const anim of json.animations || []) {
+      for (const ch of anim.channels || []) {
+        if (ch.target?.node === idx && ch.target?.path === 'translation') {
+          const acc = json.accessors[anim.samplers[ch.sampler].output];
+          const bv = json.bufferViews[acc.bufferView];
+          const base = (bv.byteOffset || 0) + (acc.byteOffset || 0);
+          const x = bin.readFloatLE(base);
+          const z = bin.readFloatLE(base + 8);
+          assert.ok(Math.hypot(x, z) < 0.01, `${file} anim ${anim.name} track XZ should be centered, got [${x}, ${z}]`);
+        }
+      }
+    }
+  }
+});
