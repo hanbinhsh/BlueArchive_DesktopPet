@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { SceneView } from './scene-view';
 import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layout';
-import type { FurnitureCatalogItem, Settings } from './shared';
+import type { FurnitureCatalogItem, FurnitureParticipantVariant, Settings } from './shared';
 
 const IDLE_LINES = [
   '老师，欢迎来到咖啡厅！',
@@ -23,7 +23,7 @@ const PAT_LINES = [
   '感觉充满干劲了 ✨',
 ];
 
-type VisitorState = 'idle' | 'walk' | 'interact' | 'pat';
+type VisitorState = 'idle' | 'walk' | 'wait-group' | 'interact' | 'pat';
 
 interface Visitor {
   actor: string;
@@ -39,7 +39,6 @@ interface Visitor {
   yaw: number;
   path: Array<[number, number]>;
   targetItemId?: string;
-  targetInteraction?: string;
   bubble?: T.Sprite;
   bubbleTex?: T.CanvasTexture;
   bubbleTimer: number;
@@ -47,6 +46,16 @@ interface Visitor {
   hearts: Array<{ sprite: T.Sprite; age: number; vx: number; vy: number }>;
   loading: boolean;
   placed: boolean;
+}
+
+interface ActiveGroup {
+  itemId: string;
+  primaryActor: string;
+  interaction: string;
+  members: string[];
+  phase: 'approaching' | 'swapping-in' | 'interacting' | 'swapping-out';
+  timer: number;
+  pendingPatActor?: string;
 }
 
 export interface VisitorHost {
@@ -82,7 +91,6 @@ function drawBubbleTexture(text: string, accent: boolean): T.CanvasTexture {
   const y = 14;
   const r = 24;
 
-  // Rounded speech bubble + pointer tail
   ctx.save();
   ctx.shadowColor = 'rgba(16, 36, 58, 0.22)';
   ctx.shadowBlur = 12;
@@ -143,7 +151,7 @@ export class CafeVisitors {
   readonly overlayGroup = new T.Group();
   private visitors = new Map<string, Visitor>();
   private layout?: CafeLayout;
-  private reservedItems = new Map<string, string>(); // itemId -> actor
+  private groups = new Map<string, ActiveGroup>(); // itemId -> ActiveGroup
   private heartTex?: T.CanvasTexture;
   private disposed = false;
 
@@ -170,22 +178,25 @@ export class CafeVisitors {
     };
     for (const id of layout.visitors || []) push(id);
     if (!chosen.length) {
-      // Auto-invite students who match interactive furniture in the room first
+      // Auto-invite students (including multi-person partners) who match interactive furniture in the room first
       for (const item of layout.items) {
         const entry = this.host.catalog.get(item.base);
         for (const v of entry?.variants || []) {
-          const p = v.participants[0];
-          if (p) push(p.characterId);
+          for (const p of v.participants) {
+            push(p.characterId);
+            if (chosen.length >= 5) break;
+          }
           if (chosen.length >= 5) break;
         }
         if (chosen.length >= 5) break;
       }
-      // Fallback: pick any characters from catalog
       if (chosen.length < 3) {
         for (const entry of this.host.catalog.values()) {
           for (const v of entry.variants) {
-            const p = v.participants[0];
-            if (p) push(p.characterId);
+            for (const p of v.participants) {
+              push(p.characterId);
+              if (chosen.length >= 4) break;
+            }
             if (chosen.length >= 4) break;
           }
           if (chosen.length >= 4) break;
@@ -198,17 +209,13 @@ export class CafeVisitors {
   sync(layout: CafeLayout) {
     this.layout = layout;
     const wanted = new Set(this.desiredActors(layout));
-    for (const [actor, v] of this.visitors) {
+    for (const [actor, v] of [...this.visitors]) {
       if (!wanted.has(actor)) this.removeVisitor(actor, v);
     }
-    // Release any reserved item that was deleted from layout
+    // Release any active group whose furniture item was deleted from layout
     const itemIds = new Set(layout.items.map(i => i.id));
-    for (const [itemId, actor] of [...this.reservedItems]) {
-      if (!itemIds.has(itemId)) {
-        this.reservedItems.delete(itemId);
-        const v = this.visitors.get(actor);
-        if (v && v.targetItemId === itemId) this.leaveInteraction(v);
-      }
+    for (const [itemId] of [...this.groups]) {
+      if (!itemIds.has(itemId)) this.forceReleaseGroup(itemId);
     }
     const ready = this.host.isRoomReady ? this.host.isRoomReady() : true;
     const blocked = this.host.blockedCells();
@@ -281,6 +288,97 @@ export class CafeVisitors {
     }
   }
 
+  /** Called synchronously by CafeScene on the exact frame a furniture finishes its atomic swap. */
+  onPartSwapped(itemId: string) {
+    const grp = this.groups.get(itemId);
+    if (!grp) return;
+    if (grp.phase === 'swapping-in') {
+      grp.phase = 'interacting';
+      grp.timer = 14 + Math.random() * 12;
+      for (const actor of grp.members) {
+        const mv = this.visitors.get(actor);
+        if (!mv) continue;
+        mv.state = 'interact';
+        mv.path = [];
+        mv.object.visible = false;
+      }
+    } else if (grp.phase === 'swapping-out') {
+      this.finishSwapOut(grp);
+    }
+  }
+
+  private finishSwapOut(grp: ActiveGroup) {
+    if (this.groups.get(grp.itemId) !== grp) return;
+    this.groups.delete(grp.itemId);
+    const blocked = this.host.blockedCells();
+    for (const actor of grp.members) {
+      const mv = this.visitors.get(actor);
+      if (!mv) continue;
+      mv.targetItemId = undefined;
+      mv.path = [];
+      mv.state = 'idle';
+      mv.timer = 2.5 + Math.random() * 3.5;
+      mv.object.visible = mv.placed;
+      if (mv.placed) this.ensureSafeCell(mv, blocked);
+      if (mv.view) mv.view.play('idle', this.visitorSettings(mv.actor), true);
+    }
+    if (grp.pendingPatActor) {
+      void this.runPat(grp.pendingPatActor);
+    }
+  }
+
+  private cancelApproachingGroup(itemId: string) {
+    const grp = this.groups.get(itemId);
+    if (!grp || grp.phase !== 'approaching') return;
+    this.groups.delete(itemId);
+    for (const actor of grp.members) {
+      const mv = this.visitors.get(actor);
+      if (!mv) continue;
+      mv.targetItemId = undefined;
+      mv.path = [];
+      if (mv.state === 'walk' || mv.state === 'wait-group') {
+        mv.state = 'idle';
+        mv.timer = 1.0 + Math.random() * 2.0;
+        if (mv.view) mv.view.play('idle', this.visitorSettings(mv.actor), true);
+      }
+    }
+  }
+
+  private beginSwapOut(itemId: string, pendingPatActor?: string) {
+    const grp = this.groups.get(itemId);
+    if (!grp) return;
+    if (grp.phase === 'approaching') {
+      this.cancelApproachingGroup(itemId);
+      if (pendingPatActor) void this.runPat(pendingPatActor);
+      return;
+    }
+    if (pendingPatActor) grp.pendingPatActor = pendingPatActor;
+    if (grp.phase === 'swapping-out') return;
+    grp.phase = 'swapping-out';
+    grp.timer = pendingPatActor ? 0.35 : 3.0;
+    this.host.clearFurnitureOverride(itemId);
+  }
+
+  private forceReleaseGroup(itemId: string) {
+    const grp = this.groups.get(itemId);
+    if (!grp) return;
+    const hadOverride = grp.phase !== 'approaching';
+    this.groups.delete(itemId);
+    if (hadOverride) this.host.clearFurnitureOverride(itemId);
+    const blocked = this.host.blockedCells();
+    for (const actor of grp.members) {
+      const mv = this.visitors.get(actor);
+      if (!mv) continue;
+      mv.targetItemId = undefined;
+      mv.path = [];
+      mv.state = 'idle';
+      mv.timer = 2.0 + Math.random() * 2.5;
+      mv.object.visible = mv.placed;
+      if (mv.placed) this.ensureSafeCell(mv, blocked);
+      if (mv.view) mv.view.play('idle', this.visitorSettings(mv.actor), true);
+    }
+  }
+
   private teleportVisitor(v: Visitor, gx: number, gz: number) {
     const [wx, wz] = this.gridToWorld(gx, gz);
     v.gx = gx;
@@ -317,12 +415,11 @@ export class CafeVisitors {
     if (!best) return;
     this.teleportVisitor(v, best[0], best[1]);
     taken?.add(cellKey(best[0], best[1]));
-    if (v.state === 'walk') {
-      if (v.targetItemId && this.reservedItems.get(v.targetItemId) === v.actor) {
-        this.reservedItems.delete(v.targetItemId);
-      }
-      v.targetItemId = undefined;
-      v.targetInteraction = undefined;
+    if (v.targetItemId) {
+      const grp = this.groups.get(v.targetItemId);
+      if (grp?.phase === 'approaching') this.cancelApproachingGroup(grp.itemId);
+    }
+    if (v.state === 'walk' || v.state === 'wait-group') {
       v.state = 'idle';
       v.timer = 0.8 + Math.random() * 1.5;
       if (v.view) v.view.play('idle', this.visitorSettings(v.actor), true);
@@ -471,66 +568,144 @@ export class CafeVisitors {
     return [];
   }
 
-  private chooseTargetFurniture(
-    v: Visitor,
-    blocked: Set<string>,
-  ): { item: CafeItem; interaction: string; approach: [number, number]; path: Array<[number, number]> } | undefined {
-    if (!this.layout) return undefined;
-    const candidates: Array<{ item: CafeItem; interaction: string }> = [];
+  private eligibleVariantsFor(
+    entry: FurnitureCatalogItem,
+    initiator: string,
+  ): Array<{ variant: FurnitureParticipantVariant; members: string[]; primary: { characterId: string; furnitureId: string }; partySize: number }> {
+    const out: Array<{ variant: FurnitureParticipantVariant; members: string[]; primary: { characterId: string; furnitureId: string }; partySize: number }> = [];
+    for (const variant of entry.variants) {
+      const selfPart = variant.participants.find(pt => pt.characterId === initiator);
+      if (!selfPart) continue;
+      const partySize = Math.max(1, variant.partySize || variant.participants.length || 1);
+      if (!variant.multi && partySize <= 1) {
+        out.push({ variant, members: [initiator], primary: selfPart, partySize: 1 });
+        continue;
+      }
+      // Official BA rule: N-person interactions ONLY trigger when all N distinct participants are
+      // currently visiting the room and free to join — never summon absent clones.
+      const members = [...new Set(variant.participants.map(pt => pt.characterId))];
+      if (members.length < partySize) continue;
+      const allAvailable = members.every(actor => {
+        const mv = this.visitors.get(actor);
+        return !!mv && mv.placed && !!mv.view && (mv.state === 'idle' || mv.state === 'walk') && !mv.targetItemId;
+      });
+      if (!allAvailable) continue;
+      out.push({ variant, members, primary: selfPart, partySize });
+    }
+    return out;
+  }
+
+  private tryStartFurnitureGroup(v: Visitor, blocked: Set<string>): boolean {
+    if (!this.layout) return false;
+    const candidates: Array<{ item: CafeItem; entry: FurnitureCatalogItem }> = [];
     for (const item of this.layout.items) {
-      if (item.mount !== 'floor' || this.reservedItems.has(item.id)) continue;
+      if (item.mount !== 'floor' || this.groups.has(item.id)) continue;
       const entry = this.host.catalog.get(item.base);
-      if (!entry) continue;
-      for (const variant of entry.variants) {
-        const p = variant.participants.find(pt => pt.characterId === v.actor);
-        if (p) {
-          candidates.push({ item, interaction: p.furnitureId });
-          break;
-        }
+      if (!entry?.variants.length) continue;
+      if (entry.variants.some(vr => vr.participants.some(pt => pt.characterId === v.actor))) {
+        candidates.push({ item, entry });
       }
     }
-    if (!candidates.length) return undefined;
+    if (!candidates.length) return false;
     for (let i = candidates.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
     }
-    const reachable = this.reachableFrom([v.gx, v.gz], blocked);
-    if (!reachable.length) return undefined;
-    for (const cand of candidates) {
-      const center = this.host.itemWorldCenter(cand.item.id);
+
+    for (const { item, entry } of candidates) {
+      const center = this.host.itemWorldCenter(item.id);
       if (!center) continue;
+      const eligible = this.eligibleVariantsFor(entry, v.actor);
+      if (!eligible.length) continue;
+
+      // Pick uniformly among distinct eligible party sizes (e.g. 50% solo / 50% duo when both are eligible)
+      const bySize = new Map<number, typeof eligible>();
+      for (const e of eligible) {
+        const bucket = bySize.get(e.partySize) || [];
+        bucket.push(e);
+        bySize.set(e.partySize, bucket);
+      }
+      const sizes = [...bySize.keys()];
+      // Shuffle sizes so if one group fails pathfinding we can still fall back cleanly
+      for (let i = sizes.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [sizes[i], sizes[j]] = [sizes[j], sizes[i]];
+      }
+
       const [fx, fz] = this.worldToGrid(center.x, center.z);
-      // Sort reachable free cells nearest to the furniture so we never pick an unreachable pocket.
-      const ranked = reachable
-        .map(([cx, cz]) => ({ cell: [cx, cz] as [number, number], dist: Math.hypot(cx - fx, cz - fz) }))
-        .sort((a, b) => a.dist - b.dist);
-      for (const entry of ranked.slice(0, 6)) {
-        const [ax, az] = entry.cell;
-        if (v.gx === ax && v.gz === az) return { ...cand, approach: entry.cell, path: [] };
-        const path = this.findPath([v.gx, v.gz], entry.cell, blocked);
-        if (path.length) return { ...cand, approach: entry.cell, path };
+      for (const size of sizes) {
+        const bucket = bySize.get(size)!;
+        const pick = bucket[Math.floor(Math.random() * bucket.length)];
+        const usedApproaches = new Set<string>();
+        const memberPlans: Array<{ visitor: Visitor; path: Array<[number, number]> }> = [];
+        let ok = true;
+        for (const actor of pick.members) {
+          const mv = this.visitors.get(actor);
+          if (!mv) { ok = false; break; }
+          const reachable = this.reachableFrom([mv.gx, mv.gz], blocked);
+          if (!reachable.length) { ok = false; break; }
+          const ranked = reachable
+            .map(([cx, cz]) => ({ cell: [cx, cz] as [number, number], dist: Math.hypot(cx - fx, cz - fz) + (usedApproaches.has(cellKey(cx, cz)) ? 1.5 : 0) }))
+            .sort((a, b) => a.dist - b.dist);
+          let planned: Array<[number, number]> | undefined;
+          for (const opt of ranked.slice(0, 8)) {
+            const [ax, az] = opt.cell;
+            if (mv.gx === ax && mv.gz === az) {
+              usedApproaches.add(cellKey(ax, az));
+              planned = [];
+              break;
+            }
+            const path = this.findPath([mv.gx, mv.gz], opt.cell, blocked);
+            if (path.length) {
+              usedApproaches.add(cellKey(ax, az));
+              planned = path;
+              break;
+            }
+          }
+          if (!planned) { ok = false; break; }
+          memberPlans.push({ visitor: mv, path: planned });
+        }
+        if (!ok) continue;
+
+        const grp: ActiveGroup = {
+          itemId: item.id,
+          primaryActor: pick.primary.characterId,
+          interaction: pick.primary.furnitureId,
+          members: pick.members,
+          phase: 'approaching',
+          timer: 15,
+        };
+        this.groups.set(item.id, grp);
+        for (const { visitor: mv, path } of memberPlans) {
+          mv.targetItemId = item.id;
+          mv.path = path;
+          const ms = this.visitorSettings(mv.actor);
+          if (path.length) {
+            mv.state = 'walk';
+            if (mv.view?.actions.has('walk')) mv.view.play('walk', ms, true);
+          } else {
+            mv.state = 'wait-group';
+            mv.view?.play('idle', ms, true);
+          }
+        }
+        this.checkGroupArrival(grp);
+        return true;
       }
     }
-    return undefined;
+    return false;
   }
 
-  private leaveInteraction(v: Visitor) {
-    if (v.targetItemId) {
-      if (this.reservedItems.get(v.targetItemId) === v.actor) {
-        this.reservedItems.delete(v.targetItemId);
-        this.host.clearFurnitureOverride(v.targetItemId);
-      }
-      v.targetItemId = undefined;
-      v.targetInteraction = undefined;
-    }
-    v.object.visible = v.placed;
-    v.state = 'idle';
-    v.timer = 2.5 + Math.random() * 3.5;
-    if (v.placed) this.ensureSafeCell(v, this.host.blockedCells());
-    if (v.view) {
-      const s = this.visitorSettings(v.actor);
-      v.view.play('idle', s, true);
-    }
+  private checkGroupArrival(grp: ActiveGroup) {
+    if (grp.phase !== 'approaching') return;
+    const allArrived = grp.members.every(actor => {
+      const mv = this.visitors.get(actor);
+      return !!mv && mv.state === 'wait-group' && mv.targetItemId === grp.itemId;
+    });
+    if (!allArrived) return;
+    // Start atomic swap-in: keep visitors visible until CafeScene calls onPartSwapped(itemId).
+    grp.phase = 'swapping-in';
+    grp.timer = 4.0;
+    this.host.overrideFurniture(grp.itemId, grp.primaryActor, grp.interaction);
   }
 
   private showBubble(v: Visitor, text: string, duration = 3.6, accent = false) {
@@ -566,14 +741,12 @@ export class CafeVisitors {
     }
   }
 
-  async pat(actor: string) {
+  private async runPat(actor: string) {
     const v = this.visitors.get(actor);
     if (!v) return;
-    if (v.state === 'interact') this.leaveInteraction(v);
     v.path = [];
     v.state = 'pat';
     v.timer = 2.6;
-    // Turn toward camera
     const dir = new T.Vector3();
     this.host.camera.getWorldDirection(dir);
     v.yaw = Math.atan2(-dir.x, -dir.z);
@@ -589,6 +762,23 @@ export class CafeVisitors {
     try { if (this.host.onPat) bond = await this.host.onPat(actor); } catch { /* ignore */ }
     const label = bond > 0 ? `♥${bond} ${line}` : `♥ ${line}`;
     this.showBubble(v, label, 3.8, true);
+  }
+
+  async pat(actor: string) {
+    const v = this.visitors.get(actor);
+    if (!v) return;
+    if (v.targetItemId && this.groups.has(v.targetItemId)) {
+      this.beginSwapOut(v.targetItemId, actor);
+      return;
+    }
+    await this.runPat(actor);
+  }
+
+  async patFurniture(itemId: string) {
+    const grp = this.groups.get(itemId);
+    if (!grp || !grp.members.length) return;
+    const actor = grp.members[Math.floor(Math.random() * grp.members.length)];
+    this.beginSwapOut(itemId, actor);
   }
 
   pick(ray: T.Raycaster): { actor: string; distance: number } | undefined {
@@ -613,6 +803,22 @@ export class CafeVisitors {
       this.onRoomUpdated();
     }
     const blocked = this.host.blockedCells();
+
+    // Tick active furniture groups
+    for (const grp of [...this.groups.values()]) {
+      grp.timer -= dt;
+      if (grp.phase === 'approaching') {
+        if (grp.timer <= 0) this.cancelApproachingGroup(grp.itemId);
+        else this.checkGroupArrival(grp);
+      } else if (grp.phase === 'swapping-in') {
+        if (grp.timer <= 0) this.beginSwapOut(grp.itemId);
+      } else if (grp.phase === 'interacting') {
+        if (grp.timer <= 0) this.beginSwapOut(grp.itemId);
+      } else if (grp.phase === 'swapping-out') {
+        if (grp.timer <= 0) this.finishSwapOut(grp);
+      }
+    }
+
     for (const v of this.visitors.values()) {
       // Update bubbles
       if (v.bubble && v.bubbleTimer > 0) {
@@ -646,7 +852,7 @@ export class CafeVisitors {
       }
       const s = this.visitorSettings(v.actor);
       if (v.object.visible) {
-        v.view.update(dt, s, zero, 0, v.state === 'idle');
+        v.view.update(dt, s, zero, 0, v.state === 'idle' || v.state === 'wait-group');
       }
 
       // Periodic idle/walk speech bubbles (silent text bubble, matching official BA Cafe; voice plays on pat/tap).
@@ -667,19 +873,22 @@ export class CafeVisitors {
           v.timer = 2.5 + Math.random() * 3;
           v.view.play('idle', s, true);
         }
-      } else if (v.state === 'interact') {
-        v.timer -= dt;
-        if (v.timer <= 0) {
-          this.leaveInteraction(v);
-        }
+      } else if (v.state === 'interact' || v.state === 'wait-group') {
+        // Driven by ActiveGroup lifecycle above
       } else if (v.state === 'walk') {
         if (!v.path.length) {
-          if (v.targetItemId && v.targetInteraction) {
-            v.state = 'interact';
-            v.timer = 14 + Math.random() * 12;
-            v.object.visible = false;
-            this.host.overrideFurniture(v.targetItemId, v.actor, v.targetInteraction);
+          const grp = v.targetItemId ? this.groups.get(v.targetItemId) : undefined;
+          if (grp && grp.phase === 'approaching') {
+            v.state = 'wait-group';
+            v.view.play('idle', s, true);
+            const center = this.host.itemWorldCenter(grp.itemId);
+            if (center) {
+              v.yaw = Math.atan2(center.x - v.x, center.z - v.z);
+              v.object.rotation.y = v.yaw;
+            }
+            this.checkGroupArrival(grp);
           } else {
+            v.targetItemId = undefined;
             v.state = 'idle';
             v.timer = 3 + Math.random() * 4.5;
             v.view.play('idle', s, true);
@@ -689,12 +898,11 @@ export class CafeVisitors {
           const diagBlocked = txCell !== v.gx && tzCell !== v.gz
             && (blocked.has(cellKey(txCell, v.gz)) || blocked.has(cellKey(v.gx, tzCell)));
           if (blocked.has(cellKey(txCell, tzCell)) || diagBlocked) {
-            // Re-plan cleanly if a waypoint became blocked by newly loaded or moved furniture.
-            if (v.targetItemId && this.reservedItems.get(v.targetItemId) === v.actor) {
-              this.reservedItems.delete(v.targetItemId);
+            if (v.targetItemId) {
+              const grp = this.groups.get(v.targetItemId);
+              if (grp?.phase === 'approaching') this.cancelApproachingGroup(grp.itemId);
             }
             v.targetItemId = undefined;
-            v.targetInteraction = undefined;
             v.path = [];
             v.state = 'idle';
             v.timer = 0.4 + Math.random() * 0.6;
@@ -722,19 +930,9 @@ export class CafeVisitors {
         // idle state
         v.timer -= dt;
         if (v.timer <= 0) {
-          // 58% chance try walking to an available matching interactive furniture
           let planned = false;
           if (Math.random() < 0.58) {
-            const target = this.chooseTargetFurniture(v, blocked);
-            if (target) {
-              this.reservedItems.set(target.item.id, v.actor);
-              v.targetItemId = target.item.id;
-              v.targetInteraction = target.interaction;
-              v.path = target.path;
-              v.state = 'walk';
-              if (target.path.length && v.view.actions.has('walk')) v.view.play('walk', s, true);
-              planned = true;
-            }
+            planned = this.tryStartFurnitureGroup(v, blocked);
           }
           if (!planned) {
             const reachable = this.reachableFrom([v.gx, v.gz], blocked).filter(([cx, cz]) => cx !== v.gx || cz !== v.gz);
@@ -765,6 +963,7 @@ export class CafeVisitors {
       actor: v.actor,
       state: v.state,
       placed: v.placed,
+      visible: v.object.visible,
       cell: [v.gx, v.gz],
       inBlocked: v.placed && v.state !== 'interact' && blocked.has(cellKey(v.gx, v.gz)),
       pos: [+v.x.toFixed(2), +v.z.toFixed(2)],
@@ -774,8 +973,19 @@ export class CafeVisitors {
     }));
   }
 
+  groupDiagnostics() {
+    return [...this.groups.values()].map(g => ({
+      itemId: g.itemId,
+      phase: g.phase,
+      interaction: g.interaction,
+      members: [...g.members],
+    }));
+  }
+
   private removeVisitor(actor: string, v: Visitor) {
-    this.leaveInteraction(v);
+    if (v.targetItemId && this.groups.has(v.targetItemId)) {
+      this.forceReleaseGroup(v.targetItemId);
+    }
     if (v.bubble) {
       v.bubble.removeFromParent();
       (v.bubble.material as T.SpriteMaterial).dispose();
@@ -793,6 +1003,7 @@ export class CafeVisitors {
   dispose() {
     this.disposed = true;
     for (const [actor, v] of [...this.visitors]) this.removeVisitor(actor, v);
+    this.groups.clear();
     this.heartTex?.dispose();
     this.heartTex = undefined;
     this.group.clear();

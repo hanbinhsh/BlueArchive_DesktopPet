@@ -6,7 +6,7 @@ import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef} from './ca
 import type {Settings,FurnitureCatalogItem} from './shared';
 
 type Portal={holes:{mesh:T.Mesh;bias:number}[]; holeAncestors:Set<T.Object3D>; covers:T.Mesh[]; interiors:T.Mesh[]; interiorAncestors:Set<T.Object3D>};
-type Part={key:string; object:T.Group; view?:SceneView; box:T.Box3; warning:string; name:string; portal?:Portal};
+type Part={key:string; loadGen:number; object:T.Group; view?:SceneView; box:T.Box3; warning:string; name:string; portal?:Portal};
 type Spec={id:string; name:string; ref:CafeRef; fallback?:string; item?:CafeItem; surface?:'floor'|'left'|'right'|'corner'|'background'};
 const zero={x:0,y:0};
 const shellId=(type:string)=>'@'+type;
@@ -149,7 +149,7 @@ export class CafeScene {
  private isRoomReady(){
   if(!this.layout)return false;
   for(const i of this.layout.items){
-   if(i.mount!=='floor')continue;
+   if(this.layout.open&&i.mount!=='floor')continue;
    const p=this.parts.get(i.id);
    if(p&&p.box.isEmpty()&&!p.warning)return false;
   }
@@ -159,22 +159,39 @@ export class CafeScene {
   const blocked=new Set<string>();
   if(!this.layout)return blocked;
   const W=this.layout.width,D=this.layout.depth;
+  const roomMinX=-W*cell/2,roomMaxX=W*cell/2,roomMinZ=-D*cell/2,roomMaxZ=D*cell/2;
   for(const i of this.layout.items){
-   if(i.mount!=='floor')continue;
+   if(this.layout.open&&i.mount!=='floor')continue;
    const p=this.parts.get(i.id);
    if(!p||p.box.isEmpty()){
-    // Reserve the furniture's anchor cell while its GLB is still loading.
-    const gx=Math.max(0,Math.min(W-1,Math.floor(i.x+W/2)));
-    const gz=Math.max(0,Math.min(D-1,Math.floor(i.z+D/2)));
-    blocked.add(`${gx},${gz}`);
+    if(i.mount==='floor'){
+     // Reserve the floor furniture's anchor cell while its GLB is still loading.
+     const gx=Math.max(0,Math.min(W-1,Math.floor(i.x+W/2)));
+     const gz=Math.max(0,Math.min(D-1,Math.floor(i.z+D/2)));
+     blocked.add(`${gx},${gz}`);
+    }
     continue;
    }
    const b=p.box.clone().applyMatrix4(p.object.matrixWorld);
-   if(b.max.y<=.14)continue; // Rugs and flat floor mats remain walkable
-   const minX=Math.max(0,Math.floor((b.min.x+.04)/cell+W/2)),maxX=Math.min(W-1,Math.floor((b.max.x-.04)/cell+W/2));
-   const minZ=Math.max(0,Math.floor((b.min.z+.04)/cell+D/2)),maxZ=Math.min(D-1,Math.floor((b.max.z-.04)/cell+D/2));
-   if(minX<=maxX&&minZ<=maxZ){
-    for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++)blocked.add(`${x},${z}`);
+   if(i.mount==='floor'){
+    if(b.max.y<=.14)continue; // Rugs and flat floor mats remain walkable
+    const minX=Math.max(0,Math.floor((b.min.x+.04)/cell+W/2)),maxX=Math.min(W-1,Math.floor((b.max.x-.04)/cell+W/2));
+    const minZ=Math.max(0,Math.floor((b.min.z+.04)/cell+D/2)),maxZ=Math.min(D-1,Math.floor((b.max.z-.04)/cell+D/2));
+    if(minX<=maxX&&minZ<=maxZ){
+     for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++)blocked.add(`${x},${z}`);
+    }
+   }else{
+    // Wall-mounted items extending below character height (pillars, arches, doorframes, shelves)
+    // block the floor cells they protrude into inside the room.
+    if(b.min.y>=1.15)continue;
+    const ixMin=Math.max(roomMinX,b.min.x),ixMax=Math.min(roomMaxX,b.max.x);
+    const izMin=Math.max(roomMinZ,b.min.z),izMax=Math.min(roomMaxZ,b.max.z);
+    if(ixMax-ixMin<=.06||izMax-izMin<=.06)continue;
+    const minX=Math.max(0,Math.floor((ixMin+.04)/cell+W/2)),maxX=Math.min(W-1,Math.floor((ixMax-.04)/cell+W/2));
+    const minZ=Math.max(0,Math.floor((izMin+.04)/cell+D/2)),maxZ=Math.min(D-1,Math.floor((izMax-.04)/cell+D/2));
+    if(minX<=maxX&&minZ<=maxZ){
+     for(let x=minX;x<=maxX;x++)for(let z=minZ;z<=maxZ;z++)blocked.add(`${x},${z}`);
+    }
    }
   }
   return blocked;
@@ -215,12 +232,21 @@ export class CafeScene {
   for(const s of specs){
    const key=JSON.stringify([s.ref,s.fallback,s.surface&&[layout.width,layout.depth]]);
    let p=this.parts.get(s.id);
-   if(p&&p.key!==key){this.remove(s.id,p);p=undefined;}
+   let needsLoad=false,priority=false;
    if(!p){
-    p={key,object:new T.Group(),box:new T.Box3(),warning:'',name:s.name};this.parts.set(s.id,p);this.scene.add(p.object);
-    const part=p;
-    this.queue.push(()=>{if(this.parts.get(s.id)!==part)return;this.busy++;
-     void this.load(s,part).finally(()=>{this.busy--;this.visitors.onRoomUpdated();this.pump();this.change();});});
+    p={key,loadGen:1,object:new T.Group(),box:new T.Box3(),warning:'',name:s.name};
+    this.parts.set(s.id,p);this.scene.add(p.object);
+    needsLoad=true;
+   }else if(p.key!==key){
+    // Keep the currently visible model intact while the replacement loads so swaps never flash blank.
+    p.key=key;p.name=s.name;p.loadGen++;
+    needsLoad=true;priority=true;
+   }
+   if(needsLoad){
+    const part=p,gen=p.loadGen;
+    const job=()=>{if(this.parts.get(s.id)!==part||part.loadGen!==gen)return;this.busy++;
+     void this.load(s,part,gen).finally(()=>{this.busy--;this.visitors.onRoomUpdated();this.pump();this.change();});};
+    if(priority)this.queue.unshift(job);else this.queue.push(job);
    }
    if(s.item)this.place(p,s.item);
   }
@@ -244,26 +270,35 @@ export class CafeScene {
  }
  private clearGrid(){if(this.grid){this.grid.removeFromParent();this.grid.geometry.dispose();this.grid.material.dispose();this.grid=undefined;}}
  private pump(){while(!this.disposed&&this.busy<4&&this.queue.length)this.queue.shift()!();}
- private async load(s:Spec,p:Part){
+ private clearPartContent(p:Part){
+  const oldView=p.view;
+  p.view=undefined;p.portal=undefined;
+  p.object.traverse(o=>{
+   if(o instanceof T.InstancedMesh)o.dispose();
+   else if(o instanceof T.Mesh&&o.userData.bgMat){o.geometry.dispose();(o.userData.bgMat as T.ShaderMaterial).dispose();}
+  });
+  p.object.clear();
+  oldView?.dispose();
+ }
+ private async load(s:Spec,p:Part,gen:number){
   let view:SceneView|undefined;
+  let fallbackWarning='';
   try{
    const make=async(ref:CafeRef)=>{
     const payload=await this.api.cafeAsset(ref);
-    if(this.parts.get(s.id)!==p)return;
+    if(this.parts.get(s.id)!==p||p.loadGen!==gen)return;
     return SceneView.create(payload,this.unitSettings(payload.character.id),this.audio?(clip=>this.audio!(payload.character.id,clip)):undefined,this.camera);
    };
    try{
     if(s.item&&'actor' in s.ref){const ref=s.ref,entry=this.catalog.get(s.item.base);if(!entry?.variants.some(v=>v.participants.some(p=>p.characterId===ref.actor&&p.furnitureId===ref.interaction)))throw Error('目录中缺少已选互动 '+ref.interaction);}
     view=await make(s.ref);}
-   catch(err){if(!s.fallback||('empty' in s.ref&&s.ref.empty===s.fallback))throw err;p.warning='互动资源不可用，已显示无人版本：'+String(err);view=await make({empty:s.fallback});}
-   if(!view||this.parts.get(s.id)!==p){view?.dispose();return;}
-   p.view=view;
+   catch(err){if(!s.fallback||('empty' in s.ref&&s.ref.empty===s.fallback))throw err;fallbackWarning='互动资源不可用，已显示无人版本：'+String(err);view=await make({empty:s.fallback});}
+   if(!view||this.parts.get(s.id)!==p||p.loadGen!==gen){view?.dispose();return;}
    view.root.removeFromParent();
    view.root.position.set(0,0,0);view.root.rotation.set(0,0,0);view.root.scale.set(1,1,1);
    view.root.updateMatrixWorld(true);
-   if(s.surface){
-    this.buildSurface(s.surface,p);
-   }else{
+   let measured:T.Box3|undefined;
+   if(!s.surface){
     // Measure furniture footprint while view.root is detached at world origin so
     // SkinnedMesh.computeBoundingBox() never bakes p.object's transform into p.box.
     const measure=(skipStencil:boolean)=>{
@@ -284,13 +319,28 @@ export class CafeScene {
     };
     const bounds=measure(true);
     if(bounds.isEmpty())bounds.copy(measure(false));
-    if(!bounds.isEmpty())p.box.copy(bounds);
+    measured=bounds;
+   }
+   // Atomic in-place swap: replace old view & attach new view in one synchronous tick (zero blank flash).
+   this.clearPartContent(p);
+   p.view=view;p.warning=fallbackWarning;
+   if(s.surface){
+    this.buildSurface(s.surface,p);
+   }else{
+    if(measured&&!measured.isEmpty())p.box.copy(measured);
     if(p.box.isEmpty())p.box.set(new T.Vector3(-.3,0,-.3),new T.Vector3(.3,.6,.3));
     p.object.add(view.root);p.object.updateWorldMatrix(true,true);
     this.setupPortal(p,s.item);
    }
+   this.visitors.onPartSwapped(s.id);
    this.highlight(this.selected);
-  }catch(err){p.warning=String(err);if(!p.view)view?.dispose();}
+  }catch(err){
+   if(this.parts.get(s.id)===p&&p.loadGen===gen){
+    p.warning=String(err);
+    this.visitors.onPartSwapped(s.id);
+   }
+   if(p.view!==view)view?.dispose();
+  }
  }
  private unitSettings(actor:string){return {...this.settings,character:actor,soundEnabled:!this.editor&&this.settings.soundEnabled};}
  private setupPortal(p:Part,item?:CafeItem){
@@ -646,8 +696,7 @@ export class CafeScene {
  replay(id:string){
   if(id.startsWith('@visitor:')){void this.visitors.pat(id.slice('@visitor:'.length));return;}
   if(id.startsWith('@'))return;
-  const ov=this.overrides.get(id);
-  if(ov){void this.visitors.pat(ov.actor);return;}
+  if(this.overrides.has(id)){void this.visitors.patFurniture(id);return;}
   const v=this.parts.get(id)?.view;if(v?.furniture)v.play(v.furniture.id,this.unitSettings(v.character.id),true);
  }
  private isOutOfBounds(i:CafeItem,p:Part,worldBox?:T.Box3){
@@ -677,14 +726,10 @@ export class CafeScene {
    if(i.mount==='floor'&&!b.isEmpty()){b.expandByScalar(-.015);if(!b.isEmpty()&&boxes.some(other=>b.intersectsBox(other.box)))list.push(p.name+' · 与其他家具重叠');boxes.push({id:i.id,box:b});}
   }return list;
  }
- diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,visitors:this.visitors.diagnostics(),units:[...this.parts].map(([id,p])=>({id,warning:p.warning,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
+ diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,activeGroups:this.visitors.groupDiagnostics(),visitors:this.visitors.diagnostics(),units:[...this.parts].map(([id,p])=>({id,warning:p.warning,children:p.object.children.length,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
  private remove(id:string,p:Part){
   this.parts.delete(id);p.object.removeFromParent();
-  p.object.traverse(o=>{
-   if(o instanceof T.InstancedMesh)o.dispose();
-   else if(o instanceof T.Mesh&&o.userData.bgMat){o.geometry.dispose();(o.userData.bgMat as T.ShaderMaterial).dispose();}
-  });
-  p.view?.dispose();
+  this.clearPartContent(p);
  }
  dispose(){
   this.disposed=true;cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();window.removeEventListener('resize',this.onWindowResize);this.queue=[];this.visitors.dispose();
