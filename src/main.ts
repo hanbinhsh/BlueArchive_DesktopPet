@@ -114,7 +114,7 @@ let playingFurnitureVideo: string | undefined;
 let activity = 'loading';
 let menuOpen = false;
 let nextRandom = 0, nextWalk = 0, suspended = false;
-let walk: { x: number; y: number; destination: number; direction: number; testing?: boolean } | null = null;
+let walk: { x: number; y: number; destination: number; direction: number; testing?: boolean; delay?: number } | null = null;
 let anchor: Point | null = null;
 let motionLast = Date.now();
 let playbackToken=0,sequence:{entry:ActionEntry;index:number;returnFurnitureId?:string}|undefined,playback:PlaybackStatus|undefined;
@@ -326,6 +326,10 @@ function automaticTick() {
   if (suspended || failed || !win.isVisible() || (panel?.isVisible() && !walk?.testing) || menuOpen || dragOrigin || hit || activity === 'loading') { if (walk) pauseAutomatic(); return; }
   if (walk) {
     if (!settings.roaming && !walk.testing) { pauseAutomatic(); return; }
+    if (walk.delay && walk.delay > 0) {
+      walk.delay = Math.max(0, walk.delay - dt);
+      return;
+    }
     walk.x += walk.direction * settings.roamSpeed * dt;
     const finished = walk.direction > 0 ? walk.x >= walk.destination : walk.x <= walk.destination;
     if (finished) walk.x = walk.destination;
@@ -346,7 +350,7 @@ function automaticTick() {
     const destination = Math.round(limits.min + Math.random() * (limits.max - limits.min));
     nextWalk = now + 8000 + Math.random() * 12000;
     if (Math.abs(destination - bounds.x) < 24) return;
-    walk = { x: bounds.x, y: bounds.y, destination, direction: destination > bounds.x ? 1 : -1 };
+    walk = { x: bounds.x, y: bounds.y, destination, direction: destination > bounds.x ? 1 : -1, delay: 0.26 };
     win.webContents.send('pet:roam', walk.direction);
   }
 }
@@ -613,7 +617,7 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','theme','wheelPassThrough','outline','outlineWidth','furnitureOutline','furnitureOutlineWidth','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','theme','wheelPassThrough','outline','outlineWidth','furnitureOutline','furnitureOutlineWidth','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldWin=sizeOf(),oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
         const newWin=sizeOf();
         if(newWin.width!==oldWin.width||newWin.height!==oldWin.height){
@@ -643,7 +647,7 @@ else {
         const direction = limits.max - bounds.x >= bounds.x - limits.min ? 1 : -1;
         const destination = Math.round(direction > 0 ? Math.min(limits.max, bounds.x+80) : Math.max(limits.min, bounds.x-80));
         if (Math.abs(destination-bounds.x) < 8) throw new Error('当前位置空间不足，请先移动角色或调小角色大小');
-        walk = {x:bounds.x,y:bounds.y,destination,direction,testing:true}; win.webContents.send('pet:roam',direction);
+        walk = {x:bounds.x,y:bounds.y,destination,direction,testing:true,delay:0.26}; win.webContents.send('pet:roam',direction);
       } else if (command === 'stop-test') { pauseAutomatic();cancelPlayback();
       } else if(command==='reset-orientation'){resetOrientation();
       } else if (command === 'recover') { recover(true); setVisible(true); }

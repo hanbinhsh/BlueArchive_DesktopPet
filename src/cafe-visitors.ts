@@ -37,6 +37,7 @@ interface Visitor {
   x: number;
   z: number;
   yaw: number;
+  walkBlend: number;
   path: Array<[number, number]>;
   targetItemId?: string;
   bubble?: T.Sprite;
@@ -247,6 +248,7 @@ export class CafeVisitors {
         x: wx,
         z: wz,
         yaw: (Math.random() - 0.5) * 1.4,
+        walkBlend: 0,
         path: [],
         bubbleTimer: 0,
         bubbleCooldown: 5 + Math.random() * 10,
@@ -426,12 +428,13 @@ export class CafeVisitors {
     }
   }
 
-  private visitorSettings(actor: string): Settings {
+  private visitorSettings(actor: string, walkPlayback?: number): Settings {
     return {
       ...this.host.settings,
       character: actor,
       eyeFollow: false,
       soundEnabled: !this.host.editor && this.host.settings.soundEnabled,
+      ...(walkPlayback !== undefined ? { playbackSpeed: walkPlayback, speedOverrides: {} } : {}),
     };
   }
 
@@ -667,18 +670,20 @@ export class CafeVisitors {
         }
         if (!ok) continue;
 
+        const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
         const grp: ActiveGroup = {
           itemId: item.id,
           primaryActor: pick.primary.characterId,
           interaction: pick.primary.furnitureId,
           members: pick.members,
           phase: 'approaching',
-          timer: 15,
+          timer: Math.max(18, Math.round(28 / walkMult)),
         };
         this.groups.set(item.id, grp);
         for (const { visitor: mv, path } of memberPlans) {
           mv.targetItemId = item.id;
           mv.path = path;
+          mv.walkBlend = 0;
           const ms = this.visitorSettings(mv.actor);
           if (path.length) {
             mv.state = 'walk';
@@ -850,10 +855,8 @@ export class CafeVisitors {
       if (v.state !== 'interact' && blocked.has(cellKey(v.gx, v.gz))) {
         this.ensureSafeCell(v, blocked);
       }
-      const s = this.visitorSettings(v.actor);
-      if (v.object.visible) {
-        v.view.update(dt, s, zero, 0, v.state === 'idle' || v.state === 'wait-group');
-      }
+      const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
+      let viewSettings = this.visitorSettings(v.actor);
 
       // Periodic idle/walk speech bubbles (silent text bubble, matching official BA Cafe; voice plays on pat/tap).
       if (v.state === 'idle' || v.state === 'walk') {
@@ -871,7 +874,7 @@ export class CafeVisitors {
         if (v.timer <= 0 || v.view.finished) {
           v.state = 'idle';
           v.timer = 2.5 + Math.random() * 3;
-          v.view.play('idle', s, true);
+          v.view.play('idle', viewSettings, true);
         }
       } else if (v.state === 'interact' || v.state === 'wait-group') {
         // Driven by ActiveGroup lifecycle above
@@ -880,7 +883,8 @@ export class CafeVisitors {
           const grp = v.targetItemId ? this.groups.get(v.targetItemId) : undefined;
           if (grp && grp.phase === 'approaching') {
             v.state = 'wait-group';
-            v.view.play('idle', s, true);
+            v.walkBlend = 0;
+            v.view.play('idle', viewSettings, true);
             const center = this.host.itemWorldCenter(grp.itemId);
             if (center) {
               v.yaw = Math.atan2(center.x - v.x, center.z - v.z);
@@ -890,8 +894,9 @@ export class CafeVisitors {
           } else {
             v.targetItemId = undefined;
             v.state = 'idle';
+            v.walkBlend = 0;
             v.timer = 3 + Math.random() * 4.5;
-            v.view.play('idle', s, true);
+            v.view.play('idle', viewSettings, true);
           }
         } else {
           const [txCell, tzCell] = v.path[0];
@@ -904,27 +909,33 @@ export class CafeVisitors {
             }
             v.targetItemId = undefined;
             v.path = [];
+            v.walkBlend = 0;
             v.state = 'idle';
             v.timer = 0.4 + Math.random() * 0.6;
-            v.view.play('idle', s, true);
-            continue;
-          }
-          const [tx, tz] = this.gridToWorld(txCell, tzCell);
-          const dx = tx - v.x, dz = tz - v.z;
-          const dist = Math.hypot(dx, dz);
-          const speed = 1.15;
-          if (dist <= speed * dt + 0.02) {
-            v.x = tx; v.z = tz; v.gx = txCell; v.gz = tzCell;
-            v.path.shift();
+            v.view.play('idle', viewSettings, true);
           } else {
-            v.x += (dx / dist) * speed * dt;
-            v.z += (dz / dist) * speed * dt;
-            const targetYaw = Math.atan2(dx, dz);
+            const [tx, tz] = this.gridToWorld(txCell, tzCell);
+            const dx = tx - v.x, dz = tz - v.z;
+            const dist = Math.hypot(dx, dz);
+            const targetYaw = dist > 1e-4 ? Math.atan2(dx, dz) : v.yaw;
             const delta = Math.atan2(Math.sin(targetYaw - v.yaw), Math.cos(targetYaw - v.yaw));
-            v.yaw += Math.sign(delta) * Math.min(Math.abs(delta), dt * 7);
+            v.yaw += Math.sign(delta) * Math.min(Math.abs(delta), dt * 9);
+            // Pivot in place before moving forward so students never glide sideways, and lock stride to 0.48 m/s.
+            const align = Math.abs(delta) > 0.75 ? 0 : Math.max(0, Math.cos(delta));
+            if (align > 0) v.walkBlend = Math.min(1, v.walkBlend + dt / 0.16);
+            const moveFactor = align * v.walkBlend;
+            const speed = 0.48 * walkMult * moveFactor;
+            viewSettings = this.visitorSettings(v.actor, walkMult * (align > 0 ? Math.max(0.4, moveFactor) : 0.45));
+            if (align > 0 && dist <= speed * dt + 0.015) {
+              v.x = tx; v.z = tz; v.gx = txCell; v.gz = tzCell;
+              v.path.shift();
+            } else if (speed > 1e-4 && dist > 1e-4) {
+              v.x += (dx / dist) * speed * dt;
+              v.z += (dz / dist) * speed * dt;
+            }
+            v.object.position.set(v.x, 0, v.z);
+            v.object.rotation.y = v.yaw;
           }
-          v.object.position.set(v.x, 0, v.z);
-          v.object.rotation.y = v.yaw;
         }
       } else {
         // idle state
@@ -941,14 +952,19 @@ export class CafeVisitors {
               const path = this.findPath([v.gx, v.gz], dest, blocked);
               if (path.length) {
                 v.path = path;
+                v.walkBlend = 0;
                 v.state = 'walk';
-                if (v.view.actions.has('walk')) v.view.play('walk', s, true);
+                if (v.view.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult), true);
                 planned = true;
               }
             }
           }
           if (!planned) v.timer = 2.5 + Math.random() * 3;
         }
+      }
+
+      if (v.object.visible) {
+        v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group');
       }
     }
   }

@@ -93,6 +93,9 @@ function renderVisitors(){
  const isVisit=(draft.mode||'fixed')==='visit';
  panel.hidden=!isVisit;
  if(!isVisit)return;
+ const speed=state.settings.cafeWalkSpeed??1;
+ input('WalkSpeed').value=String(speed);
+ node('WalkSpeedVal').textContent=speed.toFixed(1)+'×';
  const addSel=select('AddVisitor');
  const sdChars=state.characters.filter(c=>c.modelKind!=='other').sort((a,b)=>a.name.localeCompare(b.name,'zh-CN'));
  const optKey=String(sdChars.length);
@@ -234,6 +237,16 @@ export function setupCafeEditor(send:typeof command){
    if(!list.includes(id)&&list.length<8)list.push(id);
    draft.visitors=list;
   });
+ };
+ input('WalkSpeed').oninput=()=>{
+  const v=Math.round(Math.max(0.4,Math.min(2.5,input('WalkSpeed').valueAsNumber||1))*10)/10;
+  node('WalkSpeedVal').textContent=v.toFixed(1)+'×';
+  if(scene)scene.settings={...scene.settings,cafeWalkSpeed:v};
+ };
+ input('WalkSpeed').onchange=()=>{
+  const v=Math.round(Math.max(0.4,Math.min(2.5,input('WalkSpeed').valueAsNumber||1))*10)/10;
+  node('WalkSpeedVal').textContent=v.toFixed(1)+'×';
+  void command('settings',{cafeWalkSpeed:v});
  };
  input('Search').oninput=library;select('Filter').onchange=library;
  select('Items').onchange=()=>{selected=select('Items').value;inspector();scene?.highlight(selected);};

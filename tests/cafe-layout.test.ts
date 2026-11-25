@@ -165,13 +165,17 @@ test('diving pool and recessed portal wall furniture GLBs use BA_clipStencil=7 w
   assert.equal(glowMat?.extras?.BA_smokeFx?.mainTexture?.srgb, true, 'Mari flowerpot glow must use sRGB texture decoding');
 });
 
-test('rememberLastScene defaults to true and validates lastFurniture', () => {
+test('rememberLastScene defaults to true and validates lastFurniture and cafeWalkSpeed', () => {
   const def = normalizeSettings({});
   assert.equal(def.rememberLastScene, true);
   assert.equal(def.lastFurniture, '');
-  const saved = normalizeSettings({rememberLastScene: false, lastFurniture: '__empty__:f10'});
+  assert.equal(def.cafeWalkSpeed, 1);
+  const saved = normalizeSettings({rememberLastScene: false, lastFurniture: '__empty__:f10', cafeWalkSpeed: 1.6});
   assert.equal(saved.rememberLastScene, false);
   assert.equal(saved.lastFurniture, '__empty__:f10');
-  const bad = normalizeSettings({lastFurniture: '../evil'});
+  assert.equal(saved.cafeWalkSpeed, 1.6);
+  const bad = normalizeSettings({lastFurniture: '../evil', cafeWalkSpeed: 99});
   assert.equal(bad.lastFurniture, '');
+  assert.equal(bad.cafeWalkSpeed, 2.5);
+  assert.equal(normalizeSettings({cafeWalkSpeed: 0.05}).cafeWalkSpeed, 0.4);
 });

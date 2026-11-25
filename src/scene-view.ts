@@ -48,6 +48,7 @@ export class SceneView {
  private fading?:THREE.AnimationAction;private fadeLeft=0;private blinkElapsed=0;private turnTarget:number|null=null;
  private cameraBlend?:{target:CameraFrame;from:CameraFrame;elapsed:number;duration:number};
  private cameraPath?:CameraFrame[];
+ private walkStrideWorld=0.87;
  private geometries=new Set<THREE.BufferGeometry>();private materials=new Set<THREE.Material>();private textures=new Set<THREE.Texture>();private skeletons=new Set<THREE.Skeleton>();
  readonly durations:Record<string,number>={};
  private actionDurations:Record<string,number>={};
@@ -143,6 +144,7 @@ export class SceneView {
   const fit=furniture?Math.min(2/size.y,2.45/Math.hypot(size.x,size.z)):2/size.y;
   if(!Number.isFinite(fit)||fit<=0)throw Error('模型没有可显示的几何体');
   const scale=fit*(furniture?.standalone?1:character.scale),center=box.getCenter(new THREE.Vector3());
+  if(!furniture)this.walkStrideWorld=0.48*scale;
   gltf.scene.scale.multiplyScalar(scale);gltf.scene.position.set(-center.x*scale,furniture?-center.y*scale:-box.min.y*scale-1,-center.z*scale);this.root.position.y=1;
   this.depth.scale.value=scale;
   }
@@ -267,7 +269,10 @@ export class SceneView {
  hold(){this.active.paused=true;this.audio.stop(false);}
  update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean){
   this.outline?.apply(s.outline,s.outlineWidth,s.furnitureOutline,s.furnitureOutlineWidth);
-  const rate=roaming? s.roamSpeed/35:effectiveSpeed(s).playback;
+  const modelSize=s.viewportManual?Math.max(40,Math.round(s.size*s.modelScale/100)):s.size;
+  const footPxPerSec=Math.max(20,this.walkStrideWorld*(modelSize/2)*this.camera.zoom);
+  const roamRate=Math.max(0.22,Math.min(2.5,s.roamSpeed/footPxPerSec));
+  const rate=roaming?(this.turnTarget!==null?Math.max(0.35,roamRate*0.5):roamRate):effectiveSpeed(s).playback;
   // Action clocks scale; mixer time and cross-fade clocks remain real time.
   if(!this.active.paused)this.active.setEffectiveTimeScale(rate);if(this.fading)this.fading.setEffectiveTimeScale(rate);
   if(this.cameraBlend){const b=this.cameraBlend;b.elapsed=Math.min(b.duration,b.elapsed+dt);const t=b.elapsed/b.duration,w=t*t*(3-2*t);this.placeCamera([THREE.MathUtils.lerp(b.from[0],b.target[0],w),THREE.MathUtils.lerp(b.from[1],b.target[1],w),THREE.MathUtils.lerp(b.from[2],b.target[2],w)]);if(t===1)this.cameraBlend=undefined;}
@@ -279,7 +284,8 @@ export class SceneView {
   for(const trail of this.trails)trail.update(this.active.time,this.active.getClip().name,this.roomCamera??this.camera);
   // Shader UV scrolling uses a continuous clock in the source engine. Resetting
   // it at each animation loop teleports the pool's colour/foam pattern.
-  for(const update of this.fxUpdates)update(this.active.time+this.ambientLoopOffset,this.active.time);this.root.updateWorldMatrix(true,true);for(const h of this.halos)h.update(dt);
+  // Use updateMatrixWorld(true) so SkinnedMesh updates bindMatrixInverse with root rotation!
+  for(const update of this.fxUpdates)update(this.active.time+this.ambientLoopOffset,this.active.time);this.root.updateMatrixWorld(true);for(const h of this.halos)h.update(dt);
   if(this.reactionBubble){
    const {group,anchor,clip,start,end}=this.reactionBubble,time=this.active.time;
    group.visible=this.active.getClip().name===clip&&time>=start&&time<end;
