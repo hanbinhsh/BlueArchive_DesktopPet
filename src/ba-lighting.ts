@@ -38,24 +38,24 @@ interface TimeKeyframe {
 }
 
 const KEYFRAMES: TimeKeyframe[] = [
-  // 00:00 Night (warm cafe interior overhead lamp, deep indigo dusk outside)
-  { hour: 0, azimuth: 12, elevation: 72, shadowColor: [30, 44, 82], litTint: [0.96, 0.94, 0.91], shadowTint: [0.75, 0.79, 0.93], bgTint: [0.36, 0.43, 0.64] },
-  // 04:30 Late Night
-  { hour: 4.5, azimuth: 10, elevation: 70, shadowColor: [32, 46, 86], litTint: [0.96, 0.94, 0.92], shadowTint: [0.76, 0.80, 0.93], bgTint: [0.40, 0.47, 0.68] },
-  // 06:30 Morning (soft rose-gold sunrise from left-front)
-  { hour: 6.5, azimuth: -30, elevation: 34, shadowColor: [75, 92, 140], litTint: [1.06, 1.00, 0.96], shadowTint: [0.84, 0.86, 0.96], bgTint: [1.04, 0.93, 0.89] },
+  // 00:00 Night (cozy indigo moonlit cafe, cool-blue depth)
+  { hour: 0, azimuth: 12, elevation: 72, shadowColor: [24, 38, 76], litTint: [0.76, 0.82, 0.99], shadowTint: [0.56, 0.63, 0.86], bgTint: [0.30, 0.38, 0.62] },
+  // 04:30 Pre-Dawn
+  { hour: 4.5, azimuth: -18, elevation: 54, shadowColor: [38, 48, 92], litTint: [0.84, 0.86, 1.00], shadowTint: [0.64, 0.69, 0.90], bgTint: [0.46, 0.50, 0.74] },
+  // 06:30 Morning (fresh rose-peach sunrise from left-front)
+  { hour: 6.5, azimuth: -30, elevation: 34, shadowColor: [75, 86, 138], litTint: [1.10, 0.97, 0.90], shadowTint: [0.80, 0.83, 0.96], bgTint: [1.06, 0.89, 0.82] },
   // 09:30 Day start (classic bright BA cafe)
   { hour: 9.5, azimuth: 18, elevation: 56, shadowColor: [59, 88, 136], litTint: [1.03, 1.02, 1.00], shadowTint: [0.85, 0.88, 0.96], bgTint: [1.00, 1.00, 1.00] },
   // 12:30 Midday (official BA canonical)
   { hour: 12.5, azimuth: 24, elevation: 59, shadowColor: [59, 88, 136], litTint: [1.03, 1.02, 1.00], shadowTint: [0.85, 0.88, 0.96], bgTint: [1.00, 1.00, 1.00] },
-  // 15:30 Late Afternoon
-  { hour: 15.5, azimuth: 42, elevation: 48, shadowColor: [64, 82, 130], litTint: [1.04, 1.00, 0.96], shadowTint: [0.84, 0.86, 0.95], bgTint: [1.02, 0.96, 0.90] },
-  // 17:45 Evening / Golden Hour
-  { hour: 17.75, azimuth: 68, elevation: 28, shadowColor: [76, 64, 112], litTint: [1.08, 0.94, 0.84], shadowTint: [0.79, 0.78, 0.93], bgTint: [1.04, 0.78, 0.64] },
+  // 15:30 Late Afternoon (warming sunlight)
+  { hour: 15.5, azimuth: 44, elevation: 46, shadowColor: [68, 78, 128], litTint: [1.07, 0.97, 0.88], shadowTint: [0.81, 0.82, 0.95], bgTint: [1.04, 0.91, 0.82] },
+  // 17:45 Evening / Golden Hour (rich sunset amber + lavender-blue shade)
+  { hour: 17.75, azimuth: 68, elevation: 28, shadowColor: [82, 58, 112], litTint: [1.15, 0.86, 0.66], shadowTint: [0.73, 0.69, 0.92], bgTint: [1.08, 0.70, 0.52] },
   // 19:45 Twilight -> Night
-  { hour: 19.75, azimuth: 18, elevation: 68, shadowColor: [34, 48, 88], litTint: [0.97, 0.94, 0.91], shadowTint: [0.76, 0.79, 0.93], bgTint: [0.44, 0.49, 0.70] },
+  { hour: 19.75, azimuth: 20, elevation: 68, shadowColor: [30, 44, 86], litTint: [0.80, 0.84, 0.99], shadowTint: [0.60, 0.65, 0.88], bgTint: [0.38, 0.44, 0.68] },
   // 24:00 Wrap back to 00:00
-  { hour: 24, azimuth: 12, elevation: 72, shadowColor: [30, 44, 82], litTint: [0.96, 0.94, 0.91], shadowTint: [0.75, 0.79, 0.93], bgTint: [0.36, 0.43, 0.64] },
+  { hour: 24, azimuth: 12, elevation: 72, shadowColor: [24, 38, 76], litTint: [0.76, 0.82, 0.99], shadowTint: [0.56, 0.63, 0.86], bgTint: [0.30, 0.38, 0.62] },
 ];
 
 const PERIOD_HOURS: Record<CafePeriod, number> = {
@@ -130,11 +130,23 @@ export function formatVirtualClock(virtualHour: number): string {
 }
 
 export function resolveCafeDaylight(
-  s: Pick<Settings, 'cafeTimeMode' | 'lightAzimuth' | 'lightElevation' | 'shadowOpacity'>,
+  s: Pick<Settings, 'cafeTimeMode' | 'lightAzimuth' | 'lightElevation' | 'shadowOpacity'> &
+    Partial<Pick<Settings, 'cafeLightColor' | 'cafeCycleMinutes'>>,
   now = new Date(),
 ): CafeDaylightState {
   const mode: CafeTimeMode = s.cafeTimeMode || 'auto';
   const op = s.shadowOpacity ?? DEFAULT_SHADOW_OPACITY;
+  const useColor = s.cafeLightColor !== false;
+  const neutralTint = (st: CafeDaylightState): CafeDaylightState =>
+    useColor
+      ? st
+      : {
+          ...st,
+          shadowColor: 0x3b5888,
+          litTint: [1.03, 1.02, 1.00],
+          shadowTint: [0.85, 0.88, 0.96],
+          bgTint: [1.0, 1.0, 1.0],
+        };
   if (mode === 'off') {
     return {
       period: 'day',
@@ -163,13 +175,14 @@ export function resolveCafeDaylight(
       bgTint: [1.0, 1.0, 1.0],
     };
   }
-  const cycleMs = CYCLE_DURATION_MS[mode];
+  const customMin = Math.max(1, Math.min(1440, Number.isFinite(s.cafeCycleMinutes) ? s.cafeCycleMinutes! : 20));
+  const cycleMs = mode === 'cycle-custom' ? customMin * 60 * 1000 : CYCLE_DURATION_MS[mode];
   const hour = cycleMs
     ? (((now.getTime() % cycleMs) + cycleMs) % cycleMs) / cycleMs * 24
     : mode === 'auto'
       ? now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600
       : PERIOD_HOURS[mode as CafePeriod];
-  return sampleDaylightAtHour(hour, op);
+  return neutralTint(sampleDaylightAtHour(hour, op));
 }
 
 export function lightDirectionFromAngles(

@@ -132,13 +132,16 @@ export class CafeVisitors {
 
   private desiredActors(layout: CafeLayout): string[] {
     if (layout.mode !== 'visit') return [];
+    const maxCap = this.host.settings.cafeUnlimitedVisitors ? 200 : 8;
     const chosen: string[] = [];
-    const push = (id: string, cap = 8) => {
+    const push = (id: string, cap = maxCap) => {
       if (id && !chosen.includes(id) && chosen.length < cap) chosen.push(id);
     };
-    for (const id of layout.visitors || []) push(id, 8);
+    for (const id of layout.visitors || []) push(id, maxCap);
     if (!chosen.length) {
-      const cap = evaluateCafeComfort(layout, this.host.catalog).visitorSlots;
+      const cap = this.host.settings.cafeUnlimitedVisitors
+        ? maxCap
+        : evaluateCafeComfort(layout, this.host.catalog).visitorSlots;
       for (const id of matchingCafeVisitors(layout.items, this.host.catalog, cap)) push(id, cap);
       if (chosen.length < Math.min(3, cap)) {
         for (const entry of this.host.catalog.values()) {

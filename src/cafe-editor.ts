@@ -151,9 +151,10 @@ function renderVisitorLibrary(allMatching:Set<string>){
     b.onblur=()=>hoverPreview?.hide();
     b.onclick=()=>{
      const schedule=draft.visitSchedule||'manual';
+     const unlimited=!!state.settings.cafeUnlimitedVisitors;
      if(schedule==='auto'){
       const comfort=evaluateCafeComfort(draft,state.furnitureCatalog);
-      const cap=Math.min(8,Math.max(comfort.visitorSlots,(draft.visitors||[]).length));
+      const cap=unlimited?200:Math.min(8,Math.max(comfort.visitorSlots,(draft.visitors||[]).length));
       const next=applyInviteToRoster(draft.visitors||[],ch.id,state.characters,allMatching,cap);
       const slot=currentVisitSlot();
       const prev=state.cafes?.visitStates?.[draft.id];
@@ -167,7 +168,7 @@ function renderVisitorLibrary(allMatching:Set<string>){
        const list=draft.visitors?[...draft.visitors]:[];
        const idx=list.indexOf(ch.id);
        if(idx>=0)list.splice(idx,1);
-       else if(list.length<8)list.push(ch.id);
+       else if(unlimited||list.length<8)list.push(ch.id);
        draft.visitors=list;
       });
      }
@@ -252,7 +253,9 @@ function renderVisitors(){
  const modeNote=document.getElementById('cafeVisitorModeNote');
  if(modeNote)modeNote.hidden=isVisit;
  const schedule=draft.visitSchedule||'manual';
+ const unlimited=!!state.settings.cafeUnlimitedVisitors;
  select('VisitSchedule').value=schedule;
+ input('UnlimitedVisitors').checked=unlimited;
  const comfort=evaluateCafeComfort(draft,state.furnitureCatalog);
  const slot=currentVisitSlot();
  const visitState=state.cafes?.visitStates?.[draft.id];
@@ -260,8 +263,8 @@ function renderVisitors(){
  if(shiftInfo){
   const remain=formatCountdown(slot.nextRefreshAt-Date.now());
   shiftInfo.textContent=schedule==='auto'
-   ?`${slot.shiftLabel} · 下次自动换班：${slot.nextRefreshLabel}（约 ${remain} 后）· 舒适度上限 ${comfort.visitorSlots} 位`
-   :`固定名单模式 · 当前房间舒适度 Rank ${comfort.rank.rank}（自动来访上限 ${comfort.visitorSlots} 位）`;
+   ?`${slot.shiftLabel} · 下次自动换班：${slot.nextRefreshLabel}（约 ${remain} 后）· ${unlimited?'已取消人数上限':`舒适度上限 ${comfort.visitorSlots} 位`}`
+   :`固定名单模式 · 当前房间舒适度 Rank ${comfort.rank.rank}（${unlimited?'已取消人数上限':`自动来访上限 ${comfort.visitorSlots} 位`}）`;
  }
  const inviteInfo=document.getElementById('cafeInviteInfo');
  if(inviteInfo){
@@ -280,8 +283,8 @@ function renderVisitors(){
  const hint=document.getElementById('cafeVisitorHint');
  if(hint){
   hint.textContent=schedule==='auto'
-   ?'当前为原版定时来访模式（04:00 / 16:00 自动换班）：点击下方任意学生即使用邀请券立刻请她来访，同角色不同换装不会同时出现。'
-   :'当前为固定名单模式：鼠标悬停学生按钮可预览立绘，点击即可加入或移出来访名单（最多 8 位）；不指定时会自动邀请房间内有互动的角色。';
+   ?`当前为原版定时来访模式（04:00 / 16:00 自动换班）：点击下方任意学生即使用邀请券立刻请她来访${unlimited?'（已取消上限，直接追加来访）':'，同角色不同换装不会同时出现'}。`
+   :`当前为固定名单模式：鼠标悬停学生按钮可预览立绘，点击即可加入或移出来访名单（${unlimited?'已取消上限，人数过多可能增加显卡占用':'最多 8 位'}）；不指定时会自动邀请房间内有互动的角色。`;
  }
  const speed=state.settings.cafeWalkSpeed??1;
  input('WalkSpeed').value=String(speed);
@@ -290,16 +293,20 @@ function renderVisitors(){
  const allMatchingSet=new Set(allMatchingList);
  const autoBtn=node<HTMLButtonElement>('AutoVisitorsBtn');
  if(autoBtn){
-  const addCount=Math.min(8,allMatchingList.length);
+  const addCount=unlimited?allMatchingList.length:Math.min(8,allMatchingList.length);
   autoBtn.disabled=!allMatchingList.length;
-  autoBtn.title=allMatchingList.length?`将当前房间内有互动家具的学生（共 ${allMatchingList.length} 位，最多加入 ${addCount} 位）加入来访名单`:'当前房间内暂无角色互动家具';
+  autoBtn.title=allMatchingList.length?`将当前房间内有互动家具的学生（共 ${allMatchingList.length} 位${unlimited?'，全部加入':`，最多加入 ${addCount} 位`}）加入来访名单`:'当前房间内暂无角色互动家具';
  }
  const visitors=draft.visitors||[];
  const clearBtn=node<HTMLButtonElement>('ClearVisitorsBtn');
  if(clearBtn)clearBtn.disabled=!visitors.length;
  const countEl=document.getElementById('cafeVisitorCount');
  const cap=schedule==='auto'?comfort.visitorSlots:8;
- if(countEl)countEl.textContent=schedule==='auto'?`本班来访 ${visitors.length} / ${cap}`:`已选 ${visitors.length} / 8`;
+ if(countEl){
+  countEl.textContent=unlimited
+   ?(schedule==='auto'?`本班来访 ${visitors.length} 位（无上限）`:`已选 ${visitors.length} 位（无上限）`)
+   :(schedule==='auto'?`本班来访 ${visitors.length} / ${cap}`:`已选 ${visitors.length} / 8`);
+ }
  const list=node('VisitorList');list.replaceChildren();
  const bonds=state.cafes?.bonds||{};
  if(!visitors.length){
@@ -346,17 +353,21 @@ function stopLightClock(){if(lightClockTimer!==undefined){clearInterval(lightClo
 function renderLighting(){
  if(!state)return;
  const s=state.settings;
- const lit=s.lighting!==false,sh=s.shadows!==false;
+ const lit=s.lighting!==false,sh=s.shadows!==false,useColor=s.cafeLightColor!==false;
  const mode=s.cafeTimeMode||'auto';
+ const mins=s.cafeCycleMinutes??20;
  const now=new Date();
  const dl=resolveCafeDaylight(s,now);
  select('TimeMode').value=mode;
+ node('CycleMinutesWrap').hidden=mode!=='cycle-custom';
+ if(document.activeElement!==input('CycleMinutes'))input('CycleMinutes').value=String(mins);
  const clock=formatVirtualClock(dl.virtualHour);
  const cycleLabels:Partial<Record<CafeTimeMode,string>>={
   auto:'24h 同步',
   'cycle-1h':'1h 循环',
   'cycle-20m':'20m 循环',
   'cycle-2m':'2m 快览',
+  'cycle-custom':`自定义 ${mins}m 循环`,
  };
  const cycleTag=cycleLabels[mode];
  node('TimeStatus').textContent=mode==='off'
@@ -371,6 +382,8 @@ function renderLighting(){
  const op=Math.round(s.shadowOpacity??24);
  input('Lighting').checked=lit;
  input('Shadows').checked=sh;
+ input('LightColor').checked=useColor;
+ input('LightColor').disabled=!lit;
  if(document.activeElement!==input('LightAzimuth')){input('LightAzimuth').value=String(az);node('LightAzimuthVal').textContent=az+'°';}
  if(document.activeElement!==input('LightElevation')){input('LightElevation').value=String(el);node('LightElevationVal').textContent=el+'°';}
  if(document.activeElement!==input('ShadowOpacity')){input('ShadowOpacity').value=String(op);node('ShadowOpacityVal').textContent=op+'%';}
@@ -509,6 +522,13 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
   syncLightingPreview(patch);
   void command('settings',patch);
  };
+ input('CycleMinutes').onchange=()=>{
+  const raw=input('CycleMinutes').valueAsNumber;
+  const v=Number.isFinite(raw)?Math.round(Math.max(1,Math.min(1440,raw))*10)/10:20;
+  input('CycleMinutes').value=String(v);
+  syncLightingPreview({cafeCycleMinutes:v});
+  void command('settings',{cafeCycleMinutes:v});
+ };
  input('Lighting').onchange=()=>{
   const v=input('Lighting').checked;
   syncLightingPreview({lighting:v});
@@ -518,6 +538,11 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
   const v=input('Shadows').checked;
   syncLightingPreview({shadows:v});
   void command('settings',{shadows:v});
+ };
+ input('LightColor').onchange=()=>{
+  const v=input('LightColor').checked;
+  syncLightingPreview({cafeLightColor:v});
+  void command('settings',{cafeLightColor:v});
  };
  for(const [ui,key,min,max,unit] of [
   ['LightAzimuth','lightAzimuth',-180,180,'°'],
@@ -539,9 +564,17 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
   };
  }
  node('ResetLighting').onclick=()=>{
-  const patch={lighting:true,shadows:true,cafeTimeMode:'auto' as CafeTimeMode,lightAzimuth:24,lightElevation:59,shadowOpacity:24};
+  const patch={lighting:true,shadows:true,cafeLightColor:true,cafeTimeMode:'auto' as CafeTimeMode,cafeCycleMinutes:20,lightAzimuth:24,lightElevation:59,shadowOpacity:24};
   syncLightingPreview(patch);
   void command('settings',patch);
+ };
+ input('UnlimitedVisitors').onchange=()=>{
+  const v=input('UnlimitedVisitors').checked;
+  if(state)state={...state,settings:{...state.settings,cafeUnlimitedVisitors:v}};
+  if(scene)scene.settings={...scene.settings,cafeUnlimitedVisitors:v};
+  renderVisitors();
+  if(scene&&draft)scene.setLayout(draft);
+  void command('settings',{cafeUnlimitedVisitors:v});
  };
  select('VisitSchedule').onchange=()=>edit(()=>{
   const next=select('VisitSchedule').value as 'auto'|'manual';
@@ -555,8 +588,9 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  node('VisitorLibrary').addEventListener('scroll',()=>hoverPreview?.hide(),{passive:true});
  node('EnableVisitBtn').onclick=()=>edit(()=>{
   draft.mode='visit';
+  const lim=state.settings.cafeUnlimitedVisitors?200:8;
   if((draft.visitSchedule||'manual')==='auto')rollAutoShift(false);
-  else if(!(draft.visitors?.length))draft.visitors=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
+  else if(!(draft.visitors?.length))draft.visitors=matchingCafeVisitors(draft.items,state.furnitureCatalog,lim);
  });
  node('ClearVisitorsBtn').onclick=()=>edit(()=>{draft.visitors=[];});
  input('VisitorSearch').oninput=()=>renderVisitors();
@@ -564,20 +598,22 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  select('Mode').onchange=()=>edit(()=>{
   const next=select('Mode').value as 'fixed'|'visit';
   draft.mode=next;
+  const lim=state.settings.cafeUnlimitedVisitors?200:8;
   if(next==='visit'){
    if((draft.visitSchedule||'manual')==='auto')rollAutoShift(false);
-   else if(!(draft.visitors?.length))draft.visitors=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
+   else if(!(draft.visitors?.length))draft.visitors=matchingCafeVisitors(draft.items,state.furnitureCatalog,lim);
   }
  });
  node('AutoVisitorsBtn').onclick=()=>{
-  const matched=matchingCafeVisitors(draft.items,state.furnitureCatalog,8);
+  const unlimited=!!state.settings.cafeUnlimitedVisitors;
+  const matched=matchingCafeVisitors(draft.items,state.furnitureCatalog,unlimited?200:8);
   if(!matched.length)return;
   edit(()=>{
    const list=draft.visitors?[...draft.visitors]:[];
    for(const id of matched){
-    if(!list.includes(id)&&list.length<8)list.push(id);
+    if(!list.includes(id)&&(unlimited||list.length<8))list.push(id);
    }
-   if(list.length>=8){
+   if(!unlimited&&list.length>=8){
     const matchedSet=new Set(matched);
     for(const id of matched){
      if(list.includes(id))continue;

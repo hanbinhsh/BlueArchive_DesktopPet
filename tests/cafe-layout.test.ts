@@ -251,6 +251,15 @@ test('day/night lighting transitions across morning, day, evening, and night per
   assert.equal(normalizeSettings({cafeTimeMode: 'cycle-20m'}).cafeTimeMode, 'cycle-20m');
   assert.equal(normalizeSettings({cafeTimeMode: 'cycle-1h'}).cafeTimeMode, 'cycle-1h');
   assert.equal(normalizeSettings({cafeTimeMode: 'cycle-2m'}).cafeTimeMode, 'cycle-2m');
+  assert.equal(normalizeSettings({cafeTimeMode: 'cycle-custom'}).cafeTimeMode, 'cycle-custom');
+  assert.equal(def.cafeCycleMinutes, 20);
+  assert.equal(def.cafeLightColor, true);
+  assert.equal(def.cafeUnlimitedVisitors, false);
+  assert.equal(normalizeSettings({cafeCycleMinutes: 0.2}).cafeCycleMinutes, 1);
+  assert.equal(normalizeSettings({cafeCycleMinutes: 9999}).cafeCycleMinutes, 1440);
+  assert.equal(normalizeSettings({cafeCycleMinutes: 12}).cafeCycleMinutes, 12);
+  assert.equal(normalizeSettings({cafeLightColor: false, cafeUnlimitedVisitors: true}).cafeLightColor, false);
+  assert.equal(normalizeSettings({cafeLightColor: false, cafeUnlimitedVisitors: true}).cafeUnlimitedVisitors, true);
   assert.equal(normalizeSettings({cafeTimeMode: 'bogus' as 'auto'}).cafeTimeMode, 'auto');
 
   const morning = sampleDaylightAtHour(6.5);
@@ -263,6 +272,16 @@ test('day/night lighting transitions across morning, day, evening, and night per
   assert.equal(night.period, 'night');
   assert.ok(evening.litTint[0] > evening.litTint[2], 'evening light should be warm amber');
   assert.ok(night.bgTint[0] < 0.5 && night.bgTint[2] > night.bgTint[0], 'night sky tint should be deep cool blue');
+
+  // Disabling cafeLightColor keeps rotating angles/period but neutralizes tints
+  const eveningNoColor = resolveCafeDaylight({cafeTimeMode: 'evening', cafeLightColor: false, lightAzimuth: 24, lightElevation: 59, shadowOpacity: 24});
+  assert.equal(eveningNoColor.azimuth, evening.azimuth);
+  assert.deepEqual(eveningNoColor.litTint, [1.03, 1.02, 1.0]);
+  assert.deepEqual(eveningNoColor.bgTint, [1.0, 1.0, 1.0]);
+
+  // Custom cycle time (10 minutes -> 5 real minutes = 12 virtual hours)
+  const cc5 = resolveCafeDaylight({cafeTimeMode: 'cycle-custom', cafeCycleMinutes: 10, lightAzimuth: 24, lightElevation: 59, shadowOpacity: 24}, new Date(5 * 60 * 1000));
+  assert.ok(Math.abs(cc5.virtualHour - 12) < 1e-6);
 
   const off = resolveCafeDaylight({cafeTimeMode: 'off', lightAzimuth: -90, lightElevation: 20, shadowOpacity: 24});
   assert.equal(off.period, 'day');

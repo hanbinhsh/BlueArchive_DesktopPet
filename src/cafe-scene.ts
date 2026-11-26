@@ -642,9 +642,11 @@ export class CafeScene {
   this.shadowGroup.visible=shadowsOn;
   const bgMat=(this.parts.get('@background')?.object.children[0] as T.Mesh|undefined)?.userData.bgMat as T.ShaderMaterial|undefined;
   if(bgMat?.uniforms.uTint){
-   if(this.settings.lighting)bgMat.uniforms.uTint.value.set(...dl.bgTint);
+   if(this.settings.lighting&&this.settings.cafeLightColor!==false)bgMat.uniforms.uTint.value.set(...dl.bgTint);
    else bgMat.uniforms.uTint.value.set(1,1,1);
   }
+  // Sync daylight & color tint for ALL parts including InstancedMesh room shells (@floor/@left/@right/@corner)
+  for(const p of this.parts.values())p.view?.syncBaLight(this.settings);
   const views=[...this.parts.values()].map(p=>p.view).filter((v):v is SceneView=>!!v&&!!v.root.parent);
   for(const v of views)v.update(dt,this.unitSettings(v.character.id),zero,0,false);
   if(dt>0)this.visitors.update(dt,zero);

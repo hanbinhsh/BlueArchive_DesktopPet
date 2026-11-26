@@ -102,3 +102,5 @@ select{color:var(--text);background-color:var(--surface)}select option{color:var
 .cafe-shift-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:6px 10px;margin:6px 0 8px;border-radius:8px;background:var(--subtle);font-size:12px;color:var(--muted)}
 .cafe-invite-info{color:var(--accent);font-weight:600}
 .cafe-visitor-chip .invite-tag{font-size:10px;padding:1px 5px;border-radius:999px;background:#fef3c7;color:#b45309;font-weight:700}
+.cafe-lighting-toggles{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+#cafeCycleMinutes{width:76px}

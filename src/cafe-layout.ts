@@ -47,7 +47,7 @@ export function validateCafe(layout:CafeLayout):CafeLayout {
     ![layout.floor,layout.wall,layout.background].every(id=>identifier(id,true)) || !Array.isArray(layout.items)) throw Error('咖啡馆布局格式无效');
   if (layout.mode !== undefined && layout.mode !== 'fixed' && layout.mode !== 'visit') throw Error('咖啡馆互动模式无效');
   if (layout.visitSchedule !== undefined && layout.visitSchedule !== 'auto' && layout.visitSchedule !== 'manual') throw Error('咖啡馆来访排班模式无效');
-  if (layout.visitors !== undefined && (!Array.isArray(layout.visitors) || layout.visitors.length > 20 || layout.visitors.some(v => !identifier(v)))) throw Error('来访学生列表无效');
+  if (layout.visitors !== undefined && (!Array.isArray(layout.visitors) || layout.visitors.length > 200 || layout.visitors.some(v => !identifier(v)))) throw Error('来访学生列表无效');
   if (layout.bgFeather !== undefined && !bounded(layout.bgFeather, 0, 100)) throw Error('背景羽化参数无效');
   if (layout.bgBlur !== undefined && !bounded(layout.bgBlur, 0, 100)) throw Error('背景模糊参数无效');
   const ids=new Set<string>();

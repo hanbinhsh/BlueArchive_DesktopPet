@@ -337,15 +337,17 @@ export class SceneView {
   this.audio.begin(audioEvents,s,this.furniture?'furniture':id);
  }
  hold(){this.active.paused=true;this.audio.stop(false);}
+ syncBaLight(s:Settings){
+  if(!this.roomCamera)return;
+  const dl=resolveCafeDaylight(s);
+  this.baLight.uBaLightEnabled.value=s.lighting?1:0;
+  lightDirectionFromAngles(dl.azimuth,dl.elevation,this.baLight.uBaLightDir.value);
+  this.baLight.uBaLitTint.value.set(...dl.litTint);
+  this.baLight.uBaShadowTint.value.set(...dl.shadowTint);
+ }
  update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean){
   this.outline?.apply(s.outline,s.outlineWidth,s.furnitureOutline,s.furnitureOutlineWidth);
-  if(this.roomCamera){
-   const dl=resolveCafeDaylight(s);
-   this.baLight.uBaLightEnabled.value=s.lighting?1:0;
-   lightDirectionFromAngles(dl.azimuth,dl.elevation,this.baLight.uBaLightDir.value);
-   this.baLight.uBaLitTint.value.set(...dl.litTint);
-   this.baLight.uBaShadowTint.value.set(...dl.shadowTint);
-  }
+  this.syncBaLight(s);
   const modelSize=s.viewportManual?Math.max(40,Math.round(s.size*s.modelScale/100)):s.size;
   const footPxPerSec=Math.max(20,this.walkStrideWorld*(modelSize/2)*this.camera.zoom);
   const roamRate=Math.max(0.22,Math.min(2.5,s.roamSpeed/footPxPerSec));

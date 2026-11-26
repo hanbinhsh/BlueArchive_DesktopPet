@@ -550,7 +550,7 @@ else {
        if(!/^[a-zA-Z0-9_-]{1,120}$/.test(k)||!v||typeof v!=='object')continue;
        const st=v as Record<string,unknown>;
        if(typeof st.slotKey!=='string'||!Array.isArray(st.roster))continue;
-       const roster=st.roster.filter((id):id is string=>typeof id==='string'&&/^[a-z0-9_-]{1,80}$/.test(id)).slice(0,8);
+       const roster=st.roster.filter((id):id is string=>typeof id==='string'&&/^[a-z0-9_-]{1,80}$/.test(id)).slice(0,200);
        states[k]={
         slotKey:st.slotKey.slice(0,32),
         rollNonce:typeof st.rollNonce==='number'&&Number.isFinite(st.rollNonce)?Math.max(0,Math.floor(st.rollNonce)):0,
@@ -617,7 +617,7 @@ else {
       else if(command==='cafe-visit-state'&&value&&typeof value==='object'){
        const v=value as {layoutId?:unknown;slotKey?:unknown;rollNonce?:unknown;roster?:unknown;invitedActor?:unknown;invitedAt?:unknown};
        if(typeof v.layoutId==='string'&&/^[a-zA-Z0-9_-]{1,120}$/.test(v.layoutId)&&typeof v.slotKey==='string'&&Array.isArray(v.roster)){
-        const roster=v.roster.filter((id):id is string=>typeof id==='string'&&costumeDirectories.has(id)).slice(0,8);
+        const roster=v.roster.filter((id):id is string=>typeof id==='string'&&costumeDirectories.has(id)).slice(0,200);
         const entry={
          slotKey:v.slotKey.slice(0,32),
          rollNonce:typeof v.rollNonce==='number'&&Number.isFinite(v.rollNonce)?Math.max(0,Math.floor(v.rollNonce)):0,
@@ -659,7 +659,7 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','theme','wheelPassThrough','outline','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeTimeMode','lightAzimuth','lightElevation','shadowOpacity','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','theme','wheelPassThrough','outline','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeLightColor','cafeTimeMode','cafeCycleMinutes','lightAzimuth','lightElevation','shadowOpacity','cafeUnlimitedVisitors','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldWin=sizeOf(),oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
         const newWin=sizeOf();
         if(newWin.width!==oldWin.width||newWin.height!==oldWin.height){
