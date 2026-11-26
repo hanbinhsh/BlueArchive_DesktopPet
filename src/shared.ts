@@ -40,7 +40,7 @@ export interface FurnitureCatalogItem {
   comfort?: number;
   rarity?: 'N' | 'R' | 'SR' | 'SSR';
 }
-export type CafeTimeMode = 'auto' | 'morning' | 'day' | 'evening' | 'night' | 'manual';
+export type CafeTimeMode = 'off' | 'auto' | 'cycle-1h' | 'cycle-20m' | 'cycle-2m' | 'morning' | 'day' | 'evening' | 'night' | 'manual';
 export interface Settings {
   furnitureOutline: boolean; furnitureOutlineWidth: number;
   lighting: boolean; shadows: boolean; cafeTimeMode: CafeTimeMode; lightAzimuth: number; lightElevation: number; shadowOpacity: number;
@@ -75,9 +75,9 @@ export function viewportBounds(s: Pick<Settings, 'size' | 'viewportManual' | 'vi
   return { viewportBase, modelSize, width: Math.round(viewportBase * 1.5), height: Math.round(viewportBase * 1.45) };
 }
 const validFps = (value: unknown) => typeof value === 'number' && [0, 20, 30, 60, 90, 120, 144, 160, 240].includes(value) ? value : 30;
+const VALID_CAFE_TIME_MODES = new Set<CafeTimeMode>(['off', 'auto', 'cycle-1h', 'cycle-20m', 'cycle-2m', 'morning', 'day', 'evening', 'night', 'manual']);
 const validCafeTimeMode = (value: unknown): CafeTimeMode =>
-  value === 'auto' || value === 'morning' || value === 'day' || value === 'evening' || value === 'night' || value === 'manual'
-    ? value : 'auto';
+  typeof value === 'string' && VALID_CAFE_TIME_MODES.has(value as CafeTimeMode) ? (value as CafeTimeMode) : 'auto';
 const migratedCharacter = (id: string) => id === 'midori_battle' ? 'midori_coat' : id === 'momoi_battle' ? 'momoi_coat' : id;
 export function normalizeSettings(raw: Partial<Settings>): Settings {
   const profiles: Record<string,ActionProfile>={}, speedOverrides: Record<string,SpeedOverride>={};

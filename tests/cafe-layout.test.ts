@@ -247,6 +247,10 @@ test('day/night lighting transitions across morning, day, evening, and night per
   const def = normalizeSettings({});
   assert.equal(def.cafeTimeMode, 'auto');
   assert.equal(normalizeSettings({cafeTimeMode: 'evening'}).cafeTimeMode, 'evening');
+  assert.equal(normalizeSettings({cafeTimeMode: 'off'}).cafeTimeMode, 'off');
+  assert.equal(normalizeSettings({cafeTimeMode: 'cycle-20m'}).cafeTimeMode, 'cycle-20m');
+  assert.equal(normalizeSettings({cafeTimeMode: 'cycle-1h'}).cafeTimeMode, 'cycle-1h');
+  assert.equal(normalizeSettings({cafeTimeMode: 'cycle-2m'}).cafeTimeMode, 'cycle-2m');
   assert.equal(normalizeSettings({cafeTimeMode: 'bogus' as 'auto'}).cafeTimeMode, 'auto');
 
   const morning = sampleDaylightAtHour(6.5);
@@ -259,6 +263,20 @@ test('day/night lighting transitions across morning, day, evening, and night per
   assert.equal(night.period, 'night');
   assert.ok(evening.litTint[0] > evening.litTint[2], 'evening light should be warm amber');
   assert.ok(night.bgTint[0] < 0.5 && night.bgTint[2] > night.bgTint[0], 'night sky tint should be deep cool blue');
+
+  const off = resolveCafeDaylight({cafeTimeMode: 'off', lightAzimuth: -90, lightElevation: 20, shadowOpacity: 24});
+  assert.equal(off.period, 'day');
+  assert.equal(off.azimuth, 24);
+  assert.equal(off.elevation, 59);
+
+  // 20-minute cycle advances 12 virtual hours in 10 real minutes
+  const c0 = resolveCafeDaylight({cafeTimeMode: 'cycle-20m', lightAzimuth: 24, lightElevation: 59, shadowOpacity: 24}, new Date(0));
+  const c10 = resolveCafeDaylight({cafeTimeMode: 'cycle-20m', lightAzimuth: 24, lightElevation: 59, shadowOpacity: 24}, new Date(10 * 60 * 1000));
+  assert.ok(Math.abs(c0.virtualHour - 0) < 1e-6);
+  assert.ok(Math.abs(c10.virtualHour - 12) < 1e-6);
+  assert.equal(c0.period, 'night');
+  assert.equal(c10.period, 'day');
+
   const manual = resolveCafeDaylight({cafeTimeMode: 'manual', lightAzimuth: -45, lightElevation: 40, shadowOpacity: 35});
   assert.equal(manual.azimuth, -45);
   assert.equal(manual.elevation, 40);

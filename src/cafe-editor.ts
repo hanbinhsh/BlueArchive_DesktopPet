@@ -3,7 +3,7 @@ import {cafeItem,newCafe,cell,type CafeItem,type CafeLayout} from './cafe-layout
 import {cafePresets,buildPresetLayout,matchingCafeVisitors} from './cafe-presets';
 import {bondRankFromPats,evaluateCafeComfort} from './cafe-comfort';
 import {applyInviteToRoster,currentVisitSlot,formatCountdown,INVITE_COOLDOWN_MS,rollVisitRoster} from './cafe-visit';
-import {resolveCafeDaylight} from './ba-lighting';
+import {formatVirtualClock,resolveCafeDaylight} from './ba-lighting';
 import {CafeHoverPreview} from './cafe-preview';
 import {filterFurnitureCatalog,type FurnitureFilters} from './catalog';
 import type {CafeTimeMode,PanelState,FurnitureCatalogItem} from './shared';
@@ -341,6 +341,8 @@ function ensurePresets(){
   presetSel.selectedIndex=0;
  }
 }
+let lightClockTimer:number|undefined;
+function stopLightClock(){if(lightClockTimer!==undefined){clearInterval(lightClockTimer);lightClockTimer=undefined;}}
 function renderLighting(){
  if(!state)return;
  const s=state.settings;
@@ -349,19 +351,37 @@ function renderLighting(){
  const now=new Date();
  const dl=resolveCafeDaylight(s,now);
  select('TimeMode').value=mode;
- const hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0');
- node('TimeStatus').textContent=mode==='auto'?`自动 · ${dl.label} ${hh}:${mm}`:mode==='manual'?'手动角度':`已锁定 · ${dl.label}`;
+ const clock=formatVirtualClock(dl.virtualHour);
+ const cycleLabels:Partial<Record<CafeTimeMode,string>>={
+  auto:'24h 同步',
+  'cycle-1h':'1h 循环',
+  'cycle-20m':'20m 循环',
+  'cycle-2m':'2m 快览',
+ };
+ const cycleTag=cycleLabels[mode];
+ node('TimeStatus').textContent=mode==='off'
+  ?'昼夜已关闭（原版白天）'
+  :mode==='manual'
+   ?'手动角度'
+   :cycleTag
+    ?`${cycleTag} · ${dl.label} ${clock}`
+    :`已锁定 · ${dl.label}`;
  const az=mode==='manual'?Math.round(s.lightAzimuth??24):dl.azimuth;
  const el=mode==='manual'?Math.round(s.lightElevation??59):dl.elevation;
  const op=Math.round(s.shadowOpacity??24);
  input('Lighting').checked=lit;
  input('Shadows').checked=sh;
- input('LightAzimuth').value=String(az);node('LightAzimuthVal').textContent=az+'°';
- input('LightElevation').value=String(el);node('LightElevationVal').textContent=el+'°';
- input('ShadowOpacity').value=String(op);node('ShadowOpacityVal').textContent=op+'%';
+ if(document.activeElement!==input('LightAzimuth')){input('LightAzimuth').value=String(az);node('LightAzimuthVal').textContent=az+'°';}
+ if(document.activeElement!==input('LightElevation')){input('LightElevation').value=String(el);node('LightElevationVal').textContent=el+'°';}
+ if(document.activeElement!==input('ShadowOpacity')){input('ShadowOpacity').value=String(op);node('ShadowOpacityVal').textContent=op+'%';}
  input('LightAzimuth').disabled=!lit&&!sh;
  input('LightElevation').disabled=!lit&&!sh;
  input('ShadowOpacity').disabled=!sh;
+ if(cycleTag&&!page().hidden){
+  if(lightClockTimer===undefined)lightClockTimer=window.setInterval(()=>{if(!page().hidden)renderLighting();else stopLightClock();},1000);
+ }else{
+  stopLightClock();
+ }
 }
 function draw(){
  ensurePresets();
@@ -396,6 +416,7 @@ function freshCanvas(){
  return next;
 }
 function destroyScene(){
+ stopLightClock();
  hoverPreview?.hide();
  if(!scene)return;
  const s=scene;scene=undefined;drag=undefined;orbit=undefined;

@@ -17,6 +17,7 @@ export type CafePeriod = 'morning' | 'day' | 'evening' | 'night';
 export interface CafeDaylightState {
   period: CafePeriod;
   label: string;
+  virtualHour: number;
   azimuth: number;
   elevation: number;
   shadowOpacity: number;
@@ -103,6 +104,7 @@ export function sampleDaylightAtHour(hour: number, shadowOpacityPct = DEFAULT_SH
   return {
     period,
     label: CAFE_PERIOD_LABELS[period],
+    virtualHour: h,
     azimuth: Math.round(a.azimuth + (b.azimuth - a.azimuth) * t),
     elevation: Math.round(a.elevation + (b.elevation - a.elevation) * t),
     shadowOpacity: Math.max(0.05, Math.min(0.6, shadowOpacityPct / 100)),
@@ -113,16 +115,45 @@ export function sampleDaylightAtHour(hour: number, shadowOpacityPct = DEFAULT_SH
   };
 }
 
+const CYCLE_DURATION_MS: Partial<Record<CafeTimeMode, number>> = {
+  'cycle-1h': 60 * 60 * 1000,
+  'cycle-20m': 20 * 60 * 1000,
+  'cycle-2m': 2 * 60 * 1000,
+};
+
+export function formatVirtualClock(virtualHour: number): string {
+  const hNorm = ((virtualHour % 24) + 24) % 24;
+  const totalMin = Math.floor(hNorm * 60);
+  const hh = Math.floor(totalMin / 60) % 24;
+  const mm = totalMin % 60;
+  return `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+}
+
 export function resolveCafeDaylight(
   s: Pick<Settings, 'cafeTimeMode' | 'lightAzimuth' | 'lightElevation' | 'shadowOpacity'>,
   now = new Date(),
 ): CafeDaylightState {
   const mode: CafeTimeMode = s.cafeTimeMode || 'auto';
   const op = s.shadowOpacity ?? DEFAULT_SHADOW_OPACITY;
+  if (mode === 'off') {
+    return {
+      period: 'day',
+      label: '已关闭',
+      virtualHour: 12.5,
+      azimuth: DEFAULT_LIGHT_AZIMUTH,
+      elevation: DEFAULT_LIGHT_ELEVATION,
+      shadowOpacity: Math.max(0.05, Math.min(0.6, op / 100)),
+      shadowColor: 0x3b5888,
+      litTint: [1.03, 1.02, 1.00],
+      shadowTint: [0.85, 0.88, 0.96],
+      bgTint: [1.0, 1.0, 1.0],
+    };
+  }
   if (mode === 'manual') {
     return {
       period: 'day',
       label: '自定义',
+      virtualHour: 12.5,
       azimuth: s.lightAzimuth ?? DEFAULT_LIGHT_AZIMUTH,
       elevation: s.lightElevation ?? DEFAULT_LIGHT_ELEVATION,
       shadowOpacity: Math.max(0.05, Math.min(0.6, op / 100)),
@@ -132,7 +163,12 @@ export function resolveCafeDaylight(
       bgTint: [1.0, 1.0, 1.0],
     };
   }
-  const hour = mode === 'auto' ? now.getHours() + now.getMinutes() / 60 : PERIOD_HOURS[mode];
+  const cycleMs = CYCLE_DURATION_MS[mode];
+  const hour = cycleMs
+    ? (((now.getTime() % cycleMs) + cycleMs) % cycleMs) / cycleMs * 24
+    : mode === 'auto'
+      ? now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600
+      : PERIOD_HOURS[mode as CafePeriod];
   return sampleDaylightAtHour(hour, op);
 }
 
