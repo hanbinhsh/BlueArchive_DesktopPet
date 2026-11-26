@@ -143,6 +143,11 @@ test('all 20 official cafe presets are 100% official BA templates and build vali
     assert.ok(visitors.includes(expected), `official-01 visit visitors should include ${expected}, got ${JSON.stringify(visitors)}`);
   }
   assert.deepEqual(matchingCafeVisitors(cafe01Visit.items, catalog, 8), visitors);
+  // Verify official-16 (崔尼蒂原木系列) has 0 interactive furniture in BA so visitors stays empty
+  const trinity16Visit = buildPresetLayout('official-16', catalog, 'visit');
+  assert.ok(trinity16Visit, 'official-16 should build in visit mode');
+  assert.deepEqual(trinity16Visit.visitors, []);
+  assert.deepEqual(matchingCafeVisitors(trinity16Visit.items, catalog, 8), []);
 });
 
 test('diving pool and recessed portal wall furniture GLBs use BA_clipStencil=7 without bogus BA_liquidReceiver', () => {

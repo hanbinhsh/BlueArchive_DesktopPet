@@ -1,8 +1,7 @@
 import * as T from 'three';
 import { SceneView } from './scene-view';
 import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layout';
-import { matchingCafeVisitors } from './cafe-presets';
-import { bondRankFromPats, evaluateCafeComfort } from './cafe-comfort';
+import { bondRankFromPats } from './cafe-comfort';
 import { createContactShadowMesh, isShadowCasterMesh, resolveCafeDaylight } from './ba-lighting';
 import { drawSpeechBubbleTexture, getCafeEmoteTexture, type CafeEmoteKind } from './cafe-emotes';
 import type { FurnitureCatalogItem, FurnitureParticipantVariant, Settings } from './shared';
@@ -134,27 +133,8 @@ export class CafeVisitors {
     if (layout.mode !== 'visit') return [];
     const maxCap = this.host.settings.cafeUnlimitedVisitors ? 200 : 8;
     const chosen: string[] = [];
-    const push = (id: string, cap = maxCap) => {
-      if (id && !chosen.includes(id) && chosen.length < cap) chosen.push(id);
-    };
-    for (const id of layout.visitors || []) push(id, maxCap);
-    if (!chosen.length) {
-      const cap = this.host.settings.cafeUnlimitedVisitors
-        ? maxCap
-        : evaluateCafeComfort(layout, this.host.catalog).visitorSlots;
-      for (const id of matchingCafeVisitors(layout.items, this.host.catalog, cap)) push(id, cap);
-      if (chosen.length < Math.min(3, cap)) {
-        for (const entry of this.host.catalog.values()) {
-          for (const v of entry.variants) {
-            for (const p of v.participants) {
-              push(p.characterId, cap);
-              if (chosen.length >= Math.min(4, cap)) break;
-            }
-            if (chosen.length >= Math.min(4, cap)) break;
-          }
-          if (chosen.length >= Math.min(4, cap)) break;
-        }
-      }
+    for (const id of layout.visitors || []) {
+      if (id && !chosen.includes(id) && chosen.length < maxCap) chosen.push(id);
     }
     return chosen;
   }
