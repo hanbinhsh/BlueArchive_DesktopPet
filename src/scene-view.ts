@@ -19,7 +19,7 @@ import { updateFxBillboard } from './fx-billboard';
 import { attachPoolWater } from './pool-water';
 import { PlanarMirror } from './mirror-surface';
 import { AudioPlayer } from './audio-player';
-import { attachBaToonLighting,createBaLightUniforms,isHaloObject,lightDirectionFromAngles,type BaLightUniforms } from './ba-lighting';
+import { attachBaToonLighting,createBaLightUniforms,isHaloObject,lightDirectionFromAngles,resolveCafeDaylight,type BaLightUniforms } from './ba-lighting';
 type Tracks = {node:number;keys:[number,boolean][]}[];
 const npcFrames=npcFraming as unknown as Record<string,Record<string,ClipFraming>>;
 const isCameraPath=(frame:ClipFraming):frame is CameraFrame[]=>Array.isArray(frame[0]);
@@ -143,8 +143,11 @@ export class SceneView {
   for(const material of this.materials){const update=attachLiquidReceiver(material,gltf.scene);if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){const update=await attachColourMaterial(material as THREE.MeshBasicMaterial,gltf.parser,this.textures);if(update)this.fxUpdates.push(update);}
   if(this.roomCamera){
+   const dl=resolveCafeDaylight(settings);
    this.baLight.uBaLightEnabled.value=settings.lighting?1:0;
-   lightDirectionFromAngles(settings.lightAzimuth,settings.lightElevation,this.baLight.uBaLightDir.value);
+   lightDirectionFromAngles(dl.azimuth,dl.elevation,this.baLight.uBaLightDir.value);
+   this.baLight.uBaLitTint.value.set(...dl.litTint);
+   this.baLight.uBaShadowTint.value.set(...dl.shadowTint);
    const furnRoots=new Set(gltf.scene.children.filter(o=>o.name.startsWith('furniture_')));
    const isFurnNode=(o:THREE.Object3D)=>{
     if(furniture?.standalone)return true;
@@ -337,8 +340,11 @@ export class SceneView {
  update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean){
   this.outline?.apply(s.outline,s.outlineWidth,s.furnitureOutline,s.furnitureOutlineWidth);
   if(this.roomCamera){
+   const dl=resolveCafeDaylight(s);
    this.baLight.uBaLightEnabled.value=s.lighting?1:0;
-   lightDirectionFromAngles(s.lightAzimuth,s.lightElevation,this.baLight.uBaLightDir.value);
+   lightDirectionFromAngles(dl.azimuth,dl.elevation,this.baLight.uBaLightDir.value);
+   this.baLight.uBaLitTint.value.set(...dl.litTint);
+   this.baLight.uBaShadowTint.value.set(...dl.shadowTint);
   }
   const modelSize=s.viewportManual?Math.max(40,Math.round(s.size*s.modelScale/100)):s.size;
   const footPxPerSec=Math.max(20,this.walkStrideWorld*(modelSize/2)*this.camera.zoom);

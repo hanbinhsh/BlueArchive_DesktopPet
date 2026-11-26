@@ -1,7 +1,9 @@
 import {blankCafeStore,validateCafe,type CafeLayout,type CafeRef,type CafeStore,type CafeView} from './cafe-layout';
+import {evaluateCafeComfort} from './cafe-comfort';
+import {currentVisitSlot,rollVisitRoster} from './cafe-visit';
 import {PopupMenu} from './popup-menu';
 import {characterGroup} from './library';
-import {buildFurnitureCatalog,characterMeta,type EmptyFurnitureRecord} from './catalog';
+import {buildFurnitureCatalog,characterMeta,isRecruitableCharacter,type EmptyFurnitureRecord} from './catalog';
 import { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, screen, powerMonitor, dialog, net, protocol, type MenuItemConstructorOptions } from 'electron';
 import { readFileSync, writeFileSync, renameSync, mkdirSync, readdirSync, appendFileSync,copyFileSync,existsSync } from 'node:fs';
 import path from 'node:path';
@@ -542,6 +544,23 @@ else {
       for(const [k,v] of Object.entries(raw.bonds))if(/^[a-z0-9_-]{1,80}$/.test(k)&&typeof v==='number'&&Number.isFinite(v)&&v>=0)bonds[k]=Math.floor(v);
       cafes.bonds=bonds;
      }
+     if(raw.visitStates&&typeof raw.visitStates==='object'){
+      const states:Record<string,{slotKey:string;rollNonce:number;roster:string[];invitedActor?:string;invitedAt?:number}>={};
+      for(const [k,v] of Object.entries(raw.visitStates)){
+       if(!/^[a-zA-Z0-9_-]{1,120}$/.test(k)||!v||typeof v!=='object')continue;
+       const st=v as Record<string,unknown>;
+       if(typeof st.slotKey!=='string'||!Array.isArray(st.roster))continue;
+       const roster=st.roster.filter((id):id is string=>typeof id==='string'&&/^[a-z0-9_-]{1,80}$/.test(id)).slice(0,8);
+       states[k]={
+        slotKey:st.slotKey.slice(0,32),
+        rollNonce:typeof st.rollNonce==='number'&&Number.isFinite(st.rollNonce)?Math.max(0,Math.floor(st.rollNonce)):0,
+        roster,
+        ...(typeof st.invitedActor==='string'&&/^[a-z0-9_-]{1,80}$/.test(st.invitedActor)?{invitedActor:st.invitedActor}:{}),
+        ...(typeof st.invitedAt==='number'&&Number.isFinite(st.invitedAt)&&st.invitedAt>0?{invitedAt:Math.floor(st.invitedAt)}:{}),
+       };
+      }
+      cafes.visitStates=states;
+     }
     }catch(err){copyFileSync(cafePath,cafePath+'.bak');cafes=blankCafeStore();console.error(err);}
     loadEmptyFurniture();
     loadCharacter();
@@ -595,6 +614,29 @@ else {
     ipcMain.handle('panel:command', (e, command, value) => {
       if (!panelTrusted(e)) throw new Error('Invalid sender');
       if(command==='cafe-save')saveLayout(value as CafeLayout);
+      else if(command==='cafe-visit-state'&&value&&typeof value==='object'){
+       const v=value as {layoutId?:unknown;slotKey?:unknown;rollNonce?:unknown;roster?:unknown;invitedActor?:unknown;invitedAt?:unknown};
+       if(typeof v.layoutId==='string'&&/^[a-zA-Z0-9_-]{1,120}$/.test(v.layoutId)&&typeof v.slotKey==='string'&&Array.isArray(v.roster)){
+        const roster=v.roster.filter((id):id is string=>typeof id==='string'&&costumeDirectories.has(id)).slice(0,8);
+        const entry={
+         slotKey:v.slotKey.slice(0,32),
+         rollNonce:typeof v.rollNonce==='number'&&Number.isFinite(v.rollNonce)?Math.max(0,Math.floor(v.rollNonce)):0,
+         roster,
+         ...(typeof v.invitedActor==='string'&&costumeDirectories.has(v.invitedActor)?{invitedActor:v.invitedActor}:{}),
+         ...(typeof v.invitedAt==='number'&&Number.isFinite(v.invitedAt)&&v.invitedAt>0?{invitedAt:Math.floor(v.invitedAt)}:{}),
+        };
+        const nextStates={...(cafes.visitStates||{}),[v.layoutId]:entry};
+        cafes={...cafes,visitStates:nextStates};
+        const idx=cafes.layouts.findIndex(l=>l.id===v.layoutId);
+        if(idx>=0&&cafes.layouts[idx].visitSchedule==='auto'){
+         const updated={...cafes.layouts[idx],visitors:roster};
+         const layouts=cafes.layouts.map((l,i)=>i===idx?updated:l);
+         cafes={...cafes,layouts};
+         if(cafes.active===v.layoutId&&windowAlive())win.webContents.send('pet:cafe-layout',updated);
+        }
+        persist();
+       }
+      }
       else if(command==='cafe-show'&&typeof value==='string')cafeMode(value);
       else if(command==='cafe-preview')setLiveCafe(value?value as CafeLayout:null);
       else if(command==='cafe-view'&&value&&typeof value==='object'){const v=value as Partial<CafeView>;setCafeView(Number(v.yaw??0),Number(v.pitch??0),Number(v.roll??0));}
@@ -617,7 +659,7 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','theme','wheelPassThrough','outline','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','lightAzimuth','lightElevation','shadowOpacity','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','theme','wheelPassThrough','outline','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeTimeMode','lightAzimuth','lightElevation','shadowOpacity','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldWin=sizeOf(),oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
         const newWin=sizeOf();
         if(newWin.width!==oldWin.width||newWin.height!==oldWin.height){
@@ -691,9 +733,45 @@ else {
     ipcMain.on('pet:error', (e, value) => { if (trusted(e) && typeof value === 'string') { failed = true; loadError = value.slice(0, 3000); pauseAutomatic(); applyHit(); updatePanel(); refreshMenu(); console.error(loadError); } });
     let cursorWasInside = false;
     let tick = 0;
+    const checkAutoVisitShift = () => {
+      if (!inCafeMode() || liveCafe) return;
+      const idx = cafes.layouts.findIndex(l => l.id === cafes.active);
+      if (idx < 0) return;
+      const cur = cafes.layouts[idx];
+      if (cur.mode !== 'visit' || cur.visitSchedule !== 'auto') return;
+      const slot = currentVisitSlot();
+      const prevState = cafes.visitStates?.[cur.id];
+      if (prevState && prevState.slotKey === slot.slotKey && prevState.roster.length) return;
+      const comfort = evaluateCafeComfort(cur, furnitureCatalogCache);
+      const summaries = costumes.map(c => ({
+        id: c.directory,
+        name: c.name,
+        thumbnail: null,
+        modelKind: c.modelKind,
+        recruitable: isRecruitableCharacter(c.directory),
+      }));
+      const roster = rollVisitRoster({
+        layout: cur,
+        catalog: furnitureCatalogCache,
+        characters: summaries,
+        capacity: comfort.visitorSlots,
+        seedKey: `${slot.slotKey}:${cur.id}:0`,
+      });
+      const updated = { ...cur, visitors: roster };
+      cafes = {
+        ...cafes,
+        layouts: cafes.layouts.map((l, i) => (i === idx ? updated : l)),
+        visitStates: { ...(cafes.visitStates || {}), [cur.id]: { slotKey: slot.slotKey, rollNonce: 0, roster } },
+      };
+      persist();
+      if (windowAlive()) win.webContents.send('pet:cafe-layout', updated);
+      updatePanel();
+    };
+    checkAutoVisitShift();
     ticker = setInterval(() => {
       if(quitting||!windowAlive())return;
       automaticTick();
+      if (tick % 3750 === 0) checkAutoVisitShift();
       if (dragOrigin) {
         const cursor = screen.getCursorScreenPoint();
         const x = Math.round(dragOrigin.window.x + cursor.x - dragOrigin.mouse.x);

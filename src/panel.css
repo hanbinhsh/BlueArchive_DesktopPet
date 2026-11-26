@@ -89,3 +89,16 @@ select{color:var(--text);background-color:var(--surface)}select option{color:var
 #cafeSaved{margin-right:auto;color:var(--muted)}
 #page-furniture>.page-heading{position:sticky;top:-12px;z-index:2;background:var(--bg);padding:12px 0;margin:-12px 0 8px}
 .grid.model-family{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:112px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:thin}
+.cafe-comfort-bar{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--subtle);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.cafe-comfort-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px}
+.cafe-rank-badge{padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--surface);font-weight:700;font-size:11px;letter-spacing:.02em}
+.cafe-comfort-yield{margin-left:auto;font-size:11px;color:var(--muted)}
+.cafe-comfort-meter{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.cafe-comfort-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#0284c7);transition:width .25s ease}
+.cafe-comfort-sets{display:flex;flex-wrap:wrap;gap:5px}
+.cafe-comfort-sets:empty{display:none}
+.cafe-set-pill{font-size:11px;padding:2px 7px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.cafe-set-pill.active{border-color:var(--accent);color:var(--accent);background:var(--accent-bg);font-weight:600}
+.cafe-shift-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:6px 10px;margin:6px 0 8px;border-radius:8px;background:var(--subtle);font-size:12px;color:var(--muted)}
+.cafe-invite-info{color:var(--accent);font-weight:600}
+.cafe-visitor-chip .invite-tag{font-size:10px;padding:1px 5px;border-radius:999px;background:#fef3c7;color:#b45309;font-weight:700}

@@ -7,7 +7,9 @@ import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
 import * as THREE from 'three';
-import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles} from '../src/ba-lighting';
+import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles, resolveCafeDaylight, sampleDaylightAtHour} from '../src/ba-lighting';
+import {bondRankFromPats, evaluateCafeComfort} from '../src/cafe-comfort';
+import {applyInviteToRoster, currentVisitSlot, rollVisitRoster} from '../src/cafe-visit';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
   return {
@@ -239,6 +241,84 @@ test('BA toon lighting and shadow caster filters keep faces gentle, protect halo
   assert.equal(isShadowCasterMesh(auxMesh), false);
   const fxMesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), fx);
   assert.equal(isShadowCasterMesh(fxMesh), false);
+});
+
+test('day/night lighting transitions across morning, day, evening, and night periods', () => {
+  const def = normalizeSettings({});
+  assert.equal(def.cafeTimeMode, 'auto');
+  assert.equal(normalizeSettings({cafeTimeMode: 'evening'}).cafeTimeMode, 'evening');
+  assert.equal(normalizeSettings({cafeTimeMode: 'bogus' as 'auto'}).cafeTimeMode, 'auto');
+
+  const morning = sampleDaylightAtHour(6.5);
+  const day = sampleDaylightAtHour(12.5);
+  const evening = sampleDaylightAtHour(17.75);
+  const night = sampleDaylightAtHour(22.5);
+  assert.equal(morning.period, 'morning');
+  assert.equal(day.period, 'day');
+  assert.equal(evening.period, 'evening');
+  assert.equal(night.period, 'night');
+  assert.ok(evening.litTint[0] > evening.litTint[2], 'evening light should be warm amber');
+  assert.ok(night.bgTint[0] < 0.5 && night.bgTint[2] > night.bgTint[0], 'night sky tint should be deep cool blue');
+  const manual = resolveCafeDaylight({cafeTimeMode: 'manual', lightAzimuth: -45, lightElevation: 40, shadowOpacity: 35});
+  assert.equal(manual.azimuth, -45);
+  assert.equal(manual.elevation, 40);
+  assert.ok(Math.abs(manual.shadowOpacity - 0.35) < 1e-6);
+});
+
+test('comfort system computes official BA furniture comfort, set bonuses, rank tiers, and bond ranks', () => {
+  const root = path.resolve(__dirname, '..');
+  const rawEmpty = JSON.parse(fs.readFileSync(path.join(root, 'furniture', 'catalog.json'), 'utf8')) as EmptyFurnitureRecord[];
+  const catalog = buildFurnitureCatalog([], rawEmpty);
+  const emptyRoom = newCafe('空房');
+  const emptyComfort = evaluateCafeComfort(emptyRoom, catalog);
+  assert.equal(emptyComfort.baseComfort, 40); // f1 (20) + f2 (20)
+  assert.equal(emptyComfort.rank.rank, 1);
+  assert.equal(emptyComfort.visitorSlots, 3);
+
+  const preset01 = buildPresetLayout('official-01', catalog, 'visit')!;
+  const presetComfort = evaluateCafeComfort(preset01, catalog);
+  assert.ok(presetComfort.baseComfort > 2000, `official-01 base comfort should be high, got ${presetComfort.baseComfort}`);
+  assert.ok(presetComfort.setBonus >= 500, `official-01 should earn cafe set bonus, got ${presetComfort.setBonus}`);
+  assert.ok(presetComfort.rank.rank >= 7, `official-01 should reach high cafe rank, got ${presetComfort.rank.rank}`);
+  assert.ok(presetComfort.activeSets.some(s => s.name === '咖啡厅系列' && s.bonus > 0));
+
+  assert.equal(bondRankFromPats(0).level, 1);
+  assert.equal(bondRankFromPats(2).level, 2);
+  assert.ok(bondRankFromPats(100).level >= 25);
+});
+
+test('visit schedule matches official 04:00/16:00 shifts, avoids duplicate student costumes, and applies invitation tickets', () => {
+  assert.equal(currentVisitSlot(new Date(2026, 4, 10, 3, 30)).slotKey, '2026-05-09-16');
+  assert.equal(currentVisitSlot(new Date(2026, 4, 10, 4, 0)).slotKey, '2026-05-10-04');
+  assert.equal(currentVisitSlot(new Date(2026, 4, 10, 15, 59)).slotKey, '2026-05-10-04');
+  assert.equal(currentVisitSlot(new Date(2026, 4, 10, 16, 0)).slotKey, '2026-05-10-16');
+
+  const chars = [
+    {id: 'shiroko', name: '白子 · 原版', thumbnail: null, modelKind: 'sd' as const, recruitable: true},
+    {id: 'shiroko_riding', name: '白子 · 骑行服', thumbnail: null, modelKind: 'sd' as const, recruitable: true},
+    {id: 'hoshino', name: '星野 · 原版', thumbnail: null, modelKind: 'sd' as const, recruitable: true},
+    {id: 'serika', name: '芹香 · 原版', thumbnail: null, modelKind: 'sd' as const, recruitable: true},
+    {id: 'nonomi', name: '野宫 · 原版', thumbnail: null, modelKind: 'sd' as const, recruitable: true},
+    {id: 'ayane', name: '绫音 · 原版', thumbnail: null, modelKind: 'sd' as const, recruitable: true},
+  ];
+  const layout = newCafe('测试来访');
+  const roster = rollVisitRoster({
+    layout,
+    catalog: [],
+    characters: chars,
+    capacity: 5,
+    seedKey: '2026-05-10-04:test:0',
+    invitedActor: 'shiroko_riding',
+  });
+  assert.equal(roster[0], 'shiroko_riding');
+  assert.ok(!roster.includes('shiroko'), 'same student alt costume must not visit simultaneously');
+  assert.equal(roster.length, 5);
+
+  // Applying invitation ticket for shiroko replaces shiroko_riding cleanly
+  const afterInvite = applyInviteToRoster(roster, 'shiroko', chars, new Set(['hoshino']), 5);
+  assert.equal(afterInvite[0], 'shiroko');
+  assert.ok(!afterInvite.includes('shiroko_riding'));
+  assert.ok(afterInvite.includes('hoshino'), 'interactive student should be preserved when possible');
 });
 
 test('centered empty furniture GLBs have zero stray prefab/animation XZ offset', () => {

@@ -1,6 +1,7 @@
 import catalogMetaRaw from './catalog-meta.json';
 import furnitureSets from './furniture-sets.json';
 import npcIdentities from './npc-identities.json';
+import { getFurnitureComfortInfo } from './cafe-comfort';
 import { characterGroup } from './library';
 import type { CharacterSummary, Furniture, FurnitureCatalogItem, FurnitureParticipantVariant, ModelKind } from './shared';
 
@@ -280,6 +281,7 @@ export function buildFurnitureCatalog(
     if (variants.some(v => v.partySize >= 3)) tags.push('三人互动');
 
     const setId = entry.subCategory === 'Trophy' ? 126 : sets.items[entry.id];
+    const comfortInfo = getFurnitureComfortInfo(entry.id);
     result.push({
       id: entry.id,
       name: entry.name,
@@ -292,6 +294,8 @@ export function buildFurnitureCatalog(
       tags,
       variants,
       emptyVariants: emptyVariants.get(entry.id),
+      comfort: comfortInfo.comfort,
+      rarity: comfortInfo.rarity,
       ...(setId ? { set: { id: setId, name: sets.labels[setId] } } : {}),
     });
   }

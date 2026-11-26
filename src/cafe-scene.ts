@@ -3,7 +3,7 @@ import {SceneView} from './scene-view';
 import {FrameClock} from './frame-clock';
 import {CafeVisitors} from './cafe-visitors';
 import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef} from './cafe-layout';
-import {isShadowCasterMesh,lightDirectionFromAngles} from './ba-lighting';
+import {isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight} from './ba-lighting';
 import type {Settings,FurnitureCatalogItem} from './shared';
 
 type Portal={holes:{mesh:T.Mesh;bias:number}[]; holeAncestors:Set<T.Object3D>; covers:T.Mesh[]; interiors:T.Mesh[]; interiorAncestors:Set<T.Object3D>};
@@ -20,6 +20,7 @@ uniform float uTexAspect;
 uniform float uFeather;
 uniform float uBlur;
 uniform vec2 uTexel;
+uniform vec3 uTint;
 varying vec2 vUv;
 vec2 coverUv(vec2 uv){
  vec2 c=uv-0.5;
@@ -60,7 +61,7 @@ void main(){
   sum+=texture2D(uMap,clamp(baseUv+vec2(-s2.x,-s2.y)*0.707,0.001,0.999))*0.05;
   col=sum;
  }
- gl_FragColor=vec4(col.rgb,col.a*alpha);
+ gl_FragColor=vec4(col.rgb*uTint,col.a*alpha);
  #include <colorspace_fragment>
 }`;
 
@@ -503,6 +504,7 @@ export class CafeScene {
       uFeather:{value:(this.layout?.bgFeather??30)/100},
       uBlur:{value:(this.layout?.bgBlur??25)/100},
       uTexel:{value:new T.Vector2(1/imgW,1/imgH)},
+      uTint:{value:new T.Vector3(1,1,1)},
      },
      vertexShader:BG_VERTEX,
      fragmentShader:BG_FRAGMENT,
@@ -630,12 +632,19 @@ export class CafeScene {
   this.rendering=true;
   try{
   const shadowsOn=!!this.settings.shadows;
+  const dl=resolveCafeDaylight(this.settings);
   this.renderer.shadowMap.enabled=shadowsOn;
   this.renderer.shadowMap.autoUpdate=false;
   this.sunLight.castShadow=shadowsOn;
-  lightDirectionFromAngles(this.settings.lightAzimuth,this.settings.lightElevation,this.sunLight.position).multiplyScalar(24);
-  this.shadowMat.opacity=(this.settings.shadowOpacity??24)/100;
+  lightDirectionFromAngles(dl.azimuth,dl.elevation,this.sunLight.position).multiplyScalar(24);
+  this.shadowMat.opacity=dl.shadowOpacity;
+  this.shadowMat.color.setHex(dl.shadowColor);
   this.shadowGroup.visible=shadowsOn;
+  const bgMat=(this.parts.get('@background')?.object.children[0] as T.Mesh|undefined)?.userData.bgMat as T.ShaderMaterial|undefined;
+  if(bgMat?.uniforms.uTint){
+   if(this.settings.lighting)bgMat.uniforms.uTint.value.set(...dl.bgTint);
+   else bgMat.uniforms.uTint.value.set(1,1,1);
+  }
   const views=[...this.parts.values()].map(p=>p.view).filter((v):v is SceneView=>!!v&&!!v.root.parent);
   for(const v of views)v.update(dt,this.unitSettings(v.character.id),zero,0,false);
   if(dt>0)this.visitors.update(dt,zero);
@@ -817,6 +826,7 @@ export class CafeScene {
   if(this.overrides.has(id)){void this.visitors.patFurniture(id);return;}
   const v=this.parts.get(id)?.view;if(v?.furniture)v.play(v.furniture.id,this.unitSettings(v.character.id),true);
  }
+ welcomeVisitor(actor:string){this.visitors.welcomeVisitor(actor);}
  private isOutOfBounds(i:CafeItem,p:Part){
   const foot=(i.mount==='floor'&&!p.baseBox.isEmpty()?p.baseBox:p.box).clone().applyMatrix4(p.object.matrixWorld);
   return Math.abs(i.x)>this.layout.width/2||Math.abs(i.z)>this.layout.depth/2||

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { SceneView } from './scene-view';
 import type { CafeRef } from './cafe-layout';
+import { bondRankFromPats } from './cafe-comfort';
 import type { CharacterSummary, FurnitureCatalogItem, Settings } from './shared';
 
 const PREVIEW_W = 192;
@@ -84,7 +85,10 @@ export class CafeHoverPreview {
     this.el.classList.add('is-character');
     this.titleEl.textContent = char.name;
     const parts = [char.school, char.club].filter(Boolean);
-    if (bond !== undefined) parts.push(`♥ ${bond}`);
+    if (bond !== undefined) {
+      const rank = bondRankFromPats(bond);
+      parts.push(`羁绊 Lv.${rank.level} (♥${bond})`);
+    }
     this.metaEl.textContent = parts.join(' · ') || '来访学生';
     this.metaEl.hidden = !this.metaEl.textContent;
     this.setImage(char.thumbnail || null, '暂无立绘');
@@ -94,6 +98,8 @@ export class CafeHoverPreview {
 
   showFurniture(item: FurnitureCatalogItem, anchor: HTMLElement) {
     const parts: string[] = [];
+    if (item.rarity) parts.push(item.rarity);
+    if (item.comfort) parts.push(`舒适度 +${item.comfort}`);
     if (item.set?.name) parts.push(item.set.name);
     else if (item.subCategoryLabel) parts.push(item.subCategoryLabel);
     if (item.variants.length) {

@@ -2,7 +2,9 @@ import * as T from 'three';
 import { SceneView } from './scene-view';
 import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layout';
 import { matchingCafeVisitors } from './cafe-presets';
-import { createContactShadowMesh, isShadowCasterMesh } from './ba-lighting';
+import { bondRankFromPats, evaluateCafeComfort } from './cafe-comfort';
+import { createContactShadowMesh, isShadowCasterMesh, resolveCafeDaylight } from './ba-lighting';
+import { drawSpeechBubbleTexture, getCafeEmoteTexture, type CafeEmoteKind } from './cafe-emotes';
 import type { FurnitureCatalogItem, FurnitureParticipantVariant, Settings } from './shared';
 
 const IDLE_LINES = [
@@ -25,7 +27,7 @@ const PAT_LINES = [
   '感觉充满干劲了 ✨',
 ];
 
-type VisitorState = 'idle' | 'walk' | 'wait-group' | 'interact' | 'pat';
+type VisitorState = 'idle' | 'walk' | 'wait-group' | 'interact' | 'pat' | 'greet';
 
 interface Visitor {
   actor: string;
@@ -44,8 +46,14 @@ interface Visitor {
   targetItemId?: string;
   bubble?: T.Sprite;
   bubbleTex?: T.CanvasTexture;
+  bubbleOwnedTex?: boolean;
+  bubbleBaseScale?: [number, number];
+  bubbleAge: number;
+  bubbleDuration: number;
   bubbleTimer: number;
   bubbleCooldown: number;
+  bubbleKind?: string;
+  greetCooldown: number;
   hearts: Array<{ sprite: T.Sprite; age: number; vx: number; vy: number }>;
   loading: boolean;
   placed: boolean;
@@ -78,58 +86,6 @@ export interface VisitorHost {
 }
 
 const cellKey = (gx: number, gz: number) => `${gx},${gz}`;
-
-function drawBubbleTexture(text: string, accent: boolean): T.CanvasTexture {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 144;
-  const ctx = canvas.getContext('2d')!;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  ctx.font = '600 34px "Microsoft YaHei", "Segoe UI", sans-serif';
-  const metrics = ctx.measureText(text);
-  const padX = 34;
-  const w = Math.min(488, Math.max(180, Math.ceil(metrics.width + padX * 2)));
-  const h = 84;
-  const x = (canvas.width - w) / 2;
-  const y = 14;
-  const r = 24;
-
-  ctx.save();
-  ctx.shadowColor = 'rgba(16, 36, 58, 0.22)';
-  ctx.shadowBlur = 12;
-  ctx.shadowOffsetY = 4;
-  ctx.fillStyle = accent ? '#fff4f8' : '#ffffff';
-  ctx.strokeStyle = accent ? '#f06292' : '#4fa8db';
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(canvas.width / 2 + 14, y + h);
-  ctx.lineTo(canvas.width / 2, y + h + 22);
-  ctx.lineTo(canvas.width / 2 - 14, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-  ctx.stroke();
-
-  ctx.fillStyle = accent ? '#b8255f' : '#1f364d';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(text, canvas.width / 2, y + h / 2 + 1, w - 28);
-
-  const tex = new T.CanvasTexture(canvas);
-  tex.colorSpace = T.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
-}
 
 function makeHeartTexture(): T.CanvasTexture {
   const canvas = document.createElement('canvas');
@@ -177,23 +133,23 @@ export class CafeVisitors {
   private desiredActors(layout: CafeLayout): string[] {
     if (layout.mode !== 'visit') return [];
     const chosen: string[] = [];
-    const push = (id: string) => {
-      if (id && !chosen.includes(id) && chosen.length < 8) chosen.push(id);
+    const push = (id: string, cap = 8) => {
+      if (id && !chosen.includes(id) && chosen.length < cap) chosen.push(id);
     };
-    for (const id of layout.visitors || []) push(id);
+    for (const id of layout.visitors || []) push(id, 8);
     if (!chosen.length) {
-      // Auto-invite all matching interactive students for the room's furniture (up to 8)
-      for (const id of matchingCafeVisitors(layout.items, this.host.catalog, 8)) push(id);
-      if (chosen.length < 3) {
+      const cap = evaluateCafeComfort(layout, this.host.catalog).visitorSlots;
+      for (const id of matchingCafeVisitors(layout.items, this.host.catalog, cap)) push(id, cap);
+      if (chosen.length < Math.min(3, cap)) {
         for (const entry of this.host.catalog.values()) {
           for (const v of entry.variants) {
             for (const p of v.participants) {
-              push(p.characterId);
-              if (chosen.length >= 4) break;
+              push(p.characterId, cap);
+              if (chosen.length >= Math.min(4, cap)) break;
             }
-            if (chosen.length >= 4) break;
+            if (chosen.length >= Math.min(4, cap)) break;
           }
-          if (chosen.length >= 4) break;
+          if (chosen.length >= Math.min(4, cap)) break;
         }
       }
     }
@@ -249,8 +205,11 @@ export class CafeVisitors {
         yaw: (Math.random() - 0.5) * 1.4,
         walkBlend: 0,
         path: [],
+        bubbleAge: 0,
+        bubbleDuration: 0,
         bubbleTimer: 0,
-        bubbleCooldown: 5 + Math.random() * 10,
+        bubbleCooldown: 3.5 + Math.random() * 6,
+        greetCooldown: 4 + Math.random() * 6,
         hearts: [],
         loading: true,
         placed: ready,
@@ -695,6 +654,8 @@ export class CafeVisitors {
             mv.state = 'wait-group';
             mv.view?.play('idle', ms, true);
           }
+          // Official BA Cafe detail: pop '!' emote when spotting an interactive furniture
+          this.showEmote(mv, 'exclamation', 2.2);
         }
         this.checkGroupArrival(grp);
         return true;
@@ -716,23 +677,69 @@ export class CafeVisitors {
     this.host.overrideFurniture(grp.itemId, grp.primaryActor, grp.interaction);
   }
 
-  private showBubble(v: Visitor, text: string, duration = 3.6, accent = false) {
-    if (v.bubble) {
-      v.bubble.removeFromParent();
-      (v.bubble.material as T.SpriteMaterial).dispose();
-      v.bubbleTex?.dispose();
-    }
-    const tex = drawBubbleTexture(text, accent);
+  private clearBubble(v: Visitor) {
+    if (!v.bubble) return;
+    v.bubble.removeFromParent();
+    (v.bubble.material as T.SpriteMaterial).dispose();
+    if (v.bubbleOwnedTex) v.bubbleTex?.dispose();
+    v.bubble = undefined;
+    v.bubbleTex = undefined;
+    v.bubbleOwnedTex = false;
+    v.bubbleBaseScale = undefined;
+    v.bubbleKind = undefined;
+    v.bubbleTimer = 0;
+    v.bubbleAge = 0;
+    v.bubbleDuration = 0;
+  }
+
+  private showEmote(v: Visitor, kind: CafeEmoteKind, duration = 2.8) {
+    this.clearBubble(v);
+    const tex = getCafeEmoteTexture(kind);
     const mat = new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
     const sprite = new T.Sprite(mat);
-    sprite.scale.set(1.9, 0.54, 1);
+    const baseW = 0.78, baseH = 0.72;
+    sprite.scale.set(baseW * 0.25, baseH * 0.25, 1);
+    sprite.position.set(v.x, 1.48, v.z);
+    sprite.renderOrder = 9500;
+    sprite.userData.BA_auxiliary = true;
+    this.overlayGroup.add(sprite);
+    v.bubble = sprite;
+    v.bubbleTex = tex;
+    v.bubbleOwnedTex = false;
+    v.bubbleBaseScale = [baseW, baseH];
+    v.bubbleAge = 0;
+    v.bubbleDuration = duration;
+    v.bubbleTimer = duration;
+    v.bubbleKind = 'emote:' + kind;
+  }
+
+  private showBubble(v: Visitor, text: string, duration = 3.6, accent: 'blue' | 'pink' | 'gold' = 'blue') {
+    this.clearBubble(v);
+    const tex = drawSpeechBubbleTexture(text, accent);
+    const mat = new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
+    const sprite = new T.Sprite(mat);
+    const baseW = 1.9, baseH = 0.54;
+    sprite.scale.set(baseW * 0.25, baseH * 0.25, 1);
     sprite.position.set(v.x, 1.55, v.z);
     sprite.renderOrder = 9500;
     sprite.userData.BA_auxiliary = true;
     this.overlayGroup.add(sprite);
     v.bubble = sprite;
     v.bubbleTex = tex;
+    v.bubbleOwnedTex = true;
+    v.bubbleBaseScale = [baseW, baseH];
+    v.bubbleAge = 0;
+    v.bubbleDuration = duration;
     v.bubbleTimer = duration;
+    v.bubbleKind = 'text';
+  }
+
+  welcomeVisitor(actor: string) {
+    const v = this.visitors.get(actor);
+    if (v && v.object.visible) {
+      this.showEmote(v, 'happy', 3.4);
+      this.spawnHearts(v);
+    }
   }
 
   private spawnHearts(v: Visitor) {
@@ -768,8 +775,15 @@ export class CafeVisitors {
     const line = PAT_LINES[Math.floor(Math.random() * PAT_LINES.length)];
     let bond = 0;
     try { if (this.host.onPat) bond = await this.host.onPat(actor); } catch { /* ignore */ }
-    const label = bond > 0 ? `♥${bond} ${line}` : `♥ ${line}`;
-    this.showBubble(v, label, 3.8, true);
+    const prevRank = bondRankFromPats(Math.max(0, bond - 1));
+    const nextRank = bondRankFromPats(bond);
+    if (bond > 0 && nextRank.level > prevRank.level) {
+      this.showBubble(v, `★ 羁绊 Lv.${nextRank.level}！${line}`, 4.2, 'gold');
+    } else if (bond > 0) {
+      this.showBubble(v, `♥Lv.${nextRank.level} ${line}`, 3.8, 'pink');
+    } else {
+      this.showEmote(v, 'heart', 3.0);
+    }
   }
 
   async pat(actor: string) {
@@ -827,18 +841,26 @@ export class CafeVisitors {
       }
     }
 
-    for (const v of this.visitors.values()) {
-      // Update bubbles
+    const daylight = resolveCafeDaylight(this.host.settings);
+    const visitorList = [...this.visitors.values()];
+
+    for (const v of visitorList) {
+      // Update bubbles with elastic pop-in, subtle float, and clean fade-out
       if (v.bubble && v.bubbleTimer > 0) {
-        v.bubble.position.set(v.x, 1.55, v.z);
+        v.bubbleAge += dt;
         v.bubbleTimer -= dt;
-        if (v.bubbleTimer <= 0) {
-          v.bubble.removeFromParent();
-          (v.bubble.material as T.SpriteMaterial).dispose();
-          v.bubbleTex?.dispose();
-          v.bubble = undefined;
-          v.bubbleTex = undefined;
+        const baseY = v.bubbleKind === 'text' ? 1.55 : 1.48;
+        const bob = Math.sin(v.bubbleAge * 4.2) * 0.025;
+        v.bubble.position.set(v.x, baseY + bob, v.z);
+        if (v.bubbleBaseScale) {
+          const tIn = Math.min(1, v.bubbleAge / 0.22);
+          // Slight overshoot bounce (0.25 -> 1.12 -> 1.0)
+          const pop = tIn < 0.7 ? 0.25 + (tIn / 0.7) * 0.87 : 1.12 - ((tIn - 0.7) / 0.3) * 0.12;
+          v.bubble.scale.set(v.bubbleBaseScale[0] * pop, v.bubbleBaseScale[1] * pop, 1);
         }
+        const fadeOut = v.bubbleTimer < 0.25 ? Math.max(0, v.bubbleTimer / 0.25) : 1;
+        (v.bubble.material as T.SpriteMaterial).opacity = fadeOut;
+        if (v.bubbleTimer <= 0) this.clearBubble(v);
       }
       // Update heart particles
       for (let i = v.hearts.length - 1; i >= 0; i--) {
@@ -860,14 +882,57 @@ export class CafeVisitors {
       }
       const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
       let viewSettings = this.visitorSettings(v.actor);
+      if (v.greetCooldown > 0) v.greetCooldown = Math.max(0, v.greetCooldown - dt);
 
-      // Periodic idle/walk speech bubbles (silent text bubble, matching official BA Cafe; voice plays on pat/tap).
+      // Student-to-student greeting: two nearby idle/walking visitors pause, face each other, and exchange emotes!
+      if ((v.state === 'idle' || v.state === 'walk') && !v.targetItemId && v.greetCooldown <= 0 && !v.bubble) {
+        for (const other of visitorList) {
+          if (other === v || !other.view || !other.placed || other.targetItemId || other.greetCooldown > 0 || other.bubble) continue;
+          if (other.state !== 'idle' && other.state !== 'walk') continue;
+          const dist = Math.hypot(other.x - v.x, other.z - v.z);
+          if (dist > 0.35 && dist < 1.15 && Math.random() < 0.04) {
+            const emotes: CafeEmoteKind[] = ['chat', 'note', 'happy'];
+            const pick = emotes[Math.floor(Math.random() * emotes.length)];
+            v.state = 'greet';
+            v.path = [];
+            v.walkBlend = 0;
+            v.timer = 2.3;
+            v.greetCooldown = 22 + Math.random() * 14;
+            v.yaw = Math.atan2(other.x - v.x, other.z - v.z);
+            v.object.rotation.y = v.yaw;
+            v.view.play('idle', viewSettings, true);
+            this.showEmote(v, pick, 2.3);
+
+            other.state = 'greet';
+            other.path = [];
+            other.walkBlend = 0;
+            other.timer = 2.3;
+            other.greetCooldown = 22 + Math.random() * 14;
+            other.yaw = Math.atan2(v.x - other.x, v.z - other.z);
+            other.object.rotation.y = other.yaw;
+            other.view.play('idle', this.visitorSettings(other.actor), true);
+            this.showEmote(other, pick === 'chat' ? 'happy' : pick, 2.3);
+            break;
+          }
+        }
+      }
+
+      // Periodic overhead emoticon bubbles (75% authentic BA icon emotes, 25% short speech lines)
       if (v.state === 'idle' || v.state === 'walk') {
         v.bubbleCooldown -= dt;
         if (v.bubbleCooldown <= 0 && !v.bubble) {
-          v.bubbleCooldown = 11 + Math.random() * 14;
-          if (Math.random() < 0.55) {
-            this.showBubble(v, IDLE_LINES[Math.floor(Math.random() * IDLE_LINES.length)], 3.4, false);
+          v.bubbleCooldown = 7 + Math.random() * 10;
+          if (Math.random() < 0.72) {
+            if (Math.random() < 0.76) {
+              const pool: CafeEmoteKind[] = daylight.period === 'night'
+                ? ['sleep', 'sleep', 'note', 'dots', 'sparkle', 'happy']
+                : daylight.period === 'evening'
+                  ? ['note', 'sparkle', 'happy', 'dots', 'question']
+                  : ['note', 'sparkle', 'happy', 'dots', 'question', 'note'];
+              this.showEmote(v, pool[Math.floor(Math.random() * pool.length)], 2.8);
+            } else {
+              this.showBubble(v, IDLE_LINES[Math.floor(Math.random() * IDLE_LINES.length)], 3.4, 'blue');
+            }
           }
         }
       }
@@ -878,6 +943,12 @@ export class CafeVisitors {
           v.state = 'idle';
           v.timer = 2.5 + Math.random() * 3;
           v.view.play('idle', viewSettings, true);
+        }
+      } else if (v.state === 'greet') {
+        v.timer -= dt;
+        if (v.timer <= 0) {
+          v.state = 'idle';
+          v.timer = 1.5 + Math.random() * 2.5;
         }
       } else if (v.state === 'interact' || v.state === 'wait-group') {
         // Driven by ActiveGroup lifecycle above
@@ -916,6 +987,7 @@ export class CafeVisitors {
             v.state = 'idle';
             v.timer = 0.4 + Math.random() * 0.6;
             v.view.play('idle', viewSettings, true);
+            if (!v.bubble && Math.random() < 0.5) this.showEmote(v, 'sweat', 2.0);
           } else {
             const [tx, tz] = this.gridToWorld(txCell, tzCell);
             const dx = tx - v.x, dz = tz - v.z;
@@ -972,7 +1044,7 @@ export class CafeVisitors {
         sm.opacity = Math.min(1, 0.85 * ((this.host.settings.shadowOpacity ?? 24) / 24));
       }
       if (v.object.visible) {
-        v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group');
+        v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group' || v.state === 'greet');
       }
     }
   }
@@ -993,6 +1065,7 @@ export class CafeVisitors {
       pos: [+v.x.toFixed(2), +v.z.toFixed(2)],
       targetItemId: v.targetItemId || '',
       hasBubble: !!v.bubble,
+      bubbleKind: v.bubbleKind || '',
       audio: v.view?.audio.diagnostics(),
     }));
   }
@@ -1010,11 +1083,7 @@ export class CafeVisitors {
     if (v.targetItemId && this.groups.has(v.targetItemId)) {
       this.forceReleaseGroup(v.targetItemId);
     }
-    if (v.bubble) {
-      v.bubble.removeFromParent();
-      (v.bubble.material as T.SpriteMaterial).dispose();
-      v.bubbleTex?.dispose();
-    }
+    this.clearBubble(v);
     for (const h of v.hearts) {
       h.sprite.removeFromParent();
       (h.sprite.material as T.SpriteMaterial).dispose();

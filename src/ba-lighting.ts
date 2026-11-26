@@ -1,13 +1,140 @@
 import * as THREE from 'three';
+import type { CafeTimeMode, Settings } from './shared';
 
 export interface BaLightUniforms {
   uBaLightEnabled: { value: number };
   uBaLightDir: { value: THREE.Vector3 };
+  uBaLitTint: { value: THREE.Vector3 };
+  uBaShadowTint: { value: THREE.Vector3 };
 }
 
 export const DEFAULT_LIGHT_AZIMUTH = 24;
 export const DEFAULT_LIGHT_ELEVATION = 59;
 export const DEFAULT_SHADOW_OPACITY = 24;
+
+export type CafePeriod = 'morning' | 'day' | 'evening' | 'night';
+
+export interface CafeDaylightState {
+  period: CafePeriod;
+  label: string;
+  azimuth: number;
+  elevation: number;
+  shadowOpacity: number;
+  shadowColor: number;
+  litTint: [number, number, number];
+  shadowTint: [number, number, number];
+  bgTint: [number, number, number];
+}
+
+interface TimeKeyframe {
+  hour: number;
+  azimuth: number;
+  elevation: number;
+  shadowColor: [number, number, number];
+  litTint: [number, number, number];
+  shadowTint: [number, number, number];
+  bgTint: [number, number, number];
+}
+
+const KEYFRAMES: TimeKeyframe[] = [
+  // 00:00 Night (warm cafe interior overhead lamp, deep indigo dusk outside)
+  { hour: 0, azimuth: 12, elevation: 72, shadowColor: [30, 44, 82], litTint: [0.96, 0.94, 0.91], shadowTint: [0.75, 0.79, 0.93], bgTint: [0.36, 0.43, 0.64] },
+  // 04:30 Late Night
+  { hour: 4.5, azimuth: 10, elevation: 70, shadowColor: [32, 46, 86], litTint: [0.96, 0.94, 0.92], shadowTint: [0.76, 0.80, 0.93], bgTint: [0.40, 0.47, 0.68] },
+  // 06:30 Morning (soft rose-gold sunrise from left-front)
+  { hour: 6.5, azimuth: -30, elevation: 34, shadowColor: [75, 92, 140], litTint: [1.06, 1.00, 0.96], shadowTint: [0.84, 0.86, 0.96], bgTint: [1.04, 0.93, 0.89] },
+  // 09:30 Day start (classic bright BA cafe)
+  { hour: 9.5, azimuth: 18, elevation: 56, shadowColor: [59, 88, 136], litTint: [1.03, 1.02, 1.00], shadowTint: [0.85, 0.88, 0.96], bgTint: [1.00, 1.00, 1.00] },
+  // 12:30 Midday (official BA canonical)
+  { hour: 12.5, azimuth: 24, elevation: 59, shadowColor: [59, 88, 136], litTint: [1.03, 1.02, 1.00], shadowTint: [0.85, 0.88, 0.96], bgTint: [1.00, 1.00, 1.00] },
+  // 15:30 Late Afternoon
+  { hour: 15.5, azimuth: 42, elevation: 48, shadowColor: [64, 82, 130], litTint: [1.04, 1.00, 0.96], shadowTint: [0.84, 0.86, 0.95], bgTint: [1.02, 0.96, 0.90] },
+  // 17:45 Evening / Golden Hour
+  { hour: 17.75, azimuth: 68, elevation: 28, shadowColor: [76, 64, 112], litTint: [1.08, 0.94, 0.84], shadowTint: [0.79, 0.78, 0.93], bgTint: [1.04, 0.78, 0.64] },
+  // 19:45 Twilight -> Night
+  { hour: 19.75, azimuth: 18, elevation: 68, shadowColor: [34, 48, 88], litTint: [0.97, 0.94, 0.91], shadowTint: [0.76, 0.79, 0.93], bgTint: [0.44, 0.49, 0.70] },
+  // 24:00 Wrap back to 00:00
+  { hour: 24, azimuth: 12, elevation: 72, shadowColor: [30, 44, 82], litTint: [0.96, 0.94, 0.91], shadowTint: [0.75, 0.79, 0.93], bgTint: [0.36, 0.43, 0.64] },
+];
+
+const PERIOD_HOURS: Record<CafePeriod, number> = {
+  morning: 6.5,
+  day: 12.5,
+  evening: 17.75,
+  night: 22.0,
+};
+
+export const CAFE_PERIOD_LABELS: Record<CafePeriod, string> = {
+  morning: '清晨',
+  day: '白天',
+  evening: '黄昏',
+  night: '夜晚',
+};
+
+export function cafePeriodFromHour(hour: number): CafePeriod {
+  const h = ((hour % 24) + 24) % 24;
+  if (h >= 5 && h < 9) return 'morning';
+  if (h >= 9 && h < 16) return 'day';
+  if (h >= 16 && h < 19.5) return 'evening';
+  return 'night';
+}
+
+function lerp3(a: [number, number, number], b: [number, number, number], t: number): [number, number, number] {
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+
+export function sampleDaylightAtHour(hour: number, shadowOpacityPct = DEFAULT_SHADOW_OPACITY): CafeDaylightState {
+  const h = ((hour % 24) + 24) % 24;
+  let a = KEYFRAMES[0];
+  let b = KEYFRAMES[KEYFRAMES.length - 1];
+  for (let i = 0; i < KEYFRAMES.length - 1; i++) {
+    if (h >= KEYFRAMES[i].hour && h <= KEYFRAMES[i + 1].hour) {
+      a = KEYFRAMES[i];
+      b = KEYFRAMES[i + 1];
+      break;
+    }
+  }
+  const span = Math.max(0.001, b.hour - a.hour);
+  const rawT = Math.max(0, Math.min(1, (h - a.hour) / span));
+  const t = rawT * rawT * (3 - 2 * rawT); // smoothstep
+  const sc = lerp3(a.shadowColor, b.shadowColor, t);
+  const shadowColor = ((Math.round(sc[0]) & 255) << 16) | ((Math.round(sc[1]) & 255) << 8) | (Math.round(sc[2]) & 255);
+  const period = cafePeriodFromHour(h);
+  return {
+    period,
+    label: CAFE_PERIOD_LABELS[period],
+    azimuth: Math.round(a.azimuth + (b.azimuth - a.azimuth) * t),
+    elevation: Math.round(a.elevation + (b.elevation - a.elevation) * t),
+    shadowOpacity: Math.max(0.05, Math.min(0.6, shadowOpacityPct / 100)),
+    shadowColor,
+    litTint: lerp3(a.litTint, b.litTint, t),
+    shadowTint: lerp3(a.shadowTint, b.shadowTint, t),
+    bgTint: lerp3(a.bgTint, b.bgTint, t),
+  };
+}
+
+export function resolveCafeDaylight(
+  s: Pick<Settings, 'cafeTimeMode' | 'lightAzimuth' | 'lightElevation' | 'shadowOpacity'>,
+  now = new Date(),
+): CafeDaylightState {
+  const mode: CafeTimeMode = s.cafeTimeMode || 'auto';
+  const op = s.shadowOpacity ?? DEFAULT_SHADOW_OPACITY;
+  if (mode === 'manual') {
+    return {
+      period: 'day',
+      label: '自定义',
+      azimuth: s.lightAzimuth ?? DEFAULT_LIGHT_AZIMUTH,
+      elevation: s.lightElevation ?? DEFAULT_LIGHT_ELEVATION,
+      shadowOpacity: Math.max(0.05, Math.min(0.6, op / 100)),
+      shadowColor: 0x3b5888,
+      litTint: [1.03, 1.02, 1.00],
+      shadowTint: [0.85, 0.88, 0.96],
+      bgTint: [1.0, 1.0, 1.0],
+    };
+  }
+  const hour = mode === 'auto' ? now.getHours() + now.getMinutes() / 60 : PERIOD_HOURS[mode];
+  return sampleDaylightAtHour(hour, op);
+}
 
 export function lightDirectionFromAngles(
   azimuthDeg = DEFAULT_LIGHT_AZIMUTH,
@@ -22,8 +149,6 @@ export function lightDirectionFromAngles(
   return out.set(Math.sin(az) * c, Math.sin(el), Math.cos(az) * c).normalize();
 }
 
-// Default world-space sun direction (~(5, 20.6, 11.3)).
-// Positive X and Z ensures both left (+X) and right (+Z) cafe walls face the light and receive soft drop shadows.
 export const BA_SUN_DIRECTION = lightDirectionFromAngles(DEFAULT_LIGHT_AZIMUTH, DEFAULT_LIGHT_ELEVATION);
 
 export function createBaLightUniforms(
@@ -34,6 +159,8 @@ export function createBaLightUniforms(
   return {
     uBaLightEnabled: { value: enabled ? 1 : 0 },
     uBaLightDir: { value: lightDirectionFromAngles(azimuthDeg, elevationDeg) },
+    uBaLitTint: { value: new THREE.Vector3(1.03, 1.02, 1.0) },
+    uBaShadowTint: { value: new THREE.Vector3(0.85, 0.88, 0.96) },
   };
 }
 
@@ -87,12 +214,14 @@ export function attachBaToonLighting(
   const isFace = opts.isFace ?? (opts.isCharacter && isFaceMaterialName(material.name));
   const faceFactor = isFace ? 1.0 : opts.isCharacter ? 0.0 : 0.25;
   const rimStrength = isFace ? 0.02 : opts.isCharacter ? 0.09 : 0.02;
-  const key = `BA-toon-v2-${opts.isCharacter ? (isFace ? 'face' : 'char') : 'furn'}`;
+  const key = `BA-toon-v3-${opts.isCharacter ? (isFace ? 'face' : 'char') : 'furn'}`;
 
   material.userData.BA_toonLit = true;
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uBaLightEnabled = shared.uBaLightEnabled;
     shader.uniforms.uBaLightDir = shared.uBaLightDir;
+    shader.uniforms.uBaLitTint = shared.uBaLitTint;
+    shader.uniforms.uBaShadowTint = shared.uBaShadowTint;
     shader.uniforms.uBaFaceFactor = { value: faceFactor };
     shader.uniforms.uBaRimStrength = { value: rimStrength };
 
@@ -118,6 +247,8 @@ vBaViewNormal = baVNLen > 1e-4 ? baVN / baVNLen : vec3( 0.0 );`,
       `varying vec3 vBaViewNormal;
 uniform float uBaLightEnabled;
 uniform vec3 uBaLightDir;
+uniform vec3 uBaLitTint;
+uniform vec3 uBaShadowTint;
 uniform float uBaFaceFactor;
 uniform float uBaRimStrength;
 ` +
@@ -130,11 +261,11 @@ if ( uBaLightEnabled > 0.5 && baNLen > 0.5 ) {
   vec3 baL = normalize( ( viewMatrix * vec4( uBaLightDir, 0.0 ) ).xyz );
   float baNdl = dot( baN, baL );
   float baRamp = smoothstep( -0.20, 0.22, baNdl );
-  vec3 baShadowTint = mix( vec3( 0.85, 0.88, 0.96 ), vec3( 0.95, 0.96, 0.99 ), uBaFaceFactor );
-  vec3 baLitTint = vec3( 1.03, 1.02, 1.00 );
+  vec3 baShadow = mix( uBaShadowTint, vec3( 0.95, 0.96, 0.99 ), uBaFaceFactor );
+  vec3 baLit = mix( uBaLitTint, mix( vec3( 1.0 ), uBaLitTint, 0.45 ), uBaFaceFactor );
   float baFresnel = pow( 1.0 - max( 0.0, abs( baN.z ) ), 3.0 );
   float baRim = baFresnel * smoothstep( -0.05, 0.55, baNdl ) * uBaRimStrength;
-  diffuseColor.rgb = diffuseColor.rgb * mix( baShadowTint, baLitTint, baRamp ) + vec3( 0.95, 0.98, 1.0 ) * baRim;
+  diffuseColor.rgb = diffuseColor.rgb * mix( baShadow, baLit, baRamp ) + uBaLitTint * baRim;
 }`,
       );
   };
