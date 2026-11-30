@@ -154,6 +154,9 @@ test('attachCafeSmoke preserves AlphaBlend_Add RGB for partial vertex alpha (0 <
   const compiled: any = {uniforms: {}, vertexShader: '#include <uv_vertex>\n#include <project_vertex>', fragmentShader: '#include <map_fragment>\n#include <color_fragment>\n#include <premultiplied_alpha_fragment>\n#include <colorspace_fragment>'};
   mat.onBeforeCompile(compiled, {} as any);
   assert.ok(!compiled.fragmentShader.includes('diffuseColor.rgb*=particleColor.a'), `${kind} must not dim RGB by partial vertex alpha`);
-  if (kind !== 'channel') assert.ok(compiled.fragmentShader.includes('float baScale='), `${kind} must use baScale for hybrid premultiplied sRGB encoding`);
+  if (kind !== 'channel') {
+   assert.ok(compiled.fragmentShader.includes('float baScale='), `${kind} must use baScale for hybrid premultiplied sRGB encoding`);
+   assert.ok(!compiled.fragmentShader.includes('gl_FragColor.a=max(gl_FragColor.a,'), `${kind} must not inflate OneMinusSrcAlpha alpha with RGB max (darkens blush)`);
+  }
  }
 });

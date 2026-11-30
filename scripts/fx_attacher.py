@@ -176,16 +176,7 @@ def attach_effect(
         texture_cache[cache_key] = index
         return index
 
-    parent_is_head = doc['nodes'][parent_node].get('name', '') == 'Bip001 Head'
-    BLUSH_NAMES = {'l', 'r', 'l (1)', 'r (1)', 'l back', 'r back', 'l back (1)', 'r back (1)', 'l_glow', 'r_glow', 'l_blush', 'r_blush'}
-
-    def has_local_blush_descendant(node_dict):
-        r = node_dict.get('renderer', {})
-        if node_dict.get('particle') and r.get('m_RenderMode') == 0 and r.get('m_RenderAlignment') == 2:
-            return True
-        return any(has_local_blush_descendant(ch) for ch in node_dict.get('children', []))
-
-    def visit(n, parent, ctrl, active=True, triggered=False, level=0, spawn=None, root_clock=None, head_rot_identity=True):
+    def visit(n, parent, ctrl, active=True, triggered=False, level=0, spawn=None, root_clock=None):
         root_clock = root_clock or ctrl
         if n.get('activationWindows'):
             for window in n['activationWindows']:
@@ -194,7 +185,7 @@ def attach_effect(
                     continue
                 clone = {**n, 'active': True}
                 clone.pop('activationWindows')
-                visit(clone, parent, scoped, active, triggered, level, spawn, root_clock, head_rot_identity)
+                visit(clone, parent, scoped, active, triggered, level, spawn, root_clock)
             return
         if level > 8:
             return
@@ -204,10 +195,6 @@ def attach_effect(
         index = len(doc['nodes'])
         x, y, z = n['position']
         qx, qy, qz, qw = n['rotation']
-        # Prevent cheek blush local quads on Bip001 Head from clipping behind the 3D nose tip
-        if parent_is_head and head_rot_identity and n['name'].strip().lower() in BLUSH_NAMES and has_local_blush_descendant(n):
-            y += 0.011 if 'back' not in n['name'].lower() and 'glow' not in n['name'].lower() else 0.0095
-        child_head_identity = head_rot_identity and abs(qx) < 0.01 and abs(qy) < 0.01 and abs(qz) < 0.01 and abs(abs(qw) - 1.0) < 0.01
         doc['nodes'].append({
             'name': f'{namespace}_{index}_{n["name"]}',
             'translation': [-x, y, z],
@@ -584,10 +571,10 @@ def attach_effect(
                         child = copy.deepcopy(sub_nodes[sub['target']])
                         reparent(child, n)
                         child['active'] = True
-                        visit(child, index, copy.deepcopy(ctrl), active, True, level + 1, {'parent': name, 'event': sub['type'], 'properties': sub['properties'] & 31}, root_clock, head_rot_identity=child_head_identity)
+                        visit(child, index, copy.deepcopy(ctrl), active, True, level + 1, {'parent': name, 'event': sub['type'], 'properties': sub['properties'] & 31}, root_clock)
 
         for child in n.get('children', []):
-            visit(child, index, ctrl, active, root_clock=root_clock, head_rot_identity=child_head_identity)
+            visit(child, index, ctrl, active, root_clock=root_clock)
 
     visit(effect, parent_node, control)
     return entry

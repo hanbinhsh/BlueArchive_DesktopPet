@@ -89,7 +89,7 @@ test('#21 hanae exposes official Formation Pickup clip as pickup action with pic
   assert.equal(hanae.audio?.pickup?.some((e) => e.clip.includes('hanae_formation_select')), true);
 });
 
-test('#20 & #22 hikari and hibiki_cheerleader action FX use sRGB texture decoding, bilinear samplers & blush clearance', () => {
+test('#20 & #22 hikari and hibiki_cheerleader action FX use sRGB texture decoding, bilinear samplers & official blush transforms', () => {
   const hikari = loadGlbJson('characters/hikari/model.glb');
   const fxMats = hikari.materials.filter((m: any) => m.extras?.BA_smokeFx);
   assert.ok(fxMats.length > 0);
@@ -99,7 +99,12 @@ test('#20 & #22 hikari and hibiki_cheerleader action FX use sRGB texture decodin
   const hibiki = loadGlbJson('characters/hibiki_cheerleader/model.glb');
   const blushL = hibiki.nodes.find((n: any) => n.name.endsWith('_L') && n.name.includes('action_fx'));
   assert.ok(blushL);
-  assert.ok(blushL.translation[1] > 0.095, `expected blush Y > 0.095, got ${blushL.translation[1]}`);
+  assert.ok(Math.abs(blushL.translation[1] - 0.0857) < 0.002, `expected official Unity blush Y ~0.0857 (no +0.011 offset), got ${blushL.translation[1]}`);
+
+  const miyo = loadGlbJson('characters/miyo/model.glb');
+  const miyoBlush = miyo.nodes.find((n: any) => n.name.endsWith('_L Back') && n.name.includes('action_fx'));
+  assert.ok(miyoBlush);
+  assert.ok(miyoBlush.translation[1] < 0.09, `expected Miyo blush L Back flush on cheek (<0.09), got ${miyoBlush.translation[1]}`);
 });
 
 test('#1-#16 empty & interactive furniture GLB invariants hold', () => {
