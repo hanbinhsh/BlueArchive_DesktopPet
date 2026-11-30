@@ -99,3 +99,37 @@ def compact(doc, binary):
     for v in referenced:v['bufferView']=mapping[v['bufferView']]
     doc['bufferViews']=views
     return output
+
+
+def sanitize_cubicspline_quat_tangents(doc, binary):
+    """Replace bogus identity quaternion tangents (0, 0, 0, +-1) on CUBICSPLINE
+    rotation samplers (written by AssetRipperExporter instead of zero tangents)
+    with zero tangents (0, 0, 0, 0). Mutates binary in-place and returns count."""
+    fixed = 0
+    seen = set()
+    for anim in doc.get('animations', []):
+        for ch in anim.get('channels', []):
+            if ch.get('target', {}).get('path') != 'rotation':
+                continue
+            sampler = anim['samplers'][ch['sampler']]
+            if sampler.get('interpolation') != 'CUBICSPLINE':
+                continue
+            out_idx = sampler['output']
+            if out_idx in seen:
+                continue
+            seen.add(out_idx)
+            acc = doc['accessors'][out_idx]
+            if acc.get('componentType') != 5126 or acc.get('type') != 'VEC4':
+                continue
+            view = doc['bufferViews'][acc['bufferView']]
+            stride = view.get('byteStride', 16)
+            base = view.get('byteOffset', 0) + acc.get('byteOffset', 0)
+            n_keys = acc['count'] // 3
+            for k in range(n_keys):
+                for slot in (0, 2):
+                    pos = base + (k * 3 + slot) * stride
+                    tx, ty, tz, tw = struct.unpack_from('<4f', binary, pos)
+                    if abs(tx) < 1e-6 and abs(ty) < 1e-6 and abs(tz) < 1e-6 and abs(abs(tw) - 1.0) < 1e-5:
+                        struct.pack_into('<4f', binary, pos, 0.0, 0.0, 0.0, 0.0)
+                        fixed += 1
+    return fixed

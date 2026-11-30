@@ -30,6 +30,9 @@ const vertexShader=`
 attribute vec3 smoothNormal;
 uniform float outlineWidth;
 varying vec3 outlineWorld;
+#ifdef USE_ALPHA_CUTOUT
+varying vec2 vOutlineUv;
+#endif
 void main(){
  vec3 objectNormal=smoothNormal;
  #include <skinbase_vertex>
@@ -38,6 +41,9 @@ void main(){
  vec3 transformed=position;
  #include <morphtarget_vertex>
  #include <skinning_vertex>
+ #ifdef USE_ALPHA_CUTOUT
+ vOutlineUv=uv;
+ #endif
  outlineWorld=(modelMatrix*vec4(transformed,1.)).xyz;
  vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);
  vec3 viewNormal=skinScale>1e-6?normalize(normalMatrix*objectNormal):vec3(0.);
@@ -49,6 +55,28 @@ void main(){
  #include <clipping_planes_vertex>
 }`;
 
+function isHairAlphaOutline(mesh:THREE.Mesh,materials:THREE.Material[],furniture:boolean){
+ if(furniture||!materials.length)return false;
+ if(materials.some(m=>!m.transparent||!m.colorWrite||m.userData.BA_stencil||m.userData.BA_mirrorSurface||m.userData.BA_cafeParticle||m.userData.BA_waterFx||m.userData.BA_maskedFx||m.userData.BA_smokeFx||m.userData.BA_sourceShader))return false;
+ if(materials.every(m=>/(?:^|_)hair_alpha$/i.test(m.name)))return true;
+ if(!materials.every(m=>/^CH\d+_Alpha$/i.test(m.name)))return false;
+ const skin=mesh as THREE.SkinnedMesh;
+ if(!skin.isSkinnedMesh||!skin.skeleton)return false;
+ const jAttr=mesh.geometry.getAttribute('skinIndex'),wAttr=mesh.geometry.getAttribute('skinWeight');
+ if(!jAttr||!wAttr)return false;
+ let hairW=0,totalW=0;
+ for(let i=0;i<jAttr.count;i++){
+  for(let k=0;k<4;k++){
+   const w=wAttr.getComponent(i,k);
+   if(w<=.05)continue;
+   totalW+=w;
+   const bone=skin.skeleton.bones[jAttr.getComponent(i,k)];
+   if(bone&&/hair|head/i.test(bone.name))hairW+=w;
+  }
+ }
+ return totalW>0&&hairW/totalW>.5;
+}
+
 export class ModelOutline{
  readonly meshes:THREE.Mesh[]=[];
  private outlines:{ mesh:THREE.Mesh; material:THREE.ShaderMaterial; furniture:boolean }[]=[];
@@ -57,31 +85,41 @@ export class ModelOutline{
   const originals:THREE.Mesh[]=[];root.traverse(o=>{if((o as THREE.Mesh).isMesh&&!o.userData.BA_auxiliary)originals.push(o as THREE.Mesh);});
   for(const mesh of originals){
    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
-   if(materials.some(m=>m.transparent||!m.colorWrite||m.userData.BA_stencil||m.userData.BA_mirrorSurface||m.userData.BA_cafeParticle||m.userData.BA_waterFx))continue;
+   const furniture=isFurniture(mesh);
+   const hairAlpha=isHairAlphaOutline(mesh,materials,furniture);
+   if(!hairAlpha&&materials.some(m=>m.transparent||!m.colorWrite||m.userData.BA_stencil||m.userData.BA_mirrorSurface||m.userData.BA_cafeParticle||m.userData.BA_waterFx))continue;
    smoothOutlineNormals(mesh.geometry);if(!mesh.geometry.hasAttribute('smoothNormal'))continue;
    const clip=materials.find(m=>m.userData._BA_clipPlane)?.userData._BA_clipPlane;
    const clipStencil=materials.find(m=>m.userData.BA_clipStencil)?.userData.BA_clipStencil;
-   const material=new THREE.ShaderMaterial({side:THREE.BackSide,clipping:true,uniforms:clip?{outlineWidth:{value:0},clipPlane:clip}:{outlineWidth:{value:0}},vertexShader,fragmentShader:clip?`#include <clipping_planes_pars_fragment>
-uniform vec4 clipPlane;varying vec3 outlineWorld;
+   const alphaTex=hairAlpha&&mesh.geometry.hasAttribute('uv')?(materials.find(m=>(m as THREE.MeshBasicMaterial).map) as THREE.MeshBasicMaterial|undefined)?.map:undefined;
+   const uniforms:Record<string,THREE.IUniform>={outlineWidth:{value:0}};
+   if(clip)uniforms.clipPlane=clip;
+   if(alphaTex)uniforms.alphaTex={value:alphaTex};
+   const material=new THREE.ShaderMaterial({
+    side:THREE.BackSide,clipping:true,transparent:hairAlpha,uniforms,
+    defines:alphaTex?{USE_ALPHA_CUTOUT:''}:undefined,
+    vertexShader,
+    fragmentShader:`#include <clipping_planes_pars_fragment>
+${clip?'uniform vec4 clipPlane;varying vec3 outlineWorld;':''}
+${alphaTex?'uniform sampler2D alphaTex;varying vec2 vOutlineUv;':''}
 void main(){
  #include <clipping_planes_fragment>
- if(dot(clipPlane.xyz,outlineWorld)+clipPlane.w<0.)discard;
+ ${clip?'if(dot(clipPlane.xyz,outlineWorld)+clipPlane.w<0.)discard;':''}
+ ${alphaTex?'if(texture2D(alphaTex,vOutlineUv).a<.05)discard;':''}
  gl_FragColor=vec4(0.,0.,0.,1.);
  #include <colorspace_fragment>
-}`:`#include <clipping_planes_pars_fragment>
-void main(){
- #include <clipping_planes_fragment>
- gl_FragColor=vec4(0.,0.,0.,1.);
- #include <colorspace_fragment>
-}`});
+}`
+   });
    if(clipStencil){material.userData.BA_clipStencil=clipStencil;material.stencilWrite=true;material.stencilRef=clipStencil;material.stencilFunc=THREE.EqualStencilFunc;material.stencilZPass=THREE.KeepStencilOp;material.stencilFail=THREE.KeepStencilOp;material.stencilZFail=THREE.KeepStencilOp;}
-   const silhouette=materials.every(m=>m.userData.BA_outlineSilhouette&&(!m.stencilWrite||silhouetteMaterials.has(m)));
+   const silhouette=(hairAlpha||materials.every(m=>m.userData.BA_outlineSilhouette))&&materials.every(m=>!m.stencilWrite||silhouetteMaterials.has(m));
    if(silhouette){
-    // Sweeper bodies contain very thin, overlapping plates. Protect their
-    // visible surfaces before drawing the hull, retaining only its silhouette.
+    // Protect visible surfaces (thin sweeper plates or translucent Hair_Alpha
+    // bangs) before drawing the hull so the outline stays strictly on the outer
+    // silhouette and never bleeds darkly behind semi-transparent hair.
     for(const original of materials){
      original.stencilWrite=true;original.stencilRef=128;original.stencilWriteMask=128;
      original.stencilZPass=THREE.ReplaceStencilOp;
+     if(hairAlpha&&original.alphaTest<.05){original.alphaTest=.05;original.needsUpdate=true;}
      silhouetteMaterials.add(original);
     }
     material.stencilWrite=true;material.stencilRef=128;material.stencilFuncMask=128;
@@ -89,11 +127,11 @@ void main(){
    }
    let hull:THREE.Mesh;
    if((mesh as THREE.SkinnedMesh).isSkinnedMesh){const source=mesh as THREE.SkinnedMesh,skin=new THREE.SkinnedMesh(mesh.geometry,material);skin.bindMode=source.bindMode;skin.bind(source.skeleton,source.bindMatrix);hull=skin;}else hull=new THREE.Mesh(mesh.geometry,material);
-   hull.name=mesh.name+'__outline';hull.userData.BA_auxiliary=true;hull.userData.isOutline=true;hull.frustumCulled=false;hull.renderOrder=silhouette?1000:-1;
+   hull.name=mesh.name+'__outline';hull.userData.BA_auxiliary=true;hull.userData.isOutline=true;hull.frustumCulled=false;hull.renderOrder=silhouette?Math.max(mesh.renderOrder,0)+1000:-1;
    hull.morphTargetInfluences=mesh.morphTargetInfluences;hull.morphTargetDictionary=mesh.morphTargetDictionary;hull.visible=false;
    // Hulls are visual only; they must not enlarge picking or framing bounds.
    hull.raycast=()=>{};mesh.add(hull);this.meshes.push(hull);
-   this.outlines.push({mesh:hull,material,furniture:isFurniture(mesh)});
+   this.outlines.push({mesh:hull,material,furniture});
   }
  }
  apply(enabled:boolean,width:number,furnitureEnabled=enabled,furnitureWidth=width){

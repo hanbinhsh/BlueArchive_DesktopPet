@@ -29,3 +29,27 @@ test('outline follows hidden parents, excludes transparent FX, and leaves pickin
  assert.doesNotMatch(vs,/vec4\(2\.,2\.,2\.,1\.\)/);
  outline.dispose();assert.equal(body.children.length,0);g.dispose();opaque.dispose();water.dispose();
 });
+test('outline includes character Hair_Alpha via transparent stencil silhouette without affecting glass or FX',()=>{
+ const root=new THREE.Group(),g=new THREE.BoxGeometry();
+ const map=new THREE.DataTexture(new Uint8Array([255,255,255,200]),1,1);
+ const hairAlpha=new THREE.MeshBasicMaterial({name:'CH0339_Hair_Alpha',transparent:true,map});
+ const glasses=new THREE.MeshBasicMaterial({name:'CH0293_Body_Alpha',transparent:true});
+ const simpleGlass=new THREE.MeshBasicMaterial({name:'CH0339_Hair_Alpha',transparent:true});
+ simpleGlass.userData.BA_sourceShader='MX/C-Simple-Transparent';
+ const bangs=new THREE.Mesh(g,hairAlpha),lens=new THREE.Mesh(g,glasses),prop=new THREE.Mesh(g,simpleGlass);
+ root.add(bangs,lens,prop);
+ const outline=new ModelOutline(root);outline.apply(true,38);
+ assert.equal(outline.meshes.length,1);
+ const hull=outline.meshes[0],hm=hull.material as THREE.ShaderMaterial;
+ assert.equal(hull.parent,bangs);
+ assert.equal(hm.transparent,true);
+ assert.equal(hm.depthWrite,false);
+ assert.equal(hm.stencilFunc,THREE.NotEqualStencilFunc);
+ assert.equal(hm.stencilRef,128);
+ assert.equal(hairAlpha.stencilWrite,true);
+ assert.equal(hairAlpha.stencilRef,128);
+ assert.ok(hairAlpha.alphaTest>=.05);
+ assert.equal(hull.renderOrder,1000);
+ assert.equal(hm.uniforms.alphaTex.value,map);
+ outline.dispose();g.dispose();map.dispose();hairAlpha.dispose();glasses.dispose();simpleGlass.dispose();
+});

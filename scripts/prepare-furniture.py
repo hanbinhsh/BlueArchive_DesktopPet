@@ -214,7 +214,11 @@ def interpolate(times,values,t,method,rotation):
     span=times[nxt]-times[idx];u=np.clip((t-times[idx])/np.where(span==0,1,span),0,1)[:,None]
     if method=='CUBICSPLINE':
         a,b=values[idx*3+1],values[nxt*3+1]
-        result=(2*u**3-3*u**2+1)*a+(u**3-2*u**2+u)*span[:,None]*values[idx*3+2]+(-2*u**3+3*u**2)*b+(u**3-u**2)*span[:,None]*values[nxt*3]
+        ta,tb=values[idx*3+2],values[nxt*3]
+        if rotation:
+            flip=(a*b).sum(axis=1)[:,None]<0
+            b=np.where(flip,-b,b);tb=np.where(flip,-tb,tb)
+        result=(2*u**3-3*u**2+1)*a+(u**3-2*u**2+u)*span[:,None]*ta+(-2*u**3+3*u**2)*b+(u**3-u**2)*span[:,None]*tb
     elif method=='STEP':result=values[idx]
     else:
         a,b=values[idx],values[nxt]

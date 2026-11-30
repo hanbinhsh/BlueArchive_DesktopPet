@@ -233,7 +233,7 @@ export class SceneView {
   });
   this.mixer.addEventListener('finished',e=>{if(e.action===this.active)this.finished=true;});
   this.mixer.addEventListener('loop',e=>{if(e.action===this.active){this.mouthLooped=true;this.ambientLoopOffset+=e.loopDelta*e.action.getClip().duration;this.audio.onLoop();}});
-  this.orientation(settings,0,false);this.play(furniture?.id||'idle',settings,true);this.frameCamera(settings,true);this.resize(settings.viewportManual?settings.viewportSize:settings.size,settings.viewportManual?Math.max(40,Math.round(settings.size*settings.modelScale/100)):settings.size);this.scene.updateMatrixWorld(true);
+  this.orientation(settings,0,false);this.play(furniture?.id||'idle',settings,true);this.frameCamera(settings,true);this.resize(settings.viewportManual?settings.viewportSize:settings.size,settings.viewportManual?Math.max(40,Math.round(settings.size*settings.modelScale/100)):settings.size);this.scene.updateMatrixWorld(true);for(const h of this.halos)h.update(0,true,this.active.time);
  }
  resize(viewportBase:number,modelSize=viewportBase){const width=Math.round(viewportBase*1.5),height=Math.round(viewportBase*1.45),scale=Math.max(40,modelSize);this.camera.left=-width/scale;this.camera.right=width/scale;this.camera.top=height/scale;this.camera.bottom=-height/scale;this.camera.updateProjectionMatrix();}
  private placeCamera([zoom,x,y]:CameraFrame){
@@ -364,7 +364,7 @@ export class SceneView {
   // Shader UV scrolling uses a continuous clock in the source engine. Resetting
   // it at each animation loop teleports the pool's colour/foam pattern.
   // Use updateMatrixWorld(true) so SkinnedMesh updates bindMatrixInverse with root rotation!
-  for(const update of this.fxUpdates)update(this.active.time+this.ambientLoopOffset,this.active.time);this.root.updateMatrixWorld(true);for(const h of this.halos)h.update(dt);
+  for(const update of this.fxUpdates)update(this.active.time+this.ambientLoopOffset,this.active.time);this.root.updateMatrixWorld(true);for(const h of this.halos)h.update(dt,false,this.active.time);
   if(this.reactionBubble){
    const {group,anchor,clip,start,end}=this.reactionBubble,time=this.active.time;
    group.visible=this.active.getClip().name===clip&&time>=start&&time<end;

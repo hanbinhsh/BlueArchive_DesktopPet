@@ -26,7 +26,8 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from coverage_timeline import effects_of, get_director, tracks_of
 from fx_attacher import attach_effect
-from glb import append_accessor, compact, load, read_accessor, save
+from glb import append_accessor, compact, load, read_accessor, sanitize_cubicspline_quat_tangents, save
+from halo_override import extract_halo_override_track
 from unity_effect_source import EffectSource
 from importlib.machinery import SourceFileLoader
 
@@ -518,9 +519,20 @@ def stage_interactive_furniture(env, bundles, char_out: pathlib.Path):
     if len(report) != 2 or any(r['status'] != 'ready' for r in report):
         raise RuntimeError(f'Unresolved furniture timelines: {report}')
     for record, plan in zip(report, plans):
-        fx_rep = attach_interaction_effects(char_out / record['character'] / record['model'], plan, env, bundles)
+        glb_out = char_out / record['character'] / record['model']
+        fx_rep = attach_interaction_effects(glb_out, plan, env, bundles)
         record['effects'] = fx_rep
         print(f'  FX attached for {record["character"]}/{record["model"]}: particles={fx_rep["particles"]}, controls={len(fx_rep["controls"])}, omitted={fx_rep["omitted"]}')
+        tl_bundles = sorted(SEL.glob(f'*{plan["icon"]}*timeline*.bundle'))
+        if tl_bundles:
+            doc, data = load(glb_out)
+            hf = doc['scenes'][0].get('extras', {}).get('BA_halo_follow')
+            if hf:
+                track = extract_halo_override_track(tl_bundles[0], hf)
+                if track:
+                    hf['overrideTrack'] = track
+                    save(glb_out, doc, data)
+                    print(f'  Halo overrideTrack attached for {record["character"]}/{record["model"]}: {len(track["times"])} keys')
     write_json(report_path, report)
 
 
@@ -685,10 +697,25 @@ def extract_voices_and_audio(char_out: pathlib.Path):
             print(f'  {cid} audio entries: {len(audio_map)}')
 
 
+def sanitize_exported_glbs():
+    total = 0
+    for glb_path in sorted(EXPORTED.rglob('*.glb')):
+        if glb_path.stat().st_size < 28:
+            continue
+        doc, data = load(glb_path)
+        n = sanitize_cubicspline_quat_tangents(doc, data)
+        if n:
+            save(glb_path, doc, data)
+            total += n
+            print(f'  Sanitized {n} bogus identity quat tangents in {glb_path.relative_to(EXPORTED)}')
+    print(f'=== Sanitized {total} total bogus CUBICSPLINE quat tangents in exported r98 GLBs ===', flush=True)
+
+
 def main():
     if STAGE.exists():
         shutil.rmtree(STAGE)
     STAGE.mkdir(parents=True, exist_ok=True)
+    sanitize_exported_glbs()
     env, role_env, bundles = load_r98_envs()
     char_out = stage_characters(role_env)
     stage_standalone_furniture(env, bundles)

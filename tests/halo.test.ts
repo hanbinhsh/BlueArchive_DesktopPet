@@ -49,3 +49,30 @@ test('a fixed clip locks the halo to the pet while following head movement',()=>
  follow.update(1/60,true);
  assert.ok(halo.getWorldQuaternion(new THREE.Quaternion()).angleTo(head.getWorldQuaternion(new THREE.Quaternion()))<1e-6);
 });
+
+test('overrideTrack animates halo offset and rotation while respecting static clamp bounds',()=>{
+ const root=new THREE.Group(),head=new THREE.Object3D(),halo=new THREE.Object3D();
+ root.add(head,halo);
+ const q0=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),0);
+ const q1=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/2);
+ const follow=new HaloFollower(halo,head,{
+  offset:[0.36,-0.21,0],rotation:[0,0,0,1],
+  minOffset:[0.26,-0.34,-0.27],maxOffset:[0.48,-0.07,0.27],
+  positionPower:.1,rotationPower:.07,fixYRotation:false,
+  overrideTrack:{
+   times:[0,2],
+   offsets:[[0.46,-0.11,0.025],[0.30,3.70,-0.20]],
+   rotations:[q0.toArray(),q1.toArray()],
+  },
+ });
+ follow.update(1/60,true,0);
+ assert.ok(halo.position.distanceTo(new THREE.Vector3(0.46,-0.11,0.025))<1e-6);
+ assert.ok(halo.quaternion.angleTo(q0)<1e-6);
+ follow.update(1/60,true,1);
+ assert.ok(halo.position.distanceTo(new THREE.Vector3(0.38,-0.07,-0.0875))<1e-6);
+ const mid=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI/4);
+ assert.ok(halo.quaternion.angleTo(mid)<1e-6);
+ follow.update(1/60,true,2);
+ assert.ok(halo.position.distanceTo(new THREE.Vector3(0.30,-0.07,-0.20))<1e-6);
+ assert.ok(halo.quaternion.angleTo(q1)<1e-6);
+});

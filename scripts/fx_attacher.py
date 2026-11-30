@@ -124,6 +124,11 @@ def attach_effect(
     attach_static_particles(effect, ctrl_dur)
     if control.get('existing'):
         effect.update(position=[0, 0, 0], rotation=[0, 0, 0, 1], scale=[1, 1, 1], active=True)
+    elif control.get('activate', True):
+        # Unity's ControlPlayableAsset activates the instantiated prefab root
+        # during the clip window (active=1) even when the prefab asset itself
+        # was saved with m_IsActive=False (e.g. FX_my_event098_fancychair_Fan_Flare_01).
+        effect['active'] = True
 
     sub_nodes = {}
     sub_targets = set()
