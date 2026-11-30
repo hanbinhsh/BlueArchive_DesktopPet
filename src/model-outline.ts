@@ -83,10 +83,12 @@ export class ModelOutline{
  constructor(root:THREE.Object3D,isFurniture:(mesh:THREE.Mesh)=>boolean = ()=>false){
   const silhouetteMaterials=new Set<THREE.Material>();
   const originals:THREE.Mesh[]=[];root.traverse(o=>{if((o as THREE.Mesh).isMesh&&!o.userData.BA_auxiliary)originals.push(o as THREE.Mesh);});
+  let hasHairAlpha=false;
   for(const mesh of originals){
    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
    const furniture=isFurniture(mesh);
    const hairAlpha=isHairAlphaOutline(mesh,materials,furniture);
+   if(hairAlpha)hasHairAlpha=true;
    if(!hairAlpha&&materials.some(m=>m.transparent||!m.colorWrite||m.userData.BA_stencil||m.userData.BA_mirrorSurface||m.userData.BA_cafeParticle||m.userData.BA_waterFx))continue;
    smoothOutlineNormals(mesh.geometry);if(!mesh.geometry.hasAttribute('smoothNormal'))continue;
    const clip=materials.find(m=>m.userData._BA_clipPlane)?.userData._BA_clipPlane;
@@ -96,7 +98,10 @@ export class ModelOutline{
    if(clip)uniforms.clipPlane=clip;
    if(alphaTex)uniforms.alphaTex={value:alphaTex};
    const material=new THREE.ShaderMaterial({
-    side:THREE.BackSide,clipping:true,transparent:hairAlpha,uniforms,
+    // Translucent Hair_Alpha bangs contain thin open front-facing ribbons; with
+    // stencil silhouette protection (NotEqualStencilFunc), DoubleSide outlines
+    // both open front curves and closed tips without darkening the hair interior.
+    side:hairAlpha?THREE.DoubleSide:THREE.BackSide,clipping:true,transparent:hairAlpha,uniforms,
     defines:alphaTex?{USE_ALPHA_CUTOUT:''}:undefined,
     vertexShader,
     fragmentShader:`#include <clipping_planes_pars_fragment>
@@ -132,6 +137,19 @@ void main(){
    // Hulls are visual only; they must not enlarge picking or framing bounds.
    hull.raycast=()=>{};mesh.add(hull);this.meshes.push(hull);
    this.outlines.push({mesh:hull,material,furniture});
+  }
+  if(hasHairAlpha){
+   // Stamp opaque character Hair into stencil bit 128 so DoubleSide Hair_Alpha
+   // silhouettes blend cleanly into the forehead hair without a dark seam line.
+   for(const mesh of originals){
+    if(isFurniture(mesh))continue;
+    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+    for(const m of materials){
+     if(m.transparent||!/(?:^|_)hair$/i.test(m.name)||(m.stencilWrite&&!silhouetteMaterials.has(m)))continue;
+     m.stencilWrite=true;m.stencilRef=128;m.stencilWriteMask=128;m.stencilZPass=THREE.ReplaceStencilOp;
+     silhouetteMaterials.add(m);
+    }
+   }
   }
  }
  apply(enabled:boolean,width:number,furnitureEnabled=enabled,furnitureWidth=width){

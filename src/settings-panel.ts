@@ -8,6 +8,31 @@ const button=(text:string,run:()=>void)=>{const b=document.createElement('button
 const sortedActions=()=>sortActions(state.character?.actions||[],new Set(state.settings.favorites.filter(k=>k.startsWith(state.settings.character+':')).map(k=>k.split(':')[1])),state.settings.actionSort);
 let lastActionSort='';
 let notifyDirty=(value:boolean)=>{};
+let pendingSettingsPatch:Record<string,unknown>={};
+let pendingSettingsTimer:ReturnType<typeof setTimeout>|undefined;
+let settingsSendInFlight=false;
+const activeLiveKeys=new Set<string>();
+function flushLiveSettings(){
+ if(pendingSettingsTimer!==undefined){clearTimeout(pendingSettingsTimer);pendingSettingsTimer=undefined;}
+ if(settingsSendInFlight||!Object.keys(pendingSettingsPatch).length)return;
+ const batch=pendingSettingsPatch;pendingSettingsPatch={};
+ settingsSendInFlight=true;
+ void send('settings',batch).finally(()=>{
+  settingsSendInFlight=false;
+  if(Object.keys(pendingSettingsPatch).length){
+   flushLiveSettings();
+  }else{
+   for(const k of Object.keys(batch))activeLiveKeys.delete(k);
+  }
+ });
+}
+function queueLiveSetting(key:string,value:unknown,immediate=false){
+ activeLiveKeys.add(key);
+ pendingSettingsPatch[key]=value;
+ if(immediate){flushLiveSettings();return;}
+ if(settingsSendInFlight||pendingSettingsTimer!==undefined)return;
+ pendingSettingsTimer=setTimeout(()=>{pendingSettingsTimer=undefined;flushLiveSettings();},32);
+}
 function change(){dirty=true;notifyDirty(true);el<HTMLButtonElement>('saveProfile').disabled=false;el<HTMLButtonElement>('cancelProfile').disabled=false;el('dirtyState').textContent='有未保存修改';}
 function reset(){draft=structuredClone(state.settings.profiles[state.settings.character]||defaultProfile(state.character!));selected=draft.entries.some(e=>e.id===selected)?selected:draft.entries[0]?.id||'';groupId=draft.groups.some(g=>g.id===groupId)?groupId:draft.groups[0]?.id||'';dirty=false;notifyDirty(false);el<HTMLButtonElement>('saveProfile').disabled=true;el<HTMLButtonElement>('cancelProfile').disabled=true;el('dirtyState').textContent='已保存';draw();}
 export function leaveEditor(){if(!dirty)return true;if(!confirm('动作组合尚未保存，是否放弃修改？'))return false;reset();return true;}
@@ -84,9 +109,9 @@ export function setupSettings(command:typeof send,onDirty:(value:boolean)=>void)
  document.querySelectorAll<HTMLButtonElement>('nav [data-page]').forEach(b=>b.onclick=()=>{if(b.hasAttribute('aria-current')||!leaveEditor())return;for(const p of document.querySelectorAll<HTMLElement>('.page'))p.hidden=p.id!=='page-'+b.dataset.page;document.querySelectorAll('nav button').forEach(n=>n.removeAttribute('aria-current'));b.setAttribute('aria-current','page');});
  for(const key of ['theme','wheelPassThrough','outline','furnitureOutline','furnitureClickMode','rememberLastScene','soundEnabled','allowOffscreen','alwaysOnTop','size','fpsLimit','viewportManual'])el<HTMLInputElement>(key).onchange=()=>{const input=el<HTMLInputElement>(key);void send('settings',{[key]:input.type==='checkbox'?input.checked:(key==='size'||key==='fpsLimit')?Number(input.value):input.value});};
  el<HTMLSelectElement>('pickupAudioRepeat').onchange=()=>void send('settings',{pickupAudioRepeat:el<HTMLSelectElement>('pickupAudioRepeat').value==='repeat'});
- for(const key of ['outlineWidth','furnitureOutlineWidth'] as const)for(const id of [key,key+'Number']){const input=el<HTMLInputElement>(id);input.oninput=()=>{const value=input.valueAsNumber;if(!Number.isFinite(value)||value<0||value>400)return;const other=id===key?key+'Number':key;el<HTMLInputElement>(other).value=String(value);void send('settings',{[key]:value});};}
- for(const [key,numId,min,max] of [['viewportSize','viewportSizeNumber',200,900],['modelScale','modelScaleNumber',40,200]] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);input.oninput=()=>{const value=Number(input.value);if(!Number.isFinite(value)||value<min||value>max)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);void send('settings',{[key]:value});};}}
- for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);input.oninput=()=>{const value=Number(input.value);if(!Number.isFinite(value)||value<0||value>100)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);void send('settings',{[key]:value});};}}
+ for(const key of ['outlineWidth','furnitureOutlineWidth'] as const)for(const id of [key,key+'Number']){const input=el<HTMLInputElement>(id);const update=(commit:boolean)=>{const value=input.valueAsNumber;if(!Number.isFinite(value)||value<0||value>400)return;const other=id===key?key+'Number':key;el<HTMLInputElement>(other).value=String(value);queueLiveSetting(key,value,commit);};input.oninput=()=>update(false);input.onchange=()=>update(true);}
+ for(const [key,numId,min,max] of [['viewportSize','viewportSizeNumber',200,900],['modelScale','modelScaleNumber',40,200]] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);const update=(commit:boolean)=>{const value=Number(input.value);if(!Number.isFinite(value)||value<min||value>max)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);queueLiveSetting(key,value,commit);};input.oninput=()=>update(false);input.onchange=()=>update(true);}}
+ for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);const update=(commit:boolean)=>{const value=Number(input.value);if(!Number.isFinite(value)||value<0||value>100)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);queueLiveSetting(key,value,commit);};input.oninput=()=>update(false);input.onchange=()=>update(true);}}
  el('editRange').onclick=()=>void send('range-open');el<HTMLInputElement>('startup').onchange=()=>void send('startup',el<HTMLInputElement>('startup').checked);
  el('addGroup').onclick=()=>{const id=uid();draft.groups.push({id,name:'新动作组',enabled:false,entries:[]});groupId=id;change();draw();};
  el('addEntry').onclick=()=>addEntry({id:uid(),name:'新动作组合',steps:[{kind:'action',id:'interact',mode:'count',value:1,gap:0}]});
@@ -100,10 +125,10 @@ export function renderSettings(value:PanelState){state=value;if(draft&&lastActio
  const vb=viewportBounds(state.settings);
  el('viewportSizeValue').textContent=`${vb.width} × ${vb.height} px`;
  el('viewportModeHint').textContent=state.settings.viewportManual?`当前为手动调整模式：窗口可视区域 ${vb.width} × ${vb.height} px，模型缩放 ${state.settings.modelScale}%（滚轮仍可微调基准大小）。`:'当前为自动适应模式；开启后可独立扩大透明窗口范围，避免大范围光效粒子被窗口边缘截断。';
- for(const [key,numId] of [['viewportSize','viewportSizeNumber'],['modelScale','modelScaleNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.viewportManual;}}
+ for(const [key,numId] of [['viewportSize','viewportSizeNumber'],['modelScale','modelScaleNumber']] as const){const busy=activeLiveKeys.has(key);for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(!busy&&document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.viewportManual;}}
  el('manualViewportControls').classList.toggle('disabled',!state.settings.viewportManual);
- for(const [key,toggle] of [['outlineWidth','outline'],['furnitureOutlineWidth','furnitureOutline']] as const)for(const id of [key,key+'Number']){const input=el<HTMLInputElement>(id);if(document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings[toggle];}
- for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.soundEnabled;}}
+ for(const [key,toggle] of [['outlineWidth','outline'],['furnitureOutlineWidth','furnitureOutline']] as const){const busy=activeLiveKeys.has(key);for(const id of [key,key+'Number']){const input=el<HTMLInputElement>(id);if(!busy&&document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings[toggle];}}
+ for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){const busy=activeLiveKeys.has(key);for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(!busy&&document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.soundEnabled;}}
  const pickupRepeat=el<HTMLSelectElement>('pickupAudioRepeat');pickupRepeat.value=state.settings.pickupAudioRepeat?'repeat':'once';pickupRepeat.disabled=!state.settings.soundEnabled;
  for(const input of document.querySelectorAll<HTMLInputElement>('[data-speed]')){const key=input.dataset.speed as 'playback'|'transition',override=input.dataset.override==='true',o=state.settings.speedOverrides[characterId]?.[key];input.disabled=override&&o===undefined;input.value=String(override?(o??effectiveSpeed(state.settings)[key]):state.settings[key==='playback'?'playbackSpeed':'transitionSpeed']);}
  for(const key of ['playback','transition'] as const)el<HTMLInputElement>('override-'+key).checked=state.settings.speedOverrides[characterId]?.[key]!==undefined;

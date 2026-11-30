@@ -667,7 +667,11 @@ else {
           recover();
         }else if(oldOffscreen!==settings.allowOffscreen)recover();
         if (furnitureVideo && !furnitureVideo.isDestroyed()) furnitureVideo.webContents.setAudioMuted(!settings.soundEnabled || settings.bgmVolume === 0);
-        win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');persist();deferAutomatic();broadcast();refreshMenu();
+        if (Object.hasOwn(patch, 'alwaysOnTop')) win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');
+        persist();deferAutomatic();broadcast();
+        const menuKeys=['alwaysOnTop','outline','furnitureOutline','eyeFollow','randomIdle','roaming','soundEnabled','allowOffscreen','wheelPassThrough','contextMenu','theme','rememberLastScene','furnitureClickMode'];
+        if (menuKeys.some(k=>Object.hasOwn(patch,k))) refreshMenu();
+        return panelState();
       } else if(command==='profile-save'){
         settings.profiles[settings.character]=normalizeProfile(value);persist();
       } else if(command==='preview'){

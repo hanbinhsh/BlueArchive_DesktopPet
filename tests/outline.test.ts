@@ -42,6 +42,7 @@ test('outline includes character Hair_Alpha via transparent stencil silhouette w
  assert.equal(outline.meshes.length,1);
  const hull=outline.meshes[0],hm=hull.material as THREE.ShaderMaterial;
  assert.equal(hull.parent,bangs);
+ assert.equal(hm.side,THREE.DoubleSide);
  assert.equal(hm.transparent,true);
  assert.equal(hm.depthWrite,false);
  assert.equal(hm.stencilFunc,THREE.NotEqualStencilFunc);
