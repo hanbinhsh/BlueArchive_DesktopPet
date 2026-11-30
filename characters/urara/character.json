@@ -1,0 +1,433 @@
+{
+  "id": "urara",
+  "name": "乌拉拉 · 原版",
+  "model": "model.glb",
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r98_m81s8lujoe758v7hx7q3/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Official JP r98 CH0340 prefab, original near-field rig, textures and animation events."
+  },
+  "scale": 1,
+  "yaw": 0,
+  "animations": {
+    "idle": "CH0340_Cafe_Idle--ceaed714c2b769cf",
+    "interact": "CH0340_Cafe_Reaction--ea6cf2f97ae9ee88"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CH0340_Cafe_Idle--ceaed714c2b769cf",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "咖啡厅互动",
+      "clip": "CH0340_Cafe_Reaction--ea6cf2f97ae9ee88",
+      "category": "常用"
+    },
+    {
+      "id": "walk",
+      "label": "原地走路",
+      "clip": "CH0340_Cafe_Walk--95be0fc3fe91b2bb",
+      "category": "常用"
+    },
+    {
+      "id": "pickup",
+      "label": "编队提起",
+      "clip": "CH0340_Formation_Pickup--19f563726ea22282",
+      "category": "常用"
+    },
+    {
+      "id": "formation_idle",
+      "label": "编队待机",
+      "clip": "CH0340_Formation_Idle--54294049107e904",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "tactical_start",
+      "label": "战斗开始",
+      "clip": "CH0340_Tactical_Start--bab4ff437f829410",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "tactical_start_random",
+      "label": "战斗开始 · 随机",
+      "clip": "CH0340_Tactical_Start_Random--df55fc8b7ece6e0a",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_ex01",
+      "label": "EX 技能",
+      "clip": "CH0340_Ex01--8e6e947797382348",
+      "category": "技能",
+      "sourceName": "CH0340_Ex01"
+    },
+    {
+      "id": "cutin_1",
+      "label": "技能演出 · 1",
+      "clip": "CH0340_Exs_Cutin_01--31b0de8e8fe81963",
+      "category": "技能"
+    },
+    {
+      "id": "cutin_2",
+      "label": "技能演出 · 2",
+      "clip": "CH0340_Exs_Cutin_02--5f1cbf959b8a11e5",
+      "category": "技能"
+    }
+  ],
+  "mouth": {
+    "material": "CH0340_Mouth",
+    "defaultTile": 704,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.5,
+      0.875
+    ],
+    "events": {
+      "CH0340_Cafe_Idle--ceaed714c2b769cf": [
+        {
+          "time": 0,
+          "tile": 300
+        },
+        {
+          "time": 0.033333335,
+          "tile": 300
+        }
+      ],
+      "CH0340_Cafe_Reaction--ea6cf2f97ae9ee88": [
+        {
+          "time": 0,
+          "tile": 300
+        },
+        {
+          "time": 0.23333335,
+          "tile": 402
+        },
+        {
+          "time": 1.0666667,
+          "tile": 305
+        },
+        {
+          "time": 2.3666668,
+          "tile": 300
+        },
+        {
+          "time": 4.5,
+          "tile": 704
+        },
+        {
+          "time": 6.2333336,
+          "tile": 705
+        },
+        {
+          "time": 6.9000006,
+          "tile": 300
+        }
+      ],
+      "CH0340_Cafe_Walk--95be0fc3fe91b2bb": [
+        {
+          "time": 0,
+          "tile": 300
+        }
+      ],
+      "CH0340_Formation_Pickup--19f563726ea22282": [
+        {
+          "time": 0,
+          "tile": 402
+        },
+        {
+          "time": 0.23333335,
+          "tile": 305
+        },
+        {
+          "time": 1.4000001,
+          "tile": 604
+        },
+        {
+          "time": 2.2,
+          "tile": 402
+        },
+        {
+          "time": 6.266667,
+          "tile": 305
+        },
+        {
+          "time": 7.7333336,
+          "tile": 402
+        },
+        {
+          "time": 9.666667,
+          "tile": 401
+        },
+        {
+          "time": 12.333334,
+          "tile": 402
+        }
+      ],
+      "CH0340_Formation_Idle--54294049107e904": [
+        {
+          "time": 0,
+          "tile": 300
+        }
+      ],
+      "CH0340_Tactical_Start--bab4ff437f829410": [
+        {
+          "time": 0,
+          "tile": 300
+        }
+      ],
+      "CH0340_Tactical_Start_Random--df55fc8b7ece6e0a": [
+        {
+          "time": 0,
+          "tile": 300
+        },
+        {
+          "time": 0.86666673,
+          "tile": 705
+        },
+        {
+          "time": 1.2,
+          "tile": 300
+        }
+      ],
+      "CH0340_Ex01--8e6e947797382348": [
+        {
+          "time": 0,
+          "tile": 300
+        },
+        {
+          "time": 0.8000001,
+          "tile": 705
+        },
+        {
+          "time": 1.4000001,
+          "tile": 300
+        },
+        {
+          "time": 2.4666667,
+          "tile": 707
+        },
+        {
+          "time": 2.9333334,
+          "tile": 706
+        }
+      ],
+      "CH0340_Exs_Cutin_01--31b0de8e8fe81963": [
+        {
+          "time": 0,
+          "tile": 300
+        }
+      ],
+      "CH0340_Exs_Cutin_02--5f1cbf959b8a11e5": [
+        {
+          "time": 0,
+          "tile": 300
+        },
+        {
+          "time": 2.7,
+          "tile": 402
+        },
+        {
+          "time": 3.6666667,
+          "tile": 500
+        }
+      ]
+    }
+  },
+  "furniture": [
+    {
+      "id": "f211324_0",
+      "name": "实木花台",
+      "model": "f211324_0.glb",
+      "clip": "f211324_0",
+      "duration": 37.0,
+      "mouthEvents": [
+        {
+          "time": 0.0,
+          "tile": 704
+        },
+        {
+          "time": 1.2,
+          "tile": 300
+        },
+        {
+          "time": 8.1,
+          "tile": 402
+        },
+        {
+          "time": 9.533334,
+          "tile": 300
+        },
+        {
+          "time": 11.200001,
+          "tile": 402
+        },
+        {
+          "time": 13.833334,
+          "tile": 401
+        },
+        {
+          "time": 15.500001,
+          "tile": 402
+        },
+        {
+          "time": 20.133335,
+          "tile": 300
+        },
+        {
+          "time": 22.466667,
+          "tile": 402
+        },
+        {
+          "time": 24.066668,
+          "tile": 401
+        },
+        {
+          "time": 26.900002,
+          "tile": 402
+        },
+        {
+          "time": 27.633335,
+          "tile": 401
+        },
+        {
+          "time": 32.666668,
+          "tile": 402
+        },
+        {
+          "time": 35.26667,
+          "tile": 401
+        },
+        {
+          "time": 36.500004,
+          "tile": 704
+        }
+      ],
+      "yaw": -0.7853981633974483,
+      "sourceTimeline": "my_event098_flowertable",
+      "sourceGroup": "RequiredTrack_20064",
+      "sourceStudentTrack": "20064",
+      "audio": [
+        {
+          "time": 0.5,
+          "clip": "voice/ch0340_cafe_monolog_1.ogg",
+          "volume": 0.9,
+          "category": "voice",
+          "variants": [
+            "voice/ch0340_cafe_monolog_1.ogg",
+            "voice/ch0340_cafe_monolog_2.ogg",
+            "voice/ch0340_cafe_monolog_3.ogg",
+            "voice/ch0340_cafe_monolog_4.ogg",
+            "voice/ch0340_cafe_monolog_5.ogg"
+          ]
+        }
+      ]
+    }
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0340_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0340_cafe_monolog_1.ogg",
+          "voice/ch0340_cafe_monolog_2.ogg",
+          "voice/ch0340_cafe_monolog_3.ogg",
+          "voice/ch0340_cafe_monolog_4.ogg",
+          "voice/ch0340_cafe_monolog_5.ogg"
+        ]
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.08,
+        "clip": "voice/ch0340_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0340_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0340_formation_in_1.ogg",
+          "voice/ch0340_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "tactical_start": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0340_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0340_formation_in_1.ogg",
+          "voice/ch0340_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "tactical_start_random": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0340_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0340_formation_in_1.ogg",
+          "voice/ch0340_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "original_ex01": [
+      {
+        "time": 0.08,
+        "clip": "SFX_CH0340_Ex_Buff.ogg",
+        "volume": 0.7
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0340_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0340_exskill_1.ogg",
+          "voice/ch0340_exskill_2.ogg",
+          "voice/ch0340_exskill_3.ogg"
+        ]
+      }
+    ],
+    "cutin_1": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0340_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0340_exskill_level_1.ogg",
+          "voice/ch0340_exskill_level_2.ogg",
+          "voice/ch0340_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "cutin_2": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0340_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0340_exskill_level_1.ogg",
+          "voice/ch0340_exskill_level_2.ogg",
+          "voice/ch0340_exskill_level_3.ogg"
+        ]
+      }
+    ]
+  }
+}

@@ -37,7 +37,7 @@ const catalogMeta = catalogMetaRaw as Record<string, CharacterMeta>;
 const characterVariants: Record<string, {base:string}> = npcIdentities;
 
 const nonRecruitableCostumes = new Set([
-  'aris_battle_carrier', 'aris_battle_light', 'hina_pajamas', 'kei_carrier', 'kei_combat_story', 'kei_story',
+  'aris_battle_carrier', 'aris_battle_light', 'asuka', 'hina_pajamas', 'kei_carrier', 'kei_combat_story', 'kei_story',
   'midori_coat', 'momoi_coat', 'natsu_band_relax', 'np0283', 'plana', 'shiroko_terror_story',
   'toki_armor', 'toki_battle_story', 'toki_combat', 'yukino',
 ]);

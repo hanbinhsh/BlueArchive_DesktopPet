@@ -1,0 +1,263 @@
+{
+  "id": "asuka",
+  "name": "明日香 · 原版",
+  "model": "model.glb",
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r98_m81s8lujoe758v7hx7q3/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Official JP r98 CH0338_Enemy prefab, original near-field rig, textures and animation events."
+  },
+  "scale": 1,
+  "yaw": -1.15,
+  "animations": {
+    "idle": "CH0338_Enemy_Normal_Idle--43c0b16dbb062f56",
+    "interact": "CH0338_Enemy_Appear_01--ac43e402b689492a"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "CH0338_Enemy_Normal_Idle--43c0b16dbb062f56",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "登场动作",
+      "clip": "CH0338_Enemy_Appear_01--ac43e402b689492a",
+      "category": "常用"
+    },
+    {
+      "id": "walk",
+      "label": "移动",
+      "clip": "CH0338_Enemy_Move_Ing--a4297a743dcc44da",
+      "category": "常用"
+    },
+    {
+      "id": "reload",
+      "label": "换弹",
+      "clip": "CH0338_Enemy_Normal_Reload--881cf7bd35efc05a",
+      "category": "常用"
+    },
+    {
+      "id": "original_battle_ready",
+      "label": "备战姿态",
+      "clip": "CH0338_Enemy_BattleReady--b6ae7b9079902bb1",
+      "category": "编队与胜利",
+      "sourceName": "CH0338_Enemy_BattleReady"
+    },
+    {
+      "id": "original_move_end_normal",
+      "label": "移动 · 结束 · 常规",
+      "clip": "CH0338_Enemy_Move_End_Normal--4d3bfe9404eab073",
+      "category": "移动",
+      "sourceName": "CH0338_Enemy_Move_End_Normal"
+    },
+    {
+      "id": "original_normal_attack_start",
+      "label": "常规 · 攻击 · 开始",
+      "clip": "CH0338_Enemy_Normal_Attack_Start--a6696f1eab09887b",
+      "category": "战斗",
+      "sourceName": "CH0338_Enemy_Normal_Attack_Start"
+    },
+    {
+      "id": "original_normal_attack_ing",
+      "label": "常规 · 攻击 · 持续",
+      "clip": "CH0338_Enemy_Normal_Attack_Ing--8276a6eda07e1ddb",
+      "category": "战斗",
+      "sourceName": "CH0338_Enemy_Normal_Attack_Ing"
+    },
+    {
+      "id": "original_normal_attack_delay",
+      "label": "常规 · 攻击 · 间隔",
+      "clip": "CH0338_Enemy_Normal_Attack_Delay--4d1da489fd1c82f1",
+      "category": "战斗",
+      "sourceName": "CH0338_Enemy_Normal_Attack_Delay"
+    },
+    {
+      "id": "original_normal_attack_end",
+      "label": "常规 · 攻击 · 结束",
+      "clip": "CH0338_Enemy_Normal_Attack_End--eab5948e95553643",
+      "category": "战斗",
+      "sourceName": "CH0338_Enemy_Normal_Attack_End"
+    },
+    {
+      "id": "original_vital_panic",
+      "label": "状态 · 恐慌",
+      "clip": "CH0338_Enemy_Vital_Panic--6890b518485084d0",
+      "category": "战斗",
+      "sourceName": "CH0338_Enemy_Vital_Panic"
+    },
+    {
+      "id": "original_vital_death",
+      "label": "状态 · 倒下",
+      "clip": "CH0338_Enemy_Vital_Death--28d83a58c59879d9",
+      "category": "战斗",
+      "sourceName": "CH0338_Enemy_Vital_Death"
+    },
+    {
+      "id": "original_ex01",
+      "label": "EX 技能 · 1",
+      "clip": "CH0338_Enemy_Ex01--d6c81c23c2dab5fe",
+      "category": "技能",
+      "sourceName": "CH0338_Enemy_Ex01"
+    },
+    {
+      "id": "original_ex02",
+      "label": "EX 技能 · 2",
+      "clip": "CH0338_Enemy_Ex02--11a26136a26834d7",
+      "category": "技能",
+      "sourceName": "CH0338_Enemy_Ex02"
+    }
+  ],
+  "mouth": {
+    "material": "CH0338_Enemy_Mouth",
+    "defaultTile": 305,
+    "columns": 8,
+    "rows": 8,
+    "baseUV": [
+      0.625,
+      0.375
+    ],
+    "events": {
+      "CH0338_Enemy_Normal_Idle--43c0b16dbb062f56": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Appear_01--ac43e402b689492a": [
+        {
+          "time": 0,
+          "tile": 305
+        },
+        {
+          "time": 0.933324,
+          "tile": 502
+        },
+        {
+          "time": 1.366653,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Move_Ing--a4297a743dcc44da": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Normal_Reload--881cf7bd35efc05a": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_BattleReady--b6ae7b9079902bb1": [
+        {
+          "time": 0,
+          "tile": 305
+        },
+        {
+          "time": 8.333334,
+          "tile": 402
+        },
+        {
+          "time": 8.666667,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Move_End_Normal--4d3bfe9404eab073": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Normal_Attack_Start--a6696f1eab09887b": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Normal_Attack_Ing--8276a6eda07e1ddb": [
+        {
+          "time": 0,
+          "tile": 305
+        },
+        {
+          "time": 0.26666668,
+          "tile": 707
+        },
+        {
+          "time": 0.8000001,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Normal_Attack_Delay--4d1da489fd1c82f1": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Normal_Attack_End--eab5948e95553643": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Vital_Panic--6890b518485084d0": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Vital_Death--28d83a58c59879d9": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Ex01--d6c81c23c2dab5fe": [
+        {
+          "time": 0,
+          "tile": 305
+        },
+        {
+          "time": 2.0333335,
+          "tile": 707
+        },
+        {
+          "time": 2.8666668,
+          "tile": 401
+        },
+        {
+          "time": 3.966667,
+          "tile": 707
+        },
+        {
+          "time": 5.4,
+          "tile": 305
+        }
+      ],
+      "CH0338_Enemy_Ex02--11a26136a26834d7": [
+        {
+          "time": 0,
+          "tile": 305
+        }
+      ]
+    }
+  },
+  "audio": {
+    "reload": [
+      {
+        "time": 0.25,
+        "clip": "SFX_Common_SG_Reload_Cart_01.ogg",
+        "volume": 0.7
+      }
+    ],
+    "original_normal_attack_ing": [
+      {
+        "time": 0.1,
+        "clip": "SFX_Common_SG_01.ogg",
+        "volume": 0.7
+      }
+    ]
+  }
+}

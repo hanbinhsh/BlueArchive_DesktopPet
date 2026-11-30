@@ -14526,5 +14526,53 @@
     "duration": 1,
     "yaw": 2.356194490192345,
     "sourceTimeline": "odysseybg"
+  },
+  {
+    "id": "f211322",
+    "name": "多功能游戏机",
+    "category": "Decorations",
+    "subCategory": "HomeAppliance",
+    "subCategoryLabel": "家电",
+    "model": "f211322.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 2.356194490192345,
+    "sourceTimeline": "my_event098_allinonearcade"
+  },
+  {
+    "id": "f211323",
+    "name": "评议会长专用椅",
+    "category": "Furnitures",
+    "subCategory": "Chair",
+    "subCategoryLabel": "椅子",
+    "model": "f211323.glb",
+    "clip": "idle",
+    "duration": 3.3333,
+    "yaw": 2.356194490192345,
+    "sourceTimeline": "my_event098_fancychair"
+  },
+  {
+    "id": "f211324",
+    "name": "实木花台",
+    "category": "Furnitures",
+    "subCategory": "Table",
+    "subCategoryLabel": "桌子",
+    "model": "f211324.glb",
+    "clip": "idle",
+    "duration": 0.0333,
+    "yaw": 2.356194490192345,
+    "sourceTimeline": "my_event098_flowertable"
+  },
+  {
+    "id": "fevent098_blanketset",
+    "name": "晒被架与拍被套装",
+    "category": "Furnitures",
+    "subCategory": "Prop",
+    "subCategoryLabel": "摆件",
+    "model": "fevent098_blanketset.glb",
+    "clip": "idle",
+    "duration": 0.3333,
+    "yaw": 2.356194490192345,
+    "sourceTimeline": "my_event098_blanketset"
   }
 ]
