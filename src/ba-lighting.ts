@@ -245,6 +245,10 @@ export function isEligibleForBaToon(material: THREE.Material): material is THREE
     ud.BA_colourMat ||
     ud.BA_liquidReceiver ||
     ud.BA_mirrorSurface ||
+    ud.BA_fieldOutline ||
+    ud.BA_fieldBackdrop ||
+    ud.BA_fieldEmissive ||
+    ud.BA_additive ||
     ud.BA_maskedFx ||
     ud.BA_stencil?.mode === 'mask'
   ) {

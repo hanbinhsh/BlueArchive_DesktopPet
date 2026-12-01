@@ -77,6 +77,7 @@ export class SceneView {
    const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
    for(const m of mats){this.materials.add(m);for(const value of Object.values(m))if(value instanceof THREE.Texture)this.textures.add(value);
     if(m.userData.BA_depthWrite===false)m.depthWrite=false;
+    if(m.userData.BA_additive){m.blending=THREE.AdditiveBlending;m.transparent=true;m.depthWrite=false;}
     if(Number.isFinite(m.userData.BA_renderOrder))mesh.renderOrder=m.userData.BA_renderOrder;
     if(m.userData.BA_smokeFx?.kind==='channel')mesh.geometry.setAttribute('fxSecondUV',mesh.geometry.getAttribute('uv1')||new THREE.BufferAttribute(new Float32Array(mesh.geometry.getAttribute('position').count*2),2));
     if(['cloud','doubleSoft','distortSoft'].includes(m.userData.BA_smokeFx?.kind))this.softParticles.push(mesh);
@@ -84,6 +85,7 @@ export class SceneView {
     if(m.userData.BA_cafeParticle){pendingParticles.push({mesh,material:m as THREE.MeshBasicMaterial});}
     if(m.userData.BA_cafeTrail){this.trails.push(new CafeTrail(mesh,m as THREE.MeshBasicMaterial,mesh.parent!,gltf.scene,particleTransforms!));this.fxMeshes.push(mesh);}
     if(furniture&&m.userData.BA_mirrorSurface){this.mirrors.push(new PlanarMirror(mesh,typeof m.userData.BA_mirrorSurface==='object'?m.userData.BA_mirrorSurface:{}));break;}
+    if(m.userData.BA_mirrorOnly||mesh.userData.BA_mirrorOnly){mesh.userData.BA_mirrorOnly=true;mesh.userData.BA_auxiliary=true;mesh.visible=false;}
     if(furniture&&m.userData.BA_clipStencil){m.stencilWrite=true;m.stencilRef=m.userData.BA_clipStencil;m.stencilFunc=THREE.EqualStencilFunc;m.stencilZPass=THREE.KeepStencilOp;}
     const s=m.userData.BA_stencil;if(!furniture||!s)continue;
     m.stencilWrite=true;m.stencilRef=s.ref;m.stencilFunc=s.mode==='mask'?THREE.GreaterEqualStencilFunc:s.mode==='equal'?THREE.EqualStencilFunc:THREE.NotEqualStencilFunc;m.stencilZPass=s.mode==='mask'?THREE.ReplaceStencilOp:THREE.KeepStencilOp;
@@ -142,6 +144,16 @@ export class SceneView {
   for(const material of this.materials){for(const update of [await attachPoolWater(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachWaterFx(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachCafeSmoke(material as THREE.MeshBasicMaterial,gltf.parser,this.textures,this.depth)])if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){const update=attachLiquidReceiver(material,gltf.scene);if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){const update=await attachColourMaterial(material as THREE.MeshBasicMaterial,gltf.parser,this.textures);if(update)this.fxUpdates.push(update);}
+  for(const material of this.materials){
+   const lm=material.userData?.BA_fieldLightmap as {texture:number;intensity?:number}|undefined;
+   if(!lm||!(material instanceof THREE.MeshBasicMaterial))continue;
+   const tex=(await gltf.parser.getDependency('texture',lm.texture)) as THREE.Texture;
+   tex.colorSpace=THREE.SRGBColorSpace;tex.channel=1;tex.needsUpdate=true;
+   this.textures.add(tex);
+   material.lightMap=tex;
+   material.lightMapIntensity=(lm.intensity??1)*Math.PI;
+   material.needsUpdate=true;
+  }
   if(this.roomCamera){
    const dl=resolveCafeDaylight(settings);
    this.baLight.uBaLightEnabled.value=settings.lighting?1:0;
@@ -324,7 +336,7 @@ export class SceneView {
   const next=this.actions.get(id)||(id==='idle'?this.idle:undefined);if(!next)return;
   if(this.furniture&&!this.furniture.standalone&&this.furniture.id!==id){
    const selected=this.character.furniture?.find(f=>f.id===id&&f.model===this.furniture!.model);
-   if(selected){this.furniture=selected;this.orientation(s,0,false);}
+   if(selected){this.furniture=selected;if(!this.roomCamera)this.orientation(s,0,false);}
   }
   this.finished=false;this.blinkElapsed=0;this.mouthLooped=false;this.ambientLoopOffset=0;this.actionId=id;
   const duration=.18/effectiveSpeed(s).transition;

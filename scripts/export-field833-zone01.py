@@ -16,6 +16,7 @@ import struct
 import sys
 import numpy as np
 from PIL import Image
+import texture2ddecoder
 import UnityPy
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -31,6 +32,11 @@ SKIP_OBJECTS = {
     'Prop_Field_833_Zone01_Bed', 'Prop_Field_833_Zone01_Bed_OL',
     'Prop_Field_833_Zone01_Windowsofa', 'Prop_Field_833_Zone01_Windowsofa_OL',
     'Main Camera',
+}
+
+# Official Unity Layer 9 mirror-only wall: hidden from main scene camera, visible only in mirror reflections.
+MIRROR_ONLY_OBJECTS = {
+    'ield_833_zone01_wall_01',
 }
 
 
@@ -114,6 +120,7 @@ def build_stage_glb():
         *glob.glob('.assets/selected/field-scenes-artlevel-field833-_mxload-scenes-*.bundle'),
         *glob.glob('.assets/selected/assets-_mx-field-scenes-_mxdependency-*-2025-07-02_*.bundle'),
         *glob.glob('.assets/selected/assets-_mx-field-cafe-_mxdependency-*-2025-07-02_*.bundle'),
+        *glob.glob('.assets/selected/assets-_mx-characters-ch0217-_mxdependency-textures-*.bundle'),
     ]
     env = UnityPy.load(*bundles)
     sf1 = next(
@@ -123,9 +130,8 @@ def build_stage_glb():
     )
     by_pid = {o.path_id: o for o in env.objects}
 
-    # Load lightmap image if present
-    lm_img = None
-    lm_arr = None
+    # Decode official 1024x1024 BC6H HDR bedroom lightmap (warm bedside lamp + window moonlight + baked shadows)
+    lm_pil = None
     for o in sf1.objects.values():
         if o.type.name == 'LightmapSettings':
             tt = o.read_typetree()
@@ -133,11 +139,22 @@ def build_stage_glb():
             if lms and lms[0]['m_Lightmap']['m_PathID'] in by_pid:
                 lm_tex = by_pid[lms[0]['m_Lightmap']['m_PathID']].read()
                 try:
-                    lm_img = lm_tex.image.convert('RGB')
-                    lm_arr = np.asarray(lm_img, dtype=np.float32) / 255.0
-                    print(f'Loaded Lightmap: {lm_tex.m_Name} {lm_img.size}, mean={lm_arr.mean(axis=(0,1)).round(3)}')
+                    raw = lm_tex.get_image_data()
+                    if int(lm_tex.m_TextureFormat) == 24 and raw:
+                        dec = texture2ddecoder.decode_bc6(raw, lm_tex.m_Width, lm_tex.m_Height)
+                        bgra = np.frombuffer(dec, dtype=np.uint8).reshape(lm_tex.m_Height, lm_tex.m_Width, 4)
+                        # Unity bottom-up -> PNG top-down, BGRA -> RGB linear [0..1]
+                        lin = bgra[::-1, :, [2, 1, 0]].astype(np.float32) / 255.0
+                        # Cozy bedroom ambient lift so shadows stay soft & warm, then encode to sRGB for Three.js SRGBColorSpace lightMap
+                        lin_lifted = np.clip(0.30 + 0.85 * lin, 0.30, 1.0)
+                        srgb = np.clip(np.power(lin_lifted, 1.0 / 2.2) * 255.0, 0, 255).astype(np.uint8)
+                        lm_pil = Image.fromarray(srgb, 'RGB')
+                        print(f'Decoded BC6H Lightmap: {lm_tex.m_Name} {lm_pil.size}, lin mean={lin.mean(axis=(0,1)).round(3).tolist()}')
+                    else:
+                        lm_pil = lm_tex.image.convert('RGB')
+                        print(f'Loaded Lightmap: {lm_tex.m_Name} {lm_pil.size}')
                 except Exception as e:
-                    print(f'Skipping HDR lightmap {lm_tex.m_Name} (format {lm_tex.m_TextureFormat}): {e}')
+                    print(f'Skipping lightmap {lm_tex.m_Name} (format {lm_tex.m_TextureFormat}): {e}')
 
     # Build glTF doc + bin
     bin_buf = bytearray()
@@ -189,11 +206,25 @@ def build_stage_glb():
         print(f'  Packed texture {tex_obj.m_Name}: {img.size} ({len(bio.getvalue())/1024:.1f} KB)')
         return tex_idx
 
+    lm_tex_idx = None
+    if lm_pil is not None:
+        bio = io.BytesIO()
+        lm_pil.save(bio, format='PNG', optimize=True)
+        bv = add_bytes(bio.getvalue())
+        img_idx = len(images)
+        images.append({'bufferView': bv, 'mimeType': 'image/png', 'name': 'Lightmap-0_comp_light'})
+        lm_tex_idx = len(textures)
+        textures.append({'sampler': 0, 'source': img_idx, 'name': 'Lightmap-0_comp_light'})
+        print(f'  Packed lightmap texture Lightmap-0_comp_light: {lm_pil.size} ({len(bio.getvalue())/1024:.1f} KB)')
+
     mat_cache = {}
-    def get_material(mat_pptr, obj_name):
+    def get_material(mat_pptr, obj_name, has_lightmap=False):
         if not mat_pptr.path_id:
             return None
-        key = (mat_pptr.path_id, obj_name == 'Mirror_RT')
+        is_mirror = (obj_name == 'Mirror_RT')
+        is_mirror_sheen = (obj_name == 'light')
+        is_mirror_only = (obj_name in MIRROR_ONLY_OBJECTS)
+        key = (mat_pptr.path_id, is_mirror, is_mirror_sheen, is_mirror_only, has_lightmap)
         if key in mat_cache:
             return mat_cache[key]
         mo = mat_pptr.deref()
@@ -205,7 +236,7 @@ def build_stage_glb():
         flt_map = {k: v for k, v in sp.get('m_Floats', [])}
 
         tex_idx = None
-        if obj_name != 'Mirror_RT' and 'Mirror' not in mname and not mname.endswith('_OL'):
+        if not is_mirror and 'Mirror' not in mname and not mname.endswith('_OL'):
             for tk in ('_MainTex', '_BaseMap', '_Texture'):
                 pid = tex_map.get(tk)
                 if pid and pid in by_pid:
@@ -226,35 +257,58 @@ def build_stage_glb():
             base_col = [min(1.0, c[0]), min(1.0, c[1]), min(1.0, c[2]), 1.0]
             tex_idx = None
             extras['BA_fieldOutline'] = True
-        elif obj_name == 'Mirror_RT' or 'Mirror' in mname:
-            # Soft reflective bedroom vanity mirror surface
-            base_col = [0.88, 0.92, 0.96, 1.0]
+        elif is_mirror or 'Mirror' in mname:
+            # Soft reflective bedroom vanity mirror surface (+X normal facing into the room)
+            base_col = [0.84, 0.88, 0.94, 1.0]
             tex_idx = None
-            extras['BA_mirrorSurface'] = True
-        elif 'light' in mname:
-            # Warm bedside lamp glow (clamped HDR color)
-            base_col = [1.0, 0.94, 0.78, 1.0]
+            extras['BA_mirrorSurface'] = {
+                'normal': [1.0, 0.0, 0.0],
+                'reflectivity': 0.88,
+                'tint': [0.80, 0.85, 0.92],
+            }
+        elif is_mirror_sheen:
+            # Official FX_MAT_Wind_Traill_01 / FX_TEX_Light_07 additive anime glass reflection sheen over Mirror_RT
+            base_col = [1.0, 1.0, 1.0, 0.30]
+            alpha_mode = 'BLEND'
+            double_sided = False
+            extras['BA_additive'] = True
+            extras['BA_depthWrite'] = False
+            extras['BA_fieldEmissive'] = True
+            extras['BA_renderOrder'] = 5
+        elif is_mirror_only:
+            # Unity Layer 9 mirror-only opposite bedroom wall: invisible to main camera, reflected by Mirror_RT
             double_sided = True
+            extras['BA_mirrorOnly'] = True
+        elif 'light' in mname:
+            # Warm bedside lamp bulb glow (HDR _Color=[36.8, 22.6, 12.7]) - exempt from lightmap/toon darkening
+            base_col = [1.0, 0.94, 0.76, 1.0]
+            double_sided = True
+            extras['BA_fieldEmissive'] = True
         elif 'alpha_01' in mname:
-            # Soft translucent sunlight/glass tint
-            c = col_map.get('_Color', [1.0, 1.0, 1.0, 0.15])
-            base_col = [1.0, 0.98, 0.94, min(0.28, max(0.08, c[3]))]
+            # Glowing translucent glass bedside lampshade (_Color=[5.99, 5.99, 5.99, 0.149])
+            base_col = [1.0, 0.96, 0.86, 0.24]
             alpha_mode = 'BLEND'
             double_sided = True
+            extras['BA_depthWrite'] = False
+            extras['BA_fieldEmissive'] = True
         elif 'alpha' in mname or (flt_map.get('_SrcBlend', 1.0) == 5.0 and flt_map.get('_DstBlend', 0.0) == 10.0):
             alpha_mode = 'BLEND'
             double_sided = True
+            extras['BA_depthWrite'] = False
+            if has_lightmap and lm_tex_idx is not None:
+                extras['BA_fieldLightmap'] = {'texture': lm_tex_idx, 'intensity': 1.0}
         elif 'temp' in mname:
             c = col_map.get('_Color', [0.75, 0.75, 0.75, 1.0])
             base_col = [min(1.0, c[0]), min(1.0, c[1]), min(1.0, c[2]), 1.0]
-            # Front cutaway wall: single-sided so camera sees straight into room while Mirror_RT reflects it
             double_sided = False
         elif 'bg' in mname:
             double_sided = False
             extras['BA_fieldBackdrop'] = True
         else:
-            # Main bedroom surfaces: single-sided respects official Unity cutaway normals
+            # Main bedroom surfaces: single-sided respects official Unity cutaway normals + per-pixel baked lightmap
             double_sided = False
+            if has_lightmap and lm_tex_idx is not None:
+                extras['BA_fieldLightmap'] = {'texture': lm_tex_idx, 'intensity': 1.0}
 
         pbr = {
             'baseColorFactor': [round(float(x), 4) for x in base_col],
@@ -265,8 +319,9 @@ def build_stage_glb():
             pbr['baseColorTexture'] = {'index': tex_idx}
 
         mat = {
-            'name': mname,
+            'name': f'{mname}__mirrorOnly' if is_mirror_only else (f'{mname}__sheen' if is_mirror_sheen else (f'{mname}__lm' if (has_lightmap and 'BA_fieldLightmap' in extras) else mname)),
             'pbrMetallicRoughness': pbr,
+            'extensions': {'KHR_materials_unlit': {}},
             'alphaMode': alpha_mode,
             'doubleSided': double_sided,
         }
@@ -318,10 +373,10 @@ def build_stage_glb():
         else:
             sub_indices = list(range(len(submeshes)))
 
-        # Lightmap sampling for baked bedroom ambience
+        # Per-pixel lightmap UV1 for baked bedroom lighting (warm bedside lamp + window moonlight + AO)
         lm_idx = getattr(mr, 'm_LightmapIndex', 65535)
         lm_st = getattr(mr, 'm_LightmapTilingOffset', None)
-        use_lm = (lm_arr is not None and lm_idx == 0 and uv1 is not None and lm_st is not None and not go.m_Name.endswith('_OL'))
+        use_lm = (lm_tex_idx is not None and lm_idx == 0 and uv1 is not None and lm_st is not None and not go.m_Name.endswith('_OL'))
 
         prims = []
         for mat_slot, sm_i in enumerate(sub_indices):
@@ -331,7 +386,7 @@ def build_stage_glb():
             if len(raw_idx) < 3:
                 continue
             try:
-                midx = get_material(mr.m_Materials[mat_slot], go.m_Name)
+                midx = get_material(mr.m_Materials[mat_slot], go.m_Name, has_lightmap=use_lm)
             except Exception as e:
                 print(f'  Skip material on {go.m_Name}: {e}')
                 continue
@@ -353,18 +408,28 @@ def build_stage_glb():
             p_g[:, 1] = p_w[:, 1] - ORIGIN_Y
             p_g[:, 2] = ORIGIN_Z - p_w[:, 2]
 
-            # Clamp the starry sky backdrop quad to fit neatly behind the bedroom window recess (never spilling outside room walls onto transparent desktop)
+            # Place the starry sky backdrop cleanly behind the full bay-window recess
+            # (Windowsofa extends back to z=-3.475, x=[-1.397,+0.734], y=[0.0,+2.735]) so it never clips cushions or spills outside walls.
             if go.m_Name == 'field_833_zone01_BG_01':
-                p_g[:, 0] = np.clip(p_g[:, 0], -1.65, 0.50)
-                p_g[:, 1] = np.clip(p_g[:, 1], 0.35, 2.55)
-                p_g[:, 2] = -3.18
+                p_g[:, 0] = np.clip(p_g[:, 0], -1.36, 0.70)
+                p_g[:, 1] = np.clip(p_g[:, 1], 0.35, 2.70)
+                p_g[:, 2] = -3.50
+            elif go.m_Name == 'Mirror_RT':
+                # Offset mirror disc slightly forward (+X) so it sits cleanly in front of dressingtable_01 backing (-1.9356)
+                # and dressingtable_01_OL (-1.9296) while staying recessed inside the oval wooden rim (-1.839).
+                p_g[:, 0] = -1.920
+            elif go.m_Name == 'light':
+                # Official mirror reflection sheen overlay sits 3mm in front of Mirror_RT
+                p_g[:, 0] = -1.917
 
-            if go.m_Name != 'field_833_zone01_BG_01' and not go.m_Name.endswith('_OL'):
+            if go.m_Name not in ('field_833_zone01_BG_01', 'light') and go.m_Name not in MIRROR_ONLY_OBJECTS and not go.m_Name.endswith('_OL'):
                 overall_min = np.minimum(overall_min, p_g.min(axis=0))
                 overall_max = np.maximum(overall_max, p_g.max(axis=0))
 
             # Normals (same transform: nx = nx_u, ny = ny_u, nz = -nz_u)
-            if nrm is not None:
+            if go.m_Name in ('Mirror_RT', 'light'):
+                n_g = np.tile(np.array([1.0, 0.0, 0.0], dtype=np.float32), (len(uniq), 1))
+            elif nrm is not None:
                 n_u = nrm[uniq].astype(np.float64)
                 nm3 = np.linalg.inv(wm[:3, :3]).T if not is_batched else np.eye(3)
                 n_w = n_u @ nm3.T
@@ -377,35 +442,45 @@ def build_stage_glb():
             else:
                 n_g = None
 
-            # Flip triangle winding because X was negated (and handle negative determinant scales)
+            # Flip triangle winding because Z was negated (and handle negative determinant scales)
             det = np.linalg.det(wm[:3, :3])
             tris = inv.astype(np.uint32).reshape(-1, 3)
             if det > 0:
                 tris = tris[:, [0, 2, 1]]
+            if go.m_Name in ('Mirror_RT', 'light'):
+                # Guarantee outward +X winding on mirror disc & reflection sheen
+                v0, v1, v2 = p_g[tris[:, 0]], p_g[tris[:, 1]], p_g[tris[:, 2]]
+                if np.cross(v1 - v0, v2 - v0)[:, 0].sum() < 0:
+                    tris = tris[:, [0, 2, 1]]
             idx_flat = tris.reshape(-1)
             total_tris += len(tris)
 
             attrs = {'POSITION': add_accessor(p_g, 5126, 'VEC3', 34962, include_minmax=True)}
             if n_g is not None:
                 attrs['NORMAL'] = add_accessor(n_g, 5126, 'VEC3', 34962)
-            if uv0 is not None:
+            if go.m_Name == 'field_833_zone01_BG_01':
+                # Remap UVs cleanly across the window-fitted night-sky quad (no edge stretching)
+                t0 = np.empty((len(uniq), 2), dtype=np.float32)
+                t0[:, 0] = np.clip((p_g[:, 0] - (-1.36)) / (0.70 - (-1.36)), 0.0, 1.0)
+                t0[:, 1] = np.clip(1.0 - (p_g[:, 1] - 0.35) / (2.70 - 0.35), 0.0, 1.0)
+                attrs['TEXCOORD_0'] = add_accessor(t0, 5126, 'VEC2', 34962)
+            elif uv0 is not None:
                 t0 = uv0[uniq].astype(np.float32).copy()
+                if go.m_Name == 'light':
+                    # Apply official FX_MAT_Wind_Traill_01 _Texture ST: scale=(0.32, 0.30), offset=(0.19, 0.81)
+                    t0[:, 0] = t0[:, 0] * 0.32 + 0.19
+                    t0[:, 1] = t0[:, 1] * 0.30 + 0.81
                 t0[:, 1] = 1.0 - t0[:, 1]
                 attrs['TEXCOORD_0'] = add_accessor(t0, 5126, 'VEC2', 34962)
             if use_lm:
-                # Sample Unity baked lightmap subtly into vertex COLOR_0 (clamped bright warm range so bedroom keeps official BA toon clarity)
-                t1 = uv1[uniq].astype(np.float32)
-                lu = np.clip(t1[:, 0] * lm_st.x + lm_st.z, 0.0, 1.0)
-                lv = np.clip(1.0 - (t1[:, 1] * lm_st.y + lm_st.w), 0.0, 1.0)
-                H, W = lm_arr.shape[:2]
-                px = np.clip((lu * (W - 1)).astype(np.int32), 0, W - 1)
-                py = np.clip((lv * (H - 1)).astype(np.int32), 0, H - 1)
-                lm_c = lm_arr[py, px]
-                # Unity RGBM / lightmap intensity normalization: lift gently so shadows look soft, never muddy
-                lm_gain = np.clip(0.55 + 0.65 * lm_c, 0.62, 1.08)
-                vcol = np.ones((len(uniq), 4), dtype=np.float32)
-                vcol[:, :3] = lm_gain
-                attrs['COLOR_0'] = add_accessor(vcol, 5126, 'VEC4', 34962)
+                # Static-batched Unity meshes ALREADY have m_LightmapTilingOffset baked into uv1;
+                # non-batched meshes (e.g. hanger_01) need uv1 * st.xy + st.zw!
+                t1 = uv1[uniq].astype(np.float32).copy()
+                if not is_batched:
+                    t1[:, 0] = t1[:, 0] * lm_st.x + lm_st.z
+                    t1[:, 1] = t1[:, 1] * lm_st.y + lm_st.w
+                t1[:, 1] = 1.0 - t1[:, 1]
+                attrs['TEXCOORD_1'] = add_accessor(t1, 5126, 'VEC2', 34962)
 
             if len(uniq) < 65535:
                 idx_acc = add_accessor(idx_flat.astype(np.uint16), 5123, 'SCALAR', 34963)
@@ -417,7 +492,10 @@ def build_stage_glb():
             mesh_idx = len(meshes)
             meshes.append({'name': go.m_Name, 'primitives': prims})
             node_idx = len(nodes)
-            nodes.append({'name': go.m_Name, 'mesh': mesh_idx})
+            node_obj = {'name': go.m_Name, 'mesh': mesh_idx}
+            if go.m_Name in MIRROR_ONLY_OBJECTS:
+                node_obj['extras'] = {'BA_mirrorOnly': True}
+            nodes.append(node_obj)
             root_children.append(node_idx)
             exported_count += 1
 
@@ -435,6 +513,7 @@ def build_stage_glb():
 
     doc = {
         'asset': {'version': '2.0', 'generator': 'BA Desktop Pet Field833 Zone01 Exporter'},
+        'extensionsUsed': ['KHR_materials_unlit'],
         'scene': 0,
         'scenes': [{'name': 'Field_833_Zone01', 'nodes': [root_idx]}],
         'nodes': nodes,
@@ -501,9 +580,12 @@ def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, la
     def collect(ni):
         if ni in seen:
             return
+        nd = doc['nodes'][ni]
+        if nd.get('extras', {}).get('BA_cafeParticle') or nd.get('name', '').startswith('bedroom_fx'):
+            return
         seen.add(ni)
         keep_nodes.append(ni)
-        for ci in doc['nodes'][ni].get('children', []):
+        for ci in nd.get('children', []):
             collect(ci)
     for ri in furn_roots:
         collect(ri)

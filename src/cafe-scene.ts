@@ -350,6 +350,21 @@ export class CafeScene {
    floor.renderOrder=2;
    floor.userData.BA_auxiliary=true;
    this.shadowGroup.add(floor);
+   const wallH=3.0;
+   const fb=stage.framingBounds;
+   const leftWall=new T.Mesh(new T.PlaneGeometry(D,wallH),this.shadowMat);
+   leftWall.rotation.y=Math.PI/2;
+   leftWall.position.set(fb.min[0]+0.16,wallH/2,(b.minZ+b.maxZ)/2);
+   leftWall.receiveShadow=true;
+   leftWall.renderOrder=2;
+   leftWall.userData.BA_auxiliary=true;
+   this.shadowGroup.add(leftWall);
+   const rightWall=new T.Mesh(new T.PlaneGeometry(W,wallH),this.shadowMat);
+   rightWall.position.set((b.minX+b.maxX)/2,wallH/2,fb.min[2]+0.18);
+   rightWall.receiveShadow=true;
+   rightWall.renderOrder=2;
+   rightWall.userData.BA_auxiliary=true;
+   this.shadowGroup.add(rightWall);
    return;
   }
   const wallH=layout.open?0:Math.max(3.6,this.parts.get('@left')?.box.max.y||0,this.parts.get('@right')?.box.max.y||0);
@@ -537,6 +552,11 @@ export class CafeScene {
     if(!mesh.isMesh)return;
     mesh.userData.shell=true;
     mesh.userData.fieldStage=true;
+    const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+    const isMirrorOnly=!!mesh.userData.BA_mirrorOnly||mats.some(m=>!!m.userData.BA_mirrorOnly);
+    if(isMirrorOnly){mesh.userData.BA_mirrorOnly=true;mesh.userData.BA_auxiliary=true;mesh.visible=false;return;}
+    const skipCast=/room_01|BG_01|Mirror_RT|^light$|_OL$/i.test(mesh.name)||mats.some(m=>!!m.userData.BA_fieldOutline||!!m.userData.BA_fieldBackdrop||!!m.userData.BA_mirrorSurface||!!m.userData.BA_fieldEmissive||!!m.userData.BA_additive);
+    if(!skipCast&&isShadowCasterMesh(mesh))mesh.castShadow=true;
    });
    p.object.add(source);
    p.object.updateWorldMatrix(true,true);

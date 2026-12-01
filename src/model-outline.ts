@@ -136,7 +136,7 @@ export class ModelOutline{
    const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
    const furniture=isFurniture(mesh);
    const hairAlpha=isHairAlphaOutline(mesh,materials,furniture);
-   if(!hairAlpha&&materials.some(m=>m.transparent||!m.colorWrite||m.userData.BA_stencil||m.userData.BA_mirrorSurface||m.userData.BA_cafeParticle||m.userData.BA_waterFx||m.userData.BA_fieldOutline||m.userData.BA_fieldBackdrop))continue;
+   if(!hairAlpha&&materials.some(m=>m.transparent||!m.colorWrite||m.userData.BA_stencil||m.userData.BA_mirrorSurface||m.userData.BA_cafeParticle||m.userData.BA_waterFx||m.userData.BA_fieldOutline||m.userData.BA_fieldBackdrop||m.userData.BA_fieldEmissive||m.userData.BA_additive))continue;
    const bakedNormal=hasBakedOutlineNormal(mesh.geometry);
    if(!bakedNormal){smoothOutlineNormals(mesh.geometry);if(!mesh.geometry.hasAttribute('smoothNormal'))continue;}
    const clip=materials.find(m=>m.userData._BA_clipPlane)?.userData._BA_clipPlane;

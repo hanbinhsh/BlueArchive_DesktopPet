@@ -219,6 +219,13 @@ export class PlanarMirror {
     const oldClearAlpha = renderer.getClearAlpha();
     const oldClearColor = renderer.getClearColor(new THREE.Color());
     const wasVisible = this.mesh.visible;
+    const mirrorOnlyMeshes: THREE.Object3D[] = [];
+    scene.traverse((o) => {
+      if (o.userData?.BA_mirrorOnly && !o.visible) {
+        o.visible = true;
+        mirrorOnlyMeshes.push(o);
+      }
+    });
 
     this.mesh.visible = false;
     renderer.clippingPlanes = [...oldClipping, this.clipPlane];
@@ -228,6 +235,7 @@ export class PlanarMirror {
       renderer.clear(true, true, true);
       renderer.render(scene, this.virtualCamera);
     } finally {
+      for (const o of mirrorOnlyMeshes) o.visible = false;
       this.mesh.visible = wasVisible;
       renderer.clippingPlanes = oldClipping;
       renderer.setClearColor(oldClearColor, oldClearAlpha);

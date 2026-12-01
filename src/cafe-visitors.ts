@@ -82,6 +82,8 @@ interface ActiveGroup {
   fieldProp?: FieldPropInteraction;
   seqStage?: 'start' | 'ing' | 'end';
   poseIndex?: number;
+  poseLoop?: boolean;
+  poseHeld?: boolean;
   manualHold?: boolean;
   pendingResume?: () => void;
 }
@@ -322,7 +324,10 @@ export class CafeVisitors {
     if (grp.phase === 'swapping-in') {
       grp.phase = 'interacting';
       if (grp.fieldProp?.sequence && grp.seqStage === 'start') {
-        grp.timer = 10; // Safety ceiling; normally advances immediately when start clip finishes
+        grp.timer = 24; // Safety ceiling; advances immediately when Start clip finishes
+      } else if (grp.poseLoop === false) {
+        grp.poseHeld = false;
+        grp.timer = grp.manualHold ? 1e9 : 24; // Play full Hold clip once, then hold final pose
       } else {
         grp.timer = grp.manualHold ? 1e9 : (12 + Math.random() * 10);
       }
@@ -356,8 +361,10 @@ export class CafeVisitors {
       if (stage && grp.fieldProp) {
         const pt = nearestWalkablePoint(stage, grp.fieldProp.stand.x, grp.fieldProp.stand.z);
         mv.x = pt.x; mv.z = pt.z;
+        mv.yaw = grp.fieldProp.exitYaw ?? grp.fieldProp.stand.yaw;
         [mv.gx, mv.gz] = this.worldToGrid(mv.x, mv.z);
         mv.object.position.set(mv.x, 0, mv.z);
+        mv.object.rotation.y = mv.yaw;
       } else if (mv.placed && !stage) {
         this.ensureSafeCell(mv, blocked);
       }
@@ -406,7 +413,7 @@ export class CafeVisitors {
       grp.seqStage = 'end';
       grp.interaction = grp.fieldProp.sequence.end;
       grp.manualHold = false;
-      grp.timer = 8.0; // Safety ceiling; finishes immediately when end clip finishes
+      grp.timer = 20; // Safety ceiling; finishes immediately when End clip finishes
       this.host.overrideFurniture(itemId, grp.primaryActor, grp.fieldProp.sequence.end, false);
       return;
     }
@@ -769,9 +776,18 @@ export class CafeVisitors {
     });
     if (!allArrived) return;
     // Start atomic swap-in: keep visitors visible until CafeScene calls onPartSwapped(itemId).
+    if (grp.fieldProp) {
+      for (const actor of grp.members) {
+        const mv = this.visitors.get(actor);
+        if (mv) {
+          mv.yaw = grp.fieldProp.stand.yaw;
+          mv.object.rotation.y = mv.yaw;
+        }
+      }
+    }
     grp.phase = 'swapping-in';
     grp.timer = 4.0;
-    const loop = !(grp.fieldProp?.sequence && grp.seqStage === 'start');
+    const loop = grp.fieldProp?.sequence ? grp.seqStage === 'ing' : (grp.poseLoop ?? true);
     this.host.overrideFurniture(grp.itemId, grp.primaryActor, grp.interaction, loop);
   }
 
@@ -942,14 +958,17 @@ export class CafeVisitors {
     const existing = this.groups.get(itemId);
     if (existing && existing.members.includes(v.actor)) {
       if (existing.phase === 'interacting' && prop.poses && prop.poses.length > 1) {
-        // Cycle official Bed pose in-place (坐卧 -> 安睡 -> 翻身 -> 坐姿) with zero reload flash!
+        // Cycle official Bed pose in-place respecting each pose's official PlayableDirector wrapMode (Loop vs Hold)!
         const nextIdx = ((existing.poseIndex ?? 0) + 1) % prop.poses.length;
+        const pose = prop.poses[nextIdx];
         existing.poseIndex = nextIdx;
-        existing.interaction = prop.poses[nextIdx];
+        existing.poseLoop = pose.loop;
+        existing.poseHeld = false;
+        existing.interaction = pose.id;
+        existing.timer = existing.manualHold ? 1e9 : (pose.loop ? 12 + Math.random() * 10 : 24);
         this.fieldPoseCursor.set(item.base, nextIdx);
-        this.host.overrideFurniture(itemId, v.actor, existing.interaction, true);
-        const poseNames = ['坐卧', '安睡', '翻身', '坐姿'];
-        this.showBubble(v, `切换姿势 · ${poseNames[nextIdx] || nextIdx + 1}`, 2.2, 'blue');
+        this.host.overrideFurniture(itemId, v.actor, pose.id, pose.loop);
+        this.showBubble(v, `切换姿势 · ${pose.label}`, 2.2, 'blue');
         return true;
       }
       // For Windowsofa (or exit click): play End clip & stand up
@@ -977,6 +996,7 @@ export class CafeVisitors {
     let interaction = '';
     let seqStage: ActiveGroup['seqStage'];
     let poseIndex: number | undefined;
+    let poseLoop: boolean | undefined;
     if (prop.sequence) {
       interaction = prop.sequence.start;
       seqStage = 'start';
@@ -985,7 +1005,8 @@ export class CafeVisitors {
         ? ((this.fieldPoseCursor.get(item.base) ?? -1) + 1) % prop.poses.length
         : Math.floor(Math.random() * prop.poses.length);
       this.fieldPoseCursor.set(item.base, poseIndex);
-      interaction = prop.poses[poseIndex];
+      interaction = prop.poses[poseIndex].id;
+      poseLoop = prop.poses[poseIndex].loop;
     } else {
       return false;
     }
@@ -1001,6 +1022,7 @@ export class CafeVisitors {
       fieldProp: prop,
       seqStage,
       poseIndex,
+      poseLoop,
       manualHold: manual,
     };
     this.groups.set(itemId, grp);
@@ -1193,6 +1215,10 @@ export class CafeVisitors {
             grp.timer = 1.5;
             this.host.clearFurnitureOverride(grp.itemId);
           }
+        } else if (grp.poseLoop === false && !grp.poseHeld && this.host.partClipFinished?.(grp.itemId)) {
+          // Official Unity wrapMode=0 (Hold): clamp on the final resting pose for a few seconds before standing up
+          grp.poseHeld = true;
+          if (!grp.manualHold) grp.timer = 4.5 + Math.random() * 2.5;
         } else if (!grp.manualHold && grp.timer <= 0) {
           this.beginSwapOut(grp.itemId);
         }

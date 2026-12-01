@@ -6,15 +6,24 @@ export interface FieldObstacle {
   maxZ: number;
 }
 
+export interface FieldPropPose {
+  id: string;
+  label: string;
+  /** Official Unity PlayableDirector wrapMode: true = Loop, false = Hold (play once and clamp). */
+  loop: boolean;
+}
+
 export interface FieldPropInteraction {
   base: string;
   label: string;
   actor: string;
   stand: { x: number; z: number; yaw: number };
+  /** Official EndPoint facing yaw when exiting the interaction. */
+  exitYaw?: number;
   /** 3-stage official timeline (start -> looping ing -> end on exit). */
   sequence?: { start: string; ing: string; end: string };
-  /** Multiple selectable/cyclable looping poses (e.g. Bed Day00..Day03). */
-  poses?: string[];
+  /** Multiple selectable/cyclable poses (e.g. Bed Day00..Day03) with official wrapMode flags. */
+  poses?: FieldPropPose[];
 }
 
 export interface FieldInspectSpot {
@@ -53,9 +62,10 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
     defaultActor: 'hina_pajamas',
     // Official Field_DesignLevel_83300500 PlayerStart (rotated +180°Y so -X & -Z solid walls open cleanly to camera)
     spawn: { x: 0.72, z: -1.85, yaw: -Math.PI * 0.2 },
-    walkBounds: { minX: -1.32, maxX: 1.32, minZ: -2.66, maxZ: 2.72 },
-    framingBounds: { min: [-2.15, -0.25, -3.15], max: [1.65, 3.35, 3.05] },
-    // Exact official Unity BoxColliders from Field_833_Zone01.unity (centered + rotated +180°Y)
+    walkBounds: { minX: -1.32, maxX: 1.32, minZ: -2.70, maxZ: 2.72 },
+    framingBounds: { min: [-2.15, -0.25, -3.52], max: [1.65, 3.35, 3.05] },
+    // Exact official Unity BoxColliders from Field_833_Zone01.unity (centered + rotated +180°Y).
+    // Note: official back wall Cube_12 ends at z=-2.923; StartPoint/EndPoint for Windowsofa (-0.73, -2.67) is open walkable floor.
     obstacles: [
       { id: 'dressingtable', minX: -1.62, maxX: -1.08, minZ: 1.85, maxZ: 2.35 },
       { id: 'bed', minX: -1.78, maxX: -0.22, minZ: 0.40, maxZ: 1.75 },
@@ -63,7 +73,6 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
       { id: 'desk', minX: -1.70, maxX: -1.16, minZ: -1.80, maxZ: -0.30 },
       { id: 'desk_chair', minX: -0.96, maxX: -0.24, minZ: -1.38, maxZ: -0.60 },
       { id: 'bookcase', minX: -1.78, maxX: -1.24, minZ: -3.12, maxZ: -1.62 },
-      { id: 'windowsofa', minX: -1.24, maxX: -0.20, minZ: -3.05, maxZ: -2.24 },
       { id: 'hanger', minX: 0.52, maxX: 1.68, minZ: -3.02, maxZ: -2.36 },
     ],
     propInteractions: [
@@ -71,19 +80,22 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
         base: 'bedroom_bed',
         label: '卧室床',
         actor: 'hina_pajamas',
-        stand: { x: 0.14, z: 1.05, yaw: -Math.PI / 2 },
+        stand: { x: 0.08, z: 1.08, yaw: -Math.PI / 2 },
+        exitYaw: Math.PI / 2,
         poses: [
-          'bedroom_bed_day00_ing',
-          'bedroom_bed_day01_ing',
-          'bedroom_bed_day02_ing',
-          'bedroom_bed_day03_ing',
+          { id: 'bedroom_bed_day00_ing', label: '坐卧入睡', loop: false },
+          { id: 'bedroom_bed_day01_ing', label: '安睡', loop: true },
+          { id: 'bedroom_bed_day02_ing', label: '翻身躺下', loop: false },
+          { id: 'bedroom_bed_day03_ing', label: '坐姿休息', loop: true },
         ],
       },
       {
         base: 'bedroom_windowsofa',
         label: '窗边沙发',
         actor: 'hina_pajamas',
-        stand: { x: -0.68, z: -1.92, yaw: Math.PI },
+        // Official Field_833_Zone01 StartPoint=(-0.731, -2.672) facing -Z, EndPoint=(-0.731, -2.672) facing +Z
+        stand: { x: -0.73, z: -2.67, yaw: Math.PI },
+        exitYaw: 0,
         sequence: {
           start: 'bedroom_windowsofa_start',
           ing: 'bedroom_windowsofa_ing',
