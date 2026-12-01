@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '../src/cafe-layout';
 import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-presets';
+import {findFieldPath, getFieldStage, isWalkableOnFieldStage, resolveFieldCollision} from '../src/field-stages';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
 import * as THREE from 'three';
@@ -110,8 +111,8 @@ test('validateCafe rejects malformed dimensions, duplicate item IDs, path traver
   assert.equal(validateCafe({...base, bgFeather: 30, bgBlur: 25}).bgFeather, 30);
 });
 
-test('all 20 official cafe presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
-  assert.equal(cafePresets.length, 20, `expected strictly 20 official presets, got ${cafePresets.length}`);
+test('all 21 official cafe & exploration presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
+  assert.equal(cafePresets.length, 21, `expected strictly 21 official presets (20 cafes + 1 field exploration), got ${cafePresets.length}`);
   assert.ok(cafePresets.every(p => p.official === true && p.id.startsWith('official-')), 'every preset must be an official BA template');
   const root = path.resolve(__dirname, '..');
   const charDir = path.join(root, 'characters');
@@ -148,6 +149,26 @@ test('all 20 official cafe presets are 100% official BA templates and build vali
   assert.ok(trinity16Visit, 'official-16 should build in visit mode');
   assert.deepEqual(trinity16Visit.visitors, []);
   assert.deepEqual(matchingCafeVisitors(trinity16Visit.items, catalog, 8), []);
+
+  // Verify official-field833-zone01 (日奈睡衣探索卧室) builds valid Field Stage preset with Bed + Windowsofa + hina_pajamas
+  const hinaField = buildPresetLayout('official-field833-zone01', catalog, 'visit');
+  assert.ok(hinaField, 'official-field833-zone01 should build');
+  assert.equal(hinaField.fieldStage, 'field_833_zone01_stage');
+  assert.equal(hinaField.fieldControl, 'auto');
+  assert.deepEqual(hinaField.visitors, ['hina_pajamas']);
+  assert.equal(hinaField.items.length, 2);
+  assert.equal(validateCafe({...hinaField, fieldControl: 'manual'}).fieldControl, 'manual');
+  assert.throws(() => validateCafe({...hinaField, fieldControl: 'invalid' as any}));
+
+  // Verify Field833 Zone01 NavMesh obstacles, wall sliding, and A* pathing around bed & desk chair
+  const stage = getFieldStage('field_833_zone01_stage');
+  assert.ok(stage, 'field_833_zone01_stage spec must exist');
+  assert.equal(isWalkableOnFieldStage(stage, stage.spawn.x, stage.spawn.z), true, 'PlayerStart must be walkable');
+  assert.equal(isWalkableOnFieldStage(stage, -1.1, 1.1), false, 'Bed interior must be blocked');
+  const pathToBed = findFieldPath(stage, stage.spawn.x, stage.spawn.z, 0.14, 1.05);
+  assert.ok(pathToBed.length >= 1, 'should find path from PlayerStart to Bed stand point');
+  const slid = resolveFieldCollision(stage, stage.spawn.x, stage.spawn.z, 99, stage.spawn.z);
+  assert.ok(slid.x <= stage.walkBounds.maxX, 'wall collision should clamp X inside walkBounds');
 });
 
 test('diving pool and recessed portal wall furniture GLBs use BA_clipStencil=7 without bogus BA_liquidReceiver', () => {

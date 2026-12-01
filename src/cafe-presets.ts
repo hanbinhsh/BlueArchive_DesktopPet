@@ -21,6 +21,10 @@ export interface CafePreset {
   floor: string;
   wall: string;
   background: string;
+  fieldStage?: string;
+  fieldControl?: 'auto' | 'manual';
+  defaultMode?: 'fixed' | 'visit';
+  defaultVisitors?: string[];
   items: CafePresetItem[];
 }
 
@@ -117,12 +121,15 @@ export function buildPresetLayout(
     depth: preset.depth,
     open: false,
     openFloor: true,
-    floor: byId.has(preset.floor) ? preset.floor : 'f1',
-    wall: byId.has(preset.wall) ? preset.wall : 'f2',
-    background: preset.background && byId.has(preset.background) ? preset.background : '',
-    snap: true,
+    floor: preset.fieldStage ? '' : (byId.has(preset.floor) ? preset.floor : 'f1'),
+    wall: preset.fieldStage ? '' : (byId.has(preset.wall) ? preset.wall : 'f2'),
+    background: preset.fieldStage ? '' : (preset.background && byId.has(preset.background) ? preset.background : ''),
+    snap: !preset.fieldStage,
     items,
     mode,
-    visitors: mode === 'visit' ? matchingCafeVisitors(items, byId, 8) : [],
+    visitors: mode === 'visit'
+      ? (preset.defaultVisitors?.length ? [...preset.defaultVisitors] : matchingCafeVisitors(items, byId, 8))
+      : [],
+    ...(preset.fieldStage ? { fieldStage: preset.fieldStage, fieldControl: preset.fieldControl || 'auto' } : {}),
   };
 }

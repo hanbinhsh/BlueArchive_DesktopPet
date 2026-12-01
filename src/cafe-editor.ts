@@ -401,15 +401,28 @@ function renderLighting(){
 function draw(){
  ensurePresets();
  if(!scene||!draft)return;
+ const isField=!!draft.fieldStage;
+ const fieldBar=document.getElementById('cafeFieldBar');
+ if(fieldBar)fieldBar.hidden=!isField;
+ if(isField){
+  const fc=select('FieldControl');
+  if(fc)fc.value=draft.fieldControl||'auto';
+  const fhint=document.getElementById('cafeFieldHint');
+  if(fhint)fhint.textContent=(draft.fieldControl||'auto')==='manual'
+   ?'左键点地走动 · WASD/方向键移动 · 点床/沙发/书桌或按 E 互动 · 右键旋转视角'
+   :'自动巡游模式：日奈会自主漫步、去窗边沙发小憩、上床休息或查看书桌/梳妆镜';
+ }
  input('Name').value=draft.name;input('Width').value=String(draft.width);input('Depth').value=String(draft.depth);input('Snap').checked=draft.snap;
+ input('Width').disabled=isField;input('Depth').disabled=isField;
  input('Live').checked=livePreview;
- select('Style').value=draft.open?'open':'room';input('OpenFloor').checked=draft.openFloor;document.getElementById('openFloorLabel')!.hidden=!draft.open;
+ select('Style').value=draft.open?'open':'room';select('Style').disabled=isField;
+ input('OpenFloor').checked=draft.openFloor;document.getElementById('openFloorLabel')!.hidden=isField||!draft.open;
  select('Mode').value=draft.mode||'fixed';
  for(const [k,category,key] of [['Floor','Floor','floor'],['Wall','Wallpaper','wall'],['Background','Background','background']] as const){
   const s=select(k);if(!s.options.length)s.replaceChildren(new Option('无',''),...state.furnitureCatalog.filter(v=>v.subCategory===category).map(v=>new Option(v.name,v.id)));
-  s.value=draft[key];s.disabled=key==='floor'?draft.open&&!draft.openFloor:draft.open;
+  s.value=draft[key];s.disabled=isField||(key==='floor'?draft.open&&!draft.openFloor:draft.open);
  }
- const bgDisabled=draft.open||!draft.background;
+ const bgDisabled=isField||draft.open||!draft.background;
  const feather=draft.bgFeather??30,blur=draft.bgBlur??25;
  input('BgFeather').value=String(feather);input('BgFeather').disabled=bgDisabled;node('BgFeatherVal').textContent=feather+'%';
  input('BgBlur').value=String(blur);input('BgBlur').disabled=bgDisabled;node('BgBlurVal').textContent=blur+'%';
@@ -476,10 +489,16 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  node('ApplyPreset').onclick=()=>{
   ensurePresets();
   const presetId=select('Preset').value;if(!presetId||!state||!canSwitch())return;
-  const built=buildPresetLayout(presetId,state.furnitureCatalog,draft?.mode||'fixed');
+  const preset=cafePresets.find(p=>p.id===presetId);
+  const built=buildPresetLayout(presetId,state.furnitureCatalog,preset?.defaultMode||draft?.mode||'fixed');
   if(!built)return;
   start(built);
  };
+ select('FieldControl').onchange=()=>edit(()=>{
+  const next=select('FieldControl').value as 'auto'|'manual';
+  draft.fieldControl=next;
+  if(next==='manual')draft.mode='visit';
+ });
  node('New').onclick=()=>{if(canSwitch())start(newCafe('咖啡馆 '+(saved().length+1)));};
  node('Copy').onclick=async()=>{if(dirty()&&!await save())return;const copy=structuredClone(draft);copy.id=crypto.randomUUID();copy.name=copy.name.slice(0,75)+' 副本';start(copy);void save();};
  node('Delete').onclick=async()=>{if(confirm('删除布局「'+draft.name+'」？')&&await command('cafe-delete',draft.id))start(saved()[0]||newCafe());};
@@ -647,6 +666,31 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  node('Duplicate').onclick=()=>edit(()=>{const i=current();if(!i)return;const copy={...i,id:crypto.randomUUID()};if(copy.mount==='left')copy.z++;else copy.x++;draft.items.push(copy);selected=copy.id;});
  node('Remove').onclick=()=>edit(()=>{if(!selected)return;draft.items=draft.items.filter(i=>i.id!==selected);selected='';});
  bindCanvas(node<HTMLCanvasElement>('Canvas'));
+ const editorFieldKeys={up:false,down:false,left:false,right:false};
+ const isTypingTarget=(t:EventTarget|null)=>t instanceof HTMLElement&&['INPUT','TEXTAREA','SELECT'].includes(t.tagName);
+ const syncEditorFieldKey=(code:string,pressed:boolean)=>{
+  if(page().hidden||!scene?.isFieldManual())return false;
+  if(code==='KeyW'||code==='ArrowUp')editorFieldKeys.up=pressed;
+  else if(code==='KeyS'||code==='ArrowDown')editorFieldKeys.down=pressed;
+  else if(code==='KeyA'||code==='ArrowLeft')editorFieldKeys.left=pressed;
+  else if(code==='KeyD'||code==='ArrowRight')editorFieldKeys.right=pressed;
+  else return false;
+  scene.setFieldKeys(editorFieldKeys);
+  return true;
+ };
+ window.addEventListener('keydown',e=>{
+  if(isTypingTarget(e.target))return;
+  if(syncEditorFieldKey(e.code,true)){e.preventDefault();return;}
+  if((e.code==='KeyE'||e.code==='Space')&&!page().hidden&&scene?.isFieldManual()){
+   e.preventDefault();
+   scene.triggerFieldInteract();
+  }
+ });
+ window.addEventListener('keyup',e=>{if(syncEditorFieldKey(e.code,false))e.preventDefault();});
+ window.addEventListener('blur',()=>{
+  editorFieldKeys.up=editorFieldKeys.down=editorFieldKeys.left=editorFieldKeys.right=false;
+  scene?.setFieldKeys(editorFieldKeys);
+ });
 }
 function bindCanvas(c:HTMLCanvasElement){
  c.oncontextmenu=e=>{e.preventDefault();};
@@ -668,6 +712,10 @@ function bindCanvas(c:HTMLCanvasElement){
   if(e.button===0&&(e.shiftKey||e.ctrlKey||e.altKey)){beginOrbit(e,e.altKey?'z':e.ctrlKey?'x':'y');return;}
   if(e.button===2||e.button===1){beginOrbit(e,'orbit');return;}
   if(e.button!==0)return;
+  if(scene.isFieldManual()){
+   scene.fieldClick(e.clientX,e.clientY);
+   return;
+  }
   const id=scene.pick(e.clientX,e.clientY);
   if(id.startsWith('@visitor:')){scene.replay(id);return;}
   selected=id.startsWith('@')?'':id;inspector();scene.highlight(selected);
@@ -685,6 +733,10 @@ function bindCanvas(c:HTMLCanvasElement){
    scene.setView(yaw,pitch,roll);pushView(false);return;
   }
   if(!drag){
+   if(scene.isFieldManual()){
+    const hint=scene.fieldHoverHint(e.clientX,e.clientY);
+    c.title=hint;c.style.cursor=hint?'pointer':'';return;
+   }
    const id=scene.pick(e.clientX,e.clientY);
    if(id.startsWith('@visitor:')){
     const actor=id.slice('@visitor:'.length);

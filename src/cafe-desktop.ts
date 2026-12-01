@@ -2,7 +2,30 @@ import {CafeScene} from './cafe-scene';
 
 const api=window.pet,canvas=document.querySelector('canvas')!,message=document.getElementById('message')!;
 let room:CafeScene|undefined,hit='',visible=true;
-let gesture:{id:number;x:number;y:number;target:string;dragging:boolean;rotate:boolean;axis:'x'|'y'|'z';yaw:number;pitch:number;roll:number}|undefined;
+let gesture:{id:number;x:number;y:number;clientX:number;clientY:number;target:string;dragging:boolean;rotate:boolean;axis:'x'|'y'|'z';yaw:number;pitch:number;roll:number}|undefined;
+const fieldKeys={up:false,down:false,left:false,right:false};
+function syncFieldKey(code:string,pressed:boolean){
+ if(!room?.isFieldManual())return false;
+ if(code==='KeyW'||code==='ArrowUp'){fieldKeys.up=pressed;}
+ else if(code==='KeyS'||code==='ArrowDown'){fieldKeys.down=pressed;}
+ else if(code==='KeyA'||code==='ArrowLeft'){fieldKeys.left=pressed;}
+ else if(code==='KeyD'||code==='ArrowRight'){fieldKeys.right=pressed;}
+ else return false;
+ room.setFieldKeys(fieldKeys);
+ return true;
+}
+window.addEventListener('keydown',e=>{
+ if(syncFieldKey(e.code,true)){e.preventDefault();return;}
+ if((e.code==='KeyE'||e.code==='Space')&&room?.isFieldManual()){
+  e.preventDefault();
+  room.triggerFieldInteract();
+ }
+});
+window.addEventListener('keyup',e=>{if(syncFieldKey(e.code,false))e.preventDefault();});
+window.addEventListener('blur',()=>{
+ fieldKeys.up=fieldKeys.down=fieldKeys.left=fieldKeys.right=false;
+ room?.setFieldKeys(fieldKeys);
+});
 function locate(x:number,y:number){
  if(!room||gesture||!visible)return;
  const found=room.pick(x,y);if(Boolean(found)!==Boolean(hit))api.hit(!!found);hit=found;
@@ -10,12 +33,16 @@ function locate(x:number,y:number){
 function finish(click:boolean){
  if(!gesture)return;const last=gesture;gesture=undefined;
  if(canvas.hasPointerCapture(last.id))canvas.releasePointerCapture(last.id);
- if(last.dragging&&!last.rotate)api.drag(false);else if(click&&!last.dragging)room?.replay(last.target);
+ if(last.dragging&&!last.rotate)api.drag(false);
+ else if(click&&!last.dragging){
+  if(room?.isFieldManual())room.fieldClick(last.clientX,last.clientY);
+  else room?.replay(last.target);
+ }
 }
 canvas.onpointerdown=e=>{
  if(e.button!==0)return;locate(e.clientX,e.clientY);if(!hit||!room)return;
  const v=room.getView();
- gesture={id:e.pointerId,x:e.screenX,y:e.screenY,target:hit,dragging:false,rotate:e.shiftKey||e.ctrlKey||e.altKey,axis:e.altKey?'z':e.ctrlKey?'x':'y',yaw:v.yaw,pitch:v.pitch,roll:v.roll};
+ gesture={id:e.pointerId,x:e.screenX,y:e.screenY,clientX:e.clientX,clientY:e.clientY,target:hit,dragging:false,rotate:e.shiftKey||e.ctrlKey||e.altKey,axis:e.altKey?'z':e.ctrlKey?'x':'y',yaw:v.yaw,pitch:v.pitch,roll:v.roll};
  canvas.setPointerCapture(e.pointerId);
 };
 canvas.onpointermove=e=>{

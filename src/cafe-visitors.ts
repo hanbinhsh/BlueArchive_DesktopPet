@@ -4,6 +4,16 @@ import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layou
 import { bondRankFromPats } from './cafe-comfort';
 import { createContactShadowMesh, isShadowCasterMesh, resolveCafeDaylight } from './ba-lighting';
 import { drawSpeechBubbleTexture, getCafeEmoteTexture, type CafeEmoteKind } from './cafe-emotes';
+import {
+  findFieldPath,
+  getFieldStage,
+  isWalkableOnFieldStage,
+  nearestWalkablePoint,
+  resolveFieldCollision,
+  type FieldInspectSpot,
+  type FieldPropInteraction,
+  type FieldStageSpec,
+} from './field-stages';
 import type { FurnitureCatalogItem, FurnitureParticipantVariant, Settings } from './shared';
 
 const IDLE_LINES = [
@@ -26,7 +36,7 @@ const PAT_LINES = [
   '感觉充满干劲了 ✨',
 ];
 
-type VisitorState = 'idle' | 'walk' | 'wait-group' | 'interact' | 'pat' | 'greet';
+type VisitorState = 'idle' | 'walk' | 'wait-group' | 'interact' | 'pat' | 'greet' | 'inspect';
 
 interface Visitor {
   actor: string;
@@ -42,7 +52,9 @@ interface Visitor {
   yaw: number;
   walkBlend: number;
   path: Array<[number, number]>;
+  worldPath: Array<[number, number]>;
   targetItemId?: string;
+  pendingSpot?: FieldInspectSpot;
   bubble?: T.Sprite;
   bubbleTex?: T.CanvasTexture;
   bubbleOwnedTex?: boolean;
@@ -67,6 +79,11 @@ interface ActiveGroup {
   phase: 'approaching' | 'swapping-in' | 'interacting' | 'swapping-out';
   timer: number;
   pendingPatActor?: string;
+  fieldProp?: FieldPropInteraction;
+  seqStage?: 'start' | 'ing' | 'end';
+  poseIndex?: number;
+  manualHold?: boolean;
+  pendingResume?: () => void;
 }
 
 export interface VisitorHost {
@@ -79,8 +96,9 @@ export interface VisitorHost {
   blockedCells(): Set<string>;
   isRoomReady?(): boolean;
   itemWorldCenter(id: string): { x: number; z: number } | undefined;
-  overrideFurniture(itemId: string, actor: string, interaction: string): void;
+  overrideFurniture(itemId: string, actor: string, interaction: string, loop?: boolean): void;
   clearFurnitureOverride(itemId: string): void;
+  partClipFinished?(itemId: string): boolean;
   onPat?: (actor: string) => Promise<number>;
 }
 
@@ -113,8 +131,28 @@ export class CafeVisitors {
   private groups = new Map<string, ActiveGroup>(); // itemId -> ActiveGroup
   private heartTex?: T.CanvasTexture;
   private disposed = false;
+  private fieldKeys = { up: false, down: false, left: false, right: false };
+  private fieldPoseCursor = new Map<string, number>();
 
   constructor(private host: VisitorHost) {}
+
+  private activeFieldStage(): FieldStageSpec | undefined {
+    return getFieldStage(this.layout?.fieldStage);
+  }
+
+  private isFieldManual(): boolean {
+    return !!this.activeFieldStage() && this.layout?.mode === 'visit' && this.layout?.fieldControl === 'manual';
+  }
+
+  private controlledVisitor(): Visitor | undefined {
+    const stage = this.activeFieldStage();
+    if (!stage) return undefined;
+    return this.visitors.get(stage.defaultActor) || [...this.visitors.values()][0];
+  }
+
+  setFieldKeys(keys: { up: boolean; down: boolean; left: boolean; right: boolean }) {
+    this.fieldKeys = { ...keys };
+  }
 
   private gridToWorld(gx: number, gz: number): [number, number] {
     const w = this.layout!.width, d = this.layout!.depth;
@@ -151,20 +189,46 @@ export class CafeVisitors {
       if (!itemIds.has(itemId)) this.forceReleaseGroup(itemId);
     }
     const ready = this.host.isRoomReady ? this.host.isRoomReady() : true;
+    const stage = this.activeFieldStage();
     const blocked = this.host.blockedCells();
-    const spawnPool = ready ? this.mainWalkableCells(blocked) : [];
+    const spawnPool = !stage && ready ? this.mainWalkableCells(blocked) : [];
     const taken = new Set<string>();
     for (const v of this.visitors.values()) if (v.placed) taken.add(cellKey(v.gx, v.gz));
+    // When switching from manual -> auto while holding an interaction, let normal timers resume.
+    if (!this.isFieldManual()) {
+      for (const grp of this.groups.values()) {
+        if (grp.manualHold) {
+          grp.manualHold = false;
+          if (grp.phase === 'interacting' && grp.seqStage !== 'start' && grp.seqStage !== 'end') {
+            grp.timer = Math.min(grp.timer, 8 + Math.random() * 6);
+          }
+        }
+      }
+    }
+    let extraFieldIdx = 0;
     for (const actor of wanted) {
       if (this.visitors.has(actor)) continue;
       let spot: [number, number] = [Math.floor(layout.width / 2), Math.floor(layout.depth / 2)];
-      if (ready && spawnPool.length) {
-        const distinct = spawnPool.filter(([x, z]) => !taken.has(cellKey(x, z)));
-        const choices = distinct.length ? distinct : spawnPool;
-        spot = choices[Math.floor(Math.random() * choices.length)];
-        taken.add(cellKey(spot[0], spot[1]));
+      let wx = 0, wz = 0, initYaw = (Math.random() - 0.5) * 1.4;
+      if (stage) {
+        if (actor === stage.defaultActor || (this.visitors.size === 0 && extraFieldIdx === 0)) {
+          wx = stage.spawn.x; wz = stage.spawn.z; initYaw = stage.spawn.yaw;
+        } else {
+          const angle = extraFieldIdx * 2.1 + 0.5;
+          extraFieldIdx++;
+          const pt = nearestWalkablePoint(stage, stage.spawn.x + Math.cos(angle) * 1.1, stage.spawn.z + Math.sin(angle) * 0.8);
+          wx = pt.x; wz = pt.z;
+        }
+        spot = this.worldToGrid(wx, wz);
+      } else {
+        if (ready && spawnPool.length) {
+          const distinct = spawnPool.filter(([x, z]) => !taken.has(cellKey(x, z)));
+          const choices = distinct.length ? distinct : spawnPool;
+          spot = choices[Math.floor(Math.random() * choices.length)];
+          taken.add(cellKey(spot[0], spot[1]));
+        }
+        [wx, wz] = this.gridToWorld(spot[0], spot[1]);
       }
-      const [wx, wz] = this.gridToWorld(spot[0], spot[1]);
       const obj = new T.Group();
       obj.position.set(wx, 0, wz);
       obj.visible = ready;
@@ -185,9 +249,10 @@ export class CafeVisitors {
         gz: spot[1],
         x: wx,
         z: wz,
-        yaw: (Math.random() - 0.5) * 1.4,
+        yaw: initYaw,
         walkBlend: 0,
         path: [],
+        worldPath: [],
         bubbleAge: 0,
         bubbleDuration: 0,
         bubbleTimer: 0,
@@ -205,6 +270,25 @@ export class CafeVisitors {
   onRoomUpdated() {
     if (!this.layout || this.layout.mode !== 'visit') return;
     if (this.host.isRoomReady && !this.host.isRoomReady()) return;
+    const stage = this.activeFieldStage();
+    if (stage) {
+      for (const v of this.visitors.values()) {
+        if (!v.placed) {
+          const pt = v.actor === stage.defaultActor ? stage.spawn : nearestWalkablePoint(stage, v.x, v.z);
+          v.x = pt.x; v.z = pt.z;
+          [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
+          v.object.position.set(v.x, 0, v.z);
+          v.placed = true;
+          if (v.state !== 'interact') v.object.visible = true;
+        } else if (v.state !== 'interact' && !isWalkableOnFieldStage(stage, v.x, v.z, 0.16)) {
+          const pt = nearestWalkablePoint(stage, v.x, v.z);
+          v.x = pt.x; v.z = pt.z;
+          [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
+          v.object.position.set(v.x, 0, v.z);
+        }
+      }
+      return;
+    }
     const blocked = this.host.blockedCells();
     const walkable = this.mainWalkableCells(blocked);
     const walkableSet = new Set(walkable.map(([x, z]) => cellKey(x, z)));
@@ -237,12 +321,17 @@ export class CafeVisitors {
     if (!grp) return;
     if (grp.phase === 'swapping-in') {
       grp.phase = 'interacting';
-      grp.timer = 14 + Math.random() * 12;
+      if (grp.fieldProp?.sequence && grp.seqStage === 'start') {
+        grp.timer = 10; // Safety ceiling; normally advances immediately when start clip finishes
+      } else {
+        grp.timer = grp.manualHold ? 1e9 : (12 + Math.random() * 10);
+      }
       for (const actor of grp.members) {
         const mv = this.visitors.get(actor);
         if (!mv) continue;
         mv.state = 'interact';
         mv.path = [];
+        mv.worldPath = [];
         mv.object.visible = false;
       }
     } else if (grp.phase === 'swapping-out') {
@@ -253,20 +342,33 @@ export class CafeVisitors {
   private finishSwapOut(grp: ActiveGroup) {
     if (this.groups.get(grp.itemId) !== grp) return;
     this.groups.delete(grp.itemId);
+    const stage = this.activeFieldStage();
     const blocked = this.host.blockedCells();
     for (const actor of grp.members) {
       const mv = this.visitors.get(actor);
       if (!mv) continue;
       mv.targetItemId = undefined;
       mv.path = [];
+      mv.worldPath = [];
       mv.state = 'idle';
       mv.timer = 2.5 + Math.random() * 3.5;
       mv.object.visible = mv.placed;
-      if (mv.placed) this.ensureSafeCell(mv, blocked);
+      if (stage && grp.fieldProp) {
+        const pt = nearestWalkablePoint(stage, grp.fieldProp.stand.x, grp.fieldProp.stand.z);
+        mv.x = pt.x; mv.z = pt.z;
+        [mv.gx, mv.gz] = this.worldToGrid(mv.x, mv.z);
+        mv.object.position.set(mv.x, 0, mv.z);
+      } else if (mv.placed && !stage) {
+        this.ensureSafeCell(mv, blocked);
+      }
       if (mv.view) mv.view.play('idle', this.visitorSettings(mv.actor), true);
     }
     if (grp.pendingPatActor) {
       void this.runPat(grp.pendingPatActor);
+    } else if (grp.pendingResume) {
+      const fn = grp.pendingResume;
+      grp.pendingResume = undefined;
+      fn();
     }
   }
 
@@ -279,6 +381,7 @@ export class CafeVisitors {
       if (!mv) continue;
       mv.targetItemId = undefined;
       mv.path = [];
+      mv.worldPath = [];
       if (mv.state === 'walk' || mv.state === 'wait-group') {
         mv.state = 'idle';
         mv.timer = 1.0 + Math.random() * 2.0;
@@ -287,15 +390,26 @@ export class CafeVisitors {
     }
   }
 
-  private beginSwapOut(itemId: string, pendingPatActor?: string) {
+  private beginSwapOut(itemId: string, pendingPatActor?: string, pendingResume?: () => void) {
     const grp = this.groups.get(itemId);
     if (!grp) return;
     if (grp.phase === 'approaching') {
       this.cancelApproachingGroup(itemId);
       if (pendingPatActor) void this.runPat(pendingPatActor);
+      else if (pendingResume) pendingResume();
       return;
     }
     if (pendingPatActor) grp.pendingPatActor = pendingPatActor;
+    if (pendingResume) grp.pendingResume = pendingResume;
+    // For official 3-stage Field props (e.g. Windowsofa start -> ing -> end), play the End clip before standing up!
+    if (grp.phase === 'interacting' && grp.fieldProp?.sequence && grp.seqStage !== 'end') {
+      grp.seqStage = 'end';
+      grp.interaction = grp.fieldProp.sequence.end;
+      grp.manualHold = false;
+      grp.timer = 8.0; // Safety ceiling; finishes immediately when end clip finishes
+      this.host.overrideFurniture(itemId, grp.primaryActor, grp.fieldProp.sequence.end, false);
+      return;
+    }
     if (grp.phase === 'swapping-out') return;
     grp.phase = 'swapping-out';
     grp.timer = pendingPatActor ? 0.35 : 3.0;
@@ -657,7 +771,8 @@ export class CafeVisitors {
     // Start atomic swap-in: keep visitors visible until CafeScene calls onPartSwapped(itemId).
     grp.phase = 'swapping-in';
     grp.timer = 4.0;
-    this.host.overrideFurniture(grp.itemId, grp.primaryActor, grp.interaction);
+    const loop = !(grp.fieldProp?.sequence && grp.seqStage === 'start');
+    this.host.overrideFurniture(grp.itemId, grp.primaryActor, grp.interaction, loop);
   }
 
   private clearBubble(v: Visitor) {
@@ -786,6 +901,250 @@ export class CafeVisitors {
     this.beginSwapOut(itemId, actor);
   }
 
+  /** Field Exploration Manual Control: walk controlled character to (x, z) on the NavMesh. */
+  fieldMoveTo(x: number, z: number): { x: number; z: number } | undefined {
+    const stage = this.activeFieldStage();
+    const v = this.controlledVisitor();
+    if (!stage || !v || !v.placed || !v.view) return undefined;
+    const dest = nearestWalkablePoint(stage, x, z);
+    if (v.targetItemId && this.groups.has(v.targetItemId)) {
+      const grp = this.groups.get(v.targetItemId)!;
+      if (grp.phase === 'interacting' || grp.phase === 'swapping-in') {
+        this.beginSwapOut(grp.itemId, undefined, () => { this.fieldMoveTo(dest.x, dest.z); });
+        return dest;
+      }
+      this.cancelApproachingGroup(grp.itemId);
+    }
+    v.pendingSpot = undefined;
+    v.targetItemId = undefined;
+    v.path = [];
+    const path = findFieldPath(stage, v.x, v.z, dest.x, dest.z);
+    if (!path.length) return dest;
+    v.worldPath = path;
+    v.walkBlend = 0;
+    v.state = 'walk';
+    const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
+    if (v.view.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult * 1.15), true);
+    return dest;
+  }
+
+  /** Field Exploration: walk to & interact with a Field prop (Bed / Windowsofa) with official 3-stage / multi-pose behavior. */
+  fieldInteractItem(itemId: string, manual = true): boolean {
+    const stage = this.activeFieldStage();
+    const v = this.controlledVisitor();
+    if (!stage || !v || !v.placed || !v.view || !this.layout) return false;
+    const item = this.layout.items.find(i => i.id === itemId);
+    if (!item) return false;
+    const prop = stage.propInteractions.find(p => p.base === item.base && p.actor === v.actor);
+    if (!prop) return false;
+
+    // Clicking the prop while already interacting with it:
+    const existing = this.groups.get(itemId);
+    if (existing && existing.members.includes(v.actor)) {
+      if (existing.phase === 'interacting' && prop.poses && prop.poses.length > 1) {
+        // Cycle official Bed pose in-place (坐卧 -> 安睡 -> 翻身 -> 坐姿) with zero reload flash!
+        const nextIdx = ((existing.poseIndex ?? 0) + 1) % prop.poses.length;
+        existing.poseIndex = nextIdx;
+        existing.interaction = prop.poses[nextIdx];
+        this.fieldPoseCursor.set(item.base, nextIdx);
+        this.host.overrideFurniture(itemId, v.actor, existing.interaction, true);
+        const poseNames = ['坐卧', '安睡', '翻身', '坐姿'];
+        this.showBubble(v, `切换姿势 · ${poseNames[nextIdx] || nextIdx + 1}`, 2.2, 'blue');
+        return true;
+      }
+      // For Windowsofa (or exit click): play End clip & stand up
+      this.beginSwapOut(itemId);
+      return true;
+    }
+
+    // If interacting with a DIFFERENT prop, cleanly exit it first then walk to this prop
+    if (v.targetItemId && v.targetItemId !== itemId && this.groups.has(v.targetItemId)) {
+      const old = this.groups.get(v.targetItemId)!;
+      if (old.phase === 'interacting' || old.phase === 'swapping-in') {
+        this.beginSwapOut(old.itemId, undefined, () => { this.fieldInteractItem(itemId, manual); });
+        return true;
+      }
+      this.cancelApproachingGroup(old.itemId);
+    }
+
+    v.pendingSpot = undefined;
+    v.path = [];
+    const stand = nearestWalkablePoint(stage, prop.stand.x, prop.stand.z);
+    const wpath = Math.hypot(stand.x - v.x, stand.z - v.z) > 0.14
+      ? findFieldPath(stage, v.x, v.z, stand.x, stand.z)
+      : [];
+
+    let interaction = '';
+    let seqStage: ActiveGroup['seqStage'];
+    let poseIndex: number | undefined;
+    if (prop.sequence) {
+      interaction = prop.sequence.start;
+      seqStage = 'start';
+    } else if (prop.poses?.length) {
+      poseIndex = manual
+        ? ((this.fieldPoseCursor.get(item.base) ?? -1) + 1) % prop.poses.length
+        : Math.floor(Math.random() * prop.poses.length);
+      this.fieldPoseCursor.set(item.base, poseIndex);
+      interaction = prop.poses[poseIndex];
+    } else {
+      return false;
+    }
+
+    const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
+    const grp: ActiveGroup = {
+      itemId,
+      primaryActor: v.actor,
+      interaction,
+      members: [v.actor],
+      phase: 'approaching',
+      timer: Math.max(18, Math.round(28 / walkMult)),
+      fieldProp: prop,
+      seqStage,
+      poseIndex,
+      manualHold: manual,
+    };
+    this.groups.set(itemId, grp);
+    v.targetItemId = itemId;
+    v.worldPath = wpath;
+    v.walkBlend = 0;
+    if (wpath.length) {
+      v.state = 'walk';
+      if (v.view.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult * (manual ? 1.15 : 1)), true);
+    } else {
+      v.state = 'wait-group';
+      v.view.play('idle', this.visitorSettings(v.actor), true);
+    }
+    this.showEmote(v, 'exclamation', 1.8);
+    this.checkGroupArrival(grp);
+    return true;
+  }
+
+  /** Field Exploration: walk to a bedroom inspection spot (desk, bookcase, mirror, hanger, door) and react. */
+  fieldInteractSpot(spot: FieldInspectSpot, visitor?: Visitor): boolean {
+    const stage = this.activeFieldStage();
+    const v = visitor || this.controlledVisitor();
+    if (!stage || !v || !v.placed || !v.view) return false;
+    if (v.targetItemId && this.groups.has(v.targetItemId)) {
+      const old = this.groups.get(v.targetItemId)!;
+      if (old.phase === 'interacting' || old.phase === 'swapping-in') {
+        this.beginSwapOut(old.itemId, undefined, () => { this.fieldInteractSpot(spot, v); });
+        return true;
+      }
+      this.cancelApproachingGroup(old.itemId);
+    }
+    v.targetItemId = undefined;
+    v.pendingSpot = spot;
+    v.path = [];
+    const stand = nearestWalkablePoint(stage, spot.standX, spot.standZ);
+    const wpath = Math.hypot(stand.x - v.x, stand.z - v.z) > 0.16
+      ? findFieldPath(stage, v.x, v.z, stand.x, stand.z)
+      : [];
+    if (wpath.length) {
+      v.worldPath = wpath;
+      v.walkBlend = 0;
+      v.state = 'walk';
+      const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
+      if (v.view.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult * (this.isFieldManual() ? 1.15 : 1)), true);
+    } else {
+      this.enterInspectSpot(v, spot);
+    }
+    return true;
+  }
+
+  private enterInspectSpot(v: Visitor, spot: FieldInspectSpot) {
+    v.pendingSpot = undefined;
+    v.worldPath = [];
+    v.path = [];
+    v.walkBlend = 0;
+    v.state = 'inspect';
+    v.timer = 3.2;
+    v.yaw = spot.faceYaw;
+    v.object.rotation.y = v.yaw;
+    if (v.view) {
+      const clip = v.view.actions.has(spot.action) ? spot.action : (v.view.actions.has('interact') ? 'interact' : 'idle');
+      v.view.play(clip, this.visitorSettings(v.actor), false, 1);
+    }
+    const line = spot.lines[Math.floor(Math.random() * spot.lines.length)];
+    this.showBubble(v, line, 3.6, 'blue');
+  }
+
+  /** Field Exploration Manual Control (E / Space): interact with nearest prop or inspect spot, or exit current prop. */
+  fieldInteractNearest(): boolean {
+    const stage = this.activeFieldStage();
+    const v = this.controlledVisitor();
+    if (!stage || !v || !v.placed || !v.view || !this.layout) return false;
+    // If already interacting with Bed or Windowsofa, E exits cleanly (plays End on sofa)
+    if (v.targetItemId && this.groups.has(v.targetItemId)) {
+      this.beginSwapOut(v.targetItemId);
+      return true;
+    }
+    let bestProp: { itemId: string; dist: number } | undefined;
+    for (const item of this.layout.items) {
+      const prop = stage.propInteractions.find(p => p.base === item.base && p.actor === v.actor);
+      if (!prop) continue;
+      const d = Math.hypot(prop.stand.x - v.x, prop.stand.z - v.z);
+      if (d <= 1.25 && (!bestProp || d < bestProp.dist)) bestProp = { itemId: item.id, dist: d };
+    }
+    let bestSpot: { spot: FieldInspectSpot; dist: number } | undefined;
+    for (const spot of stage.inspectSpots) {
+      const d = Math.hypot(spot.standX - v.x, spot.standZ - v.z);
+      if (d <= 1.15 && (!bestSpot || d < bestSpot.dist)) bestSpot = { spot, dist: d };
+    }
+    if (bestProp && (!bestSpot || bestProp.dist <= bestSpot.dist)) {
+      return this.fieldInteractItem(bestProp.itemId, true);
+    }
+    if (bestSpot) return this.fieldInteractSpot(bestSpot.spot, v);
+    // Otherwise play a quick standing think/interact animation
+    if (v.state === 'idle' || v.state === 'walk') {
+      v.worldPath = [];
+      v.state = 'inspect';
+      v.timer = 2.4;
+      const clip = v.view.actions.has('think') ? 'think' : (v.view.actions.has('interact') ? 'interact' : 'idle');
+      v.view.play(clip, this.visitorSettings(v.actor), false, 1);
+      this.showEmote(v, 'dots', 2.4);
+      return true;
+    }
+    return false;
+  }
+
+  private tryStartFieldAutoAction(v: Visitor, stage: FieldStageSpec): boolean {
+    if (!this.layout) return false;
+    const roll = Math.random();
+    // 48% interact with Bed or Windowsofa (official 3-stage / Bed poses)
+    if (roll < 0.48) {
+      const props = this.layout.items.filter(item =>
+        !this.groups.has(item.id) && stage.propInteractions.some(p => p.base === item.base && p.actor === v.actor)
+      );
+      if (props.length) {
+        const chosen = props[Math.floor(Math.random() * props.length)];
+        return this.fieldInteractItem(chosen.id, false);
+      }
+    }
+    // 27% inspect a bedroom spot (desk / bookcase / dressing table / hanger / door)
+    if (roll < 0.75 && stage.inspectSpots.length) {
+      const spot = stage.inspectSpots[Math.floor(Math.random() * stage.inspectSpots.length)];
+      return this.fieldInteractSpot(spot, v);
+    }
+    // 25% stroll to a random walkable point in the bedroom
+    const b = stage.walkBounds;
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const rx = b.minX + Math.random() * (b.maxX - b.minX);
+      const rz = b.minZ + Math.random() * (b.maxZ - b.minZ);
+      if (!isWalkableOnFieldStage(stage, rx, rz)) continue;
+      if (Math.hypot(rx - v.x, rz - v.z) < 0.55) continue;
+      const wpath = findFieldPath(stage, v.x, v.z, rx, rz);
+      if (wpath.length) {
+        v.worldPath = wpath;
+        v.walkBlend = 0;
+        v.state = 'walk';
+        const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
+        if (v.view?.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult), true);
+        return true;
+      }
+    }
+    return false;
+  }
+
   pick(ray: T.Raycaster): { actor: string; distance: number } | undefined {
     let best: { actor: string; distance: number } | undefined;
     const hit = new T.Vector3();
@@ -807,9 +1166,12 @@ export class CafeVisitors {
     if (roomReady && [...this.visitors.values()].some(v => !v.placed)) {
       this.onRoomUpdated();
     }
-    const blocked = this.host.blockedCells();
+    const stage = this.activeFieldStage();
+    const fieldManual = this.isFieldManual();
+    const controlled = fieldManual ? this.controlledVisitor() : undefined;
+    const blocked = stage ? new Set<string>() : this.host.blockedCells();
 
-    // Tick active furniture groups
+    // Tick active furniture groups (including official 3-stage Field prop start -> ing -> end)
     for (const grp of [...this.groups.values()]) {
       grp.timer -= dt;
       if (grp.phase === 'approaching') {
@@ -818,7 +1180,22 @@ export class CafeVisitors {
       } else if (grp.phase === 'swapping-in') {
         if (grp.timer <= 0) this.beginSwapOut(grp.itemId);
       } else if (grp.phase === 'interacting') {
-        if (grp.timer <= 0) this.beginSwapOut(grp.itemId);
+        if (grp.fieldProp?.sequence && grp.seqStage === 'start') {
+          if (this.host.partClipFinished?.(grp.itemId) || grp.timer <= 0) {
+            grp.seqStage = 'ing';
+            grp.interaction = grp.fieldProp.sequence.ing;
+            grp.timer = grp.manualHold ? 1e9 : (10 + Math.random() * 6);
+            this.host.overrideFurniture(grp.itemId, grp.primaryActor, grp.fieldProp.sequence.ing, true);
+          }
+        } else if (grp.fieldProp?.sequence && grp.seqStage === 'end') {
+          if (this.host.partClipFinished?.(grp.itemId) || grp.timer <= 0) {
+            grp.phase = 'swapping-out';
+            grp.timer = 1.5;
+            this.host.clearFurnitureOverride(grp.itemId);
+          }
+        } else if (!grp.manualHold && grp.timer <= 0) {
+          this.beginSwapOut(grp.itemId);
+        }
       } else if (grp.phase === 'swapping-out') {
         if (grp.timer <= 0) this.finishSwapOut(grp);
       }
@@ -860,17 +1237,66 @@ export class CafeVisitors {
       }
 
       if (!v.view || !v.placed) continue;
-      if (v.state !== 'interact' && blocked.has(cellKey(v.gx, v.gz))) {
+      if (!stage && v.state !== 'interact' && blocked.has(cellKey(v.gx, v.gz))) {
         this.ensureSafeCell(v, blocked);
       }
       const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
       let viewSettings = this.visitorSettings(v.actor);
+      const isPlayer = !!stage && v === controlled;
+
+      // Real-time WASD / Arrow keyboard steering in Field Manual mode
+      if (isPlayer && stage) {
+        const moveX = (this.fieldKeys.right ? 1 : 0) - (this.fieldKeys.left ? 1 : 0);
+        const moveY = (this.fieldKeys.up ? 1 : 0) - (this.fieldKeys.down ? 1 : 0);
+        if (moveX !== 0 || moveY !== 0) {
+          if (v.targetItemId && this.groups.has(v.targetItemId)) {
+            const grp = this.groups.get(v.targetItemId)!;
+            if (grp.phase === 'approaching') this.cancelApproachingGroup(grp.itemId);
+            else if (grp.phase === 'interacting' && grp.seqStage !== 'end') this.beginSwapOut(grp.itemId);
+          } else {
+            v.pendingSpot = undefined;
+            v.worldPath = [];
+            v.path = [];
+            // Camera-relative horizontal forward & right vectors
+            const fwd = new T.Vector3();
+            this.host.camera.getWorldDirection(fwd);
+            fwd.y = 0;
+            if (fwd.lengthSq() < 1e-4) fwd.set(-1, 0, -1);
+            fwd.normalize();
+            const right = new T.Vector3().crossVectors(fwd, new T.Vector3(0, 1, 0)).normalize();
+            const dirX = right.x * moveX + fwd.x * moveY;
+            const dirZ = right.z * moveX + fwd.z * moveY;
+            const dLen = Math.hypot(dirX, dirZ) || 1;
+            const speed = 1.15 * walkMult;
+            const next = resolveFieldCollision(stage, v.x, v.z, v.x + (dirX / dLen) * speed * dt, v.z + (dirZ / dLen) * speed * dt);
+            v.x = next.x; v.z = next.z;
+            [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
+            const targetYaw = Math.atan2(dirX, dirZ);
+            const delta = Math.atan2(Math.sin(targetYaw - v.yaw), Math.cos(targetYaw - v.yaw));
+            v.yaw += Math.sign(delta) * Math.min(Math.abs(delta), dt * 14);
+            v.object.position.set(v.x, 0, v.z);
+            v.object.rotation.y = v.yaw;
+            if (v.state !== 'walk') {
+              v.state = 'walk';
+              if (v.view.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult * 1.15), true);
+            }
+            viewSettings = this.visitorSettings(v.actor, walkMult * 1.15);
+            if (v.shadow) {
+              v.shadow.visible = !!this.host.settings.shadows;
+              (v.shadow.material as T.MeshBasicMaterial).opacity = Math.min(1, 0.85 * ((this.host.settings.shadowOpacity ?? 24) / 24));
+            }
+            if (v.object.visible) v.view.update(dt, viewSettings, zero, 0, false);
+            continue;
+          }
+        }
+      }
+
       if (v.greetCooldown > 0) v.greetCooldown = Math.max(0, v.greetCooldown - dt);
 
       // Student-to-student greeting: two nearby idle/walking visitors pause, face each other, and exchange emotes!
-      if ((v.state === 'idle' || v.state === 'walk') && !v.targetItemId && v.greetCooldown <= 0 && !v.bubble) {
+      if (!isPlayer && (v.state === 'idle' || v.state === 'walk') && !v.targetItemId && !v.pendingSpot && v.greetCooldown <= 0 && !v.bubble) {
         for (const other of visitorList) {
-          if (other === v || !other.view || !other.placed || other.targetItemId || other.greetCooldown > 0 || other.bubble) continue;
+          if (other === v || other === controlled || !other.view || !other.placed || other.targetItemId || other.pendingSpot || other.greetCooldown > 0 || other.bubble) continue;
           if (other.state !== 'idle' && other.state !== 'walk') continue;
           const dist = Math.hypot(other.x - v.x, other.z - v.z);
           if (dist > 0.35 && dist < 1.15 && Math.random() < 0.04) {
@@ -878,6 +1304,7 @@ export class CafeVisitors {
             const pick = emotes[Math.floor(Math.random() * emotes.length)];
             v.state = 'greet';
             v.path = [];
+            v.worldPath = [];
             v.walkBlend = 0;
             v.timer = 2.3;
             v.greetCooldown = 22 + Math.random() * 14;
@@ -888,6 +1315,7 @@ export class CafeVisitors {
 
             other.state = 'greet';
             other.path = [];
+            other.worldPath = [];
             other.walkBlend = 0;
             other.timer = 2.3;
             other.greetCooldown = 22 + Math.random() * 14;
@@ -900,8 +1328,8 @@ export class CafeVisitors {
         }
       }
 
-      // Periodic overhead emoticon bubbles (75% authentic BA icon emotes, 25% short speech lines)
-      if (v.state === 'idle' || v.state === 'walk') {
+      // Periodic overhead emoticon bubbles (suppressed for manually-controlled character so player bubbles stay crisp)
+      if (!isPlayer && (v.state === 'idle' || v.state === 'walk')) {
         v.bubbleCooldown -= dt;
         if (v.bubbleCooldown <= 0 && !v.bubble) {
           v.bubbleCooldown = 7 + Math.random() * 10;
@@ -920,7 +1348,7 @@ export class CafeVisitors {
         }
       }
 
-      if (v.state === 'pat') {
+      if (v.state === 'pat' || v.state === 'inspect') {
         v.timer -= dt;
         if (v.timer <= 0 || v.view.finished) {
           v.state = 'idle';
@@ -936,7 +1364,51 @@ export class CafeVisitors {
       } else if (v.state === 'interact' || v.state === 'wait-group') {
         // Driven by ActiveGroup lifecycle above
       } else if (v.state === 'walk') {
-        if (!v.path.length) {
+        if (stage) {
+          if (!v.worldPath.length) {
+            const grp = v.targetItemId ? this.groups.get(v.targetItemId) : undefined;
+            if (grp && grp.phase === 'approaching') {
+              v.state = 'wait-group';
+              v.walkBlend = 0;
+              v.view.play('idle', viewSettings, true);
+              if (grp.fieldProp) {
+                v.yaw = grp.fieldProp.stand.yaw;
+                v.object.rotation.y = v.yaw;
+              }
+              this.checkGroupArrival(grp);
+            } else if (v.pendingSpot) {
+              this.enterInspectSpot(v, v.pendingSpot);
+            } else {
+              v.targetItemId = undefined;
+              v.state = 'idle';
+              v.walkBlend = 0;
+              v.timer = 2.6 + Math.random() * 3.8;
+              v.view.play('idle', viewSettings, true);
+            }
+          } else {
+            const [tx, tz] = v.worldPath[0];
+            const dx = tx - v.x, dz = tz - v.z;
+            const dist = Math.hypot(dx, dz);
+            const targetYaw = dist > 1e-4 ? Math.atan2(dx, dz) : v.yaw;
+            const delta = Math.atan2(Math.sin(targetYaw - v.yaw), Math.cos(targetYaw - v.yaw));
+            v.yaw += Math.sign(delta) * Math.min(Math.abs(delta), dt * 12);
+            const align = Math.abs(delta) > 0.85 ? 0.15 : Math.max(0.2, Math.cos(delta));
+            v.walkBlend = Math.min(1, v.walkBlend + dt / 0.12);
+            const baseSpeed = isPlayer ? 1.15 : 0.62;
+            const speed = baseSpeed * walkMult * align * v.walkBlend;
+            viewSettings = this.visitorSettings(v.actor, walkMult * (isPlayer ? 1.15 : 1) * Math.max(0.5, align * v.walkBlend));
+            if (dist <= speed * dt + 0.025) {
+              v.x = tx; v.z = tz;
+              v.worldPath.shift();
+            } else if (speed > 1e-4 && dist > 1e-4) {
+              v.x += (dx / dist) * speed * dt;
+              v.z += (dz / dist) * speed * dt;
+            }
+            [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
+            v.object.position.set(v.x, 0, v.z);
+            v.object.rotation.y = v.yaw;
+          }
+        } else if (!v.path.length) {
           const grp = v.targetItemId ? this.groups.get(v.targetItemId) : undefined;
           if (grp && grp.phase === 'approaching') {
             v.state = 'wait-group';
@@ -997,27 +1469,35 @@ export class CafeVisitors {
         }
       } else {
         // idle state
-        v.timer -= dt;
-        if (v.timer <= 0) {
-          let planned = false;
-          if (Math.random() < 0.58) {
-            planned = this.tryStartFurnitureGroup(v, blocked);
-          }
-          if (!planned) {
-            const reachable = this.reachableFrom([v.gx, v.gz], blocked).filter(([cx, cz]) => cx !== v.gx || cz !== v.gz);
-            if (reachable.length) {
-              const dest = reachable[Math.floor(Math.random() * reachable.length)];
-              const path = this.findPath([v.gx, v.gz], dest, blocked);
-              if (path.length) {
-                v.path = path;
-                v.walkBlend = 0;
-                v.state = 'walk';
-                if (v.view.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult), true);
-                planned = true;
+        if (isPlayer) {
+          // Manual exploration mode: controlled character waits for player input
+        } else {
+          v.timer -= dt;
+          if (v.timer <= 0) {
+            let planned = false;
+            if (stage) {
+              planned = this.tryStartFieldAutoAction(v, stage);
+            } else {
+              if (Math.random() < 0.58) {
+                planned = this.tryStartFurnitureGroup(v, blocked);
+              }
+              if (!planned) {
+                const reachable = this.reachableFrom([v.gx, v.gz], blocked).filter(([cx, cz]) => cx !== v.gx || cz !== v.gz);
+                if (reachable.length) {
+                  const dest = reachable[Math.floor(Math.random() * reachable.length)];
+                  const path = this.findPath([v.gx, v.gz], dest, blocked);
+                  if (path.length) {
+                    v.path = path;
+                    v.walkBlend = 0;
+                    v.state = 'walk';
+                    if (v.view.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult), true);
+                    planned = true;
+                  }
+                }
               }
             }
+            if (!planned) v.timer = 2.5 + Math.random() * 3;
           }
-          if (!planned) v.timer = 2.5 + Math.random() * 3;
         }
       }
 

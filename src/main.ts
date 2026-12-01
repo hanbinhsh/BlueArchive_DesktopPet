@@ -86,7 +86,7 @@ async function cafeAsset(ref:CafeRef){
 function saveLayout(input:CafeLayout){
  const l=validateCafe(input),old=cafes.layouts.find(v=>v.id===l.id);
  const catalog=new Map(furnitureCatalogCache.map(v=>[v.id,v]));
- for(const [field,type] of [['floor','Floor'],['wall','Wallpaper'],['background','Background']] as const)
+ for(const [field,type] of [['floor','Floor'],['wall','Wallpaper'],['background','Background'],['fieldStage','FieldStage']] as const)
   if(l[field]&&l[field]!==old?.[field]&&catalog.get(l[field])?.subCategory!==type)throw Error('房间装饰不存在');
  for(const i of l.items){
   const prev=old?.items.find(v=>v.id===i.id),entry=catalog.get(i.base);
@@ -425,6 +425,21 @@ function resetOrientation(){
  if(inCafeMode()){setCafeView(0,0,0);return;}
  settings.yaw=0;settings.pitch=0;settings.roll=0;persist();broadcast();
 }
+function setFieldControlMode(mode: 'auto' | 'manual') {
+ const cur = activeCafe();
+ if (!cur || !cur.fieldStage) return;
+ const updated: CafeLayout = { ...cur, mode: mode === 'manual' ? 'visit' : cur.mode, fieldControl: mode };
+ if (liveCafe && liveCafe.id === cur.id) {
+  liveCafe = updated;
+ } else {
+  const next = { ...cafes, layouts: cafes.layouts.map(l => (l.id === cur.id ? updated : l)) };
+  writeCafes(next);
+  cafes = next;
+ }
+ if (windowAlive()) win.webContents.send('cafe:layout', updated);
+ refreshMenu();
+ updatePanel();
+}
 function refreshMenu() {
   if(quitting||!windowAlive())return Menu.buildFromTemplate([]);
   const favoriteActions=character?.actions?.filter(a=>settings.favorites.includes(settings.character+':'+a.id))||[];
@@ -446,6 +461,14 @@ function refreshMenu() {
     { id:'recover', label:'找回桌宠', click:()=>{recover(true);setVisible(true);} },
     { id: 'help', label: '操作说明', click: () => { void dialog.showMessageBox(win, { title: '蔚蓝档案桌宠', message: '左键拖动：移动桌宠\n单击：互动动作\n滚轮：调整大小\nShift＋拖动：水平旋转\nCtrl＋上下拖动：X 轴旋转\nAlt＋左右拖动：Z 轴旋转\n三轴可连续旋转多圈\n右键：菜单\n\n空白区域鼠标穿透。系统托盘可找回、隐藏或退出。', type: 'info' }); } },
     { type: 'separator' },
+    ...(inCafeMode()&&activeCafe()?.fieldStage?[{
+      id:'field-control',
+      label:'探索操控模式',
+      submenu:[
+        {id:'field-control-auto',label:'自动巡游互动',type:'radio' as const,checked:(activeCafe()?.fieldControl||'auto')==='auto',click:()=>setFieldControlMode('auto')},
+        {id:'field-control-manual',label:'手动探索操控（点地 / WASD / E）',type:'radio' as const,checked:activeCafe()?.fieldControl==='manual',click:()=>setFieldControlMode('manual')},
+      ],
+    }]:[]),
     ...(inCafeMode()?[{id:'return-pet',label:'返回角色桌宠',click:()=>cafeMode('')}]:[]),
     { id: 'quit', label: '退出', click: () => app.quit() }
   ]);

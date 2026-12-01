@@ -10,6 +10,8 @@ export interface CafeLayout {
   mode?: 'fixed' | 'visit'; visitors?: string[];
   visitSchedule?: 'auto' | 'manual';
   bgFeather?: number; bgBlur?: number;
+  fieldStage?: string;
+  fieldControl?: 'auto' | 'manual';
 }
 export interface CafeVisitState {
   slotKey: string;
@@ -50,6 +52,8 @@ export function validateCafe(layout:CafeLayout):CafeLayout {
   if (layout.visitors !== undefined && (!Array.isArray(layout.visitors) || layout.visitors.length > 200 || layout.visitors.some(v => !identifier(v)))) throw Error('来访学生列表无效');
   if (layout.bgFeather !== undefined && !bounded(layout.bgFeather, 0, 100)) throw Error('背景羽化参数无效');
   if (layout.bgBlur !== undefined && !bounded(layout.bgBlur, 0, 100)) throw Error('背景模糊参数无效');
+  if (layout.fieldStage !== undefined && !identifier(layout.fieldStage, true)) throw Error('探索场景标识无效');
+  if (layout.fieldControl !== undefined && layout.fieldControl !== 'auto' && layout.fieldControl !== 'manual') throw Error('探索操控模式无效');
   const ids=new Set<string>();
   for(const i of layout.items){
     if(!i || !identifier(i.id) || ids.has(i.id) || !identifier(i.base) || ![i.empty,i.actor,i.interaction].every(id=>identifier(id,true)) ||

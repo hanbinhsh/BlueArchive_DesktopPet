@@ -14574,5 +14574,41 @@
     "duration": 0.3333,
     "yaw": 2.356194490192345,
     "sourceTimeline": "my_event098_blanketset"
+  },
+  {
+    "id": "field_833_zone01_stage",
+    "name": "日奈的卧室（探索场景）",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "field_833_zone01_stage.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "field_833_zone01"
+  },
+  {
+    "id": "bedroom_bed",
+    "name": "卧室床",
+    "category": "Furnitures",
+    "subCategory": "Bed",
+    "subCategoryLabel": "床",
+    "model": "field_833_zone01_bed.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 3.9269908169872414,
+    "sourceTimeline": "Prop_Field_833_Zone01_Bed"
+  },
+  {
+    "id": "bedroom_windowsofa",
+    "name": "窗边沙发",
+    "category": "Furnitures",
+    "subCategory": "Chair",
+    "subCategoryLabel": "椅子",
+    "model": "field_833_zone01_windowsofa.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 2.356194490192345,
+    "sourceTimeline": "Prop_Field_833_Zone01_Windowsofa"
   }
 ]
