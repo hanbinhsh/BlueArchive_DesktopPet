@@ -419,7 +419,19 @@
             "箱子里似乎还残留着以前的实验器材。"
           ]
         }
-      ]
+      ],
+      "fullFramingBounds": {
+        "min": [
+          -12.6,
+          -1.07,
+          -11.28
+        ],
+        "max": [
+          6.04,
+          6.96,
+          13.6
+        ]
+      }
     },
     "field_843_zone03_stage": {
       "id": "field_843_zone03_stage",
@@ -544,7 +556,19 @@
             "多重认证闸门，看来通往核心区域。"
           ]
         }
-      ]
+      ],
+      "fullFramingBounds": {
+        "min": [
+          -3.54,
+          -0.95,
+          -5.88
+        ],
+        "max": [
+          5.09,
+          3.55,
+          5.81
+        ]
+      }
     },
     "field_843_zone04_stage": {
       "id": "field_843_zone04_stage",
@@ -711,7 +735,19 @@
             "指示灯有节奏地闪烁着，海量数据正流经这里。"
           ]
         }
-      ]
+      ],
+      "fullFramingBounds": {
+        "min": [
+          -4.23,
+          -1.36,
+          -6.68
+        ],
+        "max": [
+          6.27,
+          5.62,
+          6.7
+        ]
+      }
     },
     "field_843_zone05_stage": {
       "id": "field_843_zone05_stage",
@@ -880,21 +916,21 @@
         "yaw": 0.0
       },
       "walkBounds": {
-        "minX": -12.2,
-        "maxX": 12.2,
-        "minZ": -13.2,
-        "maxZ": 13.2
+        "minX": -11.7,
+        "maxX": 10.7,
+        "minZ": -12.7,
+        "maxZ": 12.7
       },
       "framingBounds": {
         "min": [
           -11.46,
           -0.4,
-          -14.1
+          -13.6
         ],
         "max": [
           8.5,
           7.22,
-          14.1
+          13.6
         ]
       },
       "obstacles": [
@@ -995,13 +1031,6 @@
           "maxX": 17.76,
           "minZ": -25.5,
           "maxZ": 16.14
-        },
-        {
-          "id": "Cube_31_17",
-          "minX": -4.62,
-          "maxX": -3.76,
-          "minZ": 13.03,
-          "maxZ": 13.63
         },
         {
           "id": "Cube_17_18",
@@ -1160,7 +1189,19 @@
             "陈列着各社团的博览会介绍手册。"
           ]
         }
-      ]
+      ],
+      "fullFramingBounds": {
+        "min": [
+          -11.46,
+          -3.6,
+          -13.6
+        ],
+        "max": [
+          8.5,
+          7.42,
+          13.6
+        ]
+      }
     },
     "field_843_zone07_stage": {
       "id": "field_843_zone07_stage",
@@ -1465,7 +1506,19 @@
             "修剪得整整齐齐的迎宾花坛。"
           ]
         }
-      ]
+      ],
+      "fullFramingBounds": {
+        "min": [
+          -12.6,
+          -0.63,
+          -12.6
+        ],
+        "max": [
+          12.6,
+          40.01,
+          12.6
+        ]
+      }
     },
     "field_843_zone08_stage": {
       "id": "field_843_zone08_stage",
@@ -2569,7 +2622,19 @@
             "监控着机库里各类实验装置的状态。"
           ]
         }
-      ]
+      ],
+      "fullFramingBounds": {
+        "min": [
+          -11.49,
+          -2.23,
+          -11.99
+        ],
+        "max": [
+          10.51,
+          8.25,
+          12.39
+        ]
+      }
     },
     "field_843_zone11_stage": {
       "id": "field_843_zone11_stage",
@@ -2577,15 +2642,15 @@
       "model": "field_843_zone11_stage.glb",
       "defaultActor": "seia",
       "spawn": {
-        "x": 0.077,
-        "z": 0.185,
+        "x": 0.556,
+        "z": 0.0,
         "yaw": 0.0
       },
       "walkBounds": {
-        "minX": -3.31,
-        "maxX": 4.48,
-        "minZ": -5.11,
-        "maxZ": 5.31
+        "minX": -2.05,
+        "maxX": 3.1,
+        "minZ": -4.15,
+        "maxZ": 4.6
       },
       "framingBounds": {
         "min": [
@@ -2601,53 +2666,11 @@
       },
       "obstacles": [
         {
-          "id": "Cube_3_2",
-          "minX": -4.27,
-          "maxX": -3.29,
-          "minZ": 5.31,
-          "maxZ": 6.2
-        },
-        {
-          "id": "Cube_3",
-          "minX": -3.93,
-          "maxX": -2.13,
-          "minZ": 1.11,
-          "maxZ": 1.76
-        },
-        {
-          "id": "Cube_1_4",
-          "minX": -3.34,
-          "maxX": -2.73,
-          "minZ": 2.16,
-          "maxZ": 2.64
-        },
-        {
-          "id": "Cube_37_5",
-          "minX": 3.49,
-          "maxX": 4.48,
-          "minZ": -5.27,
-          "maxZ": -2.41
-        },
-        {
-          "id": "Cube_4_6",
-          "minX": -3.93,
-          "maxX": -2.13,
-          "minZ": -0.17,
-          "maxZ": 0.48
-        },
-        {
           "id": "Cube_16_7",
           "minX": -0.95,
           "maxX": -0.39,
           "minZ": -1.3,
           "maxZ": -0.11
-        },
-        {
-          "id": "Cube_6_8",
-          "minX": -3.93,
-          "maxX": -2.13,
-          "minZ": -2.72,
-          "maxZ": -2.07
         },
         {
           "id": "Cube_13_9",
@@ -2664,20 +2687,6 @@
           "maxZ": -4.05
         },
         {
-          "id": "Cube_5_11",
-          "minX": -3.93,
-          "maxX": -2.13,
-          "minZ": -1.46,
-          "maxZ": -0.81
-        },
-        {
-          "id": "Cube_9_12",
-          "minX": -1.66,
-          "maxX": -1.32,
-          "minZ": -4.53,
-          "maxZ": -4.25
-        },
-        {
           "id": "Cube_8_13",
           "minX": -3.45,
           "maxX": -1.65,
@@ -2692,25 +2701,11 @@
           "maxZ": -0.52
         },
         {
-          "id": "Cube_39_15",
-          "minX": 3.94,
-          "maxX": 4.93,
-          "minZ": -2.42,
-          "maxZ": -0.85
-        },
-        {
           "id": "Cube_17_16",
           "minX": -0.2,
           "maxX": 0.1,
           "minZ": -0.37,
           "maxZ": -0.09
-        },
-        {
-          "id": "Cube_27_17",
-          "minX": 2.69,
-          "maxX": 2.99,
-          "minZ": 5.09,
-          "maxZ": 5.37
         },
         {
           "id": "Cube_32_18",
@@ -2720,32 +2715,11 @@
           "maxZ": -0.89
         },
         {
-          "id": "Cube_22_20",
-          "minX": -2.66,
-          "maxX": -2.29,
-          "minZ": 3.54,
-          "maxZ": 3.93
-        },
-        {
-          "id": "Cube_34_21",
-          "minX": 3.22,
-          "maxX": 3.95,
-          "minZ": -1.07,
-          "maxZ": -0.97
-        },
-        {
           "id": "Cube_29_22",
           "minX": 2.6,
           "maxX": 3.08,
           "minZ": 1.86,
           "maxZ": 2.36
-        },
-        {
-          "id": "Cube_26_23",
-          "minX": 2.1,
-          "maxX": 2.41,
-          "minZ": 5.09,
-          "maxZ": 5.37
         },
         {
           "id": "Cube_21_24",
@@ -2755,25 +2729,11 @@
           "maxZ": 3.98
         },
         {
-          "id": "Cube_25_25",
-          "minX": 0.51,
-          "maxX": 1.55,
-          "minZ": 4.96,
-          "maxZ": 5.22
-        },
-        {
           "id": "Cube_31_26",
           "minX": 2.74,
           "maxX": 3.29,
           "minZ": -0.48,
           "maxZ": -0.01
-        },
-        {
-          "id": "Cube_24_27",
-          "minX": -2.87,
-          "maxX": -0.1,
-          "minZ": 5.08,
-          "maxZ": 5.17
         },
         {
           "id": "Cube_19_28",
@@ -2788,20 +2748,6 @@
           "maxX": 3.95,
           "minZ": -2.4,
           "maxZ": -2.29
-        },
-        {
-          "id": "Cube_35_30",
-          "minX": 3.22,
-          "maxX": 3.95,
-          "minZ": -2.32,
-          "maxZ": -2.22
-        },
-        {
-          "id": "Cube_23_31",
-          "minX": -2.95,
-          "maxX": -2.68,
-          "minZ": 3.81,
-          "maxZ": 4.1
         },
         {
           "id": "Cube_18_32",
@@ -2846,25 +2792,25 @@
           "maxZ": -4.05
         },
         {
-          "id": "Cube_38_38",
-          "minX": 3.49,
-          "maxX": 4.48,
-          "minZ": -0.88,
-          "maxZ": 5.92
-        },
-        {
-          "id": "Cube_7_39",
-          "minX": -3.94,
-          "maxX": -2.14,
-          "minZ": -3.2,
-          "maxZ": -2.94
-        },
-        {
           "id": "Cube_14_40",
           "minX": -0.41,
           "maxX": -0.01,
           "minZ": -1.72,
           "maxZ": -1.36
+        },
+        {
+          "id": "gym_benchpress",
+          "minX": -1.15,
+          "maxX": 0.25,
+          "minZ": -4.85,
+          "maxZ": 1.48
+        },
+        {
+          "id": "gym_vending",
+          "minX": 1.9,
+          "maxX": 3.15,
+          "minZ": -4.55,
+          "maxZ": -3.55
         }
       ],
       "propInteractions": [
@@ -2889,7 +2835,7 @@
           "label": "健身房饮料机",
           "actor": "seia",
           "stand": {
-            "x": 1.76,
+            "x": 1.66,
             "z": -3.868,
             "yaw": 1.5708
           },
@@ -2908,9 +2854,9 @@
           "x": -3.31,
           "z": -0.48,
           "radius": 0.85,
-          "standX": -3.31,
+          "standX": -2.05,
           "standZ": -0.484,
-          "faceYaw": 0.0,
+          "faceYaw": -1.571,
           "action": "interact",
           "lines": [
             "训练部专门调校过的最新型号跑步机。"
@@ -2922,9 +2868,9 @@
           "x": -0.01,
           "z": 1.01,
           "radius": 0.85,
-          "standX": 0.261,
-          "standZ": 1.275,
-          "faceYaw": -2.356,
+          "standX": 0.549,
+          "standZ": 1.008,
+          "faceYaw": -1.571,
           "action": "interact",
           "lines": [
             "还是不要轻易站上去测数据比较好…"
@@ -3198,7 +3144,19 @@
           }
         }
       ],
-      "inspectSpots": []
+      "inspectSpots": [],
+      "fullFramingBounds": {
+        "min": [
+          -12.6,
+          -3.6,
+          -10.6
+        ],
+        "max": [
+          12.6,
+          3.52,
+          10.6
+        ]
+      }
     },
     "field_ex2_zone03_stage": {
       "id": "field_ex2_zone03_stage",
@@ -3306,7 +3264,19 @@
           }
         }
       ],
-      "inspectSpots": []
+      "inspectSpots": [],
+      "fullFramingBounds": {
+        "min": [
+          -12.6,
+          -3.6,
+          -10.6
+        ],
+        "max": [
+          12.6,
+          3.52,
+          10.6
+        ]
+      }
     },
     "field_ex2_zone04_stage": {
       "id": "field_ex2_zone04_stage",
@@ -3724,7 +3694,7 @@
           "x": -2.3453,
           "z": -6.1148,
           "height": 0.0,
-          "yaw": 270
+          "yaw": 90
         }
       ]
     },
@@ -3893,7 +3863,7 @@
           "x": 4.2221,
           "z": -6.754,
           "height": 0.0,
-          "yaw": 270
+          "yaw": 90
         }
       ]
     },

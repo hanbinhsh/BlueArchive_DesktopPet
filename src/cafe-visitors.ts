@@ -80,6 +80,7 @@ interface ActiveGroup {
   timer: number;
   pendingPatActor?: string;
   fieldProp?: FieldPropInteraction;
+  targetStand?: { x: number; z: number; yaw: number };
   seqStage?: 'start' | 'ing' | 'end';
   poseIndex?: number;
   poseLoop?: boolean;
@@ -777,10 +778,11 @@ export class CafeVisitors {
     if (!allArrived) return;
     // Start atomic swap-in: keep visitors visible until CafeScene calls onPartSwapped(itemId).
     if (grp.fieldProp) {
+      const standYaw = grp.targetStand?.yaw ?? grp.fieldProp.stand.yaw;
       for (const actor of grp.members) {
         const mv = this.visitors.get(actor);
         if (mv) {
-          mv.yaw = grp.fieldProp.stand.yaw;
+          mv.yaw = standYaw;
           mv.object.rotation.y = mv.yaw;
         }
       }
@@ -832,7 +834,11 @@ export class CafeVisitors {
     const tex = drawSpeechBubbleTexture(text, accent);
     const mat = new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
     const sprite = new T.Sprite(mat);
-    const baseW = 1.9, baseH = 0.54;
+    const img = tex.image as { width?: number; height?: number } | undefined;
+    const cw = img?.width || 512;
+    const ch = img?.height || 134;
+    const baseH = ch > 155 ? 0.66 : 0.50;
+    const baseW = baseH * (cw / ch);
     sprite.scale.set(baseW * 0.25, baseH * 0.25, 1);
     sprite.position.set(v.x, 1.55, v.z);
     sprite.renderOrder = 9500;
@@ -988,15 +994,12 @@ export class CafeVisitors {
 
     v.pendingSpot = undefined;
     v.path = [];
-    const stand = nearestWalkablePoint(stage, prop.stand.x, prop.stand.z);
-    const wpath = Math.hypot(stand.x - v.x, stand.z - v.z) > 0.14
-      ? findFieldPath(stage, v.x, v.z, stand.x, stand.z)
-      : [];
 
     let interaction = '';
     let seqStage: ActiveGroup['seqStage'];
     let poseIndex: number | undefined;
     let poseLoop: boolean | undefined;
+    let targetStand = prop.stand;
     if (prop.sequence) {
       interaction = prop.sequence.start;
       seqStage = 'start';
@@ -1007,9 +1010,15 @@ export class CafeVisitors {
       this.fieldPoseCursor.set(item.base, poseIndex);
       interaction = prop.poses[poseIndex].id;
       poseLoop = prop.poses[poseIndex].loop;
+      if (prop.poses[poseIndex].stand) targetStand = prop.poses[poseIndex].stand!;
     } else {
       return false;
     }
+
+    const stand = nearestWalkablePoint(stage, targetStand.x, targetStand.z);
+    const wpath = Math.hypot(stand.x - v.x, stand.z - v.z) > 0.14
+      ? findFieldPath(stage, v.x, v.z, stand.x, stand.z)
+      : [];
 
     const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
     const grp: ActiveGroup = {
@@ -1020,6 +1029,7 @@ export class CafeVisitors {
       phase: 'approaching',
       timer: Math.max(18, Math.round(28 / walkMult)),
       fieldProp: prop,
+      targetStand,
       seqStage,
       poseIndex,
       poseLoop,
@@ -1036,7 +1046,7 @@ export class CafeVisitors {
       v.state = 'wait-group';
       v.view.play('idle', this.visitorSettings(v.actor), true);
     }
-    this.showEmote(v, 'exclamation', 1.8);
+    // Official Field exploration walks straight to the prop without cafe '!' alert pop
     this.checkGroupArrival(grp);
     return true;
   }
@@ -1360,7 +1370,20 @@ export class CafeVisitors {
         if (v.bubbleCooldown <= 0 && !v.bubble) {
           v.bubbleCooldown = 7 + Math.random() * 10;
           if (Math.random() < 0.72) {
-            if (Math.random() < 0.76) {
+            if (stage) {
+              // Exploration maps use stage-specific lines & calm exploration emotes — never cafe lines!
+              const fieldLines = stage.idleLines?.length
+                ? stage.idleLines
+                : stage.inspectSpots.flatMap(s => s.lines);
+              if (fieldLines.length && Math.random() < 0.42) {
+                this.showBubble(v, fieldLines[Math.floor(Math.random() * fieldLines.length)], 3.6, 'blue');
+              } else {
+                const fPool: CafeEmoteKind[] = stage.id === 'field_833_zone01_stage'
+                  ? ['sleep', 'dots', 'note', 'sparkle']
+                  : ['dots', 'note', 'sparkle', 'question'];
+                this.showEmote(v, fPool[Math.floor(Math.random() * fPool.length)], 2.8);
+              }
+            } else if (Math.random() < 0.76) {
               const pool: CafeEmoteKind[] = daylight.period === 'night'
                 ? ['sleep', 'sleep', 'note', 'dots', 'sparkle', 'happy']
                 : daylight.period === 'evening'
@@ -1398,7 +1421,7 @@ export class CafeVisitors {
               v.walkBlend = 0;
               v.view.play('idle', viewSettings, true);
               if (grp.fieldProp) {
-                v.yaw = grp.fieldProp.stand.yaw;
+                v.yaw = grp.targetStand?.yaw ?? grp.fieldProp.stand.yaw;
                 v.object.rotation.y = v.yaw;
               }
               this.checkGroupArrival(grp);

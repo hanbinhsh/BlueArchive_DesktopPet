@@ -60,7 +60,7 @@ ZONES = [
                 'label': '资料书架',
                 'actor': 'hina',
                 'u_pos': (2.057, 5.631),
-                'yaw_deg': 270,
+                'yaw_deg': 90,
                 'stand_offset': (0.0, 0.72),
                 'stand_yaw': math.pi,
                 'exit_yaw': 0.0,
@@ -85,6 +85,12 @@ ZONES = [
         'stageName': '格黑娜拘留室（探索场景）',
         'defaultActor': 'hina',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_833_zone04_BG', 'Prop_Field_833_Zone04_Hole'},
+        'forceActiveNames': {'Prop_Field_833_Zone04_Floor'},
+        'extraObstacles': [
+            # Solid iron jail bars & cell wing on the left (x <= -0.35) so Hina never walks through bars
+            {'id': 'jail_bars_left', 'minX': -5.80, 'maxX': -0.35, 'minZ': -6.30, 'maxZ': 6.35},
+            {'id': 'jail_table_01', 'minX': 1.45, 'maxX': 3.15, 'minZ': -5.55, 'maxZ': -3.28},
+        ],
         'inspectHints': [
             ('jail', '拘留铁栏', '希望今晚不会再有捣蛋鬼被关进来…'),
             ('table', '审讯桌', '桌上还留着之前的记录本。'),
@@ -161,6 +167,7 @@ ZONES = [
         'stageName': '格黑娜医务室（探索场景）',
         'defaultActor': 'hina',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_833_zone02_BG'},
+        'meshObstacleKeywords': ('bed_', 'partition_', 'desk_', 'cart_', 'cabinet_'),
         'inspectHints': [
             ('bed', '医务病床', '如果累了，也可以在这里稍微躺一会儿。'),
             ('cabinet', '药品柜', '急救药品都按标签整齐分类好了。'),
@@ -175,8 +182,11 @@ ZONES = [
         'stageName': '格黑娜中庭花园（探索场景）',
         'defaultActor': 'hina',
         'skipNames': {'Fade', 'Fade_1', 'Plane'},
-        # Crop Zone08 outdoor plaza around central courtyard so framing stays crisp & walkable on desktop
-        'cropBox': (-10.0, 10.0, -11.0, 11.0),
+        # Crop Zone08 outdoor plaza so crater pit (z=[4.5,12.3]) fits fully inside the slab,
+        # strictly exclude protruding trees/bushes/tents, and wrap perimeter with a plinth skirt
+        'cropBox': (-10.0, 10.0, -10.6, 12.6),
+        'strictCropProps': True,
+        'plinthSkirt': (-10.0, 10.0, -10.6, 12.6, -2.85, 0.0),
         'inspectHints': [
             ('tree', '中庭树木', '外面的微风吹过来很舒服。'),
             ('flower', '花坛', '中庭的花开得正好。'),
@@ -359,7 +369,7 @@ def nearest_walkable_py(walk_bounds, obstacles, x, z, radius=0.22):
     return (round(cx, 3), round(cz, 3))
 
 
-def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, label: str):
+def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, label: str, preserve_anim: bool = False):
     doc, buf = load(src_glb)
     bin_buf = bytearray(buf)
     scene_roots = doc['scenes'][0]['nodes']
@@ -412,40 +422,65 @@ def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, la
         new_skins.append(sk)
 
     new_meshes = [copy.deepcopy(doc['meshes'][old_m]) for old_m in sorted(used_meshes, key=lambda k: used_meshes[k])]
+    old_anims = copy.deepcopy(doc.get('animations', []))
     doc['nodes'] = new_nodes
     doc['skins'] = new_skins
     doc['meshes'] = new_meshes
     new_roots = [node_map[ri] for ri in furn_roots]
     doc['scenes'][0] = {'name': label, 'nodes': new_roots}
 
-    while len(bin_buf) % 4:
-        bin_buf.append(0)
-    t_bytes = np.array([0.0, 1.0], dtype=np.float32).tobytes()
-    t_off = len(bin_buf)
-    bin_buf.extend(t_bytes)
-    t_bv = len(doc['bufferViews'])
-    doc['bufferViews'].append({'buffer': 0, 'byteOffset': t_off, 'byteLength': len(t_bytes)})
-    t_acc = len(doc['accessors'])
-    doc['accessors'].append({'bufferView': t_bv, 'componentType': 5126, 'count': 2, 'type': 'SCALAR', 'min': [0.0], 'max': [1.0]})
+    kept_channels = []
+    kept_samplers = []
+    if preserve_anim and old_anims:
+        src_anim = old_anims[0]
+        sampler_map = {}
+        for ch in src_anim.get('channels', []):
+            old_ni = ch.get('target', {}).get('node')
+            if old_ni in node_map:
+                old_si = ch['sampler']
+                if old_si not in sampler_map:
+                    sampler_map[old_si] = len(kept_samplers)
+                    kept_samplers.append(copy.deepcopy(src_anim['samplers'][old_si]))
+                kept_channels.append({
+                    'sampler': sampler_map[old_si],
+                    'target': {'node': node_map[old_ni], 'path': ch['target']['path']},
+                })
 
-    r0 = doc['nodes'][new_roots[0]]
-    tr0 = r0.get('translation', [0.0, 0.0, 0.0])
-    v_bytes = np.array([tr0, tr0], dtype=np.float32).tobytes()
-    v_off = len(bin_buf)
-    bin_buf.extend(v_bytes)
-    v_bv = len(doc['bufferViews'])
-    doc['bufferViews'].append({'buffer': 0, 'byteOffset': v_off, 'byteLength': len(v_bytes)})
-    v_acc = len(doc['accessors'])
-    doc['accessors'].append({'bufferView': v_bv, 'componentType': 5126, 'count': 2, 'type': 'VEC3'})
+    if kept_channels:
+        doc['animations'] = [{
+            'name': 'idle',
+            'samplers': kept_samplers,
+            'channels': kept_channels,
+        }]
+    else:
+        while len(bin_buf) % 4:
+            bin_buf.append(0)
+        t_bytes = np.array([0.0, 1.0], dtype=np.float32).tobytes()
+        t_off = len(bin_buf)
+        bin_buf.extend(t_bytes)
+        t_bv = len(doc['bufferViews'])
+        doc['bufferViews'].append({'buffer': 0, 'byteOffset': t_off, 'byteLength': len(t_bytes)})
+        t_acc = len(doc['accessors'])
+        doc['accessors'].append({'bufferView': t_bv, 'componentType': 5126, 'count': 2, 'type': 'SCALAR', 'min': [0.0], 'max': [1.0]})
 
-    doc['buffers'][0]['byteLength'] = len(bin_buf)
-    doc['animations'] = [{
-        'name': 'idle',
-        'samplers': [{'input': t_acc, 'interpolation': 'LINEAR', 'output': v_acc}],
-        'channels': [{'sampler': 0, 'target': {'node': new_roots[0], 'path': 'translation'}}],
-    }]
+        r0 = doc['nodes'][new_roots[0]]
+        tr0 = r0.get('translation', [0.0, 0.0, 0.0])
+        v_bytes = np.array([tr0, tr0], dtype=np.float32).tobytes()
+        v_off = len(bin_buf)
+        bin_buf.extend(v_bytes)
+        v_bv = len(doc['bufferViews'])
+        doc['bufferViews'].append({'buffer': 0, 'byteOffset': v_off, 'byteLength': len(v_bytes)})
+        v_acc = len(doc['accessors'])
+        doc['accessors'].append({'bufferView': v_bv, 'componentType': 5126, 'count': 2, 'type': 'VEC3'})
+
+        doc['buffers'][0]['byteLength'] = len(bin_buf)
+        doc['animations'] = [{
+            'name': 'idle',
+            'samplers': [{'input': t_acc, 'interpolation': 'LINEAR', 'output': v_acc}],
+            'channels': [{'sampler': 0, 'target': {'node': new_roots[0], 'path': 'translation'}}],
+        }]
     save(out_glb, doc, compact(doc, bin_buf))
-    print(f'Saved empty prop {out_glb.name} ({label}): {out_glb.stat().st_size/1024:.1f} KB')
+    print(f'Saved empty prop {out_glb.name} ({label}, anim_ch={len(kept_channels)}): {out_glb.stat().st_size/1024:.1f} KB')
 
 
 def main():
@@ -477,7 +512,11 @@ def main():
         mesh_decode_cache = {}
         skip_names = zcfg.get('skipNames', set())
         skip_subtrees = zcfg.get('skipSubtrees', set())
+        force_active = zcfg.get('forceActiveNames', set())
+        strict_crop_props = bool(zcfg.get('strictCropProps', False))
+        mesh_obs_kws = zcfg.get('meshObstacleKeywords', ())
         crop_box = zcfg.get('cropBox')
+        mesh_obstacles = []
 
         # 1. Measure BoxColliders to find exact floor center (OX, OZ) and obstacles
         raw_bcs = []
@@ -717,13 +756,16 @@ def main():
             if o.type.name != 'GameObject':
                 continue
             go = o.read()
-            if not go.m_IsActive or go.m_Name in skip_names:
+            if go.m_Name in skip_names:
+                continue
+            is_forced = go.m_Name in force_active
+            if not go.m_IsActive and not is_forced:
                 continue
             comps = {c.component.deref().type.name: c.component for c in go.m_Component}
             if 'MeshFilter' not in comps or 'MeshRenderer' not in comps:
                 continue
             tr = comps['Transform'].read()
-            if not is_active_in_hierarchy(tr):
+            if not is_forced and not is_active_in_hierarchy(tr):
                 continue
             anc = ancestor_names(tr)
             if any(a in skip_subtrees for a in anc):
@@ -785,10 +827,15 @@ def main():
                     # Skip distant objects completely outside the crop box
                     if p_g[:, 0].max() < cx0 or p_g[:, 0].min() > cx1 or p_g[:, 2].max() < cz0 or p_g[:, 2].min() > cz1:
                         continue
-                    # Clamp huge ground slabs neatly to crop box
-                    if (p_g[:, 0].max() - p_g[:, 0].min()) > 18 or (p_g[:, 2].max() - p_g[:, 2].min()) > 18:
+                    is_giant_slab = (p_g[:, 0].max() - p_g[:, 0].min()) > 18 or (p_g[:, 2].max() - p_g[:, 2].min()) > 18
+                    if is_giant_slab:
                         p_g[:, 0] = np.clip(p_g[:, 0], cx0, cx1)
                         p_g[:, 2] = np.clip(p_g[:, 2], cz0, cz1)
+                    elif strict_crop_props:
+                        # Strictly exclude props/trees/bushes/tents overhanging past the cropped ground edge
+                        if (p_g[:, 0].min() < cx0 - 0.25 or p_g[:, 0].max() > cx1 + 0.25 or
+                            p_g[:, 2].min() < cz0 - 0.25 or p_g[:, 2].max() > cz1 + 0.25):
+                            continue
 
                 obj_min = np.minimum(obj_min, p_g.min(axis=0))
                 obj_max = np.maximum(obj_max, p_g.max(axis=0))
@@ -846,6 +893,70 @@ def main():
                 exported_count += 1
                 if not is_outline_name(go.m_Name):
                     inspect_candidates.append((go.m_Name, (obj_min + obj_max) / 2.0))
+                    if mesh_obs_kws and any(kw in go.m_Name.lower() for kw in mesh_obs_kws):
+                        mesh_obstacles.append({
+                            'id': f'mesh_{go.m_Name}_{len(mesh_obstacles)}',
+                            'minX': round(float(obj_min[0]) - 0.06, 2),
+                            'maxX': round(float(obj_max[0]) + 0.06, 2),
+                            'minZ': round(float(obj_min[2]) - 0.06, 2),
+                            'maxZ': round(float(obj_max[2]) + 0.06, 2),
+                        })
+
+        # Optional diorama plinth skirt (e.g. Zone08 crater pit side occlusion so pit is only visible from above)
+        skirt = zcfg.get('plinthSkirt')
+        if skirt:
+            sx0, sx1, sz0, sz1, sy0, sy1 = skirt
+            # 4 outward-facing side quads + bottom cap
+            verts = np.array([
+                # +Z front
+                [sx0, sy0, sz1], [sx1, sy0, sz1], [sx1, sy1, sz1], [sx0, sy1, sz1],
+                # -Z back
+                [sx1, sy0, sz0], [sx0, sy0, sz0], [sx0, sy1, sz0], [sx1, sy1, sz0],
+                # +X right
+                [sx1, sy0, sz1], [sx1, sy0, sz0], [sx1, sy1, sz0], [sx1, sy1, sz1],
+                # -X left
+                [sx0, sy0, sz0], [sx0, sy0, sz1], [sx0, sy1, sz1], [sx0, sy1, sz0],
+            ], dtype=np.float32)
+            norms = np.array([
+                *([[0, 0, 1]] * 4),
+                *([[0, 0, -1]] * 4),
+                *([[1, 0, 0]] * 4),
+                *([[-1, 0, 0]] * 4),
+            ], dtype=np.float32)
+            idxs = np.array([
+                0, 1, 2, 0, 2, 3,
+                4, 5, 6, 4, 6, 7,
+                8, 9, 10, 8, 10, 11,
+                12, 13, 14, 12, 14, 15,
+            ], dtype=np.uint16)
+            skirt_mat_idx = len(materials)
+            materials.append({
+                'name': f'{zcfg["zone"]}_plinth_skirt',
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': [0.22, 0.23, 0.27, 1.0],
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'OPAQUE',
+                'doubleSided': False,
+                'extras': {'BA_fieldOutline': True},
+            })
+            skirt_mesh_idx = len(meshes)
+            meshes.append({
+                'name': 'plinth_skirt',
+                'primitives': [{
+                    'attributes': {
+                        'POSITION': add_accessor(verts, 5126, 'VEC3', 34962, include_minmax=True),
+                        'NORMAL': add_accessor(norms, 5126, 'VEC3', 34962),
+                    },
+                    'indices': add_accessor(idxs, 5123, 'SCALAR', 34963),
+                    'material': skirt_mat_idx,
+                }],
+            })
+            skirt_node_idx = len(nodes)
+            nodes.append({'name': 'plinth_skirt', 'mesh': skirt_mesh_idx})
+            root_children.append(skirt_node_idx)
 
         root_idx = len(nodes)
         nodes.append({'name': zcfg['stageId'], 'translation': [0.0, 0.0, 0.0], 'children': root_children})
@@ -927,6 +1038,9 @@ def main():
                 'minZ': round(gz0, 2),
                 'maxZ': round(gz1, 2),
             })
+
+        obstacles.extend(mesh_obstacles)
+        obstacles.extend(zcfg.get('extraObstacles', []))
 
         # Ensure walkBounds remain valid
         if walk_bounds['maxX'] - walk_bounds['minX'] < 1.2:
@@ -1032,7 +1146,7 @@ def main():
     # Export empty interactive prop GLBs for Zone03, Zone05, Zone06, Zone10
     build_empty_prop_from_scene(pathlib.Path('characters/hina/field_bookshelf_start.glb'), pathlib.Path('furniture/models/field_833_bookshelf.glb'), 'Field833 Bookshelf (empty)')
     build_empty_prop_from_scene(pathlib.Path('characters/hina/field_piano_ing.glb'), pathlib.Path('furniture/models/field_833_piano.glb'), 'Field833 Piano (empty)')
-    build_empty_prop_from_scene(pathlib.Path('characters/hina/field_cat_start.glb'), pathlib.Path('furniture/models/field_833_cat.glb'), 'Field833 Cat (empty)')
+    build_empty_prop_from_scene(pathlib.Path('characters/hina/field_cat_ing.glb'), pathlib.Path('furniture/models/field_833_cat.glb'), 'Field833 Cat (idle loop)', preserve_anim=True)
     build_empty_prop_from_scene(pathlib.Path('characters/hina_dress/field_table_start.glb'), pathlib.Path('furniture/models/field_833_table.glb'), 'Field833 Party Table (empty)')
 
     # Write generated stage metadata JSON

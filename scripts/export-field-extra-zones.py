@@ -120,7 +120,7 @@ EXTRA_ZONES = [
                 'label': '档案铁柜',
                 'actor': 'seia',
                 'u_pos': (-7.194, 4.847),
-                'yaw_deg': 270,
+                'yaw_deg': 90,
                 'stand_offset': (0.0, 0.72),
                 'stand_yaw': math.pi,
                 'exit_yaw': 0.0,
@@ -144,7 +144,8 @@ EXTRA_ZONES = [
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'skipSubtrees': {'sb_01_destroyedhighway_p01_d'},
         'originOverride': (-2.5, 0.0, 16.0),
-        'cropBox': (-13.0, 13.0, -14.0, 14.0),
+        'cropBox': (-12.5, 11.5, -13.5, 13.5),
+        'strictCropProps': True,
         'inspectHints': [
             ('diorama', '微缩展台', '精巧的博览会微缩模型，细节十分考究。'),
             ('bookshelf', '展厅书架', '陈列着各社团的博览会介绍手册。'),
@@ -206,6 +207,14 @@ EXTRA_ZONES = [
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_843_Zone11_BG_01', 'Field_843_Zone08_06_01', 'Field_843_Zone08_06_02', 'Field_843_Zone08_09'},
         'skipPrefix': ('Cloud',),
         'autoFloorY': True,
+        'windowBackdrop': {
+            'textureName': 'field_843_zone08_06_out',
+            'x': -4.22,
+            'y0': 0.50,
+            'y1': 4.18,
+            'z0': -4.85,
+            'z1': 5.35,
+        },
         'inspectHints': [
             ('zone08_02', '高空观测台', '从这里可以俯瞰整个千禧年博览会园区。'),
         ],
@@ -296,6 +305,11 @@ EXTRA_ZONES = [
         'defaultActor': 'seia',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_843_Zone11_BG_01'},
         'skipSubtrees': {'Prop_Field_843_Zone11_GymBall', 'Prop_Field_843_Zone07_VendingMachine'},
+        'walkBoundsOverride': {'minX': -2.05, 'maxX': 3.10, 'minZ': -4.15, 'maxZ': 4.60},
+        'extraObstacles': [
+            {'id': 'gym_benchpress', 'minX': -1.15, 'maxX': 0.25, 'minZ': -4.85, 'maxZ': 1.48},
+            {'id': 'gym_vending', 'minX': 1.90, 'maxX': 3.15, 'minZ': -4.55, 'maxZ': -3.55},
+        ],
         'props': [
             {
                 'base': 'field_gymball',
@@ -315,8 +329,8 @@ EXTRA_ZONES = [
                 'label': '健身房饮料机',
                 'actor': 'seia',
                 'u_pos': (11.724, 8.03),
-                'yaw_deg': 270,
-                'stand_offset': (-0.85, 0.0),
+                'yaw_deg': 90,
+                'stand_offset': (-0.95, 0.0),
                 'stand_yaw': math.pi / 2,
                 'exit_yaw': -math.pi / 2,
                 'sequence': {'start': 'field_vending02_start', 'ing': 'field_vending02_ing', 'end': 'field_vending02_end'},
@@ -357,6 +371,13 @@ EXTRA_ZONES = [
         'skipSubtrees': {'Prop_Field_Ex2_Zone02_bench_All'},
         'originOverride': (0.0, 0.0, -1.0),
         'cropBox': (-12.5, 12.5, -10.5, 10.5),
+        'harborWater': {
+            'y': -2.89,
+            'x0': -12.5, 'x1': 12.5,
+            'z0': -10.5, 'z1': 10.5,
+            'color': [0.08, 0.56, 0.90, 0.80],
+            'foamColor': [0.55, 0.84, 0.98],
+        },
         'props': [
             {
                 'base': 'field_bench',
@@ -402,6 +423,18 @@ EXTRA_ZONES = [
         'skipSubtrees': {'Prop_Field_Ex2_Zone02_bench_All'},
         'originOverride': (0.0, 0.0, -1.0),
         'cropBox': (-12.5, 12.5, -10.5, 10.5),
+        'harborWater': {
+            'y': -2.89,
+            'x0': -12.5, 'x1': 12.5,
+            'z0': -10.5, 'z1': 10.5,
+            'color': [0.05, 0.19, 0.42, 0.84],
+            'foamColor': [0.22, 0.44, 0.72],
+        },
+        'lampGlows': [
+            {'pos': (-2.70, 3.04, 0.48), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-0.98, 3.04, 0.48), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-1.84, 0.04, 0.48), 'radius': 2.20, 'color': (0.55, 0.78, 1.0), 'alpha': 0.24, 'flat': True},
+        ],
         'props': [
             {
                 'base': 'field_bench',
@@ -600,7 +633,7 @@ def is_outline_name(name: str) -> bool:
     return nl.endswith('_ol') or '_ol_' in nl or nl.startswith('ol_')
 
 
-def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, label: str):
+def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, label: str, preserve_anim: bool = False):
     doc, buf = load(src_glb)
     bin_buf = bytearray(buf)
     scene_roots = doc['scenes'][0]['nodes']
@@ -653,40 +686,65 @@ def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, la
         new_skins.append(sk)
 
     new_meshes = [copy.deepcopy(doc['meshes'][old_m]) for old_m in sorted(used_meshes, key=lambda k: used_meshes[k])]
+    old_anims = copy.deepcopy(doc.get('animations', []))
     doc['nodes'] = new_nodes
     doc['skins'] = new_skins
     doc['meshes'] = new_meshes
     new_roots = [node_map[ri] for ri in furn_roots]
     doc['scenes'][0] = {'name': label, 'nodes': new_roots}
 
-    while len(bin_buf) % 4:
-        bin_buf.append(0)
-    t_bytes = np.array([0.0, 1.0], dtype=np.float32).tobytes()
-    t_off = len(bin_buf)
-    bin_buf.extend(t_bytes)
-    t_bv = len(doc['bufferViews'])
-    doc['bufferViews'].append({'buffer': 0, 'byteOffset': t_off, 'byteLength': len(t_bytes)})
-    t_acc = len(doc['accessors'])
-    doc['accessors'].append({'bufferView': t_bv, 'componentType': 5126, 'count': 2, 'type': 'SCALAR', 'min': [0.0], 'max': [1.0]})
+    kept_channels = []
+    kept_samplers = []
+    if preserve_anim and old_anims:
+        src_anim = old_anims[0]
+        sampler_map = {}
+        for ch in src_anim.get('channels', []):
+            old_ni = ch.get('target', {}).get('node')
+            if old_ni in node_map:
+                old_si = ch['sampler']
+                if old_si not in sampler_map:
+                    sampler_map[old_si] = len(kept_samplers)
+                    kept_samplers.append(copy.deepcopy(src_anim['samplers'][old_si]))
+                kept_channels.append({
+                    'sampler': sampler_map[old_si],
+                    'target': {'node': node_map[old_ni], 'path': ch['target']['path']},
+                })
 
-    r0 = doc['nodes'][new_roots[0]]
-    tr0 = r0.get('translation', [0.0, 0.0, 0.0])
-    v_bytes = np.array([tr0, tr0], dtype=np.float32).tobytes()
-    v_off = len(bin_buf)
-    bin_buf.extend(v_bytes)
-    v_bv = len(doc['bufferViews'])
-    doc['bufferViews'].append({'buffer': 0, 'byteOffset': v_off, 'byteLength': len(v_bytes)})
-    v_acc = len(doc['accessors'])
-    doc['accessors'].append({'bufferView': v_bv, 'componentType': 5126, 'count': 2, 'type': 'VEC3'})
+    if kept_channels:
+        doc['animations'] = [{
+            'name': 'idle',
+            'samplers': kept_samplers,
+            'channels': kept_channels,
+        }]
+    else:
+        while len(bin_buf) % 4:
+            bin_buf.append(0)
+        t_bytes = np.array([0.0, 1.0], dtype=np.float32).tobytes()
+        t_off = len(bin_buf)
+        bin_buf.extend(t_bytes)
+        t_bv = len(doc['bufferViews'])
+        doc['bufferViews'].append({'buffer': 0, 'byteOffset': t_off, 'byteLength': len(t_bytes)})
+        t_acc = len(doc['accessors'])
+        doc['accessors'].append({'bufferView': t_bv, 'componentType': 5126, 'count': 2, 'type': 'SCALAR', 'min': [0.0], 'max': [1.0]})
 
-    doc['buffers'][0]['byteLength'] = len(bin_buf)
-    doc['animations'] = [{
-        'name': 'idle',
-        'samplers': [{'input': t_acc, 'interpolation': 'LINEAR', 'output': v_acc}],
-        'channels': [{'sampler': 0, 'target': {'node': new_roots[0], 'path': 'translation'}}],
-    }]
+        r0 = doc['nodes'][new_roots[0]]
+        tr0 = r0.get('translation', [0.0, 0.0, 0.0])
+        v_bytes = np.array([tr0, tr0], dtype=np.float32).tobytes()
+        v_off = len(bin_buf)
+        bin_buf.extend(v_bytes)
+        v_bv = len(doc['bufferViews'])
+        doc['bufferViews'].append({'buffer': 0, 'byteOffset': v_off, 'byteLength': len(v_bytes)})
+        v_acc = len(doc['accessors'])
+        doc['accessors'].append({'bufferView': v_bv, 'componentType': 5126, 'count': 2, 'type': 'VEC3'})
+
+        doc['buffers'][0]['byteLength'] = len(bin_buf)
+        doc['animations'] = [{
+            'name': 'idle',
+            'samplers': [{'input': t_acc, 'interpolation': 'LINEAR', 'output': v_acc}],
+            'channels': [{'sampler': 0, 'target': {'node': new_roots[0], 'path': 'translation'}}],
+        }]
     save(out_glb, doc, compact(doc, bin_buf))
-    print(f'Saved empty prop {out_glb.name} ({label}): {out_glb.stat().st_size/1024:.1f} KB')
+    print(f'Saved empty prop {out_glb.name} ({label}, anim_ch={len(kept_channels)}): {out_glb.stat().st_size/1024:.1f} KB')
 
 
 def main():
@@ -720,6 +778,7 @@ def main():
         skip_names = zcfg.get('skipNames', set())
         skip_subtrees = zcfg.get('skipSubtrees', set())
         skip_prefix = zcfg.get('skipPrefix', ())
+        strict_crop_props = bool(zcfg.get('strictCropProps', False))
         crop_box = zcfg.get('cropBox')
 
         # 1. Measure BoxColliders to find center (OX, OY, OZ) and obstacles
@@ -893,7 +952,14 @@ def main():
                 extras['BA_additive'] = True
                 extras['BA_depthWrite'] = False
                 extras['BA_fieldEmissive'] = True
-            elif is_hdr or 'light' in nl or 'glow' in nl or 'emiss' in nl or 'display' in nl or 'hologram' in nl:
+            elif is_hdr or 'light' in nl or 'glow' in nl or 'emiss' in nl or '_emi' in nl or 'display' in nl or 'hologram' in nl:
+                if '_emi' in nl and '_EmissionTex' in tex_map:
+                    try:
+                        eobj = deref_pptr(mo.assets_file, tex_map['_EmissionTex'])
+                        if eobj is not None:
+                            tex_idx = add_texture_from_unity(eobj.read())
+                    except Exception:
+                        pass
                 if max(c[0], c[1], c[2]) > 1.0:
                     m_c = max(c[0], c[1], c[2])
                     base_col = [min(1.0, c[0] / m_c), min(1.0, c[1] / m_c), min(1.0, c[2] / m_c), base_col[3]]
@@ -1023,10 +1089,14 @@ def main():
                     cx0, cx1, cz0, cz1 = crop_box
                     if p_g[:, 0].max() < cx0 or p_g[:, 0].min() > cx1 or p_g[:, 2].max() < cz0 or p_g[:, 2].min() > cz1:
                         continue
-                    # Drop huge distant meshes whose centroid is far outside crop box, clamp giant ground/water slabs neatly
-                    if (p_g[:, 0].max() - p_g[:, 0].min()) > 26 or (p_g[:, 2].max() - p_g[:, 2].min()) > 26:
+                    is_giant_slab = (p_g[:, 0].max() - p_g[:, 0].min()) > 26 or (p_g[:, 2].max() - p_g[:, 2].min()) > 26
+                    if is_giant_slab:
                         p_g[:, 0] = np.clip(p_g[:, 0], cx0, cx1)
                         p_g[:, 2] = np.clip(p_g[:, 2], cz0, cz1)
+                    elif strict_crop_props:
+                        if (p_g[:, 0].min() < cx0 - 0.35 or p_g[:, 0].max() > cx1 + 0.35 or
+                            p_g[:, 2].min() < cz0 - 0.35 or p_g[:, 2].max() > cz1 + 0.35):
+                            continue
 
                 obj_min = np.minimum(obj_min, p_g.min(axis=0))
                 obj_max = np.maximum(obj_max, p_g.max(axis=0))
@@ -1085,6 +1155,204 @@ def main():
                 if not is_outline_name(go.m_Name):
                     inspect_candidates.append((go.m_Name, (obj_min + obj_max) / 2.0))
 
+        # Optional window exterior backdrop clipped neatly to exact window frame (e.g. Field_843_Zone08 classroom sky)
+        wbg = zcfg.get('windowBackdrop')
+        if wbg:
+            # Find the official exterior texture from the scene's _out material
+            w_tex_idx = None
+            for o in sf.objects.values():
+                if o.type.name == 'MeshRenderer':
+                    mr = o.read()
+                    for mp in mr.m_Materials:
+                        if mp.path_id:
+                            try:
+                                mo = mp.deref()
+                                tt = mo.read_typetree()
+                                if tt.get('m_Name', '') == wbg['textureName']:
+                                    sp = tt.get('m_SavedProperties', {})
+                                    for k, v in sp.get('m_TexEnvs', []):
+                                        if k == '_MainTex' and v['m_Texture']['m_PathID']:
+                                            tobj = deref_pptr(mo.assets_file, v['m_Texture'])
+                                            if tobj is not None:
+                                                w_tex_idx = add_texture_from_unity(tobj.read())
+                            except Exception:
+                                pass
+            if w_tex_idx is not None:
+                wx = wbg['x']
+                wy0, wy1 = wbg['y0'], wbg['y1']
+                wz0, wz1 = wbg['z0'], wbg['z1']
+                verts = np.array([
+                    [wx, wy0, wz0], [wx, wy0, wz1], [wx, wy1, wz1], [wx, wy1, wz0],
+                ], dtype=np.float32)
+                norms = np.array([[1, 0, 0]] * 4, dtype=np.float32)
+                uvs = np.array([[0.05, 0.85], [0.95, 0.85], [0.95, 0.12], [0.05, 0.12]], dtype=np.float32)
+                idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
+                wmat_idx = len(materials)
+                materials.append({
+                    'name': f'{zcfg["zone"]}_window_sky',
+                    'pbrMetallicRoughness': {
+                        'baseColorFactor': [1.0, 1.0, 1.0, 1.0],
+                        'baseColorTexture': {'index': w_tex_idx},
+                        'metallicFactor': 0.0,
+                        'roughnessFactor': 1.0,
+                    },
+                    'extensions': {'KHR_materials_unlit': {}},
+                    'alphaMode': 'OPAQUE',
+                    'doubleSided': True,
+                    'extras': {'BA_fieldBackdrop': True, 'BA_fieldEmissive': True},
+                })
+                wm_idx = len(meshes)
+                meshes.append({
+                    'name': 'window_sky_backdrop',
+                    'primitives': [{
+                        'attributes': {
+                            'POSITION': add_accessor(verts, 5126, 'VEC3', 34962, include_minmax=True),
+                            'NORMAL': add_accessor(norms, 5126, 'VEC3', 34962),
+                            'TEXCOORD_0': add_accessor(uvs, 5126, 'VEC2', 34962),
+                        },
+                        'indices': add_accessor(idxs, 5123, 'SCALAR', 34963),
+                        'material': wmat_idx,
+                    }],
+                })
+                wn_idx = len(nodes)
+                nodes.append({'name': 'window_sky_backdrop', 'mesh': wm_idx})
+                root_children.append(wn_idx)
+
+        # Optional translucent harbor ocean surface at exact official waterline (Field_Ex2_Zone02/Zone03)
+        hw = zcfg.get('harborWater')
+        if hw:
+            # Generate subtle procedural wave-ripple ocean texture matching official _SeaColor & _FoamColor
+            res = 256
+            yy, xx = np.mgrid[0:res, 0:res]
+            u = xx / res * math.tau
+            v = yy / res * math.tau
+            wave = (np.sin(u * 4 + np.sin(v * 3) * 0.7) * 0.5 + np.cos(v * 5 + np.sin(u * 2) * 0.6) * 0.5) * 0.5 + 0.5
+            sparkle = np.clip((wave - 0.76) * 4.2, 0.0, 1.0)
+            sc = np.array(hw['color'][:3], dtype=np.float32)
+            fc = np.array(hw['foamColor'], dtype=np.float32)
+            rgb = np.clip(sc[None, None, :] * (0.88 + 0.22 * wave[:, :, None]) + (fc - sc)[None, None, :] * sparkle[:, :, None] * 0.65, 0.0, 1.0)
+            alpha = np.full((res, res, 1), hw['color'][3], dtype=np.float32)
+            rgba = np.clip(np.concatenate([rgb, alpha], axis=2) * 255.0, 0, 255).astype(np.uint8)
+            bio = io.BytesIO()
+            Image.fromarray(rgba, 'RGBA').save(bio, format='PNG', optimize=True)
+            wbv = add_bytes(bio.getvalue())
+            wimg = len(images)
+            images.append({'bufferView': wbv, 'mimeType': 'image/png', 'name': f'{zcfg["zone"]}_harbor_water'})
+            wtex = len(textures)
+            textures.append({'sampler': 0, 'source': wimg, 'name': f'{zcfg["zone"]}_harbor_water'})
+
+            wy = hw['y']
+            x0, x1, z0, z1 = hw['x0'], hw['x1'], hw['z0'], hw['z1']
+            verts = np.array([
+                [x0, wy, z0], [x0, wy, z1], [x1, wy, z1], [x1, wy, z0],
+            ], dtype=np.float32)
+            norms = np.array([[0, 1, 0]] * 4, dtype=np.float32)
+            uvs = np.array([[0, 0], [0, 6], [6, 6], [6, 0]], dtype=np.float32)
+            idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
+            wmat_idx = len(materials)
+            materials.append({
+                'name': f'{zcfg["zone"]}_harbor_water',
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': [1.0, 1.0, 1.0, 1.0],
+                    'baseColorTexture': {'index': wtex},
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'BLEND',
+                'doubleSided': True,
+                'extras': {'BA_depthWrite': False, 'BA_fieldEmissive': True},
+            })
+            wm_idx = len(meshes)
+            meshes.append({
+                'name': 'harbor_water_surface',
+                'primitives': [{
+                    'attributes': {
+                        'POSITION': add_accessor(verts, 5126, 'VEC3', 34962, include_minmax=True),
+                        'NORMAL': add_accessor(norms, 5126, 'VEC3', 34962),
+                        'TEXCOORD_0': add_accessor(uvs, 5126, 'VEC2', 34962),
+                    },
+                    'indices': add_accessor(idxs, 5123, 'SCALAR', 34963),
+                    'material': wmat_idx,
+                }],
+            })
+            wn_idx = len(nodes)
+            nodes.append({'name': 'harbor_water_surface', 'mesh': wm_idx})
+            root_children.append(wn_idx)
+
+        # Optional night streetlamp Bloom halos & soft ground light pools (Field_Ex2_Zone03)
+        for gi, lg in enumerate(zcfg.get('lampGlows', [])):
+            res = 128
+            yy, xx = np.mgrid[0:res, 0:res]
+            dx = (xx - res / 2.0 + 0.5) / (res / 2.0)
+            dy = (yy - res / 2.0 + 0.5) / (res / 2.0)
+            r = np.sqrt(dx * dx + dy * dy)
+            falloff = np.clip(np.exp(-r * r * 5.2) * np.clip(1.0 - r, 0.0, 1.0), 0.0, 1.0)
+            col = np.array(lg['color'], dtype=np.float32)
+            rgba = np.zeros((res, res, 4), dtype=np.uint8)
+            rgba[:, :, 0] = np.clip(col[0] * 255.0, 0, 255).astype(np.uint8)
+            rgba[:, :, 1] = np.clip(col[1] * 255.0, 0, 255).astype(np.uint8)
+            rgba[:, :, 2] = np.clip(col[2] * 255.0, 0, 255).astype(np.uint8)
+            rgba[:, :, 3] = np.clip(falloff * lg['alpha'] * 255.0, 0, 255).astype(np.uint8)
+            bio = io.BytesIO()
+            Image.fromarray(rgba, 'RGBA').save(bio, format='PNG', optimize=True)
+            gbv = add_bytes(bio.getvalue())
+            gimg = len(images)
+            images.append({'bufferView': gbv, 'mimeType': 'image/png', 'name': f'{zcfg["zone"]}_lamp_glow_{gi}'})
+            gtex = len(textures)
+            textures.append({'sampler': 0, 'source': gimg, 'name': f'{zcfg["zone"]}_lamp_glow_{gi}'})
+            rad = float(lg['radius'])
+            px, py, pz = lg['pos']
+            if lg.get('flat'):
+                verts = np.array([
+                    [px - rad, py, pz - rad], [px - rad, py, pz + rad], [px + rad, py, pz + rad], [px + rad, py, pz - rad],
+                ], dtype=np.float32)
+                norms = np.array([[0, 1, 0]] * 4, dtype=np.float32)
+                n_extras = {}
+            else:
+                verts = np.array([
+                    [-rad, -rad, 0.0], [rad, -rad, 0.0], [rad, rad, 0.0], [-rad, rad, 0.0],
+                ], dtype=np.float32)
+                norms = np.array([[0, 0, 1]] * 4, dtype=np.float32)
+                n_extras = {'BA_fxBillboard': True}
+            uvs = np.array([[0, 1], [1, 1], [1, 0], [0, 0]], dtype=np.float32)
+            idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
+            gmat_idx = len(materials)
+            materials.append({
+                'name': f'{zcfg["zone"]}_lamp_glow_{gi}',
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': [1.0, 1.0, 1.0, 1.0],
+                    'baseColorTexture': {'index': gtex},
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'BLEND',
+                'doubleSided': True,
+                'extras': {'BA_additive': True, 'BA_depthWrite': False, 'BA_fieldEmissive': True},
+            })
+            gm_idx = len(meshes)
+            meshes.append({
+                'name': f'streetlamp_glow_{gi}',
+                'primitives': [{
+                    'attributes': {
+                        'POSITION': add_accessor(verts, 5126, 'VEC3', 34962, include_minmax=True),
+                        'NORMAL': add_accessor(norms, 5126, 'VEC3', 34962),
+                        'TEXCOORD_0': add_accessor(uvs, 5126, 'VEC2', 34962),
+                    },
+                    'indices': add_accessor(idxs, 5123, 'SCALAR', 34963),
+                    'material': gmat_idx,
+                }],
+            })
+            gn_idx = len(nodes)
+            nd = {'name': f'streetlamp_glow_{gi}', 'mesh': gm_idx}
+            if not lg.get('flat'):
+                nd['translation'] = [float(px), float(py), float(pz)]
+            if n_extras:
+                nd['extras'] = n_extras
+            nodes.append(nd)
+            root_children.append(gn_idx)
+
         root_idx = len(nodes)
         nodes.append({'name': zcfg['stageId'], 'translation': [0.0, 0.0, 0.0], 'children': root_children})
 
@@ -1116,7 +1384,9 @@ def main():
         save(out_stage, doc, bytes(bin_buf))
 
         # Walk bounds & obstacles
-        if crop_box:
+        if 'walkBoundsOverride' in zcfg:
+            walk_bounds = dict(zcfg['walkBoundsOverride'])
+        elif crop_box:
             walk_bounds = {
                 'minX': round(crop_box[0] + 0.8, 2),
                 'maxX': round(crop_box[1] - 0.8, 2),
@@ -1162,6 +1432,8 @@ def main():
                 'minZ': round(gz0, 2),
                 'maxZ': round(gz1, 2),
             })
+
+        obstacles.extend(zcfg.get('extraObstacles', []))
 
         if walk_bounds['maxX'] - walk_bounds['minX'] < 1.2:
             cx = (walk_bounds['minX'] + walk_bounds['maxX']) / 2
@@ -1227,11 +1499,15 @@ def main():
         if crop_box:
             fb_min = [round(max(crop_box[0], float(overall_min[0])) - 0.1, 2), round(max(-0.4, float(overall_min[1]) - 0.05), 2), round(max(crop_box[2], float(overall_min[2])) - 0.1, 2)]
             fb_max = [round(min(crop_box[1], float(overall_max[0])) + 0.1, 2), round(min(7.5, float(overall_max[1]) + 0.15), 2), round(min(crop_box[3], float(overall_max[2])) + 0.1, 2)]
+            full_fb_min = [round(max(crop_box[0], float(overall_min[0])) - 0.1, 2), round(max(-3.6, float(overall_min[1]) - 0.05), 2), round(max(crop_box[2], float(overall_min[2])) - 0.1, 2)]
+            full_fb_max = [round(min(crop_box[1], float(overall_max[0])) + 0.1, 2), round(float(overall_max[1]) + 0.35, 2), round(min(crop_box[3], float(overall_max[2])) + 0.1, 2)]
         else:
             fb_min = [round(float(overall_min[0]) - 0.1, 2), round(max(-0.4, float(overall_min[1]) - 0.05), 2), round(float(overall_min[2]) - 0.1, 2)]
             fb_max = [round(float(overall_max[0]) + 0.1, 2), round(min(7.5, float(overall_max[1]) + 0.15), 2), round(float(overall_max[2]) + 0.1, 2)]
+            full_fb_min = [fb_min[0], round(max(-3.6, float(overall_min[1]) - 0.05), 2), fb_min[2]]
+            full_fb_max = [fb_max[0], round(float(overall_max[1]) + 0.35, 2), fb_max[2]]
 
-        generated_stages[zcfg['stageId']] = {
+        stage_entry = {
             'id': zcfg['stageId'],
             'name': zcfg['stageName'],
             'model': f'{zcfg["stageId"]}.glb',
@@ -1243,6 +1519,9 @@ def main():
             'propInteractions': prop_interactions,
             'inspectSpots': inspect_spots,
         }
+        if full_fb_max[1] > fb_max[1] + 0.5 or full_fb_min[1] < fb_min[1] - 0.5:
+            stage_entry['fullFramingBounds'] = {'min': full_fb_min, 'max': full_fb_max}
+        generated_stages[zcfg['stageId']] = stage_entry
 
         w_cells = max(6, min(32, int(round((fb_max[0] - fb_min[0]) / 0.6))))
         d_cells = max(6, min(32, int(round((fb_max[2] - fb_min[2]) / 0.6))))
@@ -1273,10 +1552,12 @@ def main():
         ('characters/seia/field_vending01_start.glb', 'furniture/models/field_843_vending01.glb', 'Field843 Vending01 (empty)'),
         ('characters/seia/field_vending02_start.glb', 'furniture/models/field_843_vending02.glb', 'Field843 Vending02 (empty)'),
         ('characters/np0283/field_bench_start.glb', 'furniture/models/field_ex2_bench.glb', 'FieldEx2 Bench (empty)'),
-        ('characters/np0283/field_cat_start.glb', 'furniture/models/field_ex2_cat.glb', 'FieldEx2 Cat (empty)'),
+        ('characters/np0283/field_cat_ing.glb', 'furniture/models/field_ex2_cat.glb', 'FieldEx2 Cat (idle loop)', True),
     ]
-    for src, dst, lbl in prop_specs:
-        build_empty_prop_from_scene(pathlib.Path(src), pathlib.Path(dst), lbl)
+    for spec in prop_specs:
+        src, dst, lbl = spec[0], spec[1], spec[2]
+        preserve = spec[3] if len(spec) > 3 else False
+        build_empty_prop_from_scene(pathlib.Path(src), pathlib.Path(dst), lbl, preserve_anim=preserve)
 
     out_meta = pathlib.Path('src/field-stages-extra.json')
     out_meta.write_text(json.dumps({'stages': generated_stages, 'presets': generated_presets}, ensure_ascii=False, indent=2), encoding='utf8')

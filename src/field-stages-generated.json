@@ -470,6 +470,20 @@
           "maxX": -3.01,
           "minZ": -6.58,
           "maxZ": -3.0
+        },
+        {
+          "id": "jail_bars_left",
+          "minX": -5.8,
+          "maxX": -0.35,
+          "minZ": -6.3,
+          "maxZ": 6.35
+        },
+        {
+          "id": "jail_table_01",
+          "minX": 1.45,
+          "maxX": 3.15,
+          "minZ": -5.55,
+          "maxZ": -3.28
         }
       ],
       "propInteractions": [],
@@ -480,9 +494,9 @@
           "x": -1.32,
           "z": 0.07,
           "radius": 0.85,
-          "standX": -1.115,
-          "standZ": 0.555,
-          "faceYaw": -2.749,
+          "standX": 0.039,
+          "standZ": 0.065,
+          "faceYaw": -1.571,
           "action": "interact",
           "lines": [
             "希望今晚不会再有捣蛋鬼被关进来…"
@@ -494,9 +508,9 @@
           "x": 2.29,
           "z": -4.42,
           "radius": 0.85,
-          "standX": 2.293,
-          "standZ": -4.416,
-          "faceYaw": 0.0,
+          "standX": 1.131,
+          "standZ": -4.682,
+          "faceYaw": 1.346,
           "action": "interact",
           "lines": [
             "桌上还留着之前的记录本。"
@@ -1119,6 +1133,188 @@
           "maxX": -2.2,
           "minZ": 4.45,
           "maxZ": 4.51
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_0",
+          "minX": 1.45,
+          "maxX": 3.05,
+          "minZ": 2.07,
+          "maxZ": 2.26
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_01_1",
+          "minX": -3.74,
+          "maxX": -2.09,
+          "minZ": -1.38,
+          "maxZ": -0.44
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_01_2",
+          "minX": 1.57,
+          "maxX": 3.22,
+          "minZ": 5.09,
+          "maxZ": 6.04
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_a_3",
+          "minX": -3.52,
+          "maxX": -2.04,
+          "minZ": 0.22,
+          "maxZ": 0.34
+        },
+        {
+          "id": "mesh_field_833_zone07_cabinet_02_4",
+          "minX": 0.03,
+          "maxX": 0.72,
+          "minZ": -6.41,
+          "maxZ": -5.9
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_a_5",
+          "minX": -3.74,
+          "maxX": -2.26,
+          "minZ": 4.44,
+          "maxZ": 4.56
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_02_6",
+          "minX": 1.57,
+          "maxX": 3.22,
+          "minZ": -1.32,
+          "maxZ": -0.38
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_7",
+          "minX": -3.8,
+          "maxX": -2.21,
+          "minZ": 4.4,
+          "maxZ": 4.59
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_01_8",
+          "minX": 1.57,
+          "maxX": 3.22,
+          "minZ": 0.62,
+          "maxZ": 1.57
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_03_9",
+          "minX": -3.74,
+          "maxX": -2.09,
+          "minZ": 3.02,
+          "maxZ": 4.02
+        },
+        {
+          "id": "mesh_field_833_zone07_cart_01_10",
+          "minX": -1.01,
+          "maxX": -0.01,
+          "minZ": -5.12,
+          "maxZ": -4.5
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_a_11",
+          "minX": 1.51,
+          "maxX": 2.99,
+          "minZ": 4.33,
+          "maxZ": 4.45
+        },
+        {
+          "id": "mesh_field_833_zone07_cart_01_12",
+          "minX": 0.44,
+          "maxX": 1.43,
+          "minZ": -0.81,
+          "maxZ": 0.3
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_13",
+          "minX": 1.45,
+          "maxX": 3.05,
+          "minZ": 4.28,
+          "maxZ": 4.48
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_a_14",
+          "minX": 1.66,
+          "maxX": 3.14,
+          "minZ": -2.04,
+          "maxZ": -1.92
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_01_15",
+          "minX": 1.57,
+          "maxX": 3.22,
+          "minZ": 2.9,
+          "maxZ": 3.84
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_01_16",
+          "minX": -3.74,
+          "maxX": -2.09,
+          "minZ": 0.89,
+          "maxZ": 1.84
+        },
+        {
+          "id": "mesh_field_833_zone07_cabinet_03_17",
+          "minX": 2.79,
+          "maxX": 3.19,
+          "minZ": -2.78,
+          "maxZ": -2.06
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_a_18",
+          "minX": -3.5,
+          "maxX": -2.02,
+          "minZ": -2.01,
+          "maxZ": -1.89
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_19",
+          "minX": 1.6,
+          "maxX": 3.2,
+          "minZ": -2.09,
+          "maxZ": -1.89
+        },
+        {
+          "id": "mesh_field_833_zone07_bed_01_20",
+          "minX": -3.74,
+          "maxX": -2.09,
+          "minZ": 5.17,
+          "maxZ": 6.12
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_a_21",
+          "minX": 1.51,
+          "maxX": 2.99,
+          "minZ": 2.11,
+          "maxZ": 2.23
+        },
+        {
+          "id": "mesh_field_833_zone07_cabinet_01_22",
+          "minX": -0.58,
+          "maxX": 0.12,
+          "minZ": -6.41,
+          "maxZ": -5.9
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_23",
+          "minX": -3.58,
+          "maxX": -1.99,
+          "minZ": 0.17,
+          "maxZ": 0.37
+        },
+        {
+          "id": "mesh_field_833_zone07_desk_01_24",
+          "minX": -3.76,
+          "maxX": -2.42,
+          "minZ": -4.21,
+          "maxZ": -2.76
+        },
+        {
+          "id": "mesh_field_833_zone07_partition_01_25",
+          "minX": -3.56,
+          "maxX": -1.97,
+          "minZ": -2.06,
+          "maxZ": -1.86
         }
       ],
       "propInteractions": [],
@@ -1129,9 +1325,9 @@
           "x": -2.92,
           "z": -0.91,
           "radius": 0.85,
-          "standX": -3.17,
-          "standZ": -1.553,
-          "faceYaw": 0.376,
+          "standX": -2.916,
+          "standZ": -0.214,
+          "faceYaw": -3.141,
           "action": "interact",
           "lines": [
             "如果累了，也可以在这里稍微躺一会儿。"
@@ -1166,19 +1362,19 @@
       "walkBounds": {
         "minX": -9.4,
         "maxX": 9.4,
-        "minZ": -10.4,
-        "maxZ": 10.4
+        "minZ": -10.0,
+        "maxZ": 12.0
       },
       "framingBounds": {
         "min": [
           -10.1,
           -0.4,
-          -14.29
+          -10.77
         ],
         "max": [
-          11.43,
+          10.14,
           4.46,
-          13.0
+          12.7
         ]
       },
       "obstacles": [
@@ -1218,6 +1414,13 @@
           "maxZ": -9.79
         },
         {
+          "id": "Cube_26_9",
+          "minX": -4.31,
+          "maxX": -3.75,
+          "minZ": 10.56,
+          "maxZ": 11.06
+        },
+        {
           "id": "Cube_18_11",
           "minX": -6.86,
           "maxX": -5.68,
@@ -1253,6 +1456,13 @@
           "maxZ": 7.31
         },
         {
+          "id": "Cube_29_18",
+          "minX": -3.02,
+          "maxX": -1.14,
+          "minZ": 11.3,
+          "maxZ": 12.64
+        },
+        {
           "id": "Cube_32_19",
           "minX": 0.69,
           "maxX": 2.51,
@@ -1267,18 +1477,18 @@
           "maxZ": -7.24
         },
         {
-          "id": "Cube_12_22",
-          "minX": -0.62,
-          "maxX": 0.3,
-          "minZ": -11.83,
-          "maxZ": -10.28
-        },
-        {
           "id": "Cube_16_24",
           "minX": 0.32,
           "maxX": 1.58,
           "minZ": -10.73,
           "maxZ": -9.6
+        },
+        {
+          "id": "Cube_24_25",
+          "minX": 1.37,
+          "maxX": 1.87,
+          "minZ": 11.08,
+          "maxZ": 11.64
         },
         {
           "id": "Cube_31_27",
@@ -1356,13 +1566,6 @@
           "maxX": -0.95,
           "minZ": 4.04,
           "maxZ": 4.54
-        },
-        {
-          "id": "Cube_72_46",
-          "minX": -0.25,
-          "maxX": 1.42,
-          "minZ": -11.61,
-          "maxZ": -10.02
         },
         {
           "id": "Cube_65_49",
@@ -1452,8 +1655,8 @@
       "model": "field_833_zone09_stage.glb",
       "defaultActor": "hina",
       "spawn": {
-        "x": -0.0,
-        "z": -0.53,
+        "x": -0.137,
+        "z": -0.512,
         "yaw": 0.0
       },
       "walkBounds": {
@@ -2126,7 +2329,7 @@
           "x": 1.4783,
           "z": -10.0517,
           "height": 0.0,
-          "yaw": 270
+          "yaw": 90
         }
       ]
     },

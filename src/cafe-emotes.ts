@@ -257,25 +257,58 @@ export function getCafeEmoteTexture(kind: CafeEmoteKind): T.CanvasTexture {
 }
 
 export function drawSpeechBubbleTexture(text: string, accent: 'blue' | 'pink' | 'gold' = 'blue'): T.CanvasTexture {
+  const font = '600 30px "Microsoft YaHei", "Segoe UI", sans-serif';
+  const probe = document.createElement('canvas').getContext('2d')!;
+  probe.font = font;
+
+  // Wrap cleanly onto 2 lines when text is long so glyphs NEVER get horizontally squished!
+  const maxLinePx = 440;
+  const lines: string[] = [];
+  if (probe.measureText(text).width <= maxLinePx) {
+    lines.push(text);
+  } else {
+    let cur = '';
+    for (const ch of text) {
+      if (cur && probe.measureText(cur + ch).width > maxLinePx) {
+        lines.push(cur);
+        cur = ch;
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur) lines.push(cur);
+    if (lines.length > 2) {
+      lines[1] = lines.slice(1).join('');
+      lines.length = 2;
+    }
+  }
+
+  const maxMeasured = Math.max(...lines.map(l => probe.measureText(l).width));
+  const padX = 32;
+  const boxW = Math.max(180, Math.ceil(maxMeasured + padX * 2));
+  const lineH = 38;
+  const boxH = lines.length > 1 ? 30 + lineH * lines.length : 80;
+
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 144;
+  canvas.width = boxW + 24;
+  canvas.height = boxH + 54;
   const ctx = canvas.getContext('2d')!;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  ctx.font = '600 32px "Microsoft YaHei", "Segoe UI", sans-serif';
-  const metrics = ctx.measureText(text);
-  const padX = 34;
-  const w = Math.min(488, Math.max(180, Math.ceil(metrics.width + padX * 2)));
-  const h = 84;
-  const x = (canvas.width - w) / 2;
+  const x = 12;
   const y = 14;
-  drawBubbleFrame(ctx, x, y, w, h, 24, accent);
+  drawBubbleFrame(ctx, x, y, boxW, boxH, 24, accent);
 
+  ctx.font = font;
   ctx.fillStyle = accent === 'pink' ? '#b8255f' : accent === 'gold' ? '#9a5b00' : '#1f364d';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, canvas.width / 2, y + h / 2 + 1, w - 28);
+  if (lines.length === 1) {
+    ctx.fillText(lines[0], canvas.width / 2, y + boxH / 2 + 1);
+  } else {
+    const startY = y + boxH / 2 - (lineH * (lines.length - 1)) / 2 + 1;
+    lines.forEach((ln, idx) => ctx.fillText(ln, canvas.width / 2, startY + idx * lineH));
+  }
 
   const tex = new T.CanvasTexture(canvas);
   tex.colorSpace = T.SRGBColorSpace;

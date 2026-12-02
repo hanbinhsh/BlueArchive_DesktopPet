@@ -289,6 +289,7 @@ function renderVisitors(){
  const speed=state.settings.cafeWalkSpeed??1;
  input('WalkSpeed').value=String(speed);
  node('WalkSpeedVal').textContent=speed.toFixed(1)+'×';
+ input('AutoExpandView').checked=state.settings.cafeAutoExpandView!==false;
  const allMatchingList=matchingCafeVisitors(draft.items,state.furnitureCatalog,Infinity);
  const allMatchingSet=new Set(allMatchingList);
  const autoBtn=node<HTMLButtonElement>('AutoVisitorsBtn');
@@ -655,6 +656,11 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
   const v=Math.round(Math.max(0.4,Math.min(2.5,input('WalkSpeed').valueAsNumber||1))*10)/10;
   node('WalkSpeedVal').textContent=v.toFixed(1)+'×';
   void command('settings',{cafeWalkSpeed:v});
+ };
+ input('AutoExpandView').onchange=()=>{
+  const v=input('AutoExpandView').checked;
+  if(scene){scene.settings={...scene.settings,cafeAutoExpandView:v};scene.resize();}
+  void command('settings',{cafeAutoExpandView:v});
  };
  input('Search').oninput=library;select('Filter').onchange=library;
  select('Items').onchange=()=>{selected=select('Items').value;inspector();scene?.highlight(selected);};

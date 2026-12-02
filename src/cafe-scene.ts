@@ -105,6 +105,7 @@ export class CafeScene {
  private shadowGroup=new T.Group();
  private shadowMat:T.ShadowMaterial;
  private shadowKey='';
+ lastAutoExpand?:boolean;
  frames=0;
  constructor(readonly canvas:HTMLCanvasElement,private api:CafeApi,public settings:Settings,catalog:FurnitureCatalogItem[],
    private editor:boolean,private change:()=>void,private audio?:(actor:string,clip:string)=>Promise<ArrayBuffer|null>){
@@ -557,7 +558,7 @@ export class CafeScene {
     const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
     const isMirrorOnly=!!mesh.userData.BA_mirrorOnly||mats.some(m=>!!m.userData.BA_mirrorOnly);
     if(isMirrorOnly){mesh.userData.BA_mirrorOnly=true;mesh.userData.BA_auxiliary=true;mesh.visible=false;return;}
-    const skipCast=/room_01|floor|ground|carpet|_ao|BG|shining|Mirror_RT|^light\d*$|^bedside_lamp_glow$|_OL$/i.test(mesh.name)||mats.some(m=>!!m.userData.BA_fieldOutline||!!m.userData.BA_fieldBackdrop||!!m.userData.BA_mirrorSurface||!!m.userData.BA_fieldEmissive||!!m.userData.BA_additive);
+    const skipCast=/room_01|floor|ground|carpet|_ao|BG|shining|Mirror_RT|^light\d*$|^bedside_lamp_glow$|^streetlamp_glow_|^plinth_skirt$|^harbor_water_surface$|^window_sky_backdrop$|_OL$/i.test(mesh.name)||mats.some(m=>!!m.userData.BA_fieldOutline||!!m.userData.BA_fieldBackdrop||!!m.userData.BA_mirrorSurface||!!m.userData.BA_fieldEmissive||!!m.userData.BA_additive);
     if(!skipCast&&isShadowCasterMesh(mesh))mesh.castShadow=true;
    });
    p.object.add(source);
@@ -683,10 +684,13 @@ export class CafeScene {
   const sizeChanged=this.size.x!==w||this.size.y!==h;
   if(sizeChanged){this.size.set(w,h);this.renderer.setSize(w,h,false);}
   const stage=getFieldStage(this.layout.fieldStage);
+  const autoExpand=this.settings.cafeAutoExpandView!==false;
+  this.lastAutoExpand=autoExpand;
+  const fb=stage?(autoExpand&&stage.fullFramingBounds?stage.fullFramingBounds:stage.framingBounds):undefined;
   const halfW=this.layout.width*cell/2,halfD=this.layout.depth*cell/2,pad=this.layout.open?0:.45;
-  const top=stage?stage.framingBounds.max[1]:this.layout.open?1.5:Math.max(2,this.parts.get('@left')?.box.max.y||0,this.parts.get('@right')?.box.max.y||0);
-  const focus=stage
-   ?new T.Vector3((stage.framingBounds.min[0]+stage.framingBounds.max[0])/2,(stage.framingBounds.min[1]+stage.framingBounds.max[1])*.36,(stage.framingBounds.min[2]+stage.framingBounds.max[2])/2)
+  const top=fb?fb.max[1]:this.layout.open?1.5:Math.max(2,this.parts.get('@left')?.box.max.y||0,this.parts.get('@right')?.box.max.y||0);
+  const focus=fb
+   ?new T.Vector3((fb.min[0]+fb.max[0])/2,(fb.min[1]+fb.max[1])*.38,(fb.min[2]+fb.max[2])/2)
    :new T.Vector3(0,top*.38,0);
   const az=Math.atan2(12,15)-this.viewAngles.yaw,el=Math.atan2(10,Math.hypot(12,15))-this.viewAngles.pitch,r=Math.hypot(12,10,15);
   const rot=new T.Quaternion().setFromEuler(new T.Euler(-el,az,0,'YXZ'));
@@ -695,9 +699,9 @@ export class CafeScene {
   if(this.viewAngles.roll)this.camera.rotateZ(-this.viewAngles.roll);
   this.camera.updateMatrixWorld();
   const extent=new T.Box3();
-  const xs=stage?[stage.framingBounds.min[0],stage.framingBounds.max[0]]:[-halfW-pad,halfW];
-  const ys=stage?[stage.framingBounds.min[1],stage.framingBounds.max[1]]:[-.3,top];
-  const zs=stage?[stage.framingBounds.min[2],stage.framingBounds.max[2]]:[-halfD-pad,halfD];
+  const xs=fb?[fb.min[0],fb.max[0]]:[-halfW-pad,halfW];
+  const ys=fb?[fb.min[1],fb.max[1]]:[-.3,top];
+  const zs=fb?[fb.min[2],fb.max[2]]:[-halfD-pad,halfD];
   for(const x of xs)for(const y of ys)for(const z of zs)extent.expandByPoint(new T.Vector3(x,y,z).applyMatrix4(this.camera.matrixWorldInverse));
   const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w);
   Object.assign(this.camera,{left:-v*w/h,right:v*w/h,top:v,bottom:-v});this.camera.updateProjectionMatrix();
@@ -719,6 +723,7 @@ export class CafeScene {
  };
  private renderFrame(dt:number){
   if(this.disposed||!this.layout||this.rendering)return;
+  if((this.settings.cafeAutoExpandView!==false)!==this.lastAutoExpand){this.resize();}
   this.rendering=true;
   try{
   const shadowsOn=!!this.settings.shadows;

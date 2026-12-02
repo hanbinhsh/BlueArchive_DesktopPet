@@ -14,6 +14,8 @@ export interface FieldPropPose {
   label: string;
   /** Official Unity PlayableDirector wrapMode: true = Loop, false = Hold (play once and clamp). */
   loop: boolean;
+  /** Optional pose-specific stand point & facing yaw (e.g. left side for sitting vs right side for jumping onto Bed). */
+  stand?: { x: number; z: number; yaw: number };
 }
 
 export interface FieldPropInteraction {
@@ -52,6 +54,10 @@ export interface FieldStageSpec {
   spawn: { x: number; z: number; yaw: number };
   walkBounds: { minX: number; maxX: number; minZ: number; maxZ: number };
   framingBounds: { min: [number, number, number]; max: [number, number, number] };
+  /** Optional unclipped framing bounds for tall/large outdoor landmarks (e.g. Millennium Tower) when auto-expand is enabled. */
+  fullFramingBounds?: { min: [number, number, number]; max: [number, number, number] };
+  /** Exploration-stage-specific idle bubble lines (replaces generic cafe chatter on Field maps). */
+  idleLines?: string[];
   obstacles: FieldObstacle[];
   propInteractions: FieldPropInteraction[];
   inspectSpots: FieldInspectSpot[];
@@ -67,6 +73,13 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
     spawn: { x: 0.72, z: -1.85, yaw: -Math.PI * 0.2 },
     walkBounds: { minX: -1.32, maxX: 1.32, minZ: -2.70, maxZ: 2.72 },
     framingBounds: { min: [-2.15, -0.25, -3.52], max: [1.65, 3.35, 3.05] },
+    idleLines: [
+      '呼……终于可以稍微喘口气了。',
+      '明天的演出筹备，还差一点呢…',
+      '窗外的夜空好安静。',
+      '再稍微休息一会儿吧…',
+      '睡衣果然比制服轻松多了。',
+    ],
     // Exact official Unity BoxColliders from Field_833_Zone01.unity (centered + rotated +180°Y).
     // Note: official back wall Cube_12 ends at z=-2.923; StartPoint/EndPoint for Windowsofa (-0.73, -2.67) is open walkable floor.
     obstacles: [
@@ -83,13 +96,13 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
         base: 'bedroom_bed',
         label: '卧室床',
         actor: 'hina_pajamas',
-        stand: { x: 0.08, z: 1.08, yaw: -Math.PI / 2 },
-        exitYaw: Math.PI / 2,
+        stand: { x: -0.82, z: 2.02, yaw: Math.PI },
+        exitYaw: 0,
         poses: [
-          { id: 'bedroom_bed_day00_ing', label: '坐卧入睡', loop: false },
-          { id: 'bedroom_bed_day01_ing', label: '安睡', loop: true },
-          { id: 'bedroom_bed_day02_ing', label: '翻身躺下', loop: false },
-          { id: 'bedroom_bed_day03_ing', label: '坐姿休息', loop: true },
+          { id: 'bedroom_bed_day00_ing', label: '坐卧入睡', loop: false, stand: { x: -0.82, z: 2.02, yaw: Math.PI } },
+          { id: 'bedroom_bed_day01_ing', label: '安睡', loop: true, stand: { x: -0.82, z: 2.02, yaw: Math.PI } },
+          { id: 'bedroom_bed_day02_ing', label: '跳上床躺下', loop: false, stand: { x: -0.82, z: 0.14, yaw: 0 } },
+          { id: 'bedroom_bed_day03_ing', label: '坐姿休息', loop: true, stand: { x: -0.82, z: 2.02, yaw: Math.PI } },
         ],
       },
       {
