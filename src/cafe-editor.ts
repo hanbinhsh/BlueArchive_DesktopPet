@@ -1,6 +1,7 @@
 import {CafeScene} from './cafe-scene';
 import {cafeItem,newCafe,cell,type CafeItem,type CafeLayout} from './cafe-layout';
 import {cafePresets,buildPresetLayout,matchingCafeVisitors} from './cafe-presets';
+import {getFieldStage} from './field-stages';
 import {bondRankFromPats,evaluateCafeComfort} from './cafe-comfort';
 import {applyInviteToRoster,currentVisitSlot,formatCountdown,INVITE_COOLDOWN_MS,rollVisitRoster} from './cafe-visit';
 import {formatVirtualClock,resolveCafeDaylight} from './ba-lighting';
@@ -290,6 +291,14 @@ function renderVisitors(){
  input('WalkSpeed').value=String(speed);
  node('WalkSpeedVal').textContent=speed.toFixed(1)+'×';
  input('AutoExpandView').checked=state.settings.cafeAutoExpandView!==false;
+ const stageSpec=getFieldStage(draft.fieldStage);
+ const rawWrap=document.getElementById('cafeShowRawStageWrap');
+ if(rawWrap){
+  rawWrap.hidden=!stageSpec?.rawModel;
+  rawWrap.title=stageSpec?.rawDescription||'恢复官方原版未裁切／未删墙的原始场景';
+ }
+ const rawChk=document.getElementById('cafeShowRawStage') as HTMLInputElement|null;
+ if(rawChk)rawChk.checked=!!state.settings.cafeShowRawStage;
  const allMatchingList=matchingCafeVisitors(draft.items,state.furnitureCatalog,Infinity);
  const allMatchingSet=new Set(allMatchingList);
  const autoBtn=node<HTMLButtonElement>('AutoVisitorsBtn');
@@ -672,8 +681,15 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  };
  input('AutoExpandView').onchange=()=>{
   const v=input('AutoExpandView').checked;
+  if(state)state={...state,settings:{...state.settings,cafeAutoExpandView:v}};
   if(scene){scene.settings={...scene.settings,cafeAutoExpandView:v};scene.resize();}
   void command('settings',{cafeAutoExpandView:v});
+ };
+ input('ShowRawStage').onchange=()=>{
+  const v=input('ShowRawStage').checked;
+  if(state)state={...state,settings:{...state.settings,cafeShowRawStage:v}};
+  if(scene&&draft){scene.settings={...scene.settings,cafeShowRawStage:v};scene.setLayout(draft);scene.resize();}
+  void command('settings',{cafeShowRawStage:v});
  };
  input('Search').oninput=library;select('Filter').onchange=library;
  select('Items').onchange=()=>{selected=select('Items').value;inspector();scene?.highlight(selected);};

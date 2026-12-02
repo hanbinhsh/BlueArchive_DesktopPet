@@ -6,15 +6,15 @@
       "model": "carrier_bridge_day_stage.glb",
       "defaultActor": "momoi_coat",
       "spawn": {
-        "x": 0.0,
-        "z": 0.0,
-        "yaw": 0
+        "x": 1.45,
+        "z": -0.35,
+        "yaw": -0.4
       },
       "walkBounds": {
-        "minX": -2.22,
-        "maxX": 2.22,
-        "minZ": -2.44,
-        "maxZ": 2.44
+        "minX": -2.85,
+        "maxX": 2.85,
+        "minZ": -2.95,
+        "maxZ": 2.55
       },
       "framingBounds": {
         "min": [
@@ -28,7 +28,36 @@
           4.36
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "bridge_center_chair",
+          "minX": -0.82,
+          "maxX": 0.82,
+          "minZ": 0.05,
+          "maxZ": 1.65
+        },
+        {
+          "id": "bridge_front_console",
+          "minX": -2.95,
+          "maxX": 2.95,
+          "minZ": 2.35,
+          "maxZ": 4.1
+        },
+        {
+          "id": "bridge_left_console",
+          "minX": -3.85,
+          "maxX": -2.65,
+          "minZ": -3.2,
+          "maxZ": 2.6
+        },
+        {
+          "id": "bridge_right_console",
+          "minX": 2.65,
+          "maxX": 3.85,
+          "minZ": -3.2,
+          "maxZ": 2.6
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
@@ -43,15 +72,15 @@
       "model": "carrier_bridge_sunset_stage.glb",
       "defaultActor": "momoi_coat",
       "spawn": {
-        "x": 0.0,
-        "z": 0.0,
-        "yaw": 0
+        "x": 1.45,
+        "z": -0.35,
+        "yaw": -0.4
       },
       "walkBounds": {
-        "minX": -2.22,
-        "maxX": 2.22,
-        "minZ": -2.44,
-        "maxZ": 2.44
+        "minX": -2.85,
+        "maxX": 2.85,
+        "minZ": -2.95,
+        "maxZ": 2.55
       },
       "framingBounds": {
         "min": [
@@ -65,7 +94,36 @@
           4.36
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "bridge_center_chair",
+          "minX": -0.82,
+          "maxX": 0.82,
+          "minZ": 0.05,
+          "maxZ": 1.65
+        },
+        {
+          "id": "bridge_front_console",
+          "minX": -2.95,
+          "maxX": 2.95,
+          "minZ": 2.35,
+          "maxZ": 4.1
+        },
+        {
+          "id": "bridge_left_console",
+          "minX": -3.85,
+          "maxX": -2.65,
+          "minZ": -3.2,
+          "maxZ": 2.6
+        },
+        {
+          "id": "bridge_right_console",
+          "minX": 2.65,
+          "maxX": 3.85,
+          "minZ": -3.2,
+          "maxZ": 2.6
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
@@ -81,15 +139,15 @@
       "model": "carrier_bridge_night_stage.glb",
       "defaultActor": "momoi_coat",
       "spawn": {
-        "x": 0.0,
-        "z": 0.0,
-        "yaw": 0
+        "x": 1.45,
+        "z": -0.35,
+        "yaw": -0.4
       },
       "walkBounds": {
-        "minX": -2.22,
-        "maxX": 2.22,
-        "minZ": -2.44,
-        "maxZ": 2.44
+        "minX": -2.85,
+        "maxX": 2.85,
+        "minZ": -2.95,
+        "maxZ": 2.55
       },
       "framingBounds": {
         "min": [
@@ -103,7 +161,36 @@
           4.36
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "bridge_center_chair",
+          "minX": -0.82,
+          "maxX": 0.82,
+          "minZ": 0.05,
+          "maxZ": 1.65
+        },
+        {
+          "id": "bridge_front_console",
+          "minX": -2.95,
+          "maxX": 2.95,
+          "minZ": 2.35,
+          "maxZ": 4.1
+        },
+        {
+          "id": "bridge_left_console",
+          "minX": -3.85,
+          "maxX": -2.65,
+          "minZ": -3.2,
+          "maxZ": 2.6
+        },
+        {
+          "id": "bridge_right_console",
+          "minX": 2.65,
+          "maxX": 3.85,
+          "minZ": -3.2,
+          "maxZ": 2.6
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
@@ -141,7 +228,29 @@
           21.68
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "CO_UpgradeChamber_01_1_0",
+          "minX": -6.18,
+          "maxX": -3.43,
+          "minZ": 5.12,
+          "maxZ": 7.52
+        },
+        {
+          "id": "CO_UpgradeChamber_01_2_10",
+          "minX": -5.28,
+          "maxX": -4.33,
+          "minZ": 5.84,
+          "maxZ": 6.79
+        },
+        {
+          "id": "CO_UpgradeChamber_01_3_11",
+          "minX": -5.75,
+          "maxX": -3.86,
+          "minZ": 5.33,
+          "maxZ": 7.29
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
@@ -149,7 +258,21 @@
         "装备的整备状态都很良好。",
         "姐姐又跑到舰桥那边去了吗？"
       ],
-      "lightingPreset": "dim"
+      "lightingPreset": "dim",
+      "rawModel": "carrier_hangar_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -13.56,
+          -0.19,
+          -6.36
+        ],
+        "max": [
+          3.29,
+          10.49,
+          21.68
+        ]
+      },
+      "rawDescription": "恢复原版机库背景围墙结构"
     },
     "carrier_lobby_stage": {
       "id": "carrier_lobby_stage",
@@ -157,35 +280,260 @@
       "model": "carrier_lobby_stage.glb",
       "defaultActor": "aris_battle",
       "spawn": {
-        "x": 0.0,
-        "z": 0.0,
+        "x": 2.2,
+        "z": 0.4,
         "yaw": 0
       },
       "walkBounds": {
-        "minX": -4.21,
-        "maxX": 4.21,
-        "minZ": -4.16,
-        "maxZ": 4.16
+        "minX": -1.35,
+        "maxX": 6.65,
+        "minZ": -5.65,
+        "maxZ": 3.85
       },
       "framingBounds": {
         "min": [
-          -7.52,
-          -1.14,
-          -7.43
+          -6.7,
+          -0.81,
+          -7.82
         ],
         "max": [
-          7.52,
-          5.33,
-          7.43
+          8.34,
+          5.67,
+          7.04
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "my_event088_gamemachine_1_7",
+          "minX": 5.07,
+          "maxX": 6.59,
+          "minZ": 5.28,
+          "maxZ": 6.38
+        },
+        {
+          "id": "my_event088_gamemachine_2_8",
+          "minX": 5.07,
+          "maxX": 6.59,
+          "minZ": 4.15,
+          "maxZ": 5.25
+        },
+        {
+          "id": "my_event088_gamemachine_14",
+          "minX": -1.3,
+          "maxX": -0.2,
+          "minZ": 2.97,
+          "maxZ": 4.49
+        },
+        {
+          "id": "my_event088_gamingspace_17",
+          "minX": 2.73,
+          "maxX": 6.21,
+          "minZ": -5.39,
+          "maxZ": -1.07
+        },
+        {
+          "id": "my_event088_gamingspace_cushion_18",
+          "minX": 3.21,
+          "maxX": 3.62,
+          "minZ": -2.6,
+          "maxZ": -1.95
+        },
+        {
+          "id": "my_event088_gamingspace_gameboy_20",
+          "minX": 4.53,
+          "maxX": 4.88,
+          "minZ": -2.02,
+          "maxZ": -1.67
+        },
+        {
+          "id": "my_event088_gamingspace_gameconsole_21",
+          "minX": 3.72,
+          "maxX": 5.5,
+          "minZ": -4.87,
+          "maxZ": -2.28
+        },
+        {
+          "id": "my_event088_gamingspace_book_22",
+          "minX": 3.77,
+          "maxX": 4.21,
+          "minZ": -3.75,
+          "maxZ": -3.27
+        },
+        {
+          "id": "lobby_planter",
+          "minX": -2.05,
+          "maxX": 0.55,
+          "minZ": -5.45,
+          "maxZ": -3.65
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
         "欢迎来到飞空母舰船舱大厅！",
-        "厨房和休息区都在这里哦 ♪",
-        "爱丽丝随时准备出发冒险！"
+        "二楼有厨房和休息餐桌，一楼可以一起打游戏哦 ♪",
+        "爱丽丝和大家随时准备出发冒险！"
+      ],
+      "floorZones": [
+        {
+          "id": "1F",
+          "y": 0.0,
+          "spawn": {
+            "x": 2.2,
+            "z": 0.4,
+            "yaw": 0
+          },
+          "walkBounds": {
+            "minX": -1.35,
+            "maxX": 6.65,
+            "minZ": -5.65,
+            "maxZ": 3.85
+          },
+          "obstacles": [
+            {
+              "id": "my_event088_gamemachine_1_7",
+              "minX": 5.07,
+              "maxX": 6.59,
+              "minZ": 5.28,
+              "maxZ": 6.38
+            },
+            {
+              "id": "my_event088_gamemachine_2_8",
+              "minX": 5.07,
+              "maxX": 6.59,
+              "minZ": 4.15,
+              "maxZ": 5.25
+            },
+            {
+              "id": "my_event088_gamemachine_14",
+              "minX": -1.3,
+              "maxX": -0.2,
+              "minZ": 2.97,
+              "maxZ": 4.49
+            },
+            {
+              "id": "my_event088_gamingspace_17",
+              "minX": 2.73,
+              "maxX": 6.21,
+              "minZ": -5.39,
+              "maxZ": -1.07
+            },
+            {
+              "id": "my_event088_gamingspace_cushion_18",
+              "minX": 3.21,
+              "maxX": 3.62,
+              "minZ": -2.6,
+              "maxZ": -1.95
+            },
+            {
+              "id": "my_event088_gamingspace_gameboy_20",
+              "minX": 4.53,
+              "maxX": 4.88,
+              "minZ": -2.02,
+              "maxZ": -1.67
+            },
+            {
+              "id": "my_event088_gamingspace_gameconsole_21",
+              "minX": 3.72,
+              "maxX": 5.5,
+              "minZ": -4.87,
+              "maxZ": -2.28
+            },
+            {
+              "id": "my_event088_gamingspace_book_22",
+              "minX": 3.77,
+              "maxX": 4.21,
+              "minZ": -3.75,
+              "maxZ": -3.27
+            },
+            {
+              "id": "lobby_planter",
+              "minX": -2.05,
+              "maxX": 0.55,
+              "minZ": -5.45,
+              "maxZ": -3.65
+            }
+          ],
+          "actors": [
+            "aris_battle",
+            "kei",
+            "momoi_coat",
+            "midori_coat",
+            "yuzu_battle"
+          ]
+        },
+        {
+          "id": "2F",
+          "y": 2.1,
+          "spawn": {
+            "x": -3.1,
+            "z": -0.8,
+            "yaw": 1.2
+          },
+          "walkBounds": {
+            "minX": -6.05,
+            "maxX": -2.05,
+            "minZ": -4.85,
+            "maxZ": 3.55
+          },
+          "obstacles": [
+            {
+              "id": "my_carrier_01_table_01_9",
+              "minX": -5.35,
+              "maxX": -2.44,
+              "minZ": 0.55,
+              "maxZ": 2.74
+            },
+            {
+              "id": "my_carrier_01_table_01_snack_10",
+              "minX": -4.66,
+              "maxX": -3.68,
+              "minZ": 1.68,
+              "maxZ": 2.09
+            },
+            {
+              "id": "my_carrier_01_table_01_prop_11",
+              "minX": -5.21,
+              "maxX": -4.67,
+              "minZ": 1.64,
+              "maxZ": 2.19
+            },
+            {
+              "id": "my_carrier_01_vendingmachine_01_12",
+              "minX": -6.52,
+              "maxX": -5.82,
+              "minZ": 0.92,
+              "maxZ": 2.0
+            },
+            {
+              "id": "my_carrier_01_vendingmachine_02_13",
+              "minX": -6.52,
+              "maxX": -5.82,
+              "minZ": 1.97,
+              "maxZ": 3.05
+            },
+            {
+              "id": "my_event088_simplekitchen_15",
+              "minX": -5.78,
+              "maxX": -3.53,
+              "minZ": -5.37,
+              "maxZ": -1.77
+            },
+            {
+              "id": "my_event088_simplekitchen_prop_16",
+              "minX": -4.35,
+              "maxX": -3.99,
+              "minZ": -3.96,
+              "maxZ": -3.48
+            }
+          ],
+          "actors": [
+            "rio_battle",
+            "himari_battle",
+            "toki_battle",
+            "eimi_battle"
+          ]
+        }
       ]
     },
     "minigame_dreammaker_band_stage": {
@@ -194,15 +542,15 @@
       "model": "minigame_dreammaker_band_stage.glb",
       "defaultActor": "kazusa_band",
       "spawn": {
-        "x": 0.0,
-        "z": 0.0,
+        "x": 0.2,
+        "z": 1.35,
         "yaw": 0
       },
       "walkBounds": {
-        "minX": -2.4,
-        "maxX": 2.4,
-        "minZ": -1.84,
-        "maxZ": 1.84
+        "minX": -3.45,
+        "maxX": 3.35,
+        "minZ": -2.55,
+        "maxZ": 2.45
       },
       "framingBounds": {
         "min": [
@@ -216,14 +564,134 @@
           3.29
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "DreamMaker_836_piano_01_1",
+          "minX": 3.15,
+          "maxX": 4.21,
+          "minZ": -1.63,
+          "maxZ": 0.11
+        },
+        {
+          "id": "DreamMaker_836_whiteboard_01_2",
+          "minX": -2.38,
+          "maxX": -0.52,
+          "minZ": -2.88,
+          "maxZ": -1.87
+        },
+        {
+          "id": "DreamMaker_836_cabinet_01_3",
+          "minX": -4.22,
+          "maxX": -3.62,
+          "minZ": 0.51,
+          "maxZ": 1.25
+        },
+        {
+          "id": "DreamMaker_836_amp_01_4",
+          "minX": 1.1,
+          "maxX": 1.74,
+          "minZ": -2.73,
+          "maxZ": -2.09
+        },
+        {
+          "id": "DreamMaker_836_amp_03_5",
+          "minX": 2.25,
+          "maxX": 2.86,
+          "minZ": -0.77,
+          "maxZ": 0.03
+        },
+        {
+          "id": "DreamMaker_836_amp_02_6",
+          "minX": 1.93,
+          "maxX": 2.47,
+          "minZ": -1.11,
+          "maxZ": -0.57
+        },
+        {
+          "id": "DreamMaker_836_amp_04_7",
+          "minX": -3.03,
+          "maxX": -2.38,
+          "minZ": -2.7,
+          "maxZ": -2.08
+        },
+        {
+          "id": "DreamMaker_836_effector_01_8",
+          "minX": -3.21,
+          "maxX": -2.59,
+          "minZ": -1.82,
+          "maxZ": -1.2
+        },
+        {
+          "id": "DreamMaker_836_amp_05_9",
+          "minX": -3.61,
+          "maxX": -2.81,
+          "minZ": -1.4,
+          "maxZ": -0.78
+        },
+        {
+          "id": "DreamMaker_836_drum_01_10",
+          "minX": -0.95,
+          "maxX": 0.93,
+          "minZ": -1.88,
+          "maxZ": -0.12
+        },
+        {
+          "id": "DreamMaker_836_baseguitar_01_11",
+          "minX": -0.78,
+          "maxX": -0.25,
+          "minZ": 0.52,
+          "maxZ": 1.04
+        },
+        {
+          "id": "DreamMaker_836_keyboard_01_12",
+          "minX": -2.56,
+          "maxX": -1.31,
+          "minZ": -0.9,
+          "maxZ": -0.06
+        },
+        {
+          "id": "DreamMaker_836_mic_01_13",
+          "minX": -0.19,
+          "maxX": 0.24,
+          "minZ": 0.94,
+          "maxZ": 1.48
+        },
+        {
+          "id": "DreamMaker_836_guitar_01_14",
+          "minX": 1.36,
+          "maxX": 1.88,
+          "minZ": -0.78,
+          "maxZ": -0.26
+        },
+        {
+          "id": "DreamMaker_836_foldchair_05_24",
+          "minX": 3.32,
+          "maxX": 3.96,
+          "minZ": -3.19,
+          "maxZ": -2.69
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
         "大家准备好了吗？再来合奏一遍吧！",
         "贝斯和鼓点的节奏配合得不错呢 ♪",
         "学园祭的正式演出一定会成功的！"
-      ]
+      ],
+      "rawModel": "minigame_dreammaker_band_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -4.29,
+          -0.18,
+          -3.29
+        ],
+        "max": [
+          4.29,
+          4.06,
+          3.29
+        ]
+      },
+      "rawDescription": "恢复原版排练室右侧完整墙面"
     },
     "minigame_dreammaker_tea_stage": {
       "id": "minigame_dreammaker_tea_stage",
@@ -231,15 +699,15 @@
       "model": "minigame_dreammaker_tea_stage.glb",
       "defaultActor": "airi_band",
       "spawn": {
-        "x": 0.0,
-        "z": 0.0,
-        "yaw": 0
+        "x": 0.85,
+        "z": 1.45,
+        "yaw": -0.4
       },
       "walkBounds": {
-        "minX": -2.4,
-        "maxX": 2.4,
-        "minZ": -1.84,
-        "maxZ": 1.84
+        "minX": -3.45,
+        "maxX": 3.35,
+        "minZ": -2.55,
+        "maxZ": 2.45
       },
       "framingBounds": {
         "min": [
@@ -253,14 +721,162 @@
           3.29
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "Dreammaker_836_Desserttable_0",
+          "minX": -1.02,
+          "maxX": 0.97,
+          "minZ": 0.5,
+          "maxZ": 1.85
+        },
+        {
+          "id": "DreamMaker_836_dessertchair_03_1",
+          "minX": -2.23,
+          "maxX": -1.65,
+          "minZ": 0.28,
+          "maxZ": 0.92
+        },
+        {
+          "id": "DreamMaker_836_piano_01_5",
+          "minX": 3.15,
+          "maxX": 4.21,
+          "minZ": -1.63,
+          "maxZ": 0.11
+        },
+        {
+          "id": "DreamMaker_836_whiteboard_01_6",
+          "minX": -2.38,
+          "maxX": -0.52,
+          "minZ": -2.88,
+          "maxZ": -1.87
+        },
+        {
+          "id": "DreamMaker_836_cabinet_01_7",
+          "minX": -4.22,
+          "maxX": -3.62,
+          "minZ": 0.51,
+          "maxZ": 1.25
+        },
+        {
+          "id": "DreamMaker_836_amp_01_8",
+          "minX": 1.1,
+          "maxX": 1.74,
+          "minZ": -2.73,
+          "maxZ": -2.09
+        },
+        {
+          "id": "DreamMaker_836_amp_03_9",
+          "minX": 2.25,
+          "maxX": 2.86,
+          "minZ": -0.77,
+          "maxZ": 0.03
+        },
+        {
+          "id": "DreamMaker_836_amp_02_10",
+          "minX": 1.93,
+          "maxX": 2.47,
+          "minZ": -1.11,
+          "maxZ": -0.57
+        },
+        {
+          "id": "DreamMaker_836_amp_01_11",
+          "minX": -3.03,
+          "maxX": -2.38,
+          "minZ": -2.7,
+          "maxZ": -2.08
+        },
+        {
+          "id": "DreamMaker_836_effector_01_12",
+          "minX": -3.21,
+          "maxX": -2.59,
+          "minZ": -1.82,
+          "maxZ": -1.2
+        },
+        {
+          "id": "DreamMaker_836_amp_03_13",
+          "minX": -3.61,
+          "maxX": -2.81,
+          "minZ": -1.4,
+          "maxZ": -0.78
+        },
+        {
+          "id": "DreamMaker_836_drum_01_14",
+          "minX": -0.95,
+          "maxX": 0.93,
+          "minZ": -1.88,
+          "maxZ": -0.12
+        },
+        {
+          "id": "DreamMaker_836_baseguitar_01_15",
+          "minX": 2.29,
+          "maxX": 2.81,
+          "minZ": 0.33,
+          "maxZ": 0.85
+        },
+        {
+          "id": "DreamMaker_836_keyboard_01_16",
+          "minX": -2.56,
+          "maxX": -1.31,
+          "minZ": -0.9,
+          "maxZ": -0.06
+        },
+        {
+          "id": "DreamMaker_836_guitar_01_17",
+          "minX": 1.96,
+          "maxX": 2.48,
+          "minZ": 0.02,
+          "maxZ": 0.54
+        },
+        {
+          "id": "DreamMaker_836_foldchair_05_22",
+          "minX": 3.32,
+          "maxX": 3.96,
+          "minZ": -3.19,
+          "maxZ": -2.69
+        },
+        {
+          "id": "DreamMaker_836_dessertbox_01_26",
+          "minX": -2.02,
+          "maxX": -1.09,
+          "minZ": 0.72,
+          "maxZ": 1.62
+        },
+        {
+          "id": "DreamMaker_836_dessertbox_02_27",
+          "minX": -2.24,
+          "maxX": -1.68,
+          "minZ": 1.4,
+          "maxZ": 2.11
+        },
+        {
+          "id": "DreamMaker_836_dessertbox_03_28",
+          "minX": -2.59,
+          "maxX": -1.82,
+          "minZ": 0.84,
+          "maxZ": 1.45
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
         "排练辛苦啦，一起吃薄荷巧克力甜点吧 ♪",
         "甜品补充完能量继续加油！",
         "这个味道真让人放松呢 ♡"
-      ]
+      ],
+      "rawModel": "minigame_dreammaker_tea_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -4.29,
+          -0.18,
+          -3.29
+        ],
+        "max": [
+          4.29,
+          4.06,
+          3.29
+        ]
+      },
+      "rawDescription": "恢复原版排练室右侧完整墙面"
     },
     "minigame_shooting_mansion_stage": {
       "id": "minigame_shooting_mansion_stage",
@@ -269,14 +885,14 @@
       "defaultActor": "aris_maid",
       "spawn": {
         "x": 0.0,
-        "z": -0.97,
+        "z": 0.6,
         "yaw": 0
       },
       "walkBounds": {
-        "minX": -1.7,
-        "maxX": 1.7,
-        "minZ": -5.8,
-        "maxZ": 3.86
+        "minX": -1.65,
+        "maxX": 1.65,
+        "minZ": -6.2,
+        "maxZ": 5.6
       },
       "framingBounds": {
         "min": [
@@ -290,14 +906,71 @@
           7.65
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "p01_pillar_02_0",
+          "minX": -2.8,
+          "maxX": -1.81,
+          "minZ": 4.05,
+          "maxZ": 5.09
+        },
+        {
+          "id": "p01_pillar_02_1",
+          "minX": -2.8,
+          "maxX": -1.81,
+          "minZ": -0.85,
+          "maxZ": 0.19
+        },
+        {
+          "id": "p01_pillar_02_2",
+          "minX": -2.8,
+          "maxX": -1.81,
+          "minZ": -5.53,
+          "maxZ": -4.49
+        },
+        {
+          "id": "p01_pillar_02_3",
+          "minX": 1.81,
+          "maxX": 2.8,
+          "minZ": 4.05,
+          "maxZ": 5.09
+        },
+        {
+          "id": "p01_pillar_02_4",
+          "minX": 1.81,
+          "maxX": 2.8,
+          "minZ": -5.53,
+          "maxZ": -4.49
+        },
+        {
+          "id": "p01_pillar_02_5",
+          "minX": 1.81,
+          "maxX": 2.8,
+          "minZ": -0.85,
+          "maxZ": 0.19
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
         "旧宅长廊里好像藏着不少机关呢！",
         "女仆队出发，开始清扫作战！",
-        "小心周围的障碍物哦 ♪"
-      ]
+        "壁灯亮着真有洋馆的气氛 ♪"
+      ],
+      "rawModel": "minigame_shooting_mansion_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -6.77,
+          -0.59,
+          -92.18
+        ],
+        "max": [
+          6.73,
+          3.77,
+          98.81
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整旧宅长廊、屋顶与后墙"
     },
     "minigame_defense_beach_stage": {
       "id": "minigame_defense_beach_stage",
@@ -306,14 +979,14 @@
       "defaultActor": "saori_swimsuit",
       "spawn": {
         "x": 0.0,
-        "z": 0.0,
+        "z": 0.5,
         "yaw": 0
       },
       "walkBounds": {
-        "minX": -6.0,
-        "maxX": 6.0,
-        "minZ": -6.0,
-        "maxZ": 6.0
+        "minX": -6.2,
+        "maxX": 6.2,
+        "minZ": -8.2,
+        "maxZ": 8.2
       },
       "framingBounds": {
         "min": [
@@ -327,7 +1000,36 @@
           15.0
         ]
       },
-      "obstacles": [],
+      "obstacles": [
+        {
+          "id": "beach_tiki_bar",
+          "minX": -6.8,
+          "maxX": -3.6,
+          "minZ": 2.2,
+          "maxZ": 5.6
+        },
+        {
+          "id": "beach_center_umbrella",
+          "minX": -4.6,
+          "maxX": -2.4,
+          "minZ": -0.8,
+          "maxZ": 1.4
+        },
+        {
+          "id": "beach_center_seating",
+          "minX": 2.2,
+          "maxX": 4.6,
+          "minZ": -1.8,
+          "maxZ": 0.6
+        },
+        {
+          "id": "beach_center_palm",
+          "minX": -1.2,
+          "maxX": 1.2,
+          "minZ": -4.4,
+          "maxZ": -2.0
+        }
+      ],
       "propInteractions": [],
       "inspectSpots": [],
       "idleLines": [
@@ -342,17 +1044,46 @@
       "model": "minigame_janken_day_stage.glb",
       "defaultActor": "iroha_swimsuit",
       "spawn": {
-        "x": -0.14,
-        "z": 0.0,
+        "x": -0.5,
+        "z": 2.5,
         "yaw": 0
       },
       "walkBounds": {
-        "minX": -3.8,
-        "maxX": 3.52,
-        "minZ": -3.12,
-        "maxZ": 3.12
+        "minX": -5.1,
+        "maxX": 5.1,
+        "minZ": 0.95,
+        "maxZ": 4.85
       },
       "framingBounds": {
+        "min": [
+          -6.04,
+          -0.11,
+          -5.58
+        ],
+        "max": [
+          6.04,
+          3.52,
+          5.58
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "palm_trunk_left",
+          "minX": -2.75,
+          "maxX": -1.45,
+          "minZ": -0.6,
+          "maxZ": 0.85
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [],
+      "idleLines": [
+        "剪刀、石头、布！老师要出什么呢？",
+        "晴朗的天气真适合在外面玩猜拳 ♪",
+        "伊吹这次一定会赢的！"
+      ],
+      "rawModel": "minigame_janken_day_stage_raw.glb",
+      "rawFramingBounds": {
         "min": [
           -6.67,
           -0.11,
@@ -364,14 +1095,7 @@
           5.58
         ]
       },
-      "obstacles": [],
-      "propInteractions": [],
-      "inspectSpots": [],
-      "idleLines": [
-        "剪刀、石头、布！老师要出什么呢？",
-        "晴朗的天气真适合在外面玩猜拳 ♪",
-        "伊吹这次一定会赢的！"
-      ]
+      "rawDescription": "恢复原版超出沙滩两侧边缘的海面网格"
     },
     "minigame_janken_night_stage": {
       "id": "minigame_janken_night_stage",
@@ -379,17 +1103,47 @@
       "model": "minigame_janken_night_stage.glb",
       "defaultActor": "ibuki_swimsuit",
       "spawn": {
-        "x": -0.14,
-        "z": 0.0,
+        "x": -0.5,
+        "z": 2.5,
         "yaw": 0
       },
       "walkBounds": {
-        "minX": -3.8,
-        "maxX": 3.52,
-        "minZ": -3.12,
-        "maxZ": 3.12
+        "minX": -5.1,
+        "maxX": 5.1,
+        "minZ": 0.95,
+        "maxZ": 4.85
       },
       "framingBounds": {
+        "min": [
+          -6.04,
+          -0.11,
+          -5.58
+        ],
+        "max": [
+          6.04,
+          3.52,
+          5.58
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "palm_trunk_left",
+          "minX": -2.75,
+          "maxX": -1.45,
+          "minZ": -0.6,
+          "maxZ": 0.85
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [],
+      "idleLines": [
+        "晚上的场地也很有气氛呢！",
+        "再来最后一局猜拳决胜负吧 ♪",
+        "夜风吹过来凉丝丝的…"
+      ],
+      "lightingPreset": "night",
+      "rawModel": "minigame_janken_night_stage_raw.glb",
+      "rawFramingBounds": {
         "min": [
           -6.67,
           -0.11,
@@ -401,15 +1155,7 @@
           5.58
         ]
       },
-      "obstacles": [],
-      "propInteractions": [],
-      "inspectSpots": [],
-      "idleLines": [
-        "晚上的场地也很有气氛呢！",
-        "再来最后一局猜拳决胜负吧 ♪",
-        "夜风吹过来凉丝丝的…"
-      ],
-      "lightingPreset": "night"
+      "rawDescription": "恢复原版超出沙滩两侧边缘的海面网格"
     }
   },
   "presets": [
@@ -427,6 +1173,7 @@
       "defaultMode": "visit",
       "defaultVisitors": [
         "momoi_coat",
+        "himari_battle",
         "midori_coat",
         "aris_battle",
         "kei",
@@ -448,6 +1195,7 @@
       "defaultMode": "visit",
       "defaultVisitors": [
         "momoi_coat",
+        "himari_battle",
         "midori_coat",
         "aris_battle",
         "kei",
@@ -469,6 +1217,7 @@
       "defaultMode": "visit",
       "defaultVisitors": [
         "momoi_coat",
+        "himari_battle",
         "midori_coat",
         "aris_battle",
         "kei",
@@ -514,7 +1263,11 @@
         "kei",
         "momoi_coat",
         "midori_coat",
-        "toki_battle"
+        "yuzu_battle",
+        "rio_battle",
+        "himari_battle",
+        "toki_battle",
+        "eimi_battle"
       ],
       "items": []
     },
@@ -602,7 +1355,7 @@
       "id": "official-minigame-janken-day",
       "name": "小游戏场景：猜拳对决场地 · 白天",
       "official": true,
-      "width": 13,
+      "width": 12,
       "depth": 11,
       "floor": "",
       "wall": "",
@@ -620,7 +1373,7 @@
       "id": "official-minigame-janken-night",
       "name": "小游戏场景：猜拳对决场地 · 夜晚",
       "official": true,
-      "width": 13,
+      "width": 12,
       "depth": 11,
       "floor": "",
       "wall": "",

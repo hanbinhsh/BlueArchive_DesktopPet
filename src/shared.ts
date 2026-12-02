@@ -52,7 +52,7 @@ export interface Settings {
   version: 2; theme: 'system' | 'light' | 'dark'; allowOffscreen: boolean; wheelPassThrough: boolean; outline: boolean; outlineWidth: number; soundEnabled: boolean; soundVolume: number; voiceVolume: number; bgmVolume: number; pickupAudioRepeat: boolean; fpsLimit: number; startupEnabled: boolean; startupPath: string; displayLayout: string;
   playbackSpeed: number; transitionSpeed: number; speedOverrides: Record<string, SpeedOverride>; profiles: Record<string, ActionProfile>;
   character: string; position: Point | null; size: number; viewportManual: boolean; viewportSize: number; modelScale: number; yaw: number; pitch: number; roll: number; contextMenu: MenuConfig; alwaysOnTop: boolean;
-  eyeFollow: boolean; randomIdle: boolean; randomInterval: number; roaming: boolean; roamRadius: number; roamSpeed: number; cafeWalkSpeed: number; cafeAutoExpandView: boolean; favorites: string[]; favoriteCharacters: string[]; actionSort: ActionSort;
+  eyeFollow: boolean; randomIdle: boolean; randomInterval: number; roaming: boolean; roamRadius: number; roamSpeed: number; cafeWalkSpeed: number; cafeAutoExpandView: boolean; cafeShowRawStage: boolean; favorites: string[]; favoriteCharacters: string[]; actionSort: ActionSort;
 }
 export interface Character {
   id: string; name: string; aliases?: string[]; model: string;
@@ -68,7 +68,7 @@ export interface Character {
   furniture?: Furniture[];
   mouth?: { material: string; defaultTile: number; columns?: number; rows?: number; baseUV?: [number,number]; events: Record<string, MouthEvent[]> };
 }
-export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineStyle:'official',outlineWidth:38,furnitureOutline:false,furnitureOutlineWidth:38,lighting:true,shadows:true,cafeLightColor:true,cafeTimeMode:'auto',cafeCycleMinutes:20,lightAzimuth:24,lightElevation:59,shadowOpacity:24,cafeUnlimitedVisitors:false,furnitureClickMode:'replay',rememberLastScene:true,lastFurniture:'',soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,pickupAudioRepeat:false,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, viewportManual: false, viewportSize: 420, modelScale: 100, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, cafeWalkSpeed: 1, cafeAutoExpandView: true, favorites: [],favoriteCharacters:[],actionSort:'category' };
+export const defaults: Settings = { version:2,theme:'system',allowOffscreen:false,wheelPassThrough:false,outline:false,outlineStyle:'official',outlineWidth:38,furnitureOutline:false,furnitureOutlineWidth:38,lighting:true,shadows:true,cafeLightColor:true,cafeTimeMode:'auto',cafeCycleMinutes:20,lightAzimuth:24,lightElevation:59,shadowOpacity:24,cafeUnlimitedVisitors:false,furnitureClickMode:'replay',rememberLastScene:true,lastFurniture:'',soundEnabled:true,soundVolume:80,voiceVolume:90,bgmVolume:70,pickupAudioRepeat:false,fpsLimit:30,startupEnabled:false,startupPath:'',displayLayout:'',playbackSpeed:1,transitionSpeed:1,speedOverrides:{},profiles:{},character: '', position: null, size: 280, viewportManual: false, viewportSize: 420, modelScale: 100, yaw: 0, pitch: 0, roll:0, contextMenu:normalizeMenu(null), alwaysOnTop: true, eyeFollow: false, randomIdle: false, randomInterval: 30, roaming: false, roamRadius: 160, roamSpeed: 35, cafeWalkSpeed: 1, cafeAutoExpandView: true, cafeShowRawStage: false, favorites: [],favoriteCharacters:[],actionSort:'category' };
 export const clampSize = (n: number) => Math.round(Math.max(160, Math.min(480, n)));
 export const clampViewportSize = (n: number) => Math.round(Math.max(200, Math.min(900, n)));
 export const clampModelScale = (n: number) => Math.round(Math.max(40, Math.min(200, n)));
@@ -106,6 +106,7 @@ export function normalizeSettings(raw: Partial<Settings>): Settings {
     roaming: raw.roaming === true, roamRadius: bounded(raw.roamRadius, 40, 4000, 160), roamSpeed: bounded(raw.roamSpeed, 10, 140, 35),
     cafeWalkSpeed: typeof raw.cafeWalkSpeed === 'number' && Number.isFinite(raw.cafeWalkSpeed) ? Math.round(Math.max(0.4, Math.min(2.5, raw.cafeWalkSpeed)) * 10) / 10 : 1,
     cafeAutoExpandView: raw.cafeAutoExpandView !== false,
+    cafeShowRawStage: raw.cafeShowRawStage === true,
     actionSort:raw.actionSort==='name'||raw.actionSort==='source'?raw.actionSort:'category',
     favoriteCharacters:Array.isArray(raw.favoriteCharacters)?[...new Set(raw.favoriteCharacters.filter((v):v is string=>typeof v==='string'&&v.trim().length>0&&v.length<=80&&!/[\x00-\x1f]/.test(v)).map(v=>characterGroup(v.trim())).filter(Boolean))].slice(0,200):[],
     favorites: Array.isArray(raw.favorites) ? [...new Set(raw.favorites.filter(v => typeof v === 'string' && /^[a-z0-9_-]+:[a-z0-9_-]+$/.test(v)).map(v => { const [c, a] = v.split(':'); return `${migratedCharacter(c)}:${a}`; }))].slice(0, 200) : []

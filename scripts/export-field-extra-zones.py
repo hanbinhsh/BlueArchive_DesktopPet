@@ -860,6 +860,7 @@ def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, la
 
 
 def main():
+    raw_only = '--raw-only' in sys.argv
     sel = pathlib.Path('.assets/selected')
     bundles = sorted(set([
         *glob.glob(str(sel / 'field-scenes-artlevel-field843-_mxload-scenes-*.bundle')),
@@ -870,7 +871,7 @@ def main():
         *glob.glob(str(sel / 'field-fx-mat-_mxload-materials-*.bundle')),
         *glob.glob(str(sel / 'prologdepengroup-assets-_mx-scenes-_mxcommon-materials-_mxprolog-*.bundle')),
     ]))
-    print(f'Loading {len(bundles)} Unity bundles...')
+    print(f'Loading {len(bundles)} Unity bundles... (raw_only={raw_only})')
     env = UnityPy.load(*bundles)
 
     def deref_pptr(owner_assets_file, raw_pptr):
@@ -882,8 +883,32 @@ def main():
 
     generated_stages = {}
     generated_presets = []
+    raw_meta_updates = {}
+    raw_catalog_entries = []
 
-    for zcfg in EXTRA_ZONES:
+    raw_desc_map = {
+        'field_843_zone02_stage': '恢复未裁切的完整千禧年博览会入口广场',
+        'field_843_zone06_stage': '恢复未裁切的完整科技展厅与外围陈列物件',
+        'field_843_zone07_stage': '恢复未裁切的完整地下安保通道',
+        'field_843_zone09_stage': '恢复未裁切的完整博览会主中庭（保留原版走廊外墙）',
+        'field_843_zone10_stage': '恢复未裁切的完整工程部机库',
+        'field_ex2_zone02_stage': '恢复未裁切的完整渔港码头（保留完整船体与原版海底）',
+        'field_ex2_zone03_stage': '恢复未裁切的完整夜间渔港码头（保留完整船体与原版海底）',
+        'field_ex2_zone04_stage': '恢复未裁切的完整港湾集装箱堆场',
+    }
+
+    target_zones = [z for z in EXTRA_ZONES if z.get('cropBox')] if raw_only else EXTRA_ZONES
+    for orig_zcfg in target_zones:
+        zcfg = dict(orig_zcfg)
+        orig_stage_id = zcfg['stageId']
+        if raw_only:
+            zcfg['stageId'] = orig_stage_id + '_raw'
+            zcfg.pop('cropBox', None)
+            zcfg.pop('strictCropProps', None)
+            zcfg.pop('portalCorridors', None)
+            sn = set(zcfg.get('skipNames', set()))
+            sn.discard('field_ex2_zone02_floor02')
+            zcfg['skipNames'] = sn
         bf = next(bf for k, bf in env.files.items() if zcfg['bundleKey'] in k)
         sf = bf.files[zcfg['cab']]
         mesh_decode_cache = {}
@@ -1834,6 +1859,29 @@ def main():
         full_fb_min = [fb_min[0], round(max(-4.2, float(overall_min[1]) - 0.10), 2), fb_min[2]]
         full_fb_max = [fb_max[0], round(float(overall_max[1]) + 0.35, 2), fb_max[2]]
 
+        if raw_only:
+            raw_fb_min = [round(float(overall_min[0]) - 0.15, 2), round(max(-5.0, float(overall_min[1]) - 0.10), 2), round(float(overall_min[2]) - 0.15, 2)]
+            raw_fb_max = [round(float(overall_max[0]) + 0.15, 2), round(min(22.0, float(overall_max[1]) + 0.30), 2), round(float(overall_max[2]) + 0.15, 2)]
+            raw_meta_updates[orig_stage_id] = {
+                'rawModel': f'{zcfg["stageId"]}.glb',
+                'rawFramingBounds': {'min': raw_fb_min, 'max': raw_fb_max},
+                'rawDescription': raw_desc_map.get(orig_stage_id, '恢复未裁切的完整原版场景'),
+            }
+            raw_catalog_entries.append({
+                'id': zcfg['stageId'],
+                'name': zcfg['stageName'] + '（原版未处理）',
+                'category': 'Special',
+                'subCategory': 'FieldStage',
+                'subCategoryLabel': '探索场景',
+                'model': f'{zcfg["stageId"]}.glb',
+                'clip': 'idle',
+                'duration': 1.0,
+                'yaw': 0,
+                'sourceTimeline': zcfg['stageId'],
+            })
+            print(f'Saved RAW {out_stage.name}: objs={exported_count} tris={total_tris} bounds=X[{raw_fb_min[0]},{raw_fb_max[0]}] Z[{raw_fb_min[2]},{raw_fb_max[2]}] size={out_stage.stat().st_size/1024:.1f} KB')
+            continue
+
         stage_entry = {
             'id': zcfg['stageId'],
             'name': zcfg['stageName'],
@@ -1871,6 +1919,22 @@ def main():
         })
         print(f'Saved {out_stage.name}: objs={exported_count} tris={total_tris} lms={len(lm_tex_indices)} '
               f'OY={OY:.2f} obs={len(obstacles)} props={len(prop_interactions)} size={out_stage.stat().st_size/1024:.1f} KB')
+
+    if raw_only:
+        out_meta = pathlib.Path('src/field-stages-extra.json')
+        meta = json.loads(out_meta.read_text(encoding='utf8'))
+        for sid, upd in raw_meta_updates.items():
+            if sid in meta['stages']:
+                meta['stages'][sid].update(upd)
+        out_meta.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf8')
+        cat_path = pathlib.Path('furniture/catalog.json')
+        cat_list = json.loads(cat_path.read_text(encoding='utf8'))
+        new_ids = {e['id'] for e in raw_catalog_entries}
+        cat_list = [it for it in cat_list if it.get('id') not in new_ids]
+        cat_list.extend(raw_catalog_entries)
+        cat_path.write_text(json.dumps(cat_list, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+        print(f'Updated {out_meta} & {cat_path} with {len(raw_catalog_entries)} raw Extra Field stage(s).')
+        return
 
     # Export all 8 empty interactive prop GLBs for Seia (Field_843) & Niko (Field_Ex2)
     prop_specs = [

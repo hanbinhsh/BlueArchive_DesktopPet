@@ -10,6 +10,7 @@ import {
   isWalkableOnFieldStage,
   nearestWalkablePoint,
   resolveFieldCollision,
+  resolveFieldZoneForActor,
   type FieldInspectSpot,
   type FieldPropInteraction,
   type FieldStageSpec,
@@ -48,6 +49,7 @@ interface Visitor {
   gx: number;
   gz: number;
   x: number;
+  y: number;
   z: number;
   yaw: number;
   walkBlend: number;
@@ -173,7 +175,9 @@ export class CafeVisitors {
 
   private desiredActors(layout: CafeLayout): string[] {
     if (layout.mode !== 'visit') return [];
-    const maxCap = this.host.settings.cafeUnlimitedVisitors ? 200 : 8;
+    const stage = getFieldStage(layout.fieldStage);
+    const defaultCap = stage?.floorZones?.length ? 12 : 8;
+    const maxCap = this.host.settings.cafeUnlimitedVisitors ? 200 : defaultCap;
     const chosen: string[] = [];
     for (const id of layout.visitors || []) {
       if (id && !chosen.includes(id) && chosen.length < maxCap) chosen.push(id);
@@ -231,15 +235,19 @@ export class CafeVisitors {
     for (const actor of wanted) {
       if (this.visitors.has(actor)) continue;
       let spot: [number, number] = [Math.floor(layout.width / 2), Math.floor(layout.depth / 2)];
-      let wx = 0, wz = 0, initYaw = (Math.random() - 0.5) * 1.4;
+      let wx = 0, wy = 0, wz = 0, initYaw = (Math.random() - 0.5) * 1.4;
       if (stage) {
-        if (actor === stage.defaultActor || (this.visitors.size === 0 && extraFieldIdx === 0)) {
-          wx = stage.spawn.x; wz = stage.spawn.z; initYaw = stage.spawn.yaw;
+        const zInfo = resolveFieldZoneForActor(stage, actor);
+        const zStage = zInfo.stage;
+        wy = zInfo.y;
+        if (actor === stage.defaultActor || (this.visitors.size === 0 && extraFieldIdx === 0 && wy === 0)) {
+          const pt = nearestWalkablePoint(zStage, zStage.spawn.x, zStage.spawn.z);
+          wx = pt.x; wz = pt.z; initYaw = zStage.spawn.yaw;
         } else {
           const angle = extraFieldIdx * 2.1 + 0.5;
           extraFieldIdx++;
-          const pt = nearestWalkablePoint(stage, stage.spawn.x + Math.cos(angle) * 1.1, stage.spawn.z + Math.sin(angle) * 0.8);
-          wx = pt.x; wz = pt.z;
+          const pt = nearestWalkablePoint(zStage, zStage.spawn.x + Math.cos(angle) * 1.15, zStage.spawn.z + Math.sin(angle) * 0.95);
+          wx = pt.x; wz = pt.z; initYaw = zStage.spawn.yaw + (Math.random() - 0.5) * 1.2;
         }
         spot = this.worldToGrid(wx, wz);
       } else {
@@ -252,7 +260,7 @@ export class CafeVisitors {
         [wx, wz] = this.gridToWorld(spot[0], spot[1]);
       }
       const obj = new T.Group();
-      obj.position.set(wx, 0, wz);
+      obj.position.set(wx, wy, wz);
       obj.visible = ready;
       const shadow = createContactShadowMesh(0.28, 0.85);
       if (shadow) {
@@ -270,6 +278,7 @@ export class CafeVisitors {
         gx: spot[0],
         gz: spot[1],
         x: wx,
+        y: wy,
         z: wz,
         yaw: initYaw,
         walkBlend: 0,
@@ -296,27 +305,33 @@ export class CafeVisitors {
     if (stage) {
       let extraIdx = 0;
       for (const v of this.visitors.values()) {
+        const zInfo = resolveFieldZoneForActor(stage, v.actor);
+        const zStage = zInfo.stage;
+        v.y = zInfo.y;
         if (!v.placed) {
           let pt: { x: number; z: number };
           if (v.actor === stage.defaultActor) {
-            pt = stage.spawn;
-            v.yaw = stage.spawn.yaw;
+            pt = nearestWalkablePoint(zStage, zStage.spawn.x, zStage.spawn.z);
+            v.yaw = zStage.spawn.yaw;
           } else {
             const angle = extraIdx * 2.1 + 0.5;
             extraIdx++;
-            pt = nearestWalkablePoint(stage, stage.spawn.x + Math.cos(angle) * 1.1, stage.spawn.z + Math.sin(angle) * 0.8);
+            pt = nearestWalkablePoint(zStage, zStage.spawn.x + Math.cos(angle) * 1.15, zStage.spawn.z + Math.sin(angle) * 0.95);
+            v.yaw = zStage.spawn.yaw + (Math.random() - 0.5) * 1.2;
           }
           v.x = pt.x; v.z = pt.z;
           [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
-          v.object.position.set(v.x, 0, v.z);
+          v.object.position.set(v.x, v.y, v.z);
           v.object.rotation.y = v.yaw;
           v.placed = true;
           if (v.state !== 'interact') v.object.visible = true;
-        } else if (v.state !== 'interact' && !isWalkableOnFieldStage(stage, v.x, v.z, 0.16)) {
-          const pt = nearestWalkablePoint(stage, v.x, v.z);
+        } else if (v.state !== 'interact' && !isWalkableOnFieldStage(zStage, v.x, v.z, 0.16)) {
+          const pt = nearestWalkablePoint(zStage, v.x, v.z);
           v.x = pt.x; v.z = pt.z;
           [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
-          v.object.position.set(v.x, 0, v.z);
+          v.object.position.set(v.x, v.y, v.z);
+        } else {
+          v.object.position.y = v.y;
         }
       }
       return;
@@ -394,7 +409,7 @@ export class CafeVisitors {
         mv.x = pt.x; mv.z = pt.z;
         mv.yaw = grp.fieldProp.exitYaw ?? grp.fieldProp.stand.yaw;
         [mv.gx, mv.gz] = this.worldToGrid(mv.x, mv.z);
-        mv.object.position.set(mv.x, 0, mv.z);
+        mv.object.position.set(mv.x, mv.y, mv.z);
         mv.object.rotation.y = mv.yaw;
       } else if (mv.placed && !stage) {
         this.ensureSafeCell(mv, blocked);
@@ -848,7 +863,7 @@ export class CafeVisitors {
     const sprite = new T.Sprite(mat);
     const baseW = 0.78, baseH = 0.72;
     sprite.scale.set(baseW * 0.25, baseH * 0.25, 1);
-    sprite.position.set(v.x, 1.48, v.z);
+    sprite.position.set(v.x, v.y + 1.48, v.z);
     sprite.renderOrder = 9500;
     sprite.userData.BA_auxiliary = true;
     this.overlayGroup.add(sprite);
@@ -873,7 +888,7 @@ export class CafeVisitors {
     const baseH = ch > 155 ? 0.66 : 0.50;
     const baseW = baseH * (cw / ch);
     sprite.scale.set(baseW * 0.25, baseH * 0.25, 1);
-    sprite.position.set(v.x, 1.55, v.z);
+    sprite.position.set(v.x, v.y + 1.55, v.z);
     sprite.renderOrder = 9500;
     sprite.userData.BA_auxiliary = true;
     this.overlayGroup.add(sprite);
@@ -901,7 +916,7 @@ export class CafeVisitors {
       const mat = new T.SpriteMaterial({ map: this.heartTex, transparent: true, depthTest: false, depthWrite: false });
       const sprite = new T.Sprite(mat);
       sprite.scale.setScalar(0.24 + Math.random() * 0.1);
-      sprite.position.set(v.x + (Math.random() - 0.5) * 0.45, 1.05 + Math.random() * 0.2, v.z + (Math.random() - 0.5) * 0.35);
+      sprite.position.set(v.x + (Math.random() - 0.5) * 0.45, v.y + 1.05 + Math.random() * 0.2, v.z + (Math.random() - 0.5) * 0.35);
       sprite.renderOrder = 9600;
       sprite.userData.BA_auxiliary = true;
       this.overlayGroup.add(sprite);
@@ -962,7 +977,8 @@ export class CafeVisitors {
     const stage = this.activeFieldStage();
     const v = this.controlledVisitor();
     if (!stage || !v || !v.placed || !v.view) return undefined;
-    const dest = nearestWalkablePoint(stage, x, z);
+    const zStage = resolveFieldZoneForActor(stage, v.actor).stage;
+    const dest = nearestWalkablePoint(zStage, x, z);
     if (v.targetItemId && this.groups.has(v.targetItemId)) {
       const grp = this.groups.get(v.targetItemId)!;
       if (grp.phase === 'interacting' || grp.phase === 'swapping-in') {
@@ -974,7 +990,7 @@ export class CafeVisitors {
     v.pendingSpot = undefined;
     v.targetItemId = undefined;
     v.path = [];
-    const path = findFieldPath(stage, v.x, v.z, dest.x, dest.z);
+    const path = findFieldPath(zStage, v.x, v.z, dest.x, dest.z);
     if (!path.length) return dest;
     v.worldPath = path;
     v.walkBlend = 0;
@@ -1191,14 +1207,15 @@ export class CafeVisitors {
       const spot = stage.inspectSpots[Math.floor(Math.random() * stage.inspectSpots.length)];
       return this.fieldInteractSpot(spot, v);
     }
-    // 25% stroll to a random walkable point in the bedroom
-    const b = stage.walkBounds;
-    for (let attempt = 0; attempt < 10; attempt++) {
+    // 25% stroll to a random walkable point on the actor's floor zone
+    const zStage = resolveFieldZoneForActor(stage, v.actor).stage;
+    const b = zStage.walkBounds;
+    for (let attempt = 0; attempt < 12; attempt++) {
       const rx = b.minX + Math.random() * (b.maxX - b.minX);
       const rz = b.minZ + Math.random() * (b.maxZ - b.minZ);
-      if (!isWalkableOnFieldStage(stage, rx, rz)) continue;
+      if (!isWalkableOnFieldStage(zStage, rx, rz)) continue;
       if (Math.hypot(rx - v.x, rz - v.z) < 0.55) continue;
-      const wpath = findFieldPath(stage, v.x, v.z, rx, rz);
+      const wpath = findFieldPath(zStage, v.x, v.z, rx, rz);
       if (wpath.length) {
         v.worldPath = wpath;
         v.walkBlend = 0;
@@ -1217,8 +1234,8 @@ export class CafeVisitors {
     const box = new T.Box3();
     for (const [actor, v] of this.visitors) {
       if (!v.view || !v.object.visible) continue;
-      box.min.set(v.x - 0.36, 0, v.z - 0.36);
-      box.max.set(v.x + 0.36, 1.22, v.z + 0.36);
+      box.min.set(v.x - 0.36, v.y, v.z - 0.36);
+      box.max.set(v.x + 0.36, v.y + 1.22, v.z + 0.36);
       let d = ray.ray.intersectBox(box, hit) ? hit.distanceTo(ray.ray.origin) : Infinity;
       if (!Number.isFinite(d)) d = v.view.roomHit(ray);
       if (Number.isFinite(d) && (!best || d < best.distance)) best = { actor, distance: d };
@@ -1282,7 +1299,7 @@ export class CafeVisitors {
       if (v.bubble && v.bubbleTimer > 0) {
         v.bubbleAge += dt;
         v.bubbleTimer -= dt;
-        const baseY = v.bubbleKind === 'text' ? 1.55 : 1.48;
+        const baseY = v.y + (v.bubbleKind === 'text' ? 1.55 : 1.48);
         const bob = Math.sin(v.bubbleAge * 4.2) * 0.025;
         v.bubble.position.set(v.x, baseY + bob, v.z);
         if (v.bubbleBaseScale) {
@@ -1341,13 +1358,14 @@ export class CafeVisitors {
             const dirZ = right.z * moveX + fwd.z * moveY;
             const dLen = Math.hypot(dirX, dirZ) || 1;
             const speed = 1.15 * walkMult;
-            const next = resolveFieldCollision(stage, v.x, v.z, v.x + (dirX / dLen) * speed * dt, v.z + (dirZ / dLen) * speed * dt);
+            const zStage = resolveFieldZoneForActor(stage, v.actor).stage;
+            const next = resolveFieldCollision(zStage, v.x, v.z, v.x + (dirX / dLen) * speed * dt, v.z + (dirZ / dLen) * speed * dt);
             v.x = next.x; v.z = next.z;
             [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
             const targetYaw = Math.atan2(dirX, dirZ);
             const delta = Math.atan2(Math.sin(targetYaw - v.yaw), Math.cos(targetYaw - v.yaw));
             v.yaw += Math.sign(delta) * Math.min(Math.abs(delta), dt * 14);
-            v.object.position.set(v.x, 0, v.z);
+            v.object.position.set(v.x, v.y, v.z);
             v.object.rotation.y = v.yaw;
             if (v.state !== 'walk') {
               v.state = 'walk';
@@ -1371,6 +1389,7 @@ export class CafeVisitors {
         for (const other of visitorList) {
           if (other === v || other === controlled || !other.view || !other.placed || other.targetItemId || other.pendingSpot || other.greetCooldown > 0 || other.bubble) continue;
           if (other.state !== 'idle' && other.state !== 'walk') continue;
+          if (Math.abs(other.y - v.y) > 0.5) continue;
           const dist = Math.hypot(other.x - v.x, other.z - v.z);
           if (dist > 0.35 && dist < 1.15 && Math.random() < 0.04) {
             const emotes: CafeEmoteKind[] = ['chat', 'note', 'happy'];
@@ -1491,7 +1510,7 @@ export class CafeVisitors {
               v.z += (dz / dist) * speed * dt;
             }
             [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
-            v.object.position.set(v.x, 0, v.z);
+            v.object.position.set(v.x, v.y, v.z);
             v.object.rotation.y = v.yaw;
           }
         } else if (!v.path.length) {
@@ -1587,13 +1606,20 @@ export class CafeVisitors {
         }
       }
 
-      if (stage && v.placed && v.state !== 'interact' && !isWalkableOnFieldStage(stage, v.x, v.z, 0.06)) {
-        const pt = nearestWalkablePoint(stage, v.x, v.z, 0.16);
-        v.x = pt.x;
-        v.z = pt.z;
-        [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
-        v.object.position.set(v.x, 0, v.z);
-        v.worldPath = [];
+      if (stage && v.placed && v.state !== 'interact') {
+        const zInfo = resolveFieldZoneForActor(stage, v.actor);
+        const zStage = zInfo.stage;
+        v.y = zInfo.y;
+        if (!isWalkableOnFieldStage(zStage, v.x, v.z, 0.06)) {
+          const pt = nearestWalkablePoint(zStage, v.x, v.z, 0.16);
+          v.x = pt.x;
+          v.z = pt.z;
+          [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
+          v.object.position.set(v.x, v.y, v.z);
+          v.worldPath = [];
+        } else {
+          v.object.position.y = v.y;
+        }
       }
       if (v.shadow) {
         v.shadow.visible = !!this.host.settings.shadows;
@@ -1621,6 +1647,7 @@ export class CafeVisitors {
       cell: [v.gx, v.gz],
       inBlocked: v.placed && v.state !== 'interact' && blocked.has(cellKey(v.gx, v.gz)),
       pos: [+v.x.toFixed(2), +v.z.toFixed(2)],
+      y: +v.y.toFixed(2),
       targetItemId: v.targetItemId || '',
       hasBubble: !!v.bubble,
       bubbleKind: v.bubbleKind || '',

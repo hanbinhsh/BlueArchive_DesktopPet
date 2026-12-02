@@ -433,7 +433,21 @@
           6.96,
           13.72
         ]
-      }
+      },
+      "rawModel": "field_843_zone02_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -13.91,
+          -1.12,
+          -11.33
+        ],
+        "max": [
+          6.09,
+          6.91,
+          13.72
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整千禧年博览会入口广场"
     },
     "field_843_zone03_stage": {
       "id": "field_843_zone03_stage",
@@ -1205,7 +1219,21 @@
           7.42,
           13.71
         ]
-      }
+      },
+      "rawModel": "field_843_zone06_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -11.77,
+          -4.88,
+          -28.36
+        ],
+        "max": [
+          8.55,
+          7.37,
+          18.3
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整科技展厅与外围陈列物件"
     },
     "field_843_zone07_stage": {
       "id": "field_843_zone07_stage",
@@ -1522,7 +1550,21 @@
           40.01,
           14.73
         ]
-      }
+      },
+      "rawModel": "field_843_zone07_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -29.83,
+          -0.68,
+          -45.79
+        ],
+        "max": [
+          37.8,
+          22.0,
+          22.24
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整地下安保通道"
     },
     "field_843_zone08_stage": {
       "id": "field_843_zone08_stage",
@@ -2281,7 +2323,21 @@
             "屏幕上滚动播放着各场馆的日程安排。"
           ]
         }
-      ]
+      ],
+      "rawModel": "field_843_zone09_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -13.44,
+          -0.84,
+          -13.88
+        ],
+        "max": [
+          6.74,
+          5.95,
+          14.91
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整博览会主中庭（保留原版走廊外墙）"
     },
     "field_843_zone10_stage": {
       "id": "field_843_zone10_stage",
@@ -2638,7 +2694,21 @@
           8.25,
           12.44
         ]
-      }
+      },
+      "rawModel": "field_843_zone10_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -11.54,
+          -2.28,
+          -12.04
+        ],
+        "max": [
+          10.56,
+          8.2,
+          12.44
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整工程部机库"
     },
     "field_843_zone11_stage": {
       "id": "field_843_zone11_stage",
@@ -3121,7 +3191,21 @@
           }
         }
       ],
-      "inspectSpots": []
+      "inspectSpots": [],
+      "rawModel": "field_ex2_zone02_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -110.65,
+          -5.0,
+          -104.33
+        ],
+        "max": [
+          73.41,
+          10.99,
+          79.73
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整渔港码头（保留完整船体与原版海底）"
     },
     "field_ex2_zone03_stage": {
       "id": "field_ex2_zone03_stage",
@@ -3230,7 +3314,21 @@
         }
       ],
       "inspectSpots": [],
-      "lightingPreset": "night"
+      "lightingPreset": "night",
+      "rawModel": "field_ex2_zone03_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -110.65,
+          -5.0,
+          -104.33
+        ],
+        "max": [
+          73.41,
+          10.99,
+          79.73
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整夜间渔港码头（保留完整船体与原版海底）"
     },
     "field_ex2_zone04_stage": {
       "id": "field_ex2_zone04_stage",
@@ -3384,7 +3482,21 @@
           ]
         }
       ],
-      "lightingPreset": "night"
+      "lightingPreset": "night",
+      "rawModel": "field_ex2_zone04_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -14.65,
+          -0.55,
+          -68.15
+        ],
+        "max": [
+          8.65,
+          5.65,
+          28.15
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整港湾集装箱堆场"
     },
     "field_ex2_zone05_stage": {
       "id": "field_ex2_zone05_stage",

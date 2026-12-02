@@ -5,8 +5,11 @@
   - Minigame Defense (1 stage): Seaside Beach Defense (db_02_beachstage_08)
   - Minigame Janken (2 stages): Janken Arena (Day & Night)
 
+Also exports unmodified `<stageId>_raw.glb` variants for all processed scenes
+(cropped or wall/roof-edited) so users can toggle "恢复原版场景" cleanly.
+
 Outputs:
-  - furniture/models/<stageId>.glb (11 GLBs)
+  - furniture/models/<stageId>.glb (11 GLBs) + <stageId>_raw.glb (6 raw GLBs)
   - src/field-stages-nonbattle.json
   - Updates src/cafe-presets.json & furniture/catalog.json cleanly
 """
@@ -19,7 +22,7 @@ import os
 import pathlib
 import sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 import UnityPy
 from UnityPy.export.MeshExporter import MeshHandler
 
@@ -108,6 +111,7 @@ def decode_mesh(mesh_obj):
     raw_pos = np.array(mh.m_Vertices, dtype=np.float32)
     pos = raw_pos.reshape(-1, 3) if raw_pos.ndim == 1 else raw_pos[:, :3]
     vcount = len(pos)
+
     def to_vec(seq, dims):
         if not seq:
             return None
@@ -118,6 +122,7 @@ def decode_mesh(mesh_obj):
         if c < dims:
             return None
         return a.reshape(vcount, c)[:, :dims]
+
     nrm = to_vec(mh.m_Normals, 3)
     uv0 = to_vec(mh.m_UV0, 2)
     submeshes = []
@@ -134,6 +139,113 @@ def is_outline_name(name: str) -> bool:
     return nl.endswith('_ol') or '_ol_' in nl or nl.startswith('ol_')
 
 
+def make_sky_clouds_png(mode: str, w=512, h=256) -> bytes:
+    """Create a crisp high-altitude sky + clouds backdrop matching official Carrier Bridge Day/Sunset/Night."""
+    img = Image.new('RGB', (w, h))
+    px = np.zeros((h, w, 3), dtype=np.float32)
+    ys = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+
+    if mode == 'day':
+        top = np.array([56, 138, 224], dtype=np.float32)
+        mid = np.array([122, 194, 246], dtype=np.float32)
+        bot = np.array([218, 242, 255], dtype=np.float32)
+    elif mode == 'sunset':
+        top = np.array([58, 62, 128], dtype=np.float32)
+        mid = np.array([212, 118, 108], dtype=np.float32)
+        bot = np.array([255, 198, 124], dtype=np.float32)
+    else:  # night
+        top = np.array([12, 20, 52], dtype=np.float32)
+        mid = np.array([24, 40, 88], dtype=np.float32)
+        bot = np.array([46, 70, 126], dtype=np.float32)
+
+    t1 = np.clip(ys / 0.55, 0.0, 1.0)
+    t2 = np.clip((ys - 0.55) / 0.45, 0.0, 1.0)
+    grad = np.where(ys < 0.55, top * (1 - t1) + mid * t1, mid * (1 - t2) + bot * t2)
+    px[:] = grad[:, None, :]
+    img = Image.fromarray(np.clip(px, 0, 255).astype(np.uint8), 'RGB').convert('RGBA')
+
+    # Stars for night sky
+    if mode == 'night':
+        rng = np.random.default_rng(42)
+        draw = ImageDraw.Draw(img)
+        for _ in range(110):
+            sx = int(rng.integers(4, w - 4))
+            sy = int(rng.integers(4, int(h * 0.65)))
+            r = int(rng.choice([1, 1, 1, 2]))
+            br = int(rng.integers(170, 255))
+            draw.ellipse((sx - r, sy - r, sx + r, sy + r), fill=(br, br, 255, 220))
+
+    # Layered soft cumulus cloud bank
+    cloud_layer = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    cdraw = ImageDraw.Draw(cloud_layer)
+    if mode == 'day':
+        c_shadow = (176, 208, 236, 175)
+        c_lit = (255, 255, 255, 235)
+    elif mode == 'sunset':
+        c_shadow = (154, 86, 116, 185)
+        c_lit = (255, 212, 162, 230)
+    else:
+        c_shadow = (38, 56, 102, 165)
+        c_lit = (98, 128, 178, 195)
+
+    puffs = [
+        (45, 195, 75, 42), (120, 185, 92, 48), (210, 202, 86, 44), (305, 182, 98, 52),
+        (395, 196, 88, 46), (470, 190, 76, 40),
+        (82, 138, 62, 28), (168, 115, 58, 24), (275, 132, 74, 30), (382, 118, 64, 26),
+        (455, 140, 56, 24), (25, 148, 52, 22),
+    ]
+    for cx, cy, rx, ry in puffs:
+        cdraw.ellipse((cx - rx, cy - ry + 8, cx + rx, cy + ry + 10), fill=c_shadow)
+        cdraw.ellipse((cx - rx * 0.92, cy - ry, cx + rx * 0.92, cy + ry * 0.85), fill=c_lit)
+
+    # Horizon cloud sea band
+    cdraw.rectangle((0, int(h * 0.78), w, h), fill=c_lit)
+    cloud_layer = cloud_layer.filter(ImageFilter.GaussianBlur(radius=5.0))
+    out = Image.alpha_composite(img, cloud_layer).convert('RGB')
+    buf = io.BytesIO()
+    out.save(buf, format='PNG', optimize=True)
+    return buf.getvalue()
+
+
+def make_uv_sphere(cx, cy, cz, r, lat=10, lon=14):
+    verts = []
+    tris = []
+    for i in range(lat + 1):
+        phi = math.pi * i / lat
+        sp, cp = math.sin(phi), math.cos(phi)
+        for j in range(lon + 1):
+            theta = 2.0 * math.pi * j / lon
+            verts.append([cx + r * sp * math.cos(theta), cy + r * cp, cz + r * sp * math.sin(theta)])
+    stride = lon + 1
+    for i in range(lat):
+        for j in range(lon):
+            a = i * stride + j
+            b = a + stride
+            tris.append([a, b, a + 1])
+            tris.append([a + 1, b, b + 1])
+    return np.array(verts, dtype=np.float32), np.array(tris, dtype=np.uint16)
+
+
+LOBBY_EXTRA_PATTERNS = [
+    '*iaworldraid-presets-*4120944989*',
+    '*iaworldraid-cafe-*materials*',
+    '*iaworldraid-cafe-*meshes*',
+    '*iaworldraid-cafe-*textures*',
+    '*event088_gamingspace*materials*',
+    '*event088_gamingspace*meshes*',
+    '*event088_gamingspace*textures*',
+    '*event088_simplekitchen*materials*',
+    '*event088_simplekitchen*meshes*',
+    '*event088_simplekitchen*textures*',
+    '*event088_gamemachine*',
+    '*event089_multitable*textures*',
+    '*carrier-vendingmachine*',
+    '*carrier-door_01*materials*',
+    '*carrier-door_01*meshes*',
+    '*carrier-door_01*textures*',
+]
+
+
 SCENES = [
     # ===== IAWorldRaid Carrier (5 scenes) =====
     {
@@ -147,10 +259,19 @@ SCENES = [
         'name': '母舰场景：飞空母舰 · 舰桥（白天）',
         'stageName': '飞空母舰 · 舰桥（白天）',
         'defaultActor': 'momoi_coat',
-        'visitors': ['momoi_coat', 'midori_coat', 'aris_battle', 'kei', 'rio_battle'],
+        'visitors': ['momoi_coat', 'himari_battle', 'midori_coat', 'aris_battle', 'kei', 'rio_battle'],
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad'},
         'floorKeywords': ('floor', 'bridge', 'deck', 'ground'),
+        'bridgeSkyBackdrop': 'day',
+        'explicitWalkBounds': {'minX': -2.85, 'maxX': 2.85, 'minZ': -2.95, 'maxZ': 2.55},
+        'explicitSpawn': {'x': 1.45, 'z': -0.35, 'yaw': -0.4},
+        'explicitObstacles': [
+            {'id': 'bridge_center_chair', 'minX': -0.82, 'maxX': 0.82, 'minZ': 0.05, 'maxZ': 1.65},
+            {'id': 'bridge_front_console', 'minX': -2.95, 'maxX': 2.95, 'minZ': 2.35, 'maxZ': 4.10},
+            {'id': 'bridge_left_console', 'minX': -3.85, 'maxX': -2.65, 'minZ': -3.20, 'maxZ': 2.60},
+            {'id': 'bridge_right_console', 'minX': 2.65, 'maxX': 3.85, 'minZ': -3.20, 'maxZ': 2.60},
+        ],
         'idleLines': ['这里是飞空母舰的舰桥！视野真开阔！', '小桃也要帮忙看雷达屏幕哦 ♪', '云海上面飞行的感觉真棒！'],
     },
     {
@@ -165,10 +286,19 @@ SCENES = [
         'stageName': '飞空母舰 · 舰桥（黄昏）',
         'defaultActor': 'momoi_coat',
         'lightingPreset': 'dim',
-        'visitors': ['momoi_coat', 'midori_coat', 'aris_battle', 'kei', 'rio_battle'],
+        'visitors': ['momoi_coat', 'himari_battle', 'midori_coat', 'aris_battle', 'kei', 'rio_battle'],
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad'},
         'floorKeywords': ('floor', 'bridge', 'deck', 'ground'),
+        'bridgeSkyBackdrop': 'sunset',
+        'explicitWalkBounds': {'minX': -2.85, 'maxX': 2.85, 'minZ': -2.95, 'maxZ': 2.55},
+        'explicitSpawn': {'x': 1.45, 'z': -0.35, 'yaw': -0.4},
+        'explicitObstacles': [
+            {'id': 'bridge_center_chair', 'minX': -0.82, 'maxX': 0.82, 'minZ': 0.05, 'maxZ': 1.65},
+            {'id': 'bridge_front_console', 'minX': -2.95, 'maxX': 2.95, 'minZ': 2.35, 'maxZ': 4.10},
+            {'id': 'bridge_left_console', 'minX': -3.85, 'maxX': -2.65, 'minZ': -3.20, 'maxZ': 2.60},
+            {'id': 'bridge_right_console', 'minX': 2.65, 'maxX': 3.85, 'minZ': -3.20, 'maxZ': 2.60},
+        ],
         'idleLines': ['夕阳把舰桥照得暖洋洋的呢…', '今天的作战也辛苦大家啦！', '再看一会儿晚霞吧 ♪'],
     },
     {
@@ -183,10 +313,19 @@ SCENES = [
         'stageName': '飞空母舰 · 舰桥（夜晚）',
         'defaultActor': 'momoi_coat',
         'lightingPreset': 'night',
-        'visitors': ['momoi_coat', 'midori_coat', 'aris_battle', 'kei', 'rio_battle'],
+        'visitors': ['momoi_coat', 'himari_battle', 'midori_coat', 'aris_battle', 'kei', 'rio_battle'],
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad'},
         'floorKeywords': ('floor', 'bridge', 'deck', 'ground'),
+        'bridgeSkyBackdrop': 'night',
+        'explicitWalkBounds': {'minX': -2.85, 'maxX': 2.85, 'minZ': -2.95, 'maxZ': 2.55},
+        'explicitSpawn': {'x': 1.45, 'z': -0.35, 'yaw': -0.4},
+        'explicitObstacles': [
+            {'id': 'bridge_center_chair', 'minX': -0.82, 'maxX': 0.82, 'minZ': 0.05, 'maxZ': 1.65},
+            {'id': 'bridge_front_console', 'minX': -2.95, 'maxX': 2.95, 'minZ': 2.35, 'maxZ': 4.10},
+            {'id': 'bridge_left_console', 'minX': -3.85, 'maxX': -2.65, 'minZ': -3.20, 'maxZ': 2.60},
+            {'id': 'bridge_right_console', 'minX': 2.65, 'maxX': 3.85, 'minZ': -3.20, 'maxZ': 2.60},
+        ],
         'idleLines': ['夜航值班中！舰桥的仪表灯亮晶晶的。', '星空下的云海好安静呀…', '老师，晚上也要注意休息哦。'],
     },
     {
@@ -204,8 +343,12 @@ SCENES = [
         'visitors': ['midori_coat', 'rio_battle', 'himari_battle', 'eimi_battle', 'toki_battle'],
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV', 'FX', 'on_off'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'sb_hangar_01_background_temp', 'sb_hangar_01_background_switch'},
+        'rawKeepNames': {'sb_hangar_01_background_switch'},
+        'rawDescription': '恢复原版机库背景围墙结构',
         'floorKeywords': ('avantguard', 'box_01', 'desk_01'),
         'floorUseMinY': True,
+        'autoObstacles': True,
+        'obstacleSkipKeywords': ('wall', 'floor', 'ground', 'ceiling', 'light', 'stair', 'background', 'ev_01', 'pillar'),
         'idleLines': ['机库里停着先锋君和强化舱呢…', '装备的整备状态都很良好。', '姐姐又跑到舰桥那边去了吗？'],
     },
     {
@@ -214,16 +357,24 @@ SCENES = [
         'kind': 'prefab',
         'containerMatch': 'ia_artlevel_day.prefab',
         'subtree': 'Carrier_Lobby',
+        'extraPrefabMatch': 'carrier_prop_lobbypackage.prefab',
+        'extraSkipSubtrees': {'GuideLine', 'AreaCollider', 'Carrier_Lobby_Open', 'FX', 'FX_Carrier_Lobby_Door', 'FX_my_carrier_01_vendingmachine_01', 'FX_Carrier_TestProp_GameMachine_01', 'Carrier_FX_Sparkle', 'Procedures', 'Flags'},
+        'extraSkipNames': {'my_event088_door_cover', 'my_event088_door_hole', 'my_event088_door_open', 'my_event088_door_close', 'my_event088_door_01', 'my_event088_door_out', 'ColliderTemp_gamemachine'},
         'presetId': 'official-carrier-lobby',
         'stageId': 'carrier_lobby_stage',
         'name': '母舰场景：飞空母舰 · 船舱大厅',
         'stageName': '飞空母舰 · 船舱大厅',
         'defaultActor': 'aris_battle',
-        'visitors': ['aris_battle', 'kei', 'momoi_coat', 'midori_coat', 'toki_battle'],
-        'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV'},
+        # ALL 9 official Carrier Lobby characters:
+        # 1F Lounge (5): aris_battle, kei, momoi_coat, midori_coat, yuzu_battle
+        # 2F Kitchen/Dining Balcony (4): rio_battle, himari_battle, toki_battle, eimi_battle
+        'visitors': ['aris_battle', 'kei', 'momoi_coat', 'midori_coat', 'yuzu_battle', 'rio_battle', 'himari_battle', 'toki_battle', 'eimi_battle'],
+        'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV', 'FX'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'Carrier_Lobby_backupground'},
         'floorKeywords': ('floor', 'path', 'lobby'),
-        'idleLines': ['欢迎来到飞空母舰船舱大厅！', '厨房和休息区都在这里哦 ♪', '爱丽丝随时准备出发冒险！'],
+        'explicitOrigin': (0.0, 0.0, 0.0),
+        'lobbyMultiFloor': True,
+        'idleLines': ['欢迎来到飞空母舰船舱大厅！', '二楼有厨房和休息餐桌，一楼可以一起打游戏哦 ♪', '爱丽丝和大家随时准备出发冒险！'],
     },
     # ===== Minigame DreamMaker (2 rooms) =====
     {
@@ -241,7 +392,13 @@ SCENES = [
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'DreamMaker_836_bg_01'},
         'rotY_deg': 180,
         'clipMeshFrontX': ('DreamMaker_836_mainroom_01', 3.85, 0.12),
+        'rawDescription': '恢复原版排练室右侧完整墙面',
         'floorKeywords': ('mainroom', 'floor', 'room'),
+        'explicitWalkBounds': {'minX': -3.45, 'maxX': 3.35, 'minZ': -2.55, 'maxZ': 2.45},
+        'explicitSpawn': {'x': 0.2, 'z': 1.35, 'yaw': 0},
+        'autoObstacles': True,
+        'obstacleSkipKeywords': ('mainroom', 'door', 'clock', 'aircon', 'note', 'sheetmusic'),
+        'obstaclePad': 0.08,
         'idleLines': ['大家准备好了吗？再来合奏一遍吧！', '贝斯和鼓点的节奏配合得不错呢 ♪', '学园祭的正式演出一定会成功的！'],
     },
     {
@@ -259,7 +416,16 @@ SCENES = [
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'DreamMaker_836_bg_01'},
         'rotY_deg': 180,
         'clipMeshFrontX': ('DreamMaker_836_mainroom_01', 3.85, 0.12),
+        'rawDescription': '恢复原版排练室右侧完整墙面',
+        'fallbackMaterials': {
+            'Dreammaker_836_Desserttable': ['DreamMaker_836_studytable', 'DreamMaker_836_studytable_a', 'DreamMaker_836_desserttable'],
+        },
         'floorKeywords': ('mainroom', 'floor', 'room'),
+        'explicitWalkBounds': {'minX': -3.45, 'maxX': 3.35, 'minZ': -2.55, 'maxZ': 2.45},
+        'explicitSpawn': {'x': 0.85, 'z': 1.45, 'yaw': -0.4},
+        'autoObstacles': True,
+        'obstacleSkipKeywords': ('mainroom', 'door', 'clock', 'aircon', 'note', 'sheetmusic'),
+        'obstaclePad': 0.08,
         'idleLines': ['排练辛苦啦，一起吃薄荷巧克力甜点吧 ♪', '甜品补充完能量继续加油！', '这个味道真让人放松呢 ♡'],
     },
     # ===== Minigame Shooting (1 courtyard) =====
@@ -277,10 +443,25 @@ SCENES = [
         'visitors': ['aris_maid', 'momoi_maid', 'midori_maid', 'yuzu_maid'],
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'ScenePPV', 'Timeline_FX_Door_Open', 'FX_Minigame_Shooting_Bg_Local'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'p01_roof_01', 'backwall_01'},
+        'rawKeepNames': {'p01_roof_01', 'backwall_01'},
+        'rawDescription': '恢复未裁切的完整旧宅长廊、屋顶与后墙',
         'cropBox': (-3.5, 3.5, -9.5, 7.5),
         'strictCropProps': True,
         'floorKeywords': ('maintop', 'carpet', 'floor', 'ground', 'tile'),
-        'idleLines': ['旧宅长廊里好像藏着不少机关呢！', '女仆队出发，开始清扫作战！', '小心周围的障碍物哦 ♪'],
+        'yOffsets': {
+            'p02_floor_02': 0.008,
+            'p02_floor_01': 0.015,
+            'p02_carpet_01': 0.018,
+            'p01_carpet_01': 0.018,
+            'ao_': 0.022,
+        },
+        'mansionLampGlows': True,
+        'explicitWalkBounds': {'minX': -1.65, 'maxX': 1.65, 'minZ': -6.2, 'maxZ': 5.6},
+        'explicitSpawn': {'x': 0.0, 'z': 0.6, 'yaw': 0},
+        'autoObstacles': True,
+        'obstacleSkipKeywords': ('maintop', 'carpet', 'floor', 'wall', 'roof', 'ao_', 'pillar_02_e', 'frame', 'curtain'),
+        'obstaclePad': 0.06,
+        'idleLines': ['旧宅长廊里好像藏着不少机关呢！', '女仆队出发，开始清扫作战！', '壁灯亮着真有洋馆的气氛 ♪'],
     },
     # ===== Minigame Defense (1 beach stage) =====
     {
@@ -298,6 +479,18 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'Effect'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad'},
         'floorKeywords': ('beachstage', 'sand', 'ground', 'floor'),
+        'beachWaterPlane': True,
+        'explicitWalkBounds': {'minX': -6.2, 'maxX': 6.2, 'minZ': -8.2, 'maxZ': 8.2},
+        'explicitSpawn': {'x': 0.0, 'z': 0.5, 'yaw': 0},
+        'explicitObstacles': [
+            {'id': 'beach_tiki_bar', 'minX': -6.8, 'maxX': -3.6, 'minZ': 2.2, 'maxZ': 5.6},
+            {'id': 'beach_center_umbrella', 'minX': -4.6, 'maxX': -2.4, 'minZ': -0.8, 'maxZ': 1.4},
+            {'id': 'beach_center_seating', 'minX': 2.2, 'maxX': 4.6, 'minZ': -1.8, 'maxZ': 0.6},
+            {'id': 'beach_center_palm', 'minX': -1.2, 'maxX': 1.2, 'minZ': -4.4, 'maxZ': -2.0},
+        ],
+        'autoObstacles': True,
+        'obstacleSkipKeywords': ('beachstage_0', 'tile', 'sand', 'ground', 'floor', 'road', 'water', 'tube', 'starfish', 'shell'),
+        'obstaclePad': 0.08,
         'idleLines': ['海风吹得好舒服，守好这片沙滩吧！', '海面上飘着泳圈呢 ♪', '夏天的海滨防线一切正常！'],
     },
     # ===== Minigame Janken (2 arenas: Day & Night) =====
@@ -316,7 +509,14 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'FX_Janken_MiniGame_858_Zone1_01'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'MiniGame_858_Zone1_sky', 'MiniGame_858_Zone1_cloud_cutout_01', 'MiniGame_858_Zone1_cloud_alpha_01'},
         'rotY_deg': 180,
+        'clipMeshX': ('MiniGame_858_Zone1_sea', -6.02, 6.02),
+        'rawDescription': '恢复原版超出沙滩两侧边缘的海面网格',
         'floorKeywords': ('ground', 'floor'),
+        'explicitWalkBounds': {'minX': -5.1, 'maxX': 5.1, 'minZ': 0.95, 'maxZ': 4.85},
+        'explicitSpawn': {'x': -0.5, 'z': 2.5, 'yaw': 0},
+        'explicitObstacles': [
+            {'id': 'palm_trunk_left', 'minX': -2.75, 'maxX': -1.45, 'minZ': -0.60, 'maxZ': 0.85},
+        ],
         'idleLines': ['剪刀、石头、布！老师要出什么呢？', '晴朗的天气真适合在外面玩猜拳 ♪', '伊吹这次一定会赢的！'],
     },
     {
@@ -335,7 +535,14 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'FX_Janken_MiniGame_858_Zone2_01'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'MiniGame_858_Zone1_sky', 'MiniGame_858_Zone1_sky_n', 'MiniGame_858_Zone2_cloud_alpha_01', 'MiniGame_858_Zone2_cloud_alpha_02', 'MiniGame_858_Zone1_cloud_cutout_01', 'MiniGame_858_Zone1_cloud_alpha_01'},
         'rotY_deg': 180,
+        'clipMeshX': ('MiniGame_858_Zone1_sea', -6.02, 6.02),
+        'rawDescription': '恢复原版超出沙滩两侧边缘的海面网格',
         'floorKeywords': ('ground', 'floor'),
+        'explicitWalkBounds': {'minX': -5.1, 'maxX': 5.1, 'minZ': 0.95, 'maxZ': 4.85},
+        'explicitSpawn': {'x': -0.5, 'z': 2.5, 'yaw': 0},
+        'explicitObstacles': [
+            {'id': 'palm_trunk_left', 'minX': -2.75, 'maxX': -1.45, 'minZ': -0.60, 'maxZ': 0.85},
+        ],
         'idleLines': ['晚上的场地也很有气氛呢！', '再来最后一局猜拳决胜负吧 ♪', '夜风吹过来凉丝丝的…'],
     },
 ]
@@ -344,6 +551,7 @@ SCENES = [
 def walk_transform_tree(root_tr, skip_subtrees, force_root_active=False):
     """Yield (go, tr, world_matrix) for active nodes in subtree."""
     out = []
+
     def rec(tr, parent_m, is_root=False):
         go = tr.m_GameObject.read()
         if not is_root and not go.m_IsActive:
@@ -357,88 +565,160 @@ def walk_transform_tree(root_tr, skip_subtrees, force_root_active=False):
                 rec(ch.read(), m, False)
             except Exception:
                 pass
+
     rec(root_tr, np.eye(4, dtype=np.float64), is_root=force_root_active)
     return out
 
 
-def export_group(group_name, configs):
-    if group_name == 'iaworldraid':
-        root_bundles = sorted({str(SEL / c['bundle']) for c in configs})
-        dep_bundles = collect_deps(root_bundles, max_depth=3)
-    else:
-        # Load all fresh r98 minigame bundles for this group + common textures
-        g_pats = {
-            'dreammaker': ['*dreammaker*'],
-            'shooting': ['*shooting*', '*oldmansion*'],
-            'defense': ['*defense*', '*beach*'],
-            'janken': ['*janken*'],
-        }[group_name]
-        dep_bundles = []
-        for gp in g_pats:
-            dep_bundles.extend(sorted(R98_MINI.glob(gp + '.bundle')))
-        # Also include any matching selected bundles as fallback for shared shaders/textures
-        dep_bundles = sorted(set(dep_bundles))
-    print(f'\n[{group_name}] Loading {len(dep_bundles)} bundles for {len(configs)} scenes...')
-    env = UnityPy.load(*map(str, dep_bundles))
-    mesh_decode_cache = {}
-    results = []
+def clip_triangles_x(p_g, nrm_u, uv_u, tris, x_min, x_max):
+    """Exact Sutherland-Hodgman polygon clipping against X in [x_min, x_max] so water edges are razor-sharp!"""
+    out_p = []
+    out_n = []
+    out_u = []
+    out_t = []
 
-    for cfg in configs:
-        stage_id = cfg['stageId']
-        skip_subtrees = set(cfg.get('skipSubtrees', set()))
-        skip_names = set(cfg.get('skipNames', set()))
+    def clip_plane(poly, axis_val, keep_ge):
+        if not poly:
+            return []
+        res = []
+        n = len(poly)
+        for i in range(n):
+            a = poly[i]
+            b = poly[(i + 1) % n]
+            da = (a[0][0] - axis_val) if keep_ge else (axis_val - a[0][0])
+            db = (b[0][0] - axis_val) if keep_ge else (axis_val - b[0][0])
+            in_a = da >= -1e-6
+            in_b = db >= -1e-6
+            if in_a and in_b:
+                res.append(b)
+            elif in_a and not in_b:
+                t = da / (da - db) if abs(da - db) > 1e-9 else 0.0
+                p_i = a[0] + t * (b[0] - a[0])
+                n_i = (a[1] + t * (b[1] - a[1])) if a[1] is not None else None
+                u_i = (a[2] + t * (b[2] - a[2])) if a[2] is not None else None
+                res.append((p_i, n_i, u_i))
+            elif not in_a and in_b:
+                t = da / (da - db) if abs(da - db) > 1e-9 else 0.0
+                p_i = a[0] + t * (b[0] - a[0])
+                n_i = (a[1] + t * (b[1] - a[1])) if a[1] is not None else None
+                u_i = (a[2] + t * (b[2] - a[2])) if a[2] is not None else None
+                res.append((p_i, n_i, u_i))
+                res.append(b)
+        return res
+
+    for tri in tris:
+        poly = [
+            (
+                p_g[idx].astype(np.float64),
+                nrm_u[idx].astype(np.float64) if nrm_u is not None else None,
+                uv_u[idx].astype(np.float64) if uv_u is not None else None,
+            )
+            for idx in tri
+        ]
+        poly = clip_plane(poly, x_min, True)
+        poly = clip_plane(poly, x_max, False)
+        if len(poly) < 3:
+            continue
+        base = len(out_p)
+        for v in poly:
+            out_p.append(v[0])
+            if nrm_u is not None:
+                out_n.append(v[1])
+            if uv_u is not None:
+                out_u.append(v[2])
+        for k in range(1, len(poly) - 1):
+            out_t.append([base, base + k, base + k + 1])
+
+    if not out_t:
+        return None, None, None, None
+    return (
+        np.array(out_p, dtype=np.float32),
+        np.array(out_n, dtype=np.float32) if nrm_u is not None else None,
+        np.array(out_u, dtype=np.float32) if uv_u is not None else None,
+        np.array(out_t, dtype=np.uint32),
+    )
+
+
+def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=False):
+    stage_id = cfg['stageId'] + ('_raw' if raw_mode else '')
+    skip_subtrees = set(cfg.get('skipSubtrees', set()))
+    skip_names = set(cfg.get('skipNames', set()))
+    if raw_mode:
+        for kn in cfg.get('rawKeepNames', set()):
+            skip_names.discard(kn)
+        crop_box = None
+        strict_crop = False
+        clip_front = None
+        clip_x = None
+    else:
         crop_box = cfg.get('cropBox')
         strict_crop = cfg.get('strictCropProps', False)
+        clip_front = cfg.get('clipMeshFrontX')
+        clip_x = cfg.get('clipMeshX')
 
-        # Locate root Transform
-        root_tr = None
-        force_root = False
-        if cfg['kind'] == 'prefab':
-            cm = cfg['containerMatch'].lower()
-            for cn, pp in env.container.items():
-                if cm in cn.lower():
-                    pgo = pp.read()
-                    ptr = next((c.component.read() for c in pgo.m_Component if c.component.deref().type.name == 'Transform'), None)
-                    if cfg['subtree']:
-                        for ch in ptr.m_Children:
-                            ct = ch.read()
-                            if ct.m_GameObject.read().m_Name == cfg['subtree']:
-                                root_tr = ct
-                                break
-                    else:
-                        root_tr = ptr
-                    break
-        else:
-            # Unity scene: find root GameObject matching cfg['subtree']
-            force_root = True
-            for obj in env.objects:
-                if obj.type.name == 'GameObject':
-                    g = obj.read()
-                    if g.m_Name == cfg['subtree']:
-                        tr = next((c.component.read() for c in g.m_Component if c.component.deref().type.name == 'Transform'), None)
-                        if tr and tr.m_Father.path_id == 0:
-                            root_tr = tr
+    # Locate root Transform
+    root_tr = None
+    force_root = False
+    if cfg['kind'] == 'prefab':
+        cm = cfg['containerMatch'].lower()
+        for cn, pp in env.container.items():
+            if cm in cn.lower():
+                pgo = pp.read()
+                ptr = next((c.component.read() for c in pgo.m_Component if c.component.deref().type.name == 'Transform'), None)
+                if cfg['subtree']:
+                    for ch in ptr.m_Children:
+                        ct = ch.read()
+                        if ct.m_GameObject.read().m_Name == cfg['subtree']:
+                            root_tr = ct
                             break
+                else:
+                    root_tr = ptr
+                break
+    else:
+        force_root = True
+        for obj in env.objects:
+            if obj.type.name == 'GameObject':
+                g = obj.read()
+                if g.m_Name == cfg['subtree']:
+                    tr = next((c.component.read() for c in g.m_Component if c.component.deref().type.name == 'Transform'), None)
+                    if tr and tr.m_Father.path_id == 0:
+                        root_tr = tr
+                        break
 
-        if root_tr is None:
-            print(f'  [WARN] Root not found for {stage_id}')
-            continue
+    if root_tr is None:
+        print(f'  [WARN] Root not found for {stage_id}')
+        return None
 
-        # Reset root's own translation so room is near origin before auto-centering
-        nodes_list = walk_transform_tree(root_tr, skip_subtrees, force_root_active=force_root)
-        root_inv = np.linalg.inv(local_mat(root_tr))
+    nodes_list = walk_transform_tree(root_tr, skip_subtrees, force_root_active=force_root)
+    root_inv = np.linalg.inv(local_mat(root_tr))
 
-        # Pass 1: collect renderables & compute bounds to auto-center XZ and floor Y=0
-        renderables = []
-        all_pts_min = np.array([1e9, 1e9, 1e9])
-        all_pts_max = np.array([-1e9, -1e9, -1e9])
-        floor_ys = []
-        floor_xs = []
-        floor_zs = []
-        f_kws = cfg.get('floorKeywords', ('floor', 'ground', 'deck'))
+    # Optional extra mounted furniture prefab (e.g. Carrier_Prop_LobbyPackage in Carrier_Lobby!)
+    extra_nodes = []
+    if cfg.get('extraPrefabMatch'):
+        epm = cfg['extraPrefabMatch'].lower()
+        ep_skip_sub = set(cfg.get('extraSkipSubtrees', set()))
+        for cn, pp in env.container.items():
+            if epm in cn.lower():
+                ego = pp.read()
+                etr = next((c.component.read() for c in ego.m_Component if c.component.deref().type.name == 'Transform'), None)
+                if etr:
+                    extra_nodes = walk_transform_tree(etr, ep_skip_sub, force_root_active=True)
+                break
 
-        for go, tr, wm_raw in nodes_list:
-            if go.m_Name in skip_names or is_outline_name(go.m_Name):
+    # Pass 1: collect renderables (both MeshFilter+MeshRenderer AND SkinnedMeshRenderer!)
+    renderables = []
+    all_pts_min = np.array([1e9, 1e9, 1e9])
+    all_pts_max = np.array([-1e9, -1e9, -1e9])
+    floor_ys = []
+    floor_xs = []
+    floor_zs = []
+    f_kws = cfg.get('floorKeywords', ('floor', 'ground', 'deck'))
+    extra_skip_names = set(cfg.get('extraSkipNames', set()))
+
+    def collect_nodes(nlist, base_inv, is_extra=False):
+        nonlocal all_pts_min, all_pts_max
+        for go, tr, wm_raw in nlist:
+            if go.m_Name in skip_names or (is_extra and go.m_Name in extra_skip_names) or is_outline_name(go.m_Name):
                 continue
             if go.m_Layer == 9:
                 continue
@@ -449,14 +729,30 @@ def export_group(group_name, configs):
                     comps[tn] = c.component
                 except Exception:
                     pass
-            if 'MeshFilter' not in comps or 'MeshRenderer' not in comps:
+            mesh_pptr = None
+            mats = None
+            is_batched = False
+            sb = None
+            if 'MeshFilter' in comps and 'MeshRenderer' in comps:
+                mf = comps['MeshFilter'].read()
+                mr = comps['MeshRenderer'].read()
+                if not mr.m_Enabled or not mf.m_Mesh.path_id:
+                    continue
+                mesh_pptr = mf.m_Mesh
+                mats = mr.m_Materials
+                sb = getattr(mr, 'm_StaticBatchInfo', None)
+                is_batched = bool(sb and sb.subMeshCount > 0)
+            elif 'SkinnedMeshRenderer' in comps:
+                smr = comps['SkinnedMeshRenderer'].read()
+                if not smr.m_Enabled or not smr.m_Mesh.path_id:
+                    continue
+                mesh_pptr = smr.m_Mesh
+                mats = smr.m_Materials
+            else:
                 continue
-            mf = comps['MeshFilter'].read()
-            mr = comps['MeshRenderer'].read()
-            if not mr.m_Enabled or not mf.m_Mesh.path_id:
-                continue
+
             try:
-                mesh_obj = mf.m_Mesh.deref()
+                mesh_obj = mesh_pptr.deref()
             except Exception:
                 continue
             mkey = (mesh_obj.assets_file.name, mesh_obj.path_id)
@@ -465,16 +761,13 @@ def export_group(group_name, configs):
             pos, nrm, uv0, submeshes = mesh_decode_cache[mkey]
             if pos is None or len(pos) == 0:
                 continue
-            wm = root_inv @ wm_raw
-            sb = getattr(mr, 'm_StaticBatchInfo', None)
-            is_batched = bool(sb and sb.subMeshCount > 0)
+            wm = base_inv @ wm_raw
             if is_batched:
-                wm = root_inv
+                wm = base_inv
                 sub_indices = list(range(sb.firstSubMesh, sb.firstSubMesh + sb.subMeshCount))
             else:
                 sub_indices = list(range(len(submeshes)))
 
-            # Sample bounds
             all_idx = np.concatenate([submeshes[i] for i in sub_indices if i < len(submeshes) and len(submeshes[i]) >= 3]) if sub_indices else np.empty(0, dtype=np.uint32)
             if len(all_idx) < 3:
                 continue
@@ -482,26 +775,32 @@ def export_group(group_name, configs):
             pw = (np.hstack([pos[u].astype(np.float64), np.ones((len(u), 1))]) @ wm.T)[:, :3]
             bmin = pw.min(axis=0)
             bmax = pw.max(axis=0)
-            # Ignore absurd distant skyboxes (> 80m span)
             span = bmax - bmin
-            if span[0] > 90 or span[2] > 90:
+            if not raw_mode and (span[0] > 90 or span[2] > 90):
                 continue
             all_pts_min = np.minimum(all_pts_min, bmin)
             all_pts_max = np.maximum(all_pts_max, bmax)
             nl = go.m_Name.lower()
-            if any(k in nl for k in f_kws):
+            if not is_extra and any(k in nl for k in f_kws):
                 if cfg.get('floorUseMinY'):
                     floor_ys.append(float(bmin[1]))
                 else:
                     floor_ys.append(float(np.percentile(pw[:, 1], 15)))
                 floor_xs.extend([float(bmin[0]), float(bmax[0])])
                 floor_zs.extend([float(bmin[2]), float(bmax[2])])
-            renderables.append((go, mr, pos, nrm, uv0, submeshes, sub_indices, wm, bmin, bmax))
+            renderables.append((go, mats, pos, nrm, uv0, submeshes, sub_indices, wm, bmin, bmax, is_extra))
 
-        if not renderables:
-            print(f'  [WARN] No renderable meshes for {stage_id}')
-            continue
+    collect_nodes(nodes_list, root_inv, is_extra=False)
+    if extra_nodes:
+        collect_nodes(extra_nodes, np.eye(4, dtype=np.float64), is_extra=True)
 
+    if not renderables:
+        print(f'  [WARN] No renderable meshes for {stage_id}')
+        return None
+
+    if cfg.get('explicitOrigin') is not None:
+        OX, OY, OZ = cfg['explicitOrigin']
+    else:
         if floor_xs and floor_zs:
             OX = 0.5 * (min(floor_xs) + max(floor_xs))
             OZ = 0.5 * (min(floor_zs) + max(floor_zs))
@@ -510,435 +809,823 @@ def export_group(group_name, configs):
             OZ = 0.5 * (all_pts_min[2] + all_pts_max[2])
         OY = float(np.median(floor_ys)) if floor_ys else float(all_pts_min[1])
 
-        # Build GLB buffers/textures/materials
-        bin_buf = bytearray()
-        buffer_views = []
-        accessors = []
-        images = []
-        textures = []
-        samplers = [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}]
-        materials = []
-        meshes_gltf = []
-        nodes_gltf = []
-        tex_cache = {}
-        mat_cache = {}
+    # Build GLB buffers/textures/materials
+    bin_buf = bytearray()
+    buffer_views = []
+    accessors = []
+    images = []
+    textures = []
+    samplers = [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}]
+    materials = []
+    meshes_gltf = []
+    nodes_gltf = []
+    tex_cache = {}
+    mat_cache = {}
 
-        def add_view(data_bytes, target=None):
-            while len(bin_buf) % 4 != 0:
-                bin_buf.append(0)
-            off = len(bin_buf)
-            bin_buf.extend(data_bytes)
-            bv = {'buffer': 0, 'byteOffset': off, 'byteLength': len(data_bytes)}
-            if target:
-                bv['target'] = target
-            idx = len(buffer_views)
-            buffer_views.append(bv)
-            return idx
+    def add_view(data_bytes, target=None):
+        while len(bin_buf) % 4 != 0:
+            bin_buf.append(0)
+        off = len(bin_buf)
+        bin_buf.extend(data_bytes)
+        bv = {'buffer': 0, 'byteOffset': off, 'byteLength': len(data_bytes)}
+        if target:
+            bv['target'] = target
+        idx = len(buffer_views)
+        buffer_views.append(bv)
+        return idx
 
-        def add_accessor(arr, comp_type, acc_type, target=None, with_minmax=False):
-            bv = add_view(arr.tobytes(), target=target)
-            acc = {
-                'bufferView': bv,
-                'componentType': comp_type,
-                'count': len(arr),
-                'type': acc_type,
-            }
-            if with_minmax and len(arr):
-                if arr.ndim == 1:
-                    acc['min'] = [float(arr.min())]
-                    acc['max'] = [float(arr.max())]
-                else:
-                    acc['min'] = [float(x) for x in arr.min(axis=0)]
-                    acc['max'] = [float(x) for x in arr.max(axis=0)]
-            idx = len(accessors)
-            accessors.append(acc)
-            return idx
+    def add_accessor(arr, comp_type, acc_type, target=None, with_minmax=False):
+        bv = add_view(arr.tobytes(), target=target)
+        acc = {
+            'bufferView': bv,
+            'componentType': comp_type,
+            'count': len(arr),
+            'type': acc_type,
+        }
+        if with_minmax and len(arr):
+            if arr.ndim == 1:
+                acc['min'] = [float(arr.min())]
+                acc['max'] = [float(arr.max())]
+            else:
+                acc['min'] = [float(x) for x in arr.min(axis=0)]
+                acc['max'] = [float(x) for x in arr.max(axis=0)]
+        idx = len(accessors)
+        accessors.append(acc)
+        return idx
 
-        def get_texture(tex_pptr, opaque_rgb=False):
-            if not tex_pptr or not tex_pptr.path_id:
-                return None, False
-            try:
-                tobj = tex_pptr.deref()
-            except Exception:
-                return None, False
-            tkey = (tobj.assets_file.name, tobj.path_id, opaque_rgb)
-            if tkey in tex_cache:
-                return tex_cache[tkey]
-            try:
-                td = tobj.read()
-                pil = td.image.convert('RGB' if opaque_rgb else 'RGBA')
-                if pil.width > 1024 or pil.height > 1024:
-                    pil.thumbnail((1024, 1024), Image.LANCZOS)
-                has_alpha = False
-                if not opaque_rgb:
-                    a_ext = pil.getchannel('A').getextrema()
-                    has_alpha = a_ext[0] < 245
-                buf = io.BytesIO()
-                pil.save(buf, format='PNG', optimize=True)
-                bv = add_view(buf.getvalue())
-                img_i = len(images)
-                images.append({'bufferView': bv, 'mimeType': 'image/png'})
-                tex_i = len(textures)
-                textures.append({'sampler': 0, 'source': img_i})
-                tex_cache[tkey] = (tex_i, has_alpha)
-                return tex_i, has_alpha
-            except Exception:
-                tex_cache[tkey] = (None, False)
-                return None, False
+    def add_png_texture(png_bytes):
+        bv = add_view(png_bytes)
+        img_i = len(images)
+        images.append({'bufferView': bv, 'mimeType': 'image/png'})
+        tex_i = len(textures)
+        textures.append({'sampler': 0, 'source': img_i})
+        return tex_i
 
-        def get_material(mat_pptr, go_name):
-            if not mat_pptr or not mat_pptr.path_id:
-                return None
+    def get_texture(tex_pptr, opaque_rgb=False):
+        if not tex_pptr or not tex_pptr.path_id:
+            return None, False
+        try:
+            tobj = tex_pptr.deref()
+        except Exception:
+            return None, False
+        tkey = (tobj.assets_file.name, tobj.path_id, opaque_rgb)
+        if tkey in tex_cache:
+            return tex_cache[tkey]
+        try:
+            td = tobj.read()
+            pil = td.image.convert('RGB' if opaque_rgb else 'RGBA')
+            if pil.width > 1024 or pil.height > 1024:
+                pil.thumbnail((1024, 1024), Image.LANCZOS)
+            has_alpha = False
+            if not opaque_rgb:
+                a_ext = pil.getchannel('A').getextrema()
+                has_alpha = a_ext[0] < 245
+            buf = io.BytesIO()
+            pil.save(buf, format='PNG', optimize=True)
+            tex_i = add_png_texture(buf.getvalue())
+            tex_cache[tkey] = (tex_i, has_alpha)
+            return tex_i, has_alpha
+        except Exception:
+            tex_cache[tkey] = (None, False)
+            return None, False
+
+    fallback_mats = cfg.get('fallbackMaterials', {})
+
+    def get_material(mat_pptr, go_name, mat_slot=0):
+        mobj = None
+        if mat_pptr and mat_pptr.path_id:
             try:
                 mobj = mat_pptr.deref()
             except Exception:
-                return None
-            mkey = (mobj.assets_file.name, mobj.path_id)
-            if mkey in mat_cache:
-                return mat_cache[mkey]
-            md = mobj.read()
-            mname = md.m_Name or 'mat'
-            nl = mname.lower()
-            gnl = go_name.lower()
-            if nl in ('sb_03_oldmansion_floor', 'shooting_test_01'):
-                mat_cache[mkey] = None
-                return None
-            # Special animated tropical ocean shader for Janken Day & Night sea meshes
-            if nl in ('minigame_858_sea', 'minigame_858_sea_n'):
-                is_night_sea = (nl == 'minigame_858_sea_n')
-                mat = {
-                    'name': mname,
-                    'pbrMetallicRoughness': {
-                        'baseColorFactor': [0.06, 0.20, 0.44, 1.0] if is_night_sea else [0.16, 0.62, 0.86, 1.0],
-                        'metallicFactor': 0.0,
-                        'roughnessFactor': 1.0,
-                    },
-                    'extensions': {'KHR_materials_unlit': {}},
-                    'alphaMode': 'OPAQUE',
-                    'doubleSided': True,
-                    'extras': {
-                        'BA_harborWater': {
-                            'deepColor': [0.03, 0.11, 0.28] if is_night_sea else [0.08, 0.44, 0.72],
-                            'shallowColor': [0.09, 0.24, 0.50] if is_night_sea else [0.22, 0.72, 0.90],
-                            'foamColor': [0.28, 0.48, 0.78] if is_night_sea else [0.76, 0.95, 1.00],
-                            'sparkleColor': [0.32, 0.54, 0.84] if is_night_sea else [0.86, 0.98, 1.00],
-                            'speed': 0.45 if is_night_sea else 0.55,
-                        },
-                    },
-                }
-                midx = len(materials)
-                materials.append(mat)
-                mat_cache[mkey] = midx
-                return midx
-            sp = md.m_SavedProperties
-            tex_map = {k: v.m_Texture for k, v in sp.m_TexEnvs}
-            col_map = {k: v for k, v in sp.m_Colors}
-            flt_map = {k: v for k, v in sp.m_Floats}
+                mobj = None
+        if mobj is None and go_name in fallback_mats:
+            fnames = fallback_mats[go_name]
+            if mat_slot < len(fnames):
+                mobj = env_mats_by_name.get(fnames[mat_slot].lower())
+        if mobj is None:
+            return None
 
-            main_tex_pptr = tex_map.get('_MainTex') or tex_map.get('_BaseMap')
-            if not main_tex_pptr or not main_tex_pptr.path_id:
-                for k, tp in tex_map.items():
-                    if tp and tp.path_id and 'noise' not in k.lower() and 'mask' not in k.lower() and 'lightmap' not in k.lower():
-                        main_tex_pptr = tp
-                        break
+        mkey = (mobj.assets_file.name, mobj.path_id, go_name if go_name.endswith('_e') else '')
+        if mkey in mat_cache:
+            return mat_cache[mkey]
+        md = mobj.read()
+        mname = md.m_Name or 'mat'
+        nl = mname.lower()
+        gnl = go_name.lower()
+        if nl in ('sb_03_oldmansion_floor', 'shooting_test_01') or is_outline_name(mname):
+            mat_cache[mkey] = None
+            return None
 
-            # Determine shader/alpha behavior cleanly BEFORE encoding texture!
-            shader_name = ''
-            try:
-                if md.m_Shader and md.m_Shader.path_id:
-                    sd = md.m_Shader.read()
-                    shader_name = (getattr(sd, 'm_Name', '') or getattr(getattr(sd, 'm_ParsedForm', None), 'm_Name', '') or '').lower()
-            except Exception:
-                pass
-
-            c = col_map.get('_Color') or col_map.get('_BaseColor') or col_map.get('_TintColor')
-            if c is not None:
-                base_col = [float(c.r), float(c.g), float(c.b), float(c.a)]
-            else:
-                base_col = [1.0, 1.0, 1.0, 1.0]
-
-            # Guard against untextured opaque FX blocker planes/cones
-            is_fx = ('fx_' in nl or 'fx_' in gnl or ('light' in nl and 'beam' in nl) or 'shining' in nl or 'glow' in nl or 'additive' in shader_name or '_add' in nl)
-            src_blend = int(flt_map.get('_SrcBlend', 1))
-            dst_blend = int(flt_map.get('_DstBlend', 0))
-            is_additive = (dst_blend == 1 and src_blend in (1, 5)) or 'add' in shader_name or '_add' in nl
-            is_blend = (dst_blend == 10 and src_blend == 5) or 'transparent' in shader_name or 'glass' in nl or 'water' in nl or base_col[3] < 0.98
-            # IMPORTANT: BA E-Standard opaque textures pack specular/emissive in Alpha!
-            # Only treat as cutout MASK when shader/material explicitly declares AlphaClip/Cutout/_a suffix.
-            is_cutout = (not is_blend and not is_additive) and (
-                'cutout' in shader_name
-                or flt_map.get('_AlphaClip', 0) > 0.5
-                or nl.endswith('_a')
-                or nl.endswith('_a2')
-                or '_alpha' in nl
-                or 'minigame_858_zone' in nl and '_obj_' in nl
-            )
-
-            want_opaque_rgb = not (is_additive or is_blend or is_cutout)
-            tex_idx, _has_alpha = get_texture(main_tex_pptr, opaque_rgb=want_opaque_rgb)
-
-            if is_fx and tex_idx is None:
-                mat_cache[mkey] = None
-                return None
-
-            alpha_mode = 'OPAQUE'
-            double_sided = False
-            extras = {}
-            if is_additive:
-                alpha_mode = 'BLEND'
-                base_col[3] = min(0.55, max(0.15, base_col[3]))
-                double_sided = True
-                extras['BA_additive'] = True
-                extras['BA_depthWrite'] = False
-                extras['BA_fieldEmissive'] = True
-            elif is_blend:
-                alpha_mode = 'BLEND'
-                double_sided = True
-                extras['BA_depthWrite'] = False
-                if 'glass' in nl or 'glass' in gnl:
-                    base_col[3] = min(0.42, base_col[3])
-            elif is_cutout:
-                alpha_mode = 'MASK'
-                double_sided = True
-
-            # Lift dark untextured fallback slightly if needed, keep textured colors crisp
-            if tex_idx is not None and max(base_col[:3]) < 0.05:
-                base_col[0] = base_col[1] = base_col[2] = 1.0
-
-            pbr = {
-                'baseColorFactor': [round(float(min(1.0, max(0.0, x))), 4) for x in base_col],
-                'metallicFactor': 0.0,
-                'roughnessFactor': 1.0,
-            }
-            if tex_idx is not None:
-                pbr['baseColorTexture'] = {'index': tex_idx}
-
+        # Warm glowing bulb tint for Old Mansion wall sconces (p01_pillar_02_e)
+        if cfg.get('mansionLampGlows') and gnl.endswith('_e'):
             mat = {
-                'name': mname,
-                'pbrMetallicRoughness': pbr,
+                'name': mname + '_emissive',
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': [1.0, 0.94, 0.74, 1.0],
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
                 'extensions': {'KHR_materials_unlit': {}},
-                'alphaMode': alpha_mode,
-                'doubleSided': double_sided,
+                'alphaMode': 'OPAQUE',
+                'doubleSided': False,
+                'extras': {'BA_fieldEmissive': True},
             }
-            if alpha_mode == 'MASK':
-                mat['alphaCutoff'] = float(flt_map.get('_Cutoff', 0.5))
-            if extras:
-                mat['extras'] = extras
             midx = len(materials)
             materials.append(mat)
             mat_cache[mkey] = midx
             return midx
 
-        root_children = []
-        overall_min = np.array([1e9, 1e9, 1e9])
-        overall_max = np.array([-1e9, -1e9, -1e9])
-        total_tris = 0
+        # Special animated tropical ocean shader for Janken Day & Night sea meshes
+        if nl in ('minigame_858_sea', 'minigame_858_sea_n'):
+            is_night_sea = (nl == 'minigame_858_sea_n')
+            mat = {
+                'name': mname,
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': [0.06, 0.20, 0.44, 1.0] if is_night_sea else [0.16, 0.62, 0.86, 1.0],
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'OPAQUE',
+                'doubleSided': True,
+                'extras': {
+                    'BA_harborWater': {
+                        'deepColor': [0.03, 0.11, 0.28] if is_night_sea else [0.08, 0.44, 0.72],
+                        'shallowColor': [0.09, 0.24, 0.50] if is_night_sea else [0.22, 0.72, 0.90],
+                        'foamColor': [0.28, 0.48, 0.78] if is_night_sea else [0.76, 0.95, 1.00],
+                        'sparkleColor': [0.32, 0.54, 0.84] if is_night_sea else [0.86, 0.98, 1.00],
+                        'speed': 0.45 if is_night_sea else 0.55,
+                    },
+                },
+            }
+            midx = len(materials)
+            materials.append(mat)
+            mat_cache[mkey] = midx
+            return midx
 
-        rot_y_rad = math.radians(cfg.get('rotY_deg', 0.0))
-        cos_ry, sin_ry = math.cos(rot_y_rad), math.sin(rot_y_rad)
+        sp = md.m_SavedProperties
+        tex_map = {k: v.m_Texture for k, v in sp.m_TexEnvs}
+        col_map = {k: v for k, v in sp.m_Colors}
+        flt_map = {k: v for k, v in sp.m_Floats}
 
-        for go, mr, pos, nrm, uv0, submeshes, sub_indices, wm, bmin, bmax in renderables:
-            if crop_box and strict_crop:
-                cx0, cx1, cz0, cz1 = crop_box
-                # Convert Unity bounds to GLB coords (x - OX, y - OY, OZ - z)
-                gx0, gx1 = bmin[0] - OX, bmax[0] - OX
-                gz0, gz1 = OZ - bmax[2], OZ - bmin[2]
-                is_giant = (gx1 - gx0) > 26 or (gz1 - gz0) > 26
-                if not is_giant and (gx0 < cx0 - 0.5 or gx1 > cx1 + 0.5 or gz0 < cz0 - 0.5 or gz1 > cz1 + 0.5):
-                    continue
+        main_tex_pptr = tex_map.get('_MainTex') or tex_map.get('_BaseMap')
+        if not main_tex_pptr or not main_tex_pptr.path_id:
+            for k, tp in tex_map.items():
+                if tp and tp.path_id and 'noise' not in k.lower() and 'mask' not in k.lower() and 'lightmap' not in k.lower():
+                    main_tex_pptr = tp
+                    break
 
-            prims = []
-            for mat_slot, sm_i in enumerate(sub_indices):
-                if sm_i >= len(submeshes) or mat_slot >= len(mr.m_Materials):
-                    continue
-                raw_idx = submeshes[sm_i]
-                if len(raw_idx) < 3:
-                    continue
-                midx = get_material(mr.m_Materials[mat_slot], go.m_Name)
-                if midx is None:
-                    continue
-                uniq, inv = np.unique(raw_idx, return_inverse=True)
-                p_u = pos[uniq].astype(np.float64)
-                p_w = (np.hstack([p_u, np.ones((len(p_u), 1))]) @ wm.T)[:, :3]
-                px_raw = p_w[:, 0] - OX
-                py_raw = p_w[:, 1] - OY
-                pz_raw = OZ - p_w[:, 2]
+        shader_name = ''
+        try:
+            if md.m_Shader and md.m_Shader.path_id:
+                sd = md.m_Shader.read()
+                shader_name = (getattr(sd, 'm_Name', '') or getattr(getattr(sd, 'm_ParsedForm', None), 'm_Name', '') or '').lower()
+        except Exception:
+            pass
+
+        c = col_map.get('_Color') or col_map.get('_BaseColor') or col_map.get('_TintColor')
+        if c is not None:
+            base_col = [float(c.r), float(c.g), float(c.b), float(c.a)]
+        else:
+            base_col = [1.0, 1.0, 1.0, 1.0]
+
+        is_fx = ('fx_' in nl or 'fx_' in gnl or ('light' in nl and 'beam' in nl) or 'shining' in nl or 'glow' in nl or 'additive' in shader_name or '_add' in nl)
+        src_blend = int(flt_map.get('_SrcBlend', 1))
+        dst_blend = int(flt_map.get('_DstBlend', 0))
+        is_additive = (dst_blend == 1 and src_blend in (1, 5)) or 'add' in shader_name or '_add' in nl
+        is_blend = (dst_blend == 10 and src_blend == 5) or 'transparent' in shader_name or 'glass' in nl or 'water' in nl or base_col[3] < 0.98
+        is_cutout = (not is_blend and not is_additive) and (
+            'cutout' in shader_name
+            or flt_map.get('_AlphaClip', 0) > 0.5
+            or nl.endswith('_a')
+            or nl.endswith('_a2')
+            or '_alpha' in nl
+            or '_a_robby' in nl
+            or ('minigame_858_zone' in nl and '_obj_' in nl)
+        )
+
+        want_opaque_rgb = not (is_additive or is_blend or is_cutout)
+        tex_idx, _has_alpha = get_texture(main_tex_pptr, opaque_rgb=want_opaque_rgb)
+
+        if is_fx and tex_idx is None:
+            mat_cache[mkey] = None
+            return None
+
+        alpha_mode = 'OPAQUE'
+        double_sided = False
+        extras = {}
+        if is_additive:
+            alpha_mode = 'BLEND'
+            base_col[3] = min(0.55, max(0.15, base_col[3]))
+            double_sided = True
+            extras['BA_additive'] = True
+            extras['BA_depthWrite'] = False
+            extras['BA_fieldEmissive'] = True
+        elif is_blend:
+            alpha_mode = 'BLEND'
+            double_sided = True
+            extras['BA_depthWrite'] = False
+            if 'glass' in nl or 'glass' in gnl:
+                base_col[3] = min(0.42, base_col[3])
+        elif is_cutout:
+            alpha_mode = 'MASK'
+            double_sided = True
+
+        if tex_idx is not None and max(base_col[:3]) < 0.05:
+            base_col[0] = base_col[1] = base_col[2] = 1.0
+
+        pbr = {
+            'baseColorFactor': [round(float(min(1.0, max(0.0, x))), 4) for x in base_col],
+            'metallicFactor': 0.0,
+            'roughnessFactor': 1.0,
+        }
+        if tex_idx is not None:
+            pbr['baseColorTexture'] = {'index': tex_idx}
+
+        mat = {
+            'name': mname,
+            'pbrMetallicRoughness': pbr,
+            'extensions': {'KHR_materials_unlit': {}},
+            'alphaMode': alpha_mode,
+            'doubleSided': double_sided,
+        }
+        if alpha_mode == 'MASK':
+            mat['alphaCutoff'] = float(flt_map.get('_Cutoff', 0.5))
+        if extras:
+            mat['extras'] = extras
+        midx = len(materials)
+        materials.append(mat)
+        mat_cache[mkey] = midx
+        return midx
+
+    root_children = []
+    overall_min = np.array([1e9, 1e9, 1e9])
+    overall_max = np.array([-1e9, -1e9, -1e9])
+    total_tris = 0
+    exported_mesh_boxes = []  # (name, min_xyz, max_xyz, is_extra)
+    mansion_lamp_centers = []
+
+    rot_y_rad = math.radians(cfg.get('rotY_deg', 0.0))
+    cos_ry, sin_ry = math.cos(rot_y_rad), math.sin(rot_y_rad)
+    y_offsets = cfg.get('yOffsets', {})
+
+    for go, mats, pos, nrm, uv0, submeshes, sub_indices, wm, bmin, bmax, is_extra in renderables:
+        if crop_box and strict_crop:
+            cx0, cx1, cz0, cz1 = crop_box
+            gx0, gx1 = bmin[0] - OX, bmax[0] - OX
+            gz0, gz1 = OZ - bmax[2], OZ - bmin[2]
+            is_giant = (gx1 - gx0) > 26 or (gz1 - gz0) > 26
+            if not is_giant and (gx0 < cx0 - 0.5 or gx1 > cx1 + 0.5 or gz0 < cz0 - 0.5 or gz1 > cz1 + 0.5):
+                continue
+
+        # Compute Y-offset for Z-fighting fixes (e.g. Old Mansion carpets/floors)
+        dy_fix = 0.0
+        gnl = go.m_Name.lower()
+        for yk, yv in y_offsets.items():
+            if yk in gnl:
+                dy_fix = max(dy_fix, yv)
+
+        prims = []
+        go_min = np.array([1e9, 1e9, 1e9])
+        go_max = np.array([-1e9, -1e9, -1e9])
+
+        for mat_slot, sm_i in enumerate(sub_indices):
+            if sm_i >= len(submeshes):
+                continue
+            mat_pptr = mats[mat_slot] if mats and mat_slot < len(mats) else None
+            raw_idx = submeshes[sm_i]
+            if len(raw_idx) < 3:
+                continue
+            midx = get_material(mat_pptr, go.m_Name, mat_slot)
+            if midx is None:
+                continue
+            uniq, inv = np.unique(raw_idx, return_inverse=True)
+            p_u = pos[uniq].astype(np.float64)
+            p_w = (np.hstack([p_u, np.ones((len(p_u), 1))]) @ wm.T)[:, :3]
+            px_raw = p_w[:, 0] - OX
+            py_raw = p_w[:, 1] - OY + dy_fix
+            pz_raw = OZ - p_w[:, 2]
+            if rot_y_rad != 0.0:
+                px_rot = px_raw * cos_ry + pz_raw * sin_ry
+                pz_rot = -px_raw * sin_ry + pz_raw * cos_ry
+                p_g = np.column_stack([px_rot, py_raw, pz_rot]).astype(np.float32)
+            else:
+                p_g = np.column_stack([px_raw, py_raw, pz_raw]).astype(np.float32)
+
+            tris = inv.reshape(-1, 3)
+            det = np.linalg.det(wm[:3, :3])
+            if det > 0:
+                tris = tris[:, [0, 2, 1]]
+
+            # Compute normals & UVs before optional exact clipping
+            n_g = None
+            if nrm is not None:
+                n_u = nrm[uniq].astype(np.float64)
+                try:
+                    nm = np.linalg.inv(wm[:3, :3]).T
+                except Exception:
+                    nm = wm[:3, :3]
+                n_w = n_u @ nm.T
+                nx_raw, ny_raw, nz_raw = n_w[:, 0], n_w[:, 1], -n_w[:, 2]
                 if rot_y_rad != 0.0:
-                    px_rot = px_raw * cos_ry + pz_raw * sin_ry
-                    pz_rot = -px_raw * sin_ry + pz_raw * cos_ry
-                    p_g = np.column_stack([px_rot, py_raw, pz_rot]).astype(np.float32)
+                    n_g = np.column_stack([nx_raw * cos_ry + nz_raw * sin_ry, ny_raw, -nx_raw * sin_ry + nz_raw * cos_ry])
                 else:
-                    p_g = np.column_stack([px_raw, py_raw, pz_raw]).astype(np.float32)
+                    n_g = np.column_stack([nx_raw, ny_raw, nz_raw])
+                lens = np.linalg.norm(n_g, axis=1, keepdims=True)
+                n_g = np.where(lens > 1e-6, n_g / np.maximum(lens, 1e-6), np.array([0.0, 1.0, 0.0])).astype(np.float32)
 
-                tris = inv.reshape(-1, 3)
-                # Flip winding if reflection (Unity LH -> glTF RH flips Z, so det(wm[:3,:3]) > 0 needs flip)
-                det = np.linalg.det(wm[:3, :3])
-                if det > 0:
-                    tris = tris[:, [0, 2, 1]]
+            u_g = None
+            if uv0 is not None:
+                u_g = uv0[uniq].astype(np.float32).copy()
+                u_g[:, 1] = 1.0 - u_g[:, 1]
 
-                clip_front = cfg.get('clipMeshFrontX')
-                if clip_front and go.m_Name == clip_front[0]:
-                    _, fx_lim, fy_lim = clip_front
-                    tc = p_g[tris].mean(axis=1)
-                    keep = ~((tc[:, 0] > fx_lim) & (tc[:, 1] > fy_lim))
-                    tris = tris[keep]
-                    if len(tris) == 0:
-                        continue
-                    used_v, new_inv = np.unique(tris.reshape(-1), return_inverse=True)
-                    p_g = p_g[used_v]
-                    uniq = uniq[used_v]
-                    tris = new_inv.reshape(-1, 3)
+            if clip_front and go.m_Name == clip_front[0]:
+                _, fx_lim, fy_lim = clip_front
+                tc = p_g[tris].mean(axis=1)
+                keep = ~((tc[:, 0] > fx_lim) & (tc[:, 1] > fy_lim))
+                tris = tris[keep]
+                if len(tris) == 0:
+                    continue
+                used_v, new_inv = np.unique(tris.reshape(-1), return_inverse=True)
+                p_g = p_g[used_v]
+                if n_g is not None:
+                    n_g = n_g[used_v]
+                if u_g is not None:
+                    u_g = u_g[used_v]
+                tris = new_inv.reshape(-1, 3)
 
-                if crop_box:
-                    cx0, cx1, cz0, cz1 = crop_box
-                    tc = p_g[tris].mean(axis=1)
-                    keep = (tc[:, 0] >= cx0) & (tc[:, 0] <= cx1) & (tc[:, 2] >= cz0) & (tc[:, 2] <= cz1)
-                    tris = tris[keep]
-                    if len(tris) == 0:
-                        continue
-                    # Re-compact vertices
-                    used_v, new_inv = np.unique(tris.reshape(-1), return_inverse=True)
-                    p_g = p_g[used_v]
-                    uniq = uniq[used_v]
-                    tris = new_inv.reshape(-1, 3)
+            if clip_x and go.m_Name == clip_x[0]:
+                _, x0_lim, x1_lim = clip_x
+                p_g, n_g, u_g, tris = clip_triangles_x(p_g, n_g, u_g, tris, x0_lim, x1_lim)
+                if p_g is None or len(tris) == 0:
+                    continue
 
-                overall_min = np.minimum(overall_min, p_g.min(axis=0))
-                overall_max = np.maximum(overall_max, p_g.max(axis=0))
-                total_tris += len(tris)
+            if crop_box:
+                cx0, cx1, cz0, cz1 = crop_box
+                tc = p_g[tris].mean(axis=1)
+                keep = (tc[:, 0] >= cx0) & (tc[:, 0] <= cx1) & (tc[:, 2] >= cz0) & (tc[:, 2] <= cz1)
+                tris = tris[keep]
+                if len(tris) == 0:
+                    continue
+                used_v, new_inv = np.unique(tris.reshape(-1), return_inverse=True)
+                p_g = p_g[used_v]
+                if n_g is not None:
+                    n_g = n_g[used_v]
+                if u_g is not None:
+                    u_g = u_g[used_v]
+                tris = new_inv.reshape(-1, 3)
 
-                attrs = {'POSITION': add_accessor(p_g, 5126, 'VEC3', target=34962, with_minmax=True)}
-                if nrm is not None:
-                    n_u = nrm[uniq].astype(np.float64)
-                    # Inverse transpose normal transform
-                    try:
-                        nm = np.linalg.inv(wm[:3, :3]).T
-                    except Exception:
-                        nm = wm[:3, :3]
-                    n_w = n_u @ nm.T
-                    nx_raw, ny_raw, nz_raw = n_w[:, 0], n_w[:, 1], -n_w[:, 2]
-                    if rot_y_rad != 0.0:
-                        n_g = np.column_stack([nx_raw * cos_ry + nz_raw * sin_ry, ny_raw, -nx_raw * sin_ry + nz_raw * cos_ry])
-                    else:
-                        n_g = np.column_stack([nx_raw, ny_raw, nz_raw])
-                    lens = np.linalg.norm(n_g, axis=1, keepdims=True)
-                    n_g = np.where(lens > 1e-6, n_g / np.maximum(lens, 1e-6), np.array([0.0, 1.0, 0.0])).astype(np.float32)
-                    attrs['NORMAL'] = add_accessor(n_g, 5126, 'VEC3', target=34962)
-                if uv0 is not None:
-                    u_g = uv0[uniq].astype(np.float32).copy()
-                    u_g[:, 1] = 1.0 - u_g[:, 1]
-                    attrs['TEXCOORD_0'] = add_accessor(u_g, 5126, 'VEC2', target=34962)
+            pmin, pmax = p_g.min(axis=0), p_g.max(axis=0)
+            go_min = np.minimum(go_min, pmin)
+            go_max = np.maximum(go_max, pmax)
+            overall_min = np.minimum(overall_min, pmin)
+            overall_max = np.maximum(overall_max, pmax)
+            total_tris += len(tris)
 
-                idx_flat = tris.reshape(-1)
-                if len(p_g) < 65535:
-                    idx_acc = add_accessor(idx_flat.astype(np.uint16), 5123, 'SCALAR', target=34963)
-                else:
-                    idx_acc = add_accessor(idx_flat.astype(np.uint32), 5125, 'SCALAR', target=34963)
-                prims.append({'attributes': attrs, 'indices': idx_acc, 'material': midx})
+            attrs = {'POSITION': add_accessor(p_g, 5126, 'VEC3', target=34962, with_minmax=True)}
+            if n_g is not None:
+                attrs['NORMAL'] = add_accessor(n_g, 5126, 'VEC3', target=34962)
+            if u_g is not None:
+                attrs['TEXCOORD_0'] = add_accessor(u_g, 5126, 'VEC2', target=34962)
 
-            if prims:
-                mi = len(meshes_gltf)
-                meshes_gltf.append({'name': go.m_Name, 'primitives': prims})
-                ni = len(nodes_gltf)
-                nodes_gltf.append({'name': go.m_Name, 'mesh': mi})
-                root_children.append(ni)
+            idx_flat = tris.reshape(-1)
+            if len(p_g) < 65535:
+                idx_acc = add_accessor(idx_flat.astype(np.uint16), 5123, 'SCALAR', target=34963)
+            else:
+                idx_acc = add_accessor(idx_flat.astype(np.uint32), 5125, 'SCALAR', target=34963)
+            prims.append({'attributes': attrs, 'indices': idx_acc, 'material': midx})
 
-        if not root_children:
-            print(f'  [WARN] Zero primitives exported for {stage_id}')
+        if prims:
+            mi = len(meshes_gltf)
+            meshes_gltf.append({'name': go.m_Name, 'primitives': prims})
+            ni = len(nodes_gltf)
+            nodes_gltf.append({'name': go.m_Name, 'mesh': mi})
+            root_children.append(ni)
+            exported_mesh_boxes.append((go.m_Name, go_min, go_max, is_extra))
+            if cfg.get('mansionLampGlows') and go.m_Name == 'p01_pillar_02_e':
+                mansion_lamp_centers.append(0.5 * (go_min + go_max))
+
+    # --- Synthetic visual enhancements (skip only if none configured) ---
+    def append_simple_mesh(name, verts, tris, mat_dict, uvs=None, nrms=None):
+        nonlocal total_tris
+        midx = len(materials)
+        materials.append(mat_dict)
+        attrs = {'POSITION': add_accessor(verts.astype(np.float32), 5126, 'VEC3', target=34962, with_minmax=True)}
+        if nrms is not None:
+            attrs['NORMAL'] = add_accessor(nrms.astype(np.float32), 5126, 'VEC3', target=34962)
+        if uvs is not None:
+            attrs['TEXCOORD_0'] = add_accessor(uvs.astype(np.float32), 5126, 'VEC2', target=34962)
+        idx_acc = add_accessor(tris.reshape(-1).astype(np.uint16), 5123, 'SCALAR', target=34963)
+        mi = len(meshes_gltf)
+        meshes_gltf.append({'name': name, 'primitives': [{'attributes': attrs, 'indices': idx_acc, 'material': midx}]})
+        ni = len(nodes_gltf)
+        nodes_gltf.append({'name': name, 'mesh': mi})
+        root_children.append(ni)
+        total_tris += len(tris)
+
+    # 1. Shooting OldMansion: soft radial Gaussian billboard glow halos on every wall sconce globe
+    if cfg.get('mansionLampGlows') and mansion_lamp_centers:
+        res = 64
+        yy, xx = np.mgrid[0:res, 0:res].astype(np.float32)
+        dx = (xx - res / 2.0 + 0.5) / (res / 2.0)
+        dy = (yy - res / 2.0 + 0.5) / (res / 2.0)
+        rr = np.sqrt(dx * dx + dy * dy)
+        falloff = np.clip(np.exp(-rr * rr * 5.0) * np.clip(1.0 - rr, 0.0, 1.0), 0.0, 1.0)
+        rgba = np.zeros((res, res, 4), dtype=np.uint8)
+        rgba[:, :, 0] = 255
+        rgba[:, :, 1] = 224
+        rgba[:, :, 2] = 148
+        rgba[:, :, 3] = np.clip(falloff * 0.68 * 255.0, 0, 255).astype(np.uint8)
+        bio = io.BytesIO()
+        Image.fromarray(rgba, 'RGBA').save(bio, format='PNG', optimize=True)
+        gtex = add_png_texture(bio.getvalue())
+        gmat_idx = len(materials)
+        materials.append({
+            'name': 'mansion_lamp_glow',
+            'pbrMetallicRoughness': {
+                'baseColorFactor': [1.0, 1.0, 1.0, 1.0],
+                'baseColorTexture': {'index': gtex},
+                'metallicFactor': 0.0,
+                'roughnessFactor': 1.0,
+            },
+            'extensions': {'KHR_materials_unlit': {}},
+            'alphaMode': 'BLEND',
+            'doubleSided': True,
+            'extras': {'BA_additive': True, 'BA_depthWrite': False, 'BA_fieldEmissive': True},
+        })
+        rad = 0.62
+        gv = np.array([[-rad, -rad, 0.0], [rad, -rad, 0.0], [rad, rad, 0.0], [-rad, rad, 0.0]], dtype=np.float32)
+        gn = np.array([[0, 0, 1]] * 4, dtype=np.float32)
+        gu = np.array([[0, 1], [1, 1], [1, 0], [0, 0]], dtype=np.float32)
+        gt = np.array([[0, 1, 2], [0, 2, 3]], dtype=np.uint16)
+        g_attrs = {
+            'POSITION': add_accessor(gv, 5126, 'VEC3', target=34962, with_minmax=True),
+            'NORMAL': add_accessor(gn, 5126, 'VEC3', target=34962),
+            'TEXCOORD_0': add_accessor(gu, 5126, 'VEC2', target=34962),
+        }
+        g_idx = add_accessor(gt.reshape(-1), 5123, 'SCALAR', target=34963)
+        gm_idx = len(meshes_gltf)
+        meshes_gltf.append({'name': 'streetlamp_glow_billboard', 'primitives': [{'attributes': g_attrs, 'indices': g_idx, 'material': gmat_idx}]})
+        for gi, ctr in enumerate(mansion_lamp_centers):
+            ni = len(nodes_gltf)
+            nodes_gltf.append({
+                'name': f'streetlamp_glow_{gi}',
+                'mesh': gm_idx,
+                'translation': [float(ctr[0]), float(ctr[1]), float(ctr[2])],
+                'extras': {'BA_fxBillboard': True},
+            })
+            root_children.append(ni)
+            total_tris += 2
+
+    # 2. Defense Beach: animated tropical ocean water plane under the floating swim ring
+    if cfg.get('beachWaterPlane'):
+        wx0, wx1 = float(overall_min[0]) - 0.1, float(overall_max[0]) + 0.1
+        wz0, wz1 = float(overall_min[2]) - 0.1, float(overall_max[2]) + 0.1
+        wy = -0.15
+        wv = np.array([[wx0, wy, wz0], [wx1, wy, wz0], [wx1, wy, wz1], [wx0, wy, wz1]], dtype=np.float32)
+        wn = np.array([[0, 1, 0]] * 4, dtype=np.float32)
+        wu = np.array([[0, 0], [4, 0], [4, 5], [0, 5]], dtype=np.float32)
+        wt = np.array([[0, 2, 1], [0, 3, 2]], dtype=np.uint16)
+        append_simple_mesh(
+            'harbor_water_surface',
+            wv,
+            wt,
+            {
+                'name': 'defense_beach_sea',
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': [0.14, 0.64, 0.88, 1.0],
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'OPAQUE',
+                'doubleSided': True,
+                'extras': {
+                    'BA_harborWater': {
+                        'deepColor': [0.07, 0.44, 0.72],
+                        'shallowColor': [0.22, 0.76, 0.92],
+                        'foamColor': [0.80, 0.96, 1.00],
+                        'sparkleColor': [0.90, 0.99, 1.00],
+                        'speed': 0.52,
+                    },
+                },
+            },
+            uvs=wu,
+            nrms=wn,
+        )
+
+    # 3. Carrier Bridge Day/Sunset/Night: single-sided sky+clouds backdrop inside rear panoramic glass + subtle glass sheen
+    if cfg.get('bridgeSkyBackdrop'):
+        bmode = cfg['bridgeSkyBackdrop']
+        sky_tex_i = add_png_texture(make_sky_clouds_png(bmode))
+        # Rear panoramic observation window opening (6-vertex chamfered hexagon matching exact inner roof bevel!)
+        bv = np.array([
+            [-3.32, 0.30, -4.28],
+            [3.32, 0.30, -4.28],
+            [3.32, 2.28, -4.28],
+            [2.12, 3.22, -4.28],
+            [-2.12, 3.22, -4.28],
+            [-3.32, 2.28, -4.28],
+        ], dtype=np.float32)
+        bn = np.array([[0, 0, 1]] * 6, dtype=np.float32)
+        bu = np.array([
+            [0.0, 1.0],
+            [1.0, 1.0],
+            [1.0, 0.32],
+            [0.82, 0.0],
+            [0.18, 0.0],
+            [0.0, 0.32],
+        ], dtype=np.float32)
+        bt = np.array([[0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 5]], dtype=np.uint16)
+        append_simple_mesh(
+            'window_sky_backdrop',
+            bv,
+            bt,
+            {
+                'name': f'carrier_bridge_sky_{bmode}',
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': [1.0, 1.0, 1.0, 1.0],
+                    'baseColorTexture': {'index': sky_tex_i},
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'OPAQUE',
+                'doubleSided': False,
+                'extras': {'BA_fieldBackdrop': True, 'BA_fieldEmissive': True},
+            },
+            uvs=bu,
+            nrms=bn,
+        )
+        # Subtle translucent glass canopy tint strictly tucked inside front panoramic nose struts
+        glass_col = {
+            'day': [0.58, 0.84, 1.0, 0.14],
+            'sunset': [1.0, 0.72, 0.50, 0.16],
+            'night': [0.24, 0.42, 0.78, 0.18],
+        }[bmode]
+        gv = np.array([
+            # Front lower panoramic glass (strictly inside frame struts)
+            [-2.05, 0.42, 4.02], [2.05, 0.42, 4.02], [2.28, 2.02, 3.38], [-2.28, 2.02, 3.38],
+            # Left angled nose glass
+            [-3.32, 0.42, 2.58], [-2.05, 0.42, 4.02], [-2.28, 2.02, 3.38], [-3.28, 2.18, 2.28],
+            # Right angled nose glass
+            [2.05, 0.42, 4.02], [3.32, 0.42, 2.58], [3.28, 2.18, 2.28], [2.28, 2.02, 3.38],
+        ], dtype=np.float32)
+        gt = np.array([
+            [0, 2, 1], [0, 3, 2],
+            [4, 6, 5], [4, 7, 6],
+            [8, 10, 9], [8, 11, 10],
+        ], dtype=np.uint16)
+        append_simple_mesh(
+            'bridge_canopy_glass',
+            gv,
+            gt,
+            {
+                'name': f'carrier_bridge_glass_{bmode}',
+                'pbrMetallicRoughness': {
+                    'baseColorFactor': glass_col,
+                    'metallicFactor': 0.0,
+                    'roughnessFactor': 1.0,
+                },
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'BLEND',
+                'doubleSided': True,
+                'extras': {'BA_depthWrite': False, 'BA_fieldBackdrop': True},
+            },
+        )
+
+    if not root_children:
+        print(f'  [WARN] Zero primitives exported for {stage_id}')
+        return None
+
+    root_idx = len(nodes_gltf)
+    nodes_gltf.append({'name': stage_id, 'children': root_children, 'translation': [0.0, 0.0, 0.0]})
+
+    idle_in = add_accessor(np.array([0.0, 1.0], dtype=np.float32), 5126, 'SCALAR', with_minmax=True)
+    idle_out = add_accessor(np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], dtype=np.float32), 5126, 'VEC3')
+    animations = [{
+        'name': 'idle',
+        'samplers': [{'input': idle_in, 'interpolation': 'LINEAR', 'output': idle_out}],
+        'channels': [{'sampler': 0, 'target': {'node': root_idx, 'path': 'translation'}}],
+    }]
+
+    doc = {
+        'asset': {'version': '2.0', 'generator': 'BA-Desktop-Pet nonbattle-scene-exporter'},
+        'extensionsUsed': ['KHR_materials_unlit'],
+        'scene': 0,
+        'scenes': [{'name': stage_id, 'nodes': [root_idx]}],
+        'nodes': nodes_gltf,
+        'meshes': meshes_gltf,
+        'materials': materials,
+        'textures': textures,
+        'images': images,
+        'samplers': samplers,
+        'animations': animations,
+        'accessors': accessors,
+        'bufferViews': buffer_views,
+        'buffers': [{'byteLength': len(bin_buf)}],
+    }
+    out_glb = OUT_MODELS / f'{stage_id}.glb'
+    save(out_glb, doc, bytes(bin_buf))
+
+    w_min_x = round(float(overall_min[0]), 2)
+    w_max_x = round(float(overall_max[0]), 2)
+    w_min_y = round(float(overall_min[1]), 2)
+    w_max_y = round(float(overall_max[1]), 2)
+    w_min_z = round(float(overall_min[2]), 2)
+    w_max_z = round(float(overall_max[2]), 2)
+    framing = {
+        'min': [w_min_x, max(-2.0, w_min_y), w_min_z],
+        'max': [w_max_x, min(14.0, max(3.5, w_max_y)), w_max_z],
+    }
+    print(f'  OK {stage_id:38s}: meshes={len(meshes_gltf):3d} tris={total_tris:6d} tex={len(textures):2d} size={out_glb.stat().st_size/1024:6.1f}KB bounds=X[{w_min_x},{w_max_x}] Y[{w_min_y},{w_max_y}] Z[{w_min_z},{w_max_z}]')
+    if raw_mode:
+        return {'rawModel': f'{stage_id}.glb', 'rawFramingBounds': framing, 'rawId': stage_id}
+
+    span_x = w_max_x - w_min_x
+    span_z = w_max_z - w_min_z
+    cx = 0.5 * (w_min_x + w_max_x)
+    cz = 0.5 * (w_min_z + w_max_z)
+    walk_rx = min(max(1.5, span_x * 0.28), 6.0)
+    walk_rz = min(max(1.5, span_z * 0.28), 6.0)
+
+    walk_bounds = cfg.get('explicitWalkBounds') or {
+        'minX': round(cx - walk_rx, 2),
+        'maxX': round(cx + walk_rx, 2),
+        'minZ': round(cz - walk_rz, 2),
+        'maxZ': round(cz + walk_rz, 2),
+    }
+    spawn = cfg.get('explicitSpawn') or {'x': round(cx, 2), 'z': round(cz, 2), 'yaw': 0}
+
+    # Compute obstacles
+    obstacles = list(cfg.get('explicitObstacles', []))
+    if cfg.get('autoObstacles'):
+        skip_kws = cfg.get('obstacleSkipKeywords', ())
+        pad = cfg.get('obstaclePad', 0.06)
+        for idx_o, (mname, gmin, gmax, _) in enumerate(exported_mesh_boxes):
+            ml = mname.lower()
+            if any(sk in ml for sk in skip_kws):
+                continue
+            # Ignore things hanging high above characters (clocks, aircon, ceiling lights) or flat carpets
+            if gmax[1] < 0.10 or gmin[1] > 1.35:
+                continue
+            sx, sz = gmax[0] - gmin[0], gmax[2] - gmin[2]
+            if sx > 6.5 or sz > 6.5 or sx < 0.08 or sz < 0.08:
+                continue
+            # Skip obstacles completely outside walkBounds
+            if gmax[0] < walk_bounds['minX'] - 0.3 or gmin[0] > walk_bounds['maxX'] + 0.3 or gmax[2] < walk_bounds['minZ'] - 0.3 or gmin[2] > walk_bounds['maxZ'] + 0.3:
+                continue
+            obstacles.append({
+                'id': f'{mname}_{idx_o}',
+                'minX': round(float(gmin[0]) - pad, 2),
+                'maxX': round(float(gmax[0]) + pad, 2),
+                'minZ': round(float(gmin[2]) - pad, 2),
+                'maxZ': round(float(gmax[2]) + pad, 2),
+            })
+
+    stage_spec = {
+        'id': stage_id,
+        'name': cfg['stageName'],
+        'model': f'{stage_id}.glb',
+        'defaultActor': cfg['defaultActor'],
+        'spawn': spawn,
+        'walkBounds': walk_bounds,
+        'framingBounds': framing,
+        'obstacles': obstacles,
+        'propInteractions': [],
+        'inspectSpots': [],
+        'idleLines': cfg.get('idleLines', []),
+    }
+    if cfg.get('lightingPreset'):
+        stage_spec['lightingPreset'] = cfg['lightingPreset']
+
+    # Special 2-floor zones for Carrier Lobby (1F Y=0.00 lounge + 2F Y=2.10 balcony)
+    if cfg.get('lobbyMultiFloor'):
+        # Inspect exported extra furniture boxes to build exact 1F & 2F obstacles!
+        obs_1f = []
+        obs_2f = []
+        for idx_o, (mname, gmin, gmax, is_ex) in enumerate(exported_mesh_boxes):
+            if not is_ex:
+                continue
+            if 'door' in mname.lower():
+                continue
+            sx, sz = gmax[0] - gmin[0], gmax[2] - gmin[2]
+            if sx < 0.12 or sz < 0.12:
+                continue
+            box = {
+                'id': f'{mname}_{idx_o}',
+                'minX': round(float(gmin[0]) - 0.08, 2),
+                'maxX': round(float(gmax[0]) + 0.08, 2),
+                'minZ': round(float(gmin[2]) - 0.08, 2),
+                'maxZ': round(float(gmax[2]) + 0.08, 2),
+            }
+            if gmin[1] >= 1.5:
+                obs_2f.append(box)
+            else:
+                obs_1f.append(box)
+        # Note: Carrier_Lobby GLB has OX=0, OY=0, OZ=0; GLB_Z = -Unity_Z!
+        # Let's confirm exact 1F & 2F floor X/Z ranges from Carrier_Lobby_floor_01 exported bounds:
+        # 1F floor: X in [-1.55, 6.95], Z in [-6.10, 4.15] (stair/divider at X < -1.8, planter near X=[-1.8, 0.2], Z=[-5.0,-3.5])
+        # 2F floor: X in [-6.55, -2.25], Z in [-5.40, 4.10] (Y = +2.10)
+        obs_1f.append({'id': 'lobby_planter', 'minX': -2.05, 'maxX': 0.55, 'minZ': -5.45, 'maxZ': -3.65})
+        stage_spec['spawn'] = {'x': 2.2, 'z': 0.4, 'yaw': 0}
+        stage_spec['walkBounds'] = {'minX': -1.35, 'maxX': 6.65, 'minZ': -5.65, 'maxZ': 3.85}
+        stage_spec['obstacles'] = obs_1f
+        stage_spec['floorZones'] = [
+            {
+                'id': '1F',
+                'y': 0.0,
+                'spawn': {'x': 2.2, 'z': 0.4, 'yaw': 0},
+                'walkBounds': {'minX': -1.35, 'maxX': 6.65, 'minZ': -5.65, 'maxZ': 3.85},
+                'obstacles': obs_1f,
+                'actors': ['aris_battle', 'kei', 'momoi_coat', 'midori_coat', 'yuzu_battle'],
+            },
+            {
+                'id': '2F',
+                'y': 2.10,
+                'spawn': {'x': -3.1, 'z': -0.8, 'yaw': 1.2},
+                'walkBounds': {'minX': -6.05, 'maxX': -2.05, 'minZ': -4.85, 'maxZ': 3.55},
+                'obstacles': obs_2f,
+                'actors': ['rio_battle', 'himari_battle', 'toki_battle', 'eimi_battle'],
+            },
+        ]
+
+    preset_entry = {
+        'id': cfg['presetId'],
+        'name': cfg['name'],
+        'official': True,
+        'width': max(8, min(18, int(round(span_x)))),
+        'depth': max(8, min(18, int(round(span_z)))),
+        'floor': '',
+        'wall': '',
+        'background': '',
+        'fieldStage': stage_id,
+        'fieldControl': 'auto',
+        'defaultMode': 'visit',
+        'defaultVisitors': cfg.get('visitors', [cfg['defaultActor']]),
+        'items': [],
+    }
+    return stage_spec, preset_entry
+
+
+def export_group(group_name, configs):
+    if group_name == 'iaworldraid':
+        # Targeted exact Carrier + Lobby furniture bundles (avoids 90+ unrelated prolog/FX bundles!)
+        ia_pats = [
+            'iaworldraid-artlevel-_mxload-prefabs-*',
+            '*iaworldraid-scenes-*materials*',
+            '*iaworldraid-scenes-*meshes*',
+            '*iaworldraid-scenes-*textures*',
+            '*iaworldraid-scenes-*prefabs*',
+        ] + LOBBY_EXTRA_PATTERNS
+        dep_bundles = []
+        for pat in ia_pats:
+            dep_bundles.extend(sorted(SEL.glob(pat)))
+        dep_bundles = sorted(set(dep_bundles))
+    else:
+        g_pats = {
+            'dreammaker': ['*dreammaker*'],
+            'shooting': ['*shooting*', '*oldmansion*'],
+            'defense': ['*defense*', '*beach*'],
+            'janken': ['*janken*'],
+        }[group_name]
+        dep_bundles = []
+        for gp in g_pats:
+            dep_bundles.extend(sorted(R98_MINI.glob(gp + '.bundle')))
+        dep_bundles = sorted(set(dep_bundles))
+
+    print(f'\n[{group_name}] Loading {len(dep_bundles)} bundles for {len(configs)} scenes...')
+    env = UnityPy.load(*map(str, dep_bundles))
+    env_mats_by_name = {}
+    for o in env.objects:
+        if o.type.name == 'Material':
+            try:
+                mn = o.read().m_Name
+                if mn:
+                    env_mats_by_name[mn.lower()] = o
+            except Exception:
+                pass
+
+    mesh_decode_cache = {}
+    results = []
+    for cfg in configs:
+        res = export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=False)
+        if not res:
             continue
-
-        root_idx = len(nodes_gltf)
-        nodes_gltf.append({'name': stage_id, 'children': root_children, 'translation': [0.0, 0.0, 0.0]})
-
-        idle_in = add_accessor(np.array([0.0, 1.0], dtype=np.float32), 5126, 'SCALAR', with_minmax=True)
-        idle_out = add_accessor(np.array([[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]], dtype=np.float32), 5126, 'VEC3')
-        animations = [{
-            'name': 'idle',
-            'samplers': [{'input': idle_in, 'interpolation': 'LINEAR', 'output': idle_out}],
-            'channels': [{'sampler': 0, 'target': {'node': root_idx, 'path': 'translation'}}],
-        }]
-
-        doc = {
-            'asset': {'version': '2.0', 'generator': 'BA-Desktop-Pet nonbattle-scene-exporter'},
-            'extensionsUsed': ['KHR_materials_unlit'],
-            'scene': 0,
-            'scenes': [{'name': stage_id, 'nodes': [root_idx]}],
-            'nodes': nodes_gltf,
-            'meshes': meshes_gltf,
-            'materials': materials,
-            'textures': textures,
-            'images': images,
-            'samplers': samplers,
-            'animations': animations,
-            'accessors': accessors,
-            'bufferViews': buffer_views,
-            'buffers': [{'byteLength': len(bin_buf)}],
-        }
-        out_glb = OUT_MODELS / f'{stage_id}.glb'
-        save(out_glb, doc, bytes(bin_buf))
-
-        # Compute clean walkBounds (inner 55% of floor extent, clamped safely) and framingBounds
-        w_min_x = round(float(overall_min[0]), 2)
-        w_max_x = round(float(overall_max[0]), 2)
-        w_min_y = round(float(overall_min[1]), 2)
-        w_max_y = round(float(overall_max[1]), 2)
-        w_min_z = round(float(overall_min[2]), 2)
-        w_max_z = round(float(overall_max[2]), 2)
-
-        span_x = w_max_x - w_min_x
-        span_z = w_max_z - w_min_z
-        cx = 0.5 * (w_min_x + w_max_x)
-        cz = 0.5 * (w_min_z + w_max_z)
-        walk_rx = min(max(1.5, span_x * 0.28), 6.0)
-        walk_rz = min(max(1.5, span_z * 0.28), 6.0)
-
-        stage_spec = {
-            'id': stage_id,
-            'name': cfg['stageName'],
-            'model': f'{stage_id}.glb',
-            'defaultActor': cfg['defaultActor'],
-            'spawn': {'x': round(cx, 2), 'z': round(cz, 2), 'yaw': 0},
-            'walkBounds': {
-                'minX': round(cx - walk_rx, 2),
-                'maxX': round(cx + walk_rx, 2),
-                'minZ': round(cz - walk_rz, 2),
-                'maxZ': round(cz + walk_rz, 2),
-            },
-            'framingBounds': {
-                'min': [w_min_x, max(-2.0, w_min_y), w_min_z],
-                'max': [w_max_x, min(12.0, max(3.5, w_max_y)), w_max_z],
-            },
-            'obstacles': [],
-            'propInteractions': [],
-            'inspectSpots': [],
-            'idleLines': cfg.get('idleLines', []),
-        }
-        if cfg.get('lightingPreset'):
-            stage_spec['lightingPreset'] = cfg['lightingPreset']
-
-        preset_entry = {
-            'id': cfg['presetId'],
-            'name': cfg['name'],
-            'official': True,
-            'width': max(8, min(18, int(round(span_x)))),
-            'depth': max(8, min(18, int(round(span_z)))),
-            'floor': '',
-            'wall': '',
-            'background': '',
-            'fieldStage': stage_id,
-            'fieldControl': 'auto',
-            'defaultMode': 'visit',
-            'defaultVisitors': cfg.get('visitors', [cfg['defaultActor']]),
-            'items': [],
-        }
-        results.append((stage_spec, preset_entry, {
-            'stageId': stage_id,
-            'meshes': len(meshes_gltf),
-            'tris': total_tris,
-            'textures': len(textures),
-            'kb': round(out_glb.stat().st_size / 1024, 1),
-            'bounds': [w_min_x, w_max_x, w_min_y, w_max_y, w_min_z, w_max_z],
-        }))
-        print(f'  OK {stage_id:34s}: meshes={len(meshes_gltf):3d} tris={total_tris:6d} tex={len(textures):2d} size={out_glb.stat().st_size/1024:6.1f}KB bounds=X[{w_min_x},{w_max_x}] Y[{w_min_y},{w_max_y}] Z[{w_min_z},{w_max_z}]')
+        stage_spec, preset_entry = res
+        raw_entry = None
+        if cfg.get('rawDescription'):
+            raw_info = export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=True)
+            if raw_info:
+                stage_spec['rawModel'] = raw_info['rawModel']
+                stage_spec['rawFramingBounds'] = raw_info['rawFramingBounds']
+                stage_spec['rawDescription'] = cfg['rawDescription']
+                raw_entry = {
+                    'id': raw_info['rawId'],
+                    'name': stage_spec['name'] + '（原版未处理）',
+                    'model': raw_info['rawModel'],
+                }
+        results.append((stage_spec, preset_entry, raw_entry))
     return results
 
 
@@ -949,13 +1636,16 @@ def main():
 
     all_stages = {}
     all_presets = []
+    all_raw_catalog = []
     for gname, cfgs in by_group.items():
-        for st, pr, info in export_group(gname, cfgs):
+        for st, pr, raw_cat in export_group(gname, cfgs):
             all_stages[st['id']] = st
             all_presets.append(pr)
+            if raw_cat:
+                all_raw_catalog.append(raw_cat)
 
     OUT_JSON.write_text(json.dumps({'stages': all_stages, 'presets': all_presets}, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
-    print(f'\nWrote {OUT_JSON} with {len(all_stages)} stages & {len(all_presets)} presets.')
+    print(f'\nWrote {OUT_JSON} with {len(all_stages)} stages, {len(all_presets)} presets & {len(all_raw_catalog)} raw variants.')
 
     # Merge into src/cafe-presets.json (idempotent)
     presets_path = ROOT / 'src' / 'cafe-presets.json'
@@ -966,10 +1656,10 @@ def main():
     presets_path.write_text(json.dumps(presets_doc, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     print(f'Updated {presets_path}: total presets = {len(presets_doc)}')
 
-    # Merge FieldStage entries into furniture/catalog.json (idempotent list)
+    # Merge FieldStage entries (including _raw) into furniture/catalog.json (idempotent list)
     cat_path = ROOT / 'furniture' / 'catalog.json'
     cat_list = json.loads(cat_path.read_text(encoding='utf8'))
-    new_sids = set(all_stages.keys())
+    new_sids = set(all_stages.keys()) | {r['id'] for r in all_raw_catalog}
     cat_list = [it for it in cat_list if it.get('id') not in new_sids]
     for sid, st in all_stages.items():
         cat_list.append({
@@ -983,6 +1673,19 @@ def main():
             'duration': 1.0,
             'yaw': 0,
             'sourceTimeline': sid,
+        })
+    for rc in all_raw_catalog:
+        cat_list.append({
+            'id': rc['id'],
+            'name': rc['name'],
+            'category': 'Special',
+            'subCategory': 'FieldStage',
+            'subCategoryLabel': '探索场景',
+            'model': rc['model'],
+            'clip': 'idle',
+            'duration': 1.0,
+            'yaw': 0,
+            'sourceTimeline': rc['id'],
         })
     cat_path.write_text(json.dumps(cat_list, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     print(f'Updated {cat_path}: total catalog items = {len(cat_list)}')

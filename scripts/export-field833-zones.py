@@ -505,6 +505,7 @@ def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, la
 
 
 def main():
+    raw_only = '--raw-only' in sys.argv
     sel = pathlib.Path('.assets/selected')
     bundles = sorted(set([
         *glob.glob(str(sel / 'field-scenes-artlevel-field833-_mxload-scenes-*.bundle')),
@@ -513,7 +514,7 @@ def main():
         *glob.glob(str(sel / 'assets-_mx-cafe-gehennaparty-my_gehennaparty_01_piano_01-_mxdependency-*.bundle')),
         *glob.glob(str(sel / 'assets-_mx-effectsfreezed-myroom-my_cafe_01_b_wall_04-_mxdependency-*.bundle')),
     ]))
-    print(f'Loading {len(bundles)} Unity bundles...')
+    print(f'Loading {len(bundles)} Unity bundles... (raw_only={raw_only})')
     env = UnityPy.load(*bundles)
     bf = next(bf for k, bf in env.files.items() if 'artlevel-field833-_mxload-scenes' in k)
 
@@ -526,8 +527,18 @@ def main():
 
     generated_stages = {}
     generated_presets = []
+    raw_meta_updates = {}
+    raw_catalog_entries = []
 
-    for zcfg in ZONES:
+    target_zones = [z for z in ZONES if z.get('cropBox')] if raw_only else ZONES
+    for orig_zcfg in target_zones:
+        zcfg = dict(orig_zcfg)
+        orig_stage_id = zcfg['stageId']
+        if raw_only:
+            zcfg['stageId'] = orig_stage_id + '_raw'
+            zcfg.pop('cropBox', None)
+            zcfg.pop('strictCropProps', None)
+            zcfg.pop('plinthSkirt', None)
         cab = zcfg['cab']
         sf = bf.files[cab]
         mesh_decode_cache = {}
@@ -1281,6 +1292,29 @@ def main():
         fb_min = [round(float(overall_min[0]) - 0.1, 2), round(max(-0.4, float(overall_min[1]) - 0.05), 2), round(float(overall_min[2]) - 0.1, 2)]
         fb_max = [round(float(overall_max[0]) + 0.1, 2), round(min(6.5, float(overall_max[1]) + 0.15), 2), round(float(overall_max[2]) + 0.1, 2)]
 
+        if raw_only:
+            raw_fb_min = [round(float(overall_min[0]) - 0.15, 2), round(max(-4.0, float(overall_min[1]) - 0.1), 2), round(float(overall_min[2]) - 0.15, 2)]
+            raw_fb_max = [round(float(overall_max[0]) + 0.15, 2), round(min(18.0, float(overall_max[1]) + 0.25), 2), round(float(overall_max[2]) + 0.15, 2)]
+            raw_meta_updates[orig_stage_id] = {
+                'rawModel': f'{zcfg["stageId"]}.glb',
+                'rawFramingBounds': {'min': raw_fb_min, 'max': raw_fb_max},
+                'rawDescription': '恢复未裁切的完整原版中庭（保留全部 23 棵树与 4 顶帐篷）',
+            }
+            raw_catalog_entries.append({
+                'id': zcfg['stageId'],
+                'name': zcfg['stageName'] + '（原版未处理）',
+                'category': 'Special',
+                'subCategory': 'FieldStage',
+                'subCategoryLabel': '探索场景',
+                'model': f'{zcfg["stageId"]}.glb',
+                'clip': 'idle',
+                'duration': 1.0,
+                'yaw': 0,
+                'sourceTimeline': zcfg['stageId'],
+            })
+            print(f'Saved RAW {out_stage.name}: objs={exported_count} tris={total_tris} bounds=X[{raw_fb_min[0]},{raw_fb_max[0]}] Z[{raw_fb_min[2]},{raw_fb_max[2]}] size={out_stage.stat().st_size/1024:.1f} KB')
+            continue
+
         stage_entry = {
             'id': zcfg['stageId'],
             'name': zcfg['stageName'],
@@ -1316,6 +1350,22 @@ def main():
         })
         print(f'Saved {out_stage.name}: objs={exported_count} tris={total_tris} lms={len(lm_tex_indices)} '
               f'obs={len(obstacles)} props={len(prop_interactions)} size={out_stage.stat().st_size/1024:.1f} KB')
+
+    if raw_only:
+        out_meta = pathlib.Path('src/field-stages-generated.json')
+        meta = json.loads(out_meta.read_text(encoding='utf8'))
+        for sid, upd in raw_meta_updates.items():
+            if sid in meta['stages']:
+                meta['stages'][sid].update(upd)
+        out_meta.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf8')
+        cat_path = pathlib.Path('furniture/catalog.json')
+        cat_list = json.loads(cat_path.read_text(encoding='utf8'))
+        new_ids = {e['id'] for e in raw_catalog_entries}
+        cat_list = [it for it in cat_list if it.get('id') not in new_ids]
+        cat_list.extend(raw_catalog_entries)
+        cat_path.write_text(json.dumps(cat_list, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
+        print(f'Updated {out_meta} & {cat_path} with {len(raw_catalog_entries)} raw Field833 stage(s).')
+        return
 
     # Export empty interactive prop GLBs for Zone03, Zone05, Zone06, Zone10
     build_empty_prop_from_scene(pathlib.Path('characters/hina/field_bookshelf_start.glb'), pathlib.Path('furniture/models/field_833_bookshelf.glb'), 'Field833 Bookshelf (empty)')

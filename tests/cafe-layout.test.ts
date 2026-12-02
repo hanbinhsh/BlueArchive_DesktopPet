@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '../src/cafe-layout';
 import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-presets';
-import {FIELD_STAGES, findFieldPath, getFieldStage, isWalkableOnFieldStage, resolveFieldCollision} from '../src/field-stages';
+import {FIELD_STAGES, findFieldPath, getFieldStage, isWalkableOnFieldStage, resolveFieldCollision, resolveFieldZoneForActor} from '../src/field-stages';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
 import * as THREE from 'three';
@@ -540,6 +540,7 @@ test('CafeVisitors clears exclamation bubble when visitor enters furniture inter
     actor: 'hina',
     object: obj,
     x: 1.5,
+    y: 0,
     z: -0.5,
     gx: 1,
     gz: 0,
@@ -580,4 +581,55 @@ test('CafeVisitors clears exclamation bubble when visitor enters furniture inter
   (mgr as unknown as {showEmote: (v: unknown, kind: string, dur: number) => void}).showEmote(visitor, 'exclamation', 2.2);
   assert.equal(visitor.bubble, undefined);
   assert.equal(mgr.overlayGroup.children.length, 0);
+});
+
+test('processed scenes provide raw unmodified GLBs and cafeShowRawStage setting normalizes cleanly', () => {
+  assert.equal(normalizeSettings({}).cafeShowRawStage, false);
+  assert.equal(normalizeSettings({cafeShowRawStage: true}).cafeShowRawStage, true);
+
+  const root = path.resolve(__dirname, '..');
+  const rawCatalog = JSON.parse(fs.readFileSync(path.join(root, 'furniture', 'catalog.json'), 'utf8')) as Array<{id: string; model: string; subCategory: string}>;
+  const byId = new Map(rawCatalog.map(r => [r.id, r]));
+
+  const stagesWithRaw = Object.values(FIELD_STAGES).filter(s => !!s.rawModel);
+  assert.ok(stagesWithRaw.length >= 14, `expected >=14 processed stages with rawModel, got ${stagesWithRaw.length}`);
+  for (const s of stagesWithRaw) {
+    assert.ok(s.rawModel && fs.existsSync(path.join(root, 'furniture', 'models', s.rawModel)), `missing raw GLB for ${s.id}: ${s.rawModel}`);
+    assert.ok(s.rawFramingBounds, `missing rawFramingBounds for ${s.id}`);
+    const rawId = `${s.id}_raw`;
+    const entry = byId.get(rawId);
+    assert.ok(entry && entry.subCategory === 'FieldStage' && entry.model === s.rawModel, `catalog missing raw FieldStage entry for ${rawId}`);
+  }
+});
+
+test('Carrier Lobby supports 1F/2F multi-floor zones with all 9 official characters and non-battle stages have obstacle collision', () => {
+  const lobby = getFieldStage('carrier_lobby_stage')!;
+  assert.ok(lobby.floorZones && lobby.floorZones.length === 2, 'Carrier Lobby should have 1F and 2F zones');
+  const z1 = resolveFieldZoneForActor(lobby, 'yuzu_battle');
+  const z2 = resolveFieldZoneForActor(lobby, 'rio_battle');
+  assert.equal(z1.y, 0);
+  assert.equal(z2.y, 2.1);
+  assert.ok(z1.stage.obstacles.length >= 2, '1F lounge should have furniture obstacles');
+  assert.ok(z2.stage.obstacles.length >= 2, '2F balcony should have kitchen/table/vending obstacles');
+  assert.ok(isWalkableOnFieldStage(z1.stage, z1.stage.spawn.x, z1.stage.spawn.z), '1F spawn must be walkable');
+  assert.ok(isWalkableOnFieldStage(z2.stage, z2.stage.spawn.x, z2.stage.spawn.z), '2F spawn must be walkable');
+
+  const lobbyPreset = cafePresets.find(p => p.id === 'official-carrier-lobby')!;
+  assert.equal(lobbyPreset.defaultVisitors?.length, 9);
+  assert.ok(lobbyPreset.defaultVisitors?.includes('yuzu_battle'), 'Yuzu must be in Carrier Lobby');
+  assert.ok(lobbyPreset.defaultVisitors?.includes('rio_battle'), 'Rio must be in Carrier Lobby 2F');
+  assert.ok(lobbyPreset.defaultVisitors?.includes('himari_battle'), 'Himari must be in Carrier Lobby 2F');
+  assert.ok(lobbyPreset.defaultVisitors?.includes('eimi_battle'), 'Eimi must be in Carrier Lobby 2F');
+
+  for (const sid of [
+    'carrier_bridge_day_stage',
+    'minigame_dreammaker_band_stage',
+    'minigame_dreammaker_tea_stage',
+    'minigame_shooting_mansion_stage',
+    'minigame_defense_beach_stage',
+    'minigame_janken_day_stage',
+  ]) {
+    const st = getFieldStage(sid)!;
+    assert.ok(st.obstacles.length > 0, `${sid} should have non-empty obstacle AABBs`);
+  }
 });

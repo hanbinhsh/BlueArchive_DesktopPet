@@ -1717,7 +1717,21 @@
             "中庭的花开得正好。"
           ]
         }
-      ]
+      ],
+      "rawModel": "field_833_zone08_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -20.18,
+          -2.82,
+          -30.88
+        ],
+        "max": [
+          18.8,
+          4.56,
+          31.13
+        ]
+      },
+      "rawDescription": "恢复未裁切的完整原版中庭（保留全部 23 棵树与 4 顶帐篷）"
     },
     "field_833_zone09_stage": {
       "id": "field_833_zone09_stage",

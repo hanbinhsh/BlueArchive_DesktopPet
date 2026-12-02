@@ -47,6 +47,15 @@ export interface FieldInspectSpot {
   lines: string[];
 }
 
+export interface FieldFloorZone {
+  id: string;
+  y: number;
+  spawn: { x: number; z: number; yaw: number };
+  walkBounds: { minX: number; maxX: number; minZ: number; maxZ: number };
+  obstacles: FieldObstacle[];
+  actors?: string[];
+}
+
 export interface FieldStageSpec {
   id: string;
   name: string;
@@ -57,6 +66,12 @@ export interface FieldStageSpec {
   framingBounds: { min: [number, number, number]; max: [number, number, number] };
   /** Optional unclipped framing bounds for tall/large outdoor landmarks (e.g. Millennium Tower) when auto-expand is enabled. */
   fullFramingBounds?: { min: [number, number, number]; max: [number, number, number] };
+  /** Optional unmodified raw Unity stage GLB (uncropped / full original walls) when user enables "恢复原版场景". */
+  rawModel?: string;
+  rawFramingBounds?: { min: [number, number, number]; max: [number, number, number] };
+  rawDescription?: string;
+  /** Optional multi-floor zones (e.g. Carrier Lobby 1F lounge + 2F kitchen balcony). */
+  floorZones?: FieldFloorZone[];
   /** Baked scene time-of-day / ambient lighting preset so characters and interactive props match night/dim exploration stages. */
   lightingPreset?: 'night' | 'dim' | 'evening' | 'day';
   /** Exploration-stage-specific idle bubble lines (replaces generic cafe chatter on Field maps). */
@@ -209,6 +224,26 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
 
 export function getFieldStage(id?: string): FieldStageSpec | undefined {
   return id ? FIELD_STAGES[id] : undefined;
+}
+
+/** Resolve the floor-scoped navigation stage & elevation Y for a given actor on single- or multi-floor stages. */
+export function resolveFieldZoneForActor(
+  stage: FieldStageSpec,
+  actor?: string,
+): { stage: FieldStageSpec; y: number; zone?: FieldFloorZone } {
+  const zones = stage.floorZones;
+  if (!zones?.length) return { stage, y: 0 };
+  const zone = (actor ? zones.find(z => z.actors?.includes(actor)) : undefined) || zones[0];
+  return {
+    stage: {
+      ...stage,
+      spawn: zone.spawn,
+      walkBounds: zone.walkBounds,
+      obstacles: zone.obstacles,
+    },
+    y: zone.y,
+    zone,
+  };
 }
 
 export function isWalkableOnFieldStage(stage: FieldStageSpec, x: number, z: number, radius = 0.22): boolean {

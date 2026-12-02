@@ -106,6 +106,7 @@ export class CafeScene {
  private shadowMat:T.ShadowMaterial;
  private shadowKey='';
  lastAutoExpand?:boolean;
+ lastShowRawStage?:boolean;
  frames=0;
  constructor(readonly canvas:HTMLCanvasElement,private api:CafeApi,public settings:Settings,catalog:FurnitureCatalogItem[],
    private editor:boolean,private change:()=>void,private audio?:(actor:string,clip:string)=>Promise<ArrayBuffer|null>){
@@ -252,7 +253,9 @@ export class CafeScene {
   const specs:Spec[]=[];
   if(layout.fieldStage){
    const stageSpec=getFieldStage(layout.fieldStage);
-   specs.push({id:shellId('fieldStage'),name:stageSpec?.name||layout.fieldStage,ref:{empty:layout.fieldStage},surface:'fieldStage'});
+   const useRaw=!!this.settings.cafeShowRawStage&&!!stageSpec?.rawModel;
+   const emptyId=useRaw?`${layout.fieldStage}_raw`:layout.fieldStage;
+   specs.push({id:shellId('fieldStage'),name:stageSpec?.name||layout.fieldStage,ref:{empty:emptyId},surface:'fieldStage'});
   }else{
    const surface=(kind:NonNullable<Spec['surface']>,base:string,variant?:string)=>{
     if(!base)return;
@@ -340,17 +343,25 @@ export class CafeScene {
    this.shadowKey=key;
    this.clearShadowReceivers();
    const b=stage.walkBounds;
+   const zones=stage.floorZones?.length
+    ? stage.floorZones.map(z=>({y:z.y,b:z.walkBounds}))
+    : [{y:0,b}];
+   let maxSpan=0;
+   for(const z of zones){
+    const W=(z.b.maxX-z.b.minX)+0.7,D=(z.b.maxZ-z.b.minZ)+0.7;
+    maxSpan=Math.max(maxSpan,W,D);
+    const floor=new T.Mesh(new T.PlaneGeometry(W,D),this.shadowMat);
+    floor.rotation.x=-Math.PI/2;
+    floor.position.set((z.b.minX+z.b.maxX)/2,z.y+.004,(z.b.minZ+z.b.maxZ)/2);
+    floor.receiveShadow=true;
+    floor.renderOrder=2;
+    floor.userData.BA_auxiliary=true;
+    this.shadowGroup.add(floor);
+   }
    const W=(b.maxX-b.minX)+0.7,D=(b.maxZ-b.minZ)+0.7;
-   const half=Math.max(W,D)*.85+2.5;
+   const half=Math.max(maxSpan,W,D)*.85+3.5;
    Object.assign(this.sunLight.shadow.camera,{left:-half,right:half,top:half,bottom:-half});
    this.sunLight.shadow.camera.updateProjectionMatrix();
-   const floor=new T.Mesh(new T.PlaneGeometry(W,D),this.shadowMat);
-   floor.rotation.x=-Math.PI/2;
-   floor.position.set((b.minX+b.maxX)/2,.004,(b.minZ+b.maxZ)/2);
-   floor.receiveShadow=true;
-   floor.renderOrder=2;
-   floor.userData.BA_auxiliary=true;
-   this.shadowGroup.add(floor);
    if(stage.id==='field_833_zone01_stage'){
     const wallH=3.0;
     const fb=stage.framingBounds;
@@ -686,14 +697,21 @@ export class CafeScene {
   if(sizeChanged){this.size.set(w,h);this.renderer.setSize(w,h,false);}
   const stage=getFieldStage(this.layout.fieldStage);
   const autoExpand=this.settings.cafeAutoExpandView!==false;
+  const showRaw=!!this.settings.cafeShowRawStage;
   this.lastAutoExpand=autoExpand;
-  const fb=stage?(autoExpand&&stage.fullFramingBounds?stage.fullFramingBounds:stage.framingBounds):undefined;
+  this.lastShowRawStage=showRaw;
+  const fb=stage
+   ?(showRaw&&stage.rawFramingBounds
+     ?stage.rawFramingBounds
+     :(autoExpand&&stage.fullFramingBounds?stage.fullFramingBounds:stage.framingBounds))
+   :undefined;
   const halfW=this.layout.width*cell/2,halfD=this.layout.depth*cell/2,pad=this.layout.open?0:.45;
   const top=fb?fb.max[1]:this.layout.open?1.5:Math.max(2,this.parts.get('@left')?.box.max.y||0,this.parts.get('@right')?.box.max.y||0);
   const focus=fb
    ?new T.Vector3((fb.min[0]+fb.max[0])/2,(fb.min[1]+fb.max[1])*.38,(fb.min[2]+fb.max[2])/2)
    :new T.Vector3(0,top*.38,0);
-  const az=Math.atan2(12,15)-this.viewAngles.yaw,el=Math.atan2(10,Math.hypot(12,15))-this.viewAngles.pitch,r=Math.hypot(12,10,15);
+  const spanDiag=fb?Math.hypot(fb.max[0]-fb.min[0],fb.max[1]-fb.min[1],fb.max[2]-fb.min[2]):20;
+  const az=Math.atan2(12,15)-this.viewAngles.yaw,el=Math.atan2(10,Math.hypot(12,15))-this.viewAngles.pitch,r=Math.max(Math.hypot(12,10,15),spanDiag*.95);
   const rot=new T.Quaternion().setFromEuler(new T.Euler(-el,az,0,'YXZ'));
   this.camera.up.set(0,1,0).applyQuaternion(rot);
   this.camera.position.copy(focus).add(new T.Vector3(0,0,r).applyQuaternion(rot));this.camera.lookAt(focus);
@@ -705,7 +723,7 @@ export class CafeScene {
   const zs=fb?[fb.min[2],fb.max[2]]:[-halfD-pad,halfD];
   for(const x of xs)for(const y of ys)for(const z of zs)extent.expandByPoint(new T.Vector3(x,y,z).applyMatrix4(this.camera.matrixWorldInverse));
   const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w);
-  Object.assign(this.camera,{left:-v*w/h,right:v*w/h,top:v,bottom:-v});this.camera.updateProjectionMatrix();
+  Object.assign(this.camera,{left:-v*w/h,right:v*w/h,top:v,bottom:-v,far:Math.max(180,r*3)});this.camera.updateProjectionMatrix();
   this.updateShadowReceivers(this.layout);
   this.updateBackgroundPose();
   // renderer.setSize() clears the WebGL drawing buffer; repaint synchronously in the same frame
@@ -725,6 +743,11 @@ export class CafeScene {
  private renderFrame(dt:number){
   if(this.disposed||!this.layout||this.rendering)return;
   if((this.settings.cafeAutoExpandView!==false)!==this.lastAutoExpand){this.resize();}
+  if(!!this.settings.cafeShowRawStage!==this.lastShowRawStage){
+   this.lastShowRawStage=!!this.settings.cafeShowRawStage;
+   this.applyLayout(this.layout,false);
+   this.resize();
+  }
   this.rendering=true;
   try{
   const shadowsOn=!!this.settings.shadows;

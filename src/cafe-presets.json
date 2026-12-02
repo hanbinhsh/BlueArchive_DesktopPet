@@ -12030,6 +12030,7 @@
     "defaultMode": "visit",
     "defaultVisitors": [
       "momoi_coat",
+      "himari_battle",
       "midori_coat",
       "aris_battle",
       "kei",
@@ -12051,6 +12052,7 @@
     "defaultMode": "visit",
     "defaultVisitors": [
       "momoi_coat",
+      "himari_battle",
       "midori_coat",
       "aris_battle",
       "kei",
@@ -12072,6 +12074,7 @@
     "defaultMode": "visit",
     "defaultVisitors": [
       "momoi_coat",
+      "himari_battle",
       "midori_coat",
       "aris_battle",
       "kei",
@@ -12117,7 +12120,11 @@
       "kei",
       "momoi_coat",
       "midori_coat",
-      "toki_battle"
+      "yuzu_battle",
+      "rio_battle",
+      "himari_battle",
+      "toki_battle",
+      "eimi_battle"
     ],
     "items": []
   },
@@ -12205,7 +12212,7 @@
     "id": "official-minigame-janken-day",
     "name": "小游戏场景：猜拳对决场地 · 白天",
     "official": true,
-    "width": 13,
+    "width": 12,
     "depth": 11,
     "floor": "",
     "wall": "",
@@ -12223,7 +12230,7 @@
     "id": "official-minigame-janken-night",
     "name": "小游戏场景：猜拳对决场地 · 夜晚",
     "official": true,
-    "width": 13,
+    "width": 12,
     "depth": 11,
     "floor": "",
     "wall": "",
