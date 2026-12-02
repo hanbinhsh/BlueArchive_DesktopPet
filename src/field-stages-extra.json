@@ -1,0 +1,4024 @@
+{
+  "stages": {
+    "field_843_zone01_stage": {
+      "id": "field_843_zone01_stage",
+      "name": "真理部活动室（探索场景）",
+      "model": "field_843_zone01_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -2.62,
+        "maxX": 2.89,
+        "minZ": -4.63,
+        "maxZ": 5.67
+      },
+      "framingBounds": {
+        "min": [
+          -3.22,
+          -0.4,
+          -5.3
+        ],
+        "max": [
+          3.86,
+          3.65,
+          5.69
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_6_2",
+          "minX": -3.34,
+          "maxX": -1.16,
+          "minZ": -5.27,
+          "maxZ": -2.92
+        },
+        {
+          "id": "Cube_13_3",
+          "minX": 0.84,
+          "maxX": 1.43,
+          "minZ": -3.5,
+          "maxZ": -3.05
+        },
+        {
+          "id": "Cube_10_4",
+          "minX": -0.61,
+          "maxX": 0.26,
+          "minZ": -3.56,
+          "maxZ": -2.54
+        },
+        {
+          "id": "Cube_20_5",
+          "minX": -1.03,
+          "maxX": 0.29,
+          "minZ": 3.42,
+          "maxZ": 4.18
+        },
+        {
+          "id": "Cube_12_6",
+          "minX": -0.01,
+          "maxX": 0.67,
+          "minZ": -3.62,
+          "maxZ": -2.82
+        },
+        {
+          "id": "Cube_26_7",
+          "minX": -0.97,
+          "maxX": -0.15,
+          "minZ": 4.71,
+          "maxZ": 5.35
+        },
+        {
+          "id": "Cube_18_8",
+          "minX": -1.89,
+          "maxX": -1.17,
+          "minZ": -2.3,
+          "maxZ": -1.58
+        },
+        {
+          "id": "Cube_17_9",
+          "minX": -1.77,
+          "maxX": -0.53,
+          "minZ": 0.64,
+          "maxZ": 1.58
+        },
+        {
+          "id": "Cube_9_10",
+          "minX": -0.26,
+          "maxX": 0.52,
+          "minZ": -4.06,
+          "maxZ": -3.51
+        },
+        {
+          "id": "Cube_14_11",
+          "minX": 0.4,
+          "maxX": 1.45,
+          "minZ": -2.89,
+          "maxZ": -1.95
+        },
+        {
+          "id": "Cube_24_12",
+          "minX": -1.77,
+          "maxX": -1.14,
+          "minZ": 5.14,
+          "maxZ": 6.12
+        },
+        {
+          "id": "Cube_25_13",
+          "minX": -1.21,
+          "maxX": -0.25,
+          "minZ": 5.24,
+          "maxZ": 5.57
+        },
+        {
+          "id": "Cube_21_14",
+          "minX": -2.76,
+          "maxX": -2.12,
+          "minZ": 3.4,
+          "maxZ": 4.01
+        },
+        {
+          "id": "Cube_28_15",
+          "minX": 0.9,
+          "maxX": 1.63,
+          "minZ": 4.82,
+          "maxZ": 5.41
+        },
+        {
+          "id": "Cube_4_16",
+          "minX": -2.91,
+          "maxX": -1.75,
+          "minZ": -1.8,
+          "maxZ": 3.48
+        },
+        {
+          "id": "Cube_15_17",
+          "minX": -0.2,
+          "maxX": 0.48,
+          "minZ": -2.6,
+          "maxZ": -2.04
+        },
+        {
+          "id": "Cube_19_18",
+          "minX": -2.18,
+          "maxX": -1.5,
+          "minZ": -1.95,
+          "maxZ": -1.57
+        },
+        {
+          "id": "Cube_3_19",
+          "minX": 2.26,
+          "maxX": 3.18,
+          "minZ": 2.3,
+          "maxZ": 5.74
+        },
+        {
+          "id": "Cube_5_20",
+          "minX": -2.97,
+          "maxX": -2.11,
+          "minZ": -3.2,
+          "maxZ": -1.75
+        },
+        {
+          "id": "Cube_7_21",
+          "minX": 0.68,
+          "maxX": 1.53,
+          "minZ": -4.82,
+          "maxZ": -4.37
+        },
+        {
+          "id": "Cube_27_22",
+          "minX": 0.41,
+          "maxX": 1.19,
+          "minZ": 4.42,
+          "maxZ": 5.12
+        },
+        {
+          "id": "Cube_23_23",
+          "minX": -2.23,
+          "maxX": -1.6,
+          "minZ": 4.94,
+          "maxZ": 5.92
+        },
+        {
+          "id": "Cube_2_25",
+          "minX": 2.36,
+          "maxX": 3.27,
+          "minZ": -5.21,
+          "maxZ": -4.36
+        },
+        {
+          "id": "Cube_22_26",
+          "minX": -2.88,
+          "maxX": -2.25,
+          "minZ": 4.81,
+          "maxZ": 5.79
+        },
+        {
+          "id": "Cube_11_27",
+          "minX": -1.11,
+          "maxX": -0.41,
+          "minZ": -3.1,
+          "maxZ": -2.19
+        },
+        {
+          "id": "Cube_8_28",
+          "minX": 1.31,
+          "maxX": 2.39,
+          "minZ": -4.95,
+          "maxZ": -4.24
+        },
+        {
+          "id": "Cube_29_29",
+          "minX": 0.71,
+          "maxX": 1.07,
+          "minZ": 2.5,
+          "maxZ": 2.89
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_mic",
+          "label": "演讲话筒",
+          "actor": "seia",
+          "stand": {
+            "x": 0.883,
+            "z": 3.349,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_mic_start",
+            "ing": "field_mic_ing",
+            "end": "field_mic_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "f843_zone01_book",
+          "label": "资料书堆",
+          "x": -2.54,
+          "z": -0.98,
+          "radius": 0.85,
+          "standX": -1.451,
+          "standZ": -0.984,
+          "faceYaw": -1.571,
+          "action": "interact",
+          "lines": [
+            "研讨会留下的会议资料，堆得整整齐齐。"
+          ]
+        },
+        {
+          "id": "f843_zone01_chair",
+          "label": "会议椅",
+          "x": -1.13,
+          "z": 1.09,
+          "radius": 0.85,
+          "standX": -1.061,
+          "standZ": 1.817,
+          "faceYaw": -3.049,
+          "action": "interact",
+          "lines": [
+            "千禧年的准备室还是这么简洁规整。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone02_stage": {
+      "id": "field_843_zone02_stage",
+      "name": "千禧年地下安保通道（探索场景）",
+      "model": "field_843_zone02_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -11.7,
+        "maxX": 11.7,
+        "minZ": -12.7,
+        "maxZ": 12.7
+      },
+      "framingBounds": {
+        "min": [
+          -12.6,
+          -0.4,
+          -11.28
+        ],
+        "max": [
+          6.04,
+          6.76,
+          13.6
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_0",
+          "minX": 1.66,
+          "maxX": 12.06,
+          "minZ": -14.53,
+          "maxZ": 15.81
+        },
+        {
+          "id": "Cube_1",
+          "minX": -11.73,
+          "maxX": -2.56,
+          "minZ": -14.65,
+          "maxZ": 17.63
+        },
+        {
+          "id": "Cube_11_5",
+          "minX": -3.18,
+          "maxX": -2.27,
+          "minZ": -10.58,
+          "maxZ": -9.96
+        },
+        {
+          "id": "Cube_10_6",
+          "minX": -3.85,
+          "maxX": -2.04,
+          "minZ": -7.06,
+          "maxZ": -5.7
+        },
+        {
+          "id": "Cube_8_7",
+          "minX": -3.18,
+          "maxX": -2.27,
+          "minZ": 0.83,
+          "maxZ": 1.45
+        },
+        {
+          "id": "Cube_12_8",
+          "minX": -3.85,
+          "maxX": -2.04,
+          "minZ": -3.47,
+          "maxZ": -2.11
+        },
+        {
+          "id": "Cube_5_9",
+          "minX": -3.01,
+          "maxX": -2.1,
+          "minZ": 9.87,
+          "maxZ": 10.49
+        },
+        {
+          "id": "Cube_14_11",
+          "minX": -3.13,
+          "maxX": -1.7,
+          "minZ": 5.0,
+          "maxZ": 6.35
+        },
+        {
+          "id": "Cube_6_12",
+          "minX": -3.18,
+          "maxX": -2.27,
+          "minZ": 7.83,
+          "maxZ": 8.45
+        },
+        {
+          "id": "Cube_1_13",
+          "minX": -5.55,
+          "maxX": 4.85,
+          "minZ": -14.84,
+          "maxZ": -10.36
+        },
+        {
+          "id": "Cube_13_14",
+          "minX": 1.07,
+          "maxX": 2.19,
+          "minZ": 6.38,
+          "maxZ": 10.68
+        },
+        {
+          "id": "Cube_4_15",
+          "minX": -3.14,
+          "maxX": -2.23,
+          "minZ": 10.46,
+          "maxZ": 11.38
+        },
+        {
+          "id": "Cube_7_16",
+          "minX": -3.26,
+          "maxX": -1.08,
+          "minZ": 2.99,
+          "maxZ": 4.67
+        },
+        {
+          "id": "Cube_9_17",
+          "minX": -3.3,
+          "maxX": -2.18,
+          "minZ": 4.32,
+          "maxZ": 8.0
+        },
+        {
+          "id": "Cube_3_18",
+          "minX": -3.17,
+          "maxX": -2.26,
+          "minZ": 11.33,
+          "maxZ": 13.78
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "f843_zone02_bin",
+          "label": "旧储物箱",
+          "x": 2.48,
+          "z": -9.18,
+          "radius": 0.85,
+          "standX": 1.421,
+          "standZ": -8.918,
+          "faceYaw": 1.812,
+          "action": "interact",
+          "lines": [
+            "箱子里似乎还残留着以前的实验器材。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone03_stage": {
+      "id": "field_843_zone03_stage",
+      "name": "千禧年监控控制室（探索场景）",
+      "model": "field_843_zone03_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.77,
+        "maxX": 3.77,
+        "minZ": -5.3,
+        "maxZ": 5.89
+      },
+      "framingBounds": {
+        "min": [
+          -3.54,
+          -0.4,
+          -5.88
+        ],
+        "max": [
+          5.09,
+          3.35,
+          5.81
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_1",
+          "minX": -4.22,
+          "maxX": -2.21,
+          "minZ": -6.34,
+          "maxZ": 6.34
+        },
+        {
+          "id": "Cube_3_2",
+          "minX": -1.96,
+          "maxX": -1.23,
+          "minZ": 1.11,
+          "maxZ": 1.47
+        },
+        {
+          "id": "Cube_7_3",
+          "minX": -3.44,
+          "maxX": -1.62,
+          "minZ": -1.3,
+          "maxZ": 1.4
+        },
+        {
+          "id": "Cube_2_4",
+          "minX": -1.98,
+          "maxX": -1.25,
+          "minZ": -1.83,
+          "maxZ": -1.46
+        },
+        {
+          "id": "Cube_9_5",
+          "minX": -3.78,
+          "maxX": -1.05,
+          "minZ": -4.36,
+          "maxZ": -1.18
+        },
+        {
+          "id": "Cube_4_6",
+          "minX": -1.57,
+          "maxX": -0.84,
+          "minZ": 2.64,
+          "maxZ": 3.01
+        },
+        {
+          "id": "Cube_8_7",
+          "minX": -3.53,
+          "maxX": -1.4,
+          "minZ": -3.01,
+          "maxZ": -0.11
+        },
+        {
+          "id": "Cube_5_8",
+          "minX": -3.81,
+          "maxX": -1.01,
+          "minZ": 1.51,
+          "maxZ": 4.73
+        },
+        {
+          "id": "Cube_1_9",
+          "minX": -1.59,
+          "maxX": -0.86,
+          "minZ": -3.38,
+          "maxZ": -3.01
+        },
+        {
+          "id": "Cube_10_10",
+          "minX": -0.78,
+          "maxX": 0.26,
+          "minZ": -4.97,
+          "maxZ": -4.11
+        },
+        {
+          "id": "Cube_6_11",
+          "minX": -3.55,
+          "maxX": -1.32,
+          "minZ": 0.62,
+          "maxZ": 3.58
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "f843_zone03_gate",
+          "label": "安保闸门",
+          "x": 0.27,
+          "z": -0.04,
+          "radius": 0.85,
+          "standX": 0.269,
+          "standZ": -0.035,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "多重认证闸门，看来通往核心区域。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone04_stage": {
+      "id": "field_843_zone04_stage",
+      "name": "千禧年服务器机房（探索场景）",
+      "model": "field_843_zone04_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.2,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -5.67,
+        "maxX": 5.67,
+        "minZ": -6.16,
+        "maxZ": 6.16
+      },
+      "framingBounds": {
+        "min": [
+          -4.23,
+          -0.4,
+          -6.68
+        ],
+        "max": [
+          6.27,
+          5.42,
+          6.7
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_0",
+          "minX": -6.12,
+          "maxX": -3.58,
+          "minZ": -6.61,
+          "maxZ": 6.61
+        },
+        {
+          "id": "Cube_6_1",
+          "minX": -3.55,
+          "maxX": -0.39,
+          "minZ": 4.96,
+          "maxZ": 5.29
+        },
+        {
+          "id": "Cube_13_2",
+          "minX": -0.81,
+          "maxX": -0.14,
+          "minZ": -1.37,
+          "maxZ": 0.51
+        },
+        {
+          "id": "Cube_12_3",
+          "minX": 3.11,
+          "maxX": 3.78,
+          "minZ": -1.36,
+          "maxZ": 0.55
+        },
+        {
+          "id": "Cube_14_4",
+          "minX": 0.86,
+          "maxX": 1.53,
+          "minZ": -4.59,
+          "maxZ": -2.74
+        },
+        {
+          "id": "Cube_10_5",
+          "minX": -0.84,
+          "maxX": -0.17,
+          "minZ": 1.83,
+          "maxZ": 3.73
+        },
+        {
+          "id": "Cube_16_6",
+          "minX": -0.82,
+          "maxX": -0.15,
+          "minZ": -4.62,
+          "maxZ": -2.71
+        },
+        {
+          "id": "Cube_3_7",
+          "minX": -4.25,
+          "maxX": -3.17,
+          "minZ": -1.95,
+          "maxZ": -0.06
+        },
+        {
+          "id": "Cube_15_8",
+          "minX": 3.11,
+          "maxX": 3.78,
+          "minZ": -4.59,
+          "maxZ": -2.7
+        },
+        {
+          "id": "Cube_2_9",
+          "minX": -3.78,
+          "maxX": -2.7,
+          "minZ": -6.45,
+          "maxZ": -5.95
+        },
+        {
+          "id": "Cube_11_10",
+          "minX": 0.86,
+          "maxX": 1.53,
+          "minZ": -1.34,
+          "maxZ": 0.51
+        },
+        {
+          "id": "Cube_4_11",
+          "minX": -4.14,
+          "maxX": -3.06,
+          "minZ": -0.19,
+          "maxZ": 0.57
+        },
+        {
+          "id": "Cube_8_12",
+          "minX": 3.13,
+          "maxX": 3.76,
+          "minZ": 1.86,
+          "maxZ": 3.73
+        },
+        {
+          "id": "Cube_5_13",
+          "minX": -4.14,
+          "maxX": -3.06,
+          "minZ": 5.84,
+          "maxZ": 6.6
+        },
+        {
+          "id": "Cube_7_14",
+          "minX": 2.96,
+          "maxX": 6.12,
+          "minZ": 4.96,
+          "maxZ": 5.29
+        },
+        {
+          "id": "Cube_1_15",
+          "minX": -4.14,
+          "maxX": -3.06,
+          "minZ": -6.58,
+          "maxZ": -5.82
+        },
+        {
+          "id": "Cube_9_16",
+          "minX": 0.86,
+          "maxX": 1.53,
+          "minZ": 1.85,
+          "maxZ": 3.7
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "f843_zone04_sever",
+          "label": "主服务器阵列",
+          "x": 1.21,
+          "z": -0.87,
+          "radius": 0.85,
+          "standX": 1.764,
+          "standZ": -0.869,
+          "faceYaw": -1.571,
+          "action": "interact",
+          "lines": [
+            "指示灯有节奏地闪烁着，海量数据正流经这里。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone05_stage": {
+      "id": "field_843_zone05_stage",
+      "name": "游戏开发部活动室（探索场景）",
+      "model": "field_843_zone05_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -4.3,
+        "maxX": 4.3,
+        "minZ": -3.72,
+        "maxZ": 4.36
+      },
+      "framingBounds": {
+        "min": [
+          -3.58,
+          -0.4,
+          -4.3
+        ],
+        "max": [
+          4.17,
+          4.95,
+          5.1
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_34_0",
+          "minX": -2.33,
+          "maxX": -1.44,
+          "minZ": 4.08,
+          "maxZ": 5.02
+        },
+        {
+          "id": "Cube_1",
+          "minX": -4.75,
+          "maxX": -2.65,
+          "minZ": -4.45,
+          "maxZ": 4.72
+        },
+        {
+          "id": "Cube_30_2",
+          "minX": -2.99,
+          "maxX": -1.58,
+          "minZ": -1.14,
+          "maxZ": 0.36
+        },
+        {
+          "id": "Cube_11_9",
+          "minX": -0.66,
+          "maxX": 0.25,
+          "minZ": -4.54,
+          "maxZ": -3.3
+        },
+        {
+          "id": "Cube_10_10",
+          "minX": -0.4,
+          "maxX": 1.11,
+          "minZ": -4.03,
+          "maxZ": -2.78
+        },
+        {
+          "id": "Cube_9_14",
+          "minX": 1.59,
+          "maxX": 4.75,
+          "minZ": -4.91,
+          "maxZ": -2.02
+        },
+        {
+          "id": "Cube_14_21",
+          "minX": -3.65,
+          "maxX": -0.97,
+          "minZ": -4.63,
+          "maxZ": -3.39
+        },
+        {
+          "id": "Cube_15_24",
+          "minX": -3.85,
+          "maxX": -2.12,
+          "minZ": -3.87,
+          "maxZ": -2.12
+        },
+        {
+          "id": "Cube_33_33",
+          "minX": -2.17,
+          "maxX": -1.17,
+          "minZ": 3.77,
+          "maxZ": 4.77
+        },
+        {
+          "id": "Cube_32_34",
+          "minX": -3.15,
+          "maxX": -2.0,
+          "minZ": 3.11,
+          "maxZ": 4.37
+        },
+        {
+          "id": "Cube_31_35",
+          "minX": -1.36,
+          "maxX": -0.51,
+          "minZ": 3.95,
+          "maxZ": 4.71
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_cabinet",
+          "label": "档案铁柜",
+          "actor": "seia",
+          "stand": {
+            "x": -1.407,
+            "z": -2.949,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_cabinet_start",
+            "ing": "field_cabinet_ing",
+            "end": "field_cabinet_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "f843_zone05_gaming",
+          "label": "游戏开发机",
+          "x": 1.59,
+          "z": -2.24,
+          "radius": 0.85,
+          "standX": 1.238,
+          "standZ": -2.1,
+          "faceYaw": 1.964,
+          "action": "interact",
+          "lines": [
+            "屏幕还亮着，看来部员们刚离开不久。"
+          ]
+        },
+        {
+          "id": "f843_zone05_cushion",
+          "label": "懒人坐垫",
+          "x": -0.52,
+          "z": 0.22,
+          "radius": 0.85,
+          "standX": -0.524,
+          "standZ": 0.224,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "色彩鲜艳的坐垫，意外地很舒服呢。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone06_stage": {
+      "id": "field_843_zone06_stage",
+      "name": "千禧年博览会科技展厅（探索场景）",
+      "model": "field_843_zone06_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.185,
+        "z": 0.077,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -12.2,
+        "maxX": 12.2,
+        "minZ": -13.2,
+        "maxZ": 13.2
+      },
+      "framingBounds": {
+        "min": [
+          -11.46,
+          -0.4,
+          -14.1
+        ],
+        "max": [
+          8.5,
+          7.22,
+          14.1
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_12_0",
+          "minX": -3.69,
+          "maxX": -2.87,
+          "minZ": -1.46,
+          "maxZ": 0.16
+        },
+        {
+          "id": "Cube_24_1",
+          "minX": -0.19,
+          "maxX": 0.61,
+          "minZ": 11.38,
+          "maxZ": 12.94
+        },
+        {
+          "id": "Cube_9_2",
+          "minX": 0.01,
+          "maxX": 0.35,
+          "minZ": -2.27,
+          "maxZ": -0.19
+        },
+        {
+          "id": "Cube_35_3",
+          "minX": 5.55,
+          "maxX": 6.57,
+          "minZ": 4.5,
+          "maxZ": 6.12
+        },
+        {
+          "id": "Cube_8_5",
+          "minX": 4.4,
+          "maxX": 7.9,
+          "minZ": -5.66,
+          "maxZ": -4.04
+        },
+        {
+          "id": "Cube_19_6",
+          "minX": 0.6,
+          "maxX": 1.1,
+          "minZ": 10.87,
+          "maxZ": 11.97
+        },
+        {
+          "id": "Cube_34_7",
+          "minX": 4.56,
+          "maxX": 5.02,
+          "minZ": 0.43,
+          "maxZ": 0.81
+        },
+        {
+          "id": "Cube_5_8",
+          "minX": 5.82,
+          "maxX": 9.06,
+          "minZ": 1.5,
+          "maxZ": 9.72
+        },
+        {
+          "id": "Cube_28_9",
+          "minX": -1.45,
+          "maxX": -1.07,
+          "minZ": 12.19,
+          "maxZ": 12.67
+        },
+        {
+          "id": "Cube_23_10",
+          "minX": -3.81,
+          "maxX": -2.95,
+          "minZ": 9.09,
+          "maxZ": 10.17
+        },
+        {
+          "id": "Cube_11_11",
+          "minX": -3.89,
+          "maxX": -3.45,
+          "minZ": -2.3,
+          "maxZ": 4.96
+        },
+        {
+          "id": "Cube_37_13",
+          "minX": 5.55,
+          "maxX": 6.55,
+          "minZ": 4.21,
+          "maxZ": 5.21
+        },
+        {
+          "id": "Cube_10_14",
+          "minX": -3.5,
+          "maxX": 0.1,
+          "minZ": -2.27,
+          "maxZ": -0.87
+        },
+        {
+          "id": "Cube_16",
+          "minX": 7.36,
+          "maxX": 17.76,
+          "minZ": -25.5,
+          "maxZ": 16.14
+        },
+        {
+          "id": "Cube_31_17",
+          "minX": -4.62,
+          "maxX": -3.76,
+          "minZ": 13.03,
+          "maxZ": 13.63
+        },
+        {
+          "id": "Cube_17_18",
+          "minX": -1.5,
+          "maxX": -0.54,
+          "minZ": 4.94,
+          "maxZ": 5.86
+        },
+        {
+          "id": "Cube_7_19",
+          "minX": 5.09,
+          "maxX": 6.11,
+          "minZ": 2.01,
+          "maxZ": 3.63
+        },
+        {
+          "id": "Cube_29_20",
+          "minX": -2.24,
+          "maxX": -0.4,
+          "minZ": 9.63,
+          "maxZ": 10.99
+        },
+        {
+          "id": "Cube_25_21",
+          "minX": -4.09,
+          "maxX": -3.55,
+          "minZ": 9.44,
+          "maxZ": 14.42
+        },
+        {
+          "id": "Cube_16_22",
+          "minX": -3.76,
+          "maxX": -0.54,
+          "minZ": 4.64,
+          "maxZ": 4.98
+        },
+        {
+          "id": "Cube_33_23",
+          "minX": 4.56,
+          "maxX": 5.02,
+          "minZ": 9.84,
+          "maxZ": 10.22
+        },
+        {
+          "id": "Cube_20_24",
+          "minX": 0.6,
+          "maxX": 1.1,
+          "minZ": 10.87,
+          "maxZ": 11.97
+        },
+        {
+          "id": "Cube_22_26",
+          "minX": -0.62,
+          "maxX": -0.06,
+          "minZ": 9.07,
+          "maxZ": 9.63
+        },
+        {
+          "id": "Cube_1_27",
+          "minX": -8.41,
+          "maxX": 11.09,
+          "minZ": -28.9,
+          "maxZ": -5.16
+        },
+        {
+          "id": "Cube_13_28",
+          "minX": -3.8,
+          "maxX": -2.98,
+          "minZ": 0.57,
+          "maxZ": 1.71
+        },
+        {
+          "id": "Cube_36_29",
+          "minX": 5.55,
+          "maxX": 6.41,
+          "minZ": 5.25,
+          "maxZ": 6.33
+        },
+        {
+          "id": "Cube_15_30",
+          "minX": -1.07,
+          "maxX": 0.01,
+          "minZ": -0.95,
+          "maxZ": -0.25
+        },
+        {
+          "id": "Cube_14_32",
+          "minX": -2.5,
+          "maxX": -1.82,
+          "minZ": -1.02,
+          "maxZ": -0.32
+        },
+        {
+          "id": "Cube_30_34",
+          "minX": -4.62,
+          "maxX": -3.76,
+          "minZ": 10.08,
+          "maxZ": 10.68
+        },
+        {
+          "id": "Cube_18_35",
+          "minX": 0.43,
+          "maxX": 1.39,
+          "minZ": 10.04,
+          "maxZ": 10.96
+        },
+        {
+          "id": "Cube_27_36",
+          "minX": -3.17,
+          "maxX": -1.45,
+          "minZ": 11.84,
+          "maxZ": 13.42
+        },
+        {
+          "id": "Cube_37",
+          "minX": -15.07,
+          "maxX": -5.91,
+          "minZ": -29.08,
+          "maxZ": 16.12
+        },
+        {
+          "id": "Cube_6_38",
+          "minX": 5.09,
+          "maxX": 6.11,
+          "minZ": 6.73,
+          "maxZ": 8.35
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "f843_zone06_diorama",
+          "label": "微缩展台",
+          "x": -1.31,
+          "z": 10.32,
+          "radius": 0.85,
+          "standX": -1.238,
+          "standZ": 11.227,
+          "faceYaw": -3.067,
+          "action": "interact",
+          "lines": [
+            "精巧的博览会微缩模型，细节十分考究。"
+          ]
+        },
+        {
+          "id": "f843_zone06_bookshelf",
+          "label": "展厅书架",
+          "x": -3.21,
+          "z": -0.8,
+          "radius": 0.85,
+          "standX": -2.646,
+          "standZ": -0.084,
+          "faceYaw": -2.468,
+          "action": "interact",
+          "lines": [
+            "陈列着各社团的博览会介绍手册。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone07_stage": {
+      "id": "field_843_zone07_stage",
+      "name": "千禧年中央广场（探索场景）",
+      "model": "field_843_zone07_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 2.156,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -11.7,
+        "maxX": 11.7,
+        "minZ": -11.7,
+        "maxZ": 11.7
+      },
+      "framingBounds": {
+        "min": [
+          -12.6,
+          -0.4,
+          -12.6
+        ],
+        "max": [
+          12.6,
+          7.5,
+          12.6
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_1",
+          "minX": -32.22,
+          "maxX": 1.78,
+          "minZ": -41.67,
+          "maxZ": 25.89
+        },
+        {
+          "id": "Cube_38_6",
+          "minX": 3.41,
+          "maxX": 6.41,
+          "minZ": 0.88,
+          "maxZ": 4.26
+        },
+        {
+          "id": "Cube_21_12",
+          "minX": -4.9,
+          "maxX": 4.92,
+          "minZ": 5.59,
+          "maxZ": 15.83
+        },
+        {
+          "id": "Cube_43_13",
+          "minX": 9.44,
+          "maxX": 12.43,
+          "minZ": -2.08,
+          "maxZ": 0.44
+        },
+        {
+          "id": "Cube_40_14",
+          "minX": 8.39,
+          "maxX": 11.75,
+          "minZ": 2.7,
+          "maxZ": 5.0
+        },
+        {
+          "id": "Cube_4_20",
+          "minX": -17.15,
+          "maxX": 1.37,
+          "minZ": -16.0,
+          "maxZ": 5.22
+        },
+        {
+          "id": "Cube_41_21",
+          "minX": 10.3,
+          "maxX": 13.02,
+          "minZ": 0.78,
+          "maxZ": 3.78
+        },
+        {
+          "id": "Cube_44_22",
+          "minX": 7.65,
+          "maxX": 11.07,
+          "minZ": -2.25,
+          "maxZ": 0.63
+        },
+        {
+          "id": "Cube_51_24",
+          "minX": 6.23,
+          "maxX": 12.71,
+          "minZ": -1.67,
+          "maxZ": 4.63
+        },
+        {
+          "id": "Cube_23_25",
+          "minX": -1.03,
+          "maxX": 7.81,
+          "minZ": 8.79,
+          "maxZ": 17.43
+        },
+        {
+          "id": "Cube_46_26",
+          "minX": 4.98,
+          "maxX": 6.96,
+          "minZ": -2.06,
+          "maxZ": -0.13
+        },
+        {
+          "id": "Cube_45_27",
+          "minX": 6.01,
+          "maxX": 8.99,
+          "minZ": -1.58,
+          "maxZ": 1.19
+        },
+        {
+          "id": "Cube_48_28",
+          "minX": 3.51,
+          "maxX": 5.52,
+          "minZ": -1.31,
+          "maxZ": 0.74
+        },
+        {
+          "id": "Cube_6_29",
+          "minX": 7.17,
+          "maxX": 8.37,
+          "minZ": -10.21,
+          "maxZ": -8.83
+        },
+        {
+          "id": "Cube_49_34",
+          "minX": 3.41,
+          "maxX": 5.01,
+          "minZ": 0.14,
+          "maxZ": 1.82
+        },
+        {
+          "id": "Cube_8_36",
+          "minX": 2.96,
+          "maxX": 7.94,
+          "minZ": -10.67,
+          "maxZ": -7.19
+        },
+        {
+          "id": "Cube_11_38",
+          "minX": 3.09,
+          "maxX": 7.81,
+          "minZ": -10.93,
+          "maxZ": -6.93
+        },
+        {
+          "id": "Cube_52_41",
+          "minX": 7.17,
+          "maxX": 9.65,
+          "minZ": 3.24,
+          "maxZ": 5.52
+        },
+        {
+          "id": "Cube_5_46",
+          "minX": 4.28,
+          "maxX": 6.62,
+          "minZ": -11.55,
+          "maxZ": -6.31
+        },
+        {
+          "id": "Cube_10_47",
+          "minX": 2.82,
+          "maxX": 8.08,
+          "minZ": -10.09,
+          "maxZ": -7.77
+        },
+        {
+          "id": "Cube_2_53",
+          "minX": -1.3,
+          "maxX": 38.7,
+          "minZ": 4.18,
+          "maxZ": 21.58
+        },
+        {
+          "id": "Cube_12_54",
+          "minX": 3.7,
+          "maxX": 7.2,
+          "minZ": -11.43,
+          "maxZ": -6.43
+        },
+        {
+          "id": "Cube_39_55",
+          "minX": 5.17,
+          "maxX": 8.59,
+          "minZ": 2.85,
+          "maxZ": 5.51
+        },
+        {
+          "id": "Cube_47_57",
+          "minX": 4.09,
+          "maxX": 6.23,
+          "minZ": -2.11,
+          "maxZ": -0.0
+        },
+        {
+          "id": "Cube_42_58",
+          "minX": 10.96,
+          "maxX": 13.03,
+          "minZ": -0.89,
+          "maxZ": 1.99
+        },
+        {
+          "id": "Cube_7_59",
+          "minX": 3.48,
+          "maxX": 7.42,
+          "minZ": -11.29,
+          "maxZ": -6.57
+        },
+        {
+          "id": "Cube_9_60",
+          "minX": 2.83,
+          "maxX": 8.07,
+          "minZ": -9.76,
+          "maxZ": -8.1
+        },
+        {
+          "id": "Cube_22_62",
+          "minX": -10.2,
+          "maxX": -0.78,
+          "minZ": 0.76,
+          "maxZ": 9.18
+        },
+        {
+          "id": "Cube_13_66",
+          "minX": 4.61,
+          "maxX": 6.29,
+          "minZ": -11.56,
+          "maxZ": -6.3
+        },
+        {
+          "id": "Cube_50_67",
+          "minX": 3.94,
+          "maxX": 9.33,
+          "minZ": -1.31,
+          "maxZ": 3.8
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_vending01",
+          "label": "博览会贩卖机 A",
+          "actor": "seia",
+          "stand": {
+            "x": 2.047,
+            "z": 3.846,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_vending01_start",
+            "ing": "field_vending01_ing",
+            "end": "field_vending01_end"
+          }
+        },
+        {
+          "base": "field_vending02",
+          "label": "博览会贩卖机 B",
+          "actor": "seia",
+          "stand": {
+            "x": 2.028,
+            "z": 3.601,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_vending02_start",
+            "ing": "field_vending02_ing",
+            "end": "field_vending02_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "f843_zone07_bench",
+          "label": "广场长椅",
+          "x": 9.99,
+          "z": -1.55,
+          "radius": 0.85,
+          "standX": 9.859,
+          "standZ": -2.635,
+          "faceYaw": 0.121,
+          "action": "interact",
+          "lines": [
+            "博览会广场的微风吹过来很惬意。"
+          ]
+        },
+        {
+          "id": "f843_zone07_flower",
+          "label": "广场花坛",
+          "x": -1.78,
+          "z": 7.18,
+          "radius": 0.85,
+          "standX": -1.777,
+          "standZ": 7.177,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "修剪得整整齐齐的迎宾花坛。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone08_stage": {
+      "id": "field_843_zone08_stage",
+      "name": "千禧年阶梯教室（探索场景）",
+      "model": "field_843_zone08_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.46,
+        "maxX": 4.09,
+        "minZ": -5.15,
+        "maxZ": 5.8
+      },
+      "framingBounds": {
+        "min": [
+          -4.36,
+          -0.4,
+          -6.02
+        ],
+        "max": [
+          4.82,
+          4.9,
+          6.36
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_6_2",
+          "minX": 0.8,
+          "maxX": 1.78,
+          "minZ": -2.32,
+          "maxZ": -1.84
+        },
+        {
+          "id": "Cube_20_3",
+          "minX": -2.51,
+          "maxX": -1.3,
+          "minZ": 5.51,
+          "maxZ": 6.14
+        },
+        {
+          "id": "Cube_8_4",
+          "minX": -2.96,
+          "maxX": -0.43,
+          "minZ": -1.08,
+          "maxZ": -0.6
+        },
+        {
+          "id": "Cube_9_5",
+          "minX": -2.85,
+          "maxX": -1.87,
+          "minZ": -0.69,
+          "maxZ": -0.2
+        },
+        {
+          "id": "Cube_10_6",
+          "minX": -1.51,
+          "maxX": -0.54,
+          "minZ": -0.69,
+          "maxZ": -0.2
+        },
+        {
+          "id": "Cube_19_7",
+          "minX": -0.84,
+          "maxX": -0.47,
+          "minZ": 5.51,
+          "maxZ": 5.94
+        },
+        {
+          "id": "Cube_11_8",
+          "minX": 0.63,
+          "maxX": 3.16,
+          "minZ": -1.08,
+          "maxZ": -0.6
+        },
+        {
+          "id": "Cube_5_9",
+          "minX": 0.64,
+          "maxX": 3.18,
+          "minZ": -2.72,
+          "maxZ": -2.24
+        },
+        {
+          "id": "Cube_14_10",
+          "minX": -2.02,
+          "maxX": -1.13,
+          "minZ": 1.36,
+          "maxZ": 4.13
+        },
+        {
+          "id": "Cube_4_11",
+          "minX": -1.5,
+          "maxX": -0.53,
+          "minZ": -2.32,
+          "maxZ": -1.84
+        },
+        {
+          "id": "Cube_15_12",
+          "minX": 1.63,
+          "maxX": 2.52,
+          "minZ": 1.44,
+          "maxZ": 4.2
+        },
+        {
+          "id": "Cube_3_13",
+          "minX": -2.84,
+          "maxX": -1.86,
+          "minZ": -2.32,
+          "maxZ": -1.84
+        },
+        {
+          "id": "Cube_7_14",
+          "minX": 2.09,
+          "maxX": 3.07,
+          "minZ": -2.32,
+          "maxZ": -1.84
+        },
+        {
+          "id": "Cube_21_15",
+          "minX": -3.2,
+          "maxX": -2.68,
+          "minZ": 5.44,
+          "maxZ": 6.07
+        },
+        {
+          "id": "Cube_12_16",
+          "minX": 0.83,
+          "maxX": 1.69,
+          "minZ": -0.72,
+          "maxZ": -0.24
+        },
+        {
+          "id": "Cube_1_17",
+          "minX": -0.06,
+          "maxX": 0.59,
+          "minZ": -3.98,
+          "maxZ": -3.59
+        },
+        {
+          "id": "Cube_17_18",
+          "minX": 1.13,
+          "maxX": 1.47,
+          "minZ": 5.51,
+          "maxZ": 5.93
+        },
+        {
+          "id": "Cube_13_19",
+          "minX": 2.06,
+          "maxX": 3.04,
+          "minZ": -0.72,
+          "maxZ": -0.24
+        },
+        {
+          "id": "Cube_2_20",
+          "minX": -2.96,
+          "maxX": -0.43,
+          "minZ": -2.72,
+          "maxZ": -2.24
+        },
+        {
+          "id": "Cube_16_21",
+          "minX": 1.97,
+          "maxX": 2.73,
+          "minZ": 5.44,
+          "maxZ": 6.06
+        },
+        {
+          "id": "Cube_18_22",
+          "minX": -0.23,
+          "maxX": 0.97,
+          "minZ": 5.52,
+          "maxZ": 6.15
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "f843_zone08_zone08_02",
+          "label": "高空观测台",
+          "x": -3.21,
+          "z": -5.22,
+          "radius": 0.85,
+          "standX": -3.21,
+          "standZ": -5.15,
+          "faceYaw": -3.139,
+          "action": "interact",
+          "lines": [
+            "从这里可以俯瞰整个千禧年博览会园区。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone09_stage": {
+      "id": "field_843_zone09_stage",
+      "name": "千禧年博览会主中庭（探索场景）",
+      "model": "field_843_zone09_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": -0.0,
+        "z": -0.556,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -12.7,
+        "maxX": 12.7,
+        "minZ": -13.7,
+        "maxZ": 13.7
+      },
+      "framingBounds": {
+        "min": [
+          -13.39,
+          -0.4,
+          -13.83
+        ],
+        "max": [
+          6.69,
+          5.8,
+          14.6
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_54_0",
+          "minX": -4.9,
+          "maxX": -3.15,
+          "minZ": -4.14,
+          "maxZ": -3.5
+        },
+        {
+          "id": "Cube_30_1",
+          "minX": -0.67,
+          "maxX": 0.68,
+          "minZ": 3.07,
+          "maxZ": 3.6
+        },
+        {
+          "id": "Cube_53_2",
+          "minX": 3.85,
+          "maxX": 5.28,
+          "minZ": -5.57,
+          "maxZ": -3.73
+        },
+        {
+          "id": "Cube_14_3",
+          "minX": 3.04,
+          "maxX": 3.25,
+          "minZ": 8.68,
+          "maxZ": 8.88
+        },
+        {
+          "id": "Cube_58_4",
+          "minX": -5.96,
+          "maxX": -5.02,
+          "minZ": -4.68,
+          "maxZ": -2.42
+        },
+        {
+          "id": "Cube_64_5",
+          "minX": -6.6,
+          "maxX": -6.39,
+          "minZ": 8.32,
+          "maxZ": 8.86
+        },
+        {
+          "id": "Cube_1_6",
+          "minX": -13.39,
+          "maxX": 6.77,
+          "minZ": -23.0,
+          "maxZ": -13.3
+        },
+        {
+          "id": "Cube_42_7",
+          "minX": -6.6,
+          "maxX": -6.29,
+          "minZ": -5.92,
+          "maxZ": -5.4
+        },
+        {
+          "id": "Cube_38_8",
+          "minX": -6.4,
+          "maxX": -5.79,
+          "minZ": 2.38,
+          "maxZ": 2.9
+        },
+        {
+          "id": "Cube_33_9",
+          "minX": 2.15,
+          "maxX": 2.65,
+          "minZ": 0.13,
+          "maxZ": 1.47
+        },
+        {
+          "id": "Cube_31_10",
+          "minX": -0.67,
+          "maxX": 0.68,
+          "minZ": -1.78,
+          "maxZ": -1.27
+        },
+        {
+          "id": "Cube_17_11",
+          "minX": -5.4,
+          "maxX": -3.62,
+          "minZ": 7.89,
+          "maxZ": 8.52
+        },
+        {
+          "id": "Cube_67_12",
+          "minX": -4.4,
+          "maxX": -3.89,
+          "minZ": -10.55,
+          "maxZ": -9.96
+        },
+        {
+          "id": "Cube_27_13",
+          "minX": 2.67,
+          "maxX": 3.37,
+          "minZ": 4.99,
+          "maxZ": 5.24
+        },
+        {
+          "id": "Cube_13_14",
+          "minX": 3.04,
+          "maxX": 3.25,
+          "minZ": 10.84,
+          "maxZ": 11.04
+        },
+        {
+          "id": "Cube_47_15",
+          "minX": 4.86,
+          "maxX": 5.12,
+          "minZ": -6.42,
+          "maxZ": -5.96
+        },
+        {
+          "id": "Cube_22_16",
+          "minX": 5.86,
+          "maxX": 6.41,
+          "minZ": 12.06,
+          "maxZ": 13.39
+        },
+        {
+          "id": "Cube_11_17",
+          "minX": -3.21,
+          "maxX": -3.01,
+          "minZ": 6.1,
+          "maxZ": 6.3
+        },
+        {
+          "id": "Cube_29_19",
+          "minX": -6.4,
+          "maxX": -5.7,
+          "minZ": 4.99,
+          "maxZ": 5.23
+        },
+        {
+          "id": "Cube_63_20",
+          "minX": -6.6,
+          "maxX": -6.47,
+          "minZ": -13.18,
+          "maxZ": -12.63
+        },
+        {
+          "id": "Cube_37_21",
+          "minX": -5.73,
+          "maxX": -3.52,
+          "minZ": 4.99,
+          "maxZ": 5.23
+        },
+        {
+          "id": "Cube_62_22",
+          "minX": -6.49,
+          "maxX": -4.7,
+          "minZ": -10.68,
+          "maxZ": -10.04
+        },
+        {
+          "id": "Cube_23_23",
+          "minX": 4.15,
+          "maxX": 4.7,
+          "minZ": 6.4,
+          "maxZ": 9.99
+        },
+        {
+          "id": "Cube_4_24",
+          "minX": -6.3,
+          "maxX": -5.8,
+          "minZ": 12.06,
+          "maxZ": 13.39
+        },
+        {
+          "id": "Cube_44_25",
+          "minX": -5.02,
+          "maxX": -4.58,
+          "minZ": -9.67,
+          "maxZ": -9.21
+        },
+        {
+          "id": "Cube_68_26",
+          "minX": 4.69,
+          "maxX": 6.34,
+          "minZ": -10.72,
+          "maxZ": -10.09
+        },
+        {
+          "id": "Cube_24_27",
+          "minX": 3.78,
+          "maxX": 5.07,
+          "minZ": 7.54,
+          "maxZ": 8.85
+        },
+        {
+          "id": "Cube_60_29",
+          "minX": -4.27,
+          "maxX": -2.84,
+          "minZ": -5.57,
+          "maxZ": -3.73
+        },
+        {
+          "id": "Cube_59_30",
+          "minX": -5.96,
+          "maxX": -5.02,
+          "minZ": -5.98,
+          "maxZ": -4.47
+        },
+        {
+          "id": "Cube_26_31",
+          "minX": 5.55,
+          "maxX": 6.25,
+          "minZ": 4.99,
+          "maxZ": 5.24
+        },
+        {
+          "id": "Cube_66_32",
+          "minX": -3.21,
+          "maxX": -3.01,
+          "minZ": -9.61,
+          "maxZ": -9.4
+        },
+        {
+          "id": "Cube_15_33",
+          "minX": 3.04,
+          "maxX": 3.25,
+          "minZ": 6.1,
+          "maxZ": 6.3
+        },
+        {
+          "id": "Cube_34",
+          "minX": -13.52,
+          "maxX": -6.54,
+          "minZ": -13.71,
+          "maxZ": 16.91
+        },
+        {
+          "id": "Cube_46_36",
+          "minX": -6.59,
+          "maxX": -6.19,
+          "minZ": -8.52,
+          "maxZ": -6.42
+        },
+        {
+          "id": "Cube_65_37",
+          "minX": -6.6,
+          "maxX": -6.39,
+          "minZ": 10.67,
+          "maxZ": 11.21
+        },
+        {
+          "id": "Cube_28_38",
+          "minX": -3.52,
+          "maxX": -2.82,
+          "minZ": 4.99,
+          "maxZ": 5.23
+        },
+        {
+          "id": "Cube_50_39",
+          "minX": 6.23,
+          "maxX": 6.49,
+          "minZ": -9.09,
+          "maxZ": -8.64
+        },
+        {
+          "id": "Cube_40_40",
+          "minX": -4.95,
+          "maxX": -4.69,
+          "minZ": -9.09,
+          "maxZ": -8.64
+        },
+        {
+          "id": "Cube_12_41",
+          "minX": 3.04,
+          "maxX": 3.25,
+          "minZ": 13.55,
+          "maxZ": 13.76
+        },
+        {
+          "id": "Cube_25_42",
+          "minX": 5.86,
+          "maxX": 6.41,
+          "minZ": 6.37,
+          "maxZ": 7.71
+        },
+        {
+          "id": "Cube_45_43",
+          "minX": -5.3,
+          "maxX": -5.07,
+          "minZ": -7.41,
+          "maxZ": -7.09
+        },
+        {
+          "id": "Cube_52_45",
+          "minX": 2.88,
+          "maxX": 4.27,
+          "minZ": -5.56,
+          "maxZ": -3.76
+        },
+        {
+          "id": "Cube_20_46",
+          "minX": -5.45,
+          "maxX": -3.67,
+          "minZ": 10.96,
+          "maxZ": 13.27
+        },
+        {
+          "id": "Cube_61_47",
+          "minX": -3.79,
+          "maxX": -2.0,
+          "minZ": -10.68,
+          "maxZ": -10.04
+        },
+        {
+          "id": "Cube_43_48",
+          "minX": -6.6,
+          "maxX": -6.29,
+          "minZ": -9.64,
+          "maxZ": -9.12
+        },
+        {
+          "id": "Cube_18_49",
+          "minX": -6.3,
+          "maxX": -5.8,
+          "minZ": 6.37,
+          "maxZ": 7.71
+        },
+        {
+          "id": "Cube_55_50",
+          "minX": -5.25,
+          "maxX": -3.85,
+          "minZ": -5.56,
+          "maxZ": -3.76
+        },
+        {
+          "id": "Cube_39_51",
+          "minX": -4.95,
+          "maxX": -4.69,
+          "minZ": -6.42,
+          "maxZ": -5.96
+        },
+        {
+          "id": "Cube_48_52",
+          "minX": 5.94,
+          "maxX": 6.34,
+          "minZ": -8.56,
+          "maxZ": -6.47
+        },
+        {
+          "id": "Cube_10_53",
+          "minX": -3.21,
+          "maxX": -3.01,
+          "minZ": 8.68,
+          "maxZ": 8.88
+        },
+        {
+          "id": "Cube_21_54",
+          "minX": 3.45,
+          "maxX": 5.2,
+          "minZ": 10.96,
+          "maxZ": 13.27
+        },
+        {
+          "id": "Cube_51_55",
+          "minX": 3.22,
+          "maxX": 4.98,
+          "minZ": -4.14,
+          "maxZ": -3.5
+        },
+        {
+          "id": "Cube_9_56",
+          "minX": -3.21,
+          "maxX": -3.01,
+          "minZ": 10.84,
+          "maxZ": 11.04
+        },
+        {
+          "id": "Cube_56_57",
+          "minX": 5.28,
+          "maxX": 6.22,
+          "minZ": -4.68,
+          "maxZ": -2.42
+        },
+        {
+          "id": "Cube_49_58",
+          "minX": 6.23,
+          "maxX": 6.49,
+          "minZ": -6.42,
+          "maxZ": -5.96
+        },
+        {
+          "id": "Cube_3_59",
+          "minX": -6.53,
+          "maxX": -5.77,
+          "minZ": 8.86,
+          "maxZ": 10.67
+        },
+        {
+          "id": "Cube_70_61",
+          "minX": -5.02,
+          "maxX": -4.58,
+          "minZ": -5.93,
+          "maxZ": -5.47
+        },
+        {
+          "id": "Cube_32_62",
+          "minX": -2.67,
+          "maxX": -2.17,
+          "minZ": 0.13,
+          "maxZ": 1.47
+        },
+        {
+          "id": "Cube_8_63",
+          "minX": -3.21,
+          "maxX": -3.01,
+          "minZ": 13.55,
+          "maxZ": 13.76
+        },
+        {
+          "id": "Cube_36_64",
+          "minX": 3.37,
+          "maxX": 5.58,
+          "minZ": 4.99,
+          "maxZ": 5.23
+        },
+        {
+          "id": "Cube_16_65",
+          "minX": -5.4,
+          "maxX": -3.62,
+          "minZ": 6.23,
+          "maxZ": 6.87
+        },
+        {
+          "id": "Cube_57_66",
+          "minX": 5.28,
+          "maxX": 6.22,
+          "minZ": -5.98,
+          "maxZ": -4.47
+        },
+        {
+          "id": "Cube_34_67",
+          "minX": -0.64,
+          "maxX": 0.54,
+          "minZ": 0.17,
+          "maxZ": 1.53
+        },
+        {
+          "id": "Cube_41_68",
+          "minX": -6.6,
+          "maxX": -6.29,
+          "minZ": -1.15,
+          "maxZ": -0.64
+        },
+        {
+          "id": "Cube_69_69",
+          "minX": 6.55,
+          "maxX": 13.23,
+          "minZ": -23.09,
+          "maxZ": 16.92
+        },
+        {
+          "id": "Cube_35_70",
+          "minX": -1.21,
+          "maxX": 1.11,
+          "minZ": -0.33,
+          "maxZ": 2.04
+        },
+        {
+          "id": "Cube_71_71",
+          "minX": -5.37,
+          "maxX": -4.72,
+          "minZ": -8.62,
+          "maxZ": -7.4
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_vending01",
+          "label": "中庭贩卖机",
+          "actor": "seia",
+          "stand": {
+            "x": -4.597,
+            "z": -7.158,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_vending01_start",
+            "ing": "field_vending01_ing",
+            "end": "field_vending01_end"
+          }
+        },
+        {
+          "base": "field_riosbot",
+          "label": "莉音警备机器人",
+          "actor": "seia",
+          "stand": {
+            "x": -0.213,
+            "z": -2.113,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_riosbot_start",
+            "ing": "field_riosbot_ing",
+            "end": "field_riosbot_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "f843_zone09_elevator",
+          "label": "观光电梯",
+          "x": -6.54,
+          "z": 9.77,
+          "radius": 0.85,
+          "standX": -5.487,
+          "standZ": 10.031,
+          "faceYaw": -1.812,
+          "action": "interact",
+          "lines": [
+            "透明玻璃电梯正缓缓上下运行。"
+          ]
+        },
+        {
+          "id": "f843_zone09_display",
+          "label": "博览会导览屏",
+          "x": -0.0,
+          "z": 9.81,
+          "radius": 0.85,
+          "standX": -0.0,
+          "standZ": 9.808,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "屏幕上滚动播放着各场馆的日程安排。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone10_stage": {
+      "id": "field_843_zone10_stage",
+      "name": "千禧年工程部机库（探索场景）",
+      "model": "field_843_zone10_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.185,
+        "z": 0.077,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -12.7,
+        "maxX": 12.7,
+        "minZ": -13.2,
+        "maxZ": 13.2
+      },
+      "framingBounds": {
+        "min": [
+          -11.49,
+          -0.4,
+          -11.99
+        ],
+        "max": [
+          10.51,
+          7.5,
+          12.39
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_32_0",
+          "minX": 0.26,
+          "maxX": 4.18,
+          "minZ": -8.1,
+          "maxZ": -6.18
+        },
+        {
+          "id": "Cube_36_1",
+          "minX": 0.85,
+          "maxX": 1.91,
+          "minZ": -8.31,
+          "maxZ": -7.28
+        },
+        {
+          "id": "Cube_35_2",
+          "minX": 0.66,
+          "maxX": 2.04,
+          "minZ": -6.93,
+          "maxZ": -5.59
+        },
+        {
+          "id": "Cube_33_3",
+          "minX": 2.08,
+          "maxX": 2.97,
+          "minZ": -8.59,
+          "maxZ": -7.61
+        },
+        {
+          "id": "Cube_34_4",
+          "minX": 2.43,
+          "maxX": 3.35,
+          "minZ": -6.78,
+          "maxZ": -6.35
+        },
+        {
+          "id": "Cube_37_5",
+          "minX": -0.16,
+          "maxX": 0.9,
+          "minZ": -7.77,
+          "maxZ": -6.86
+        },
+        {
+          "id": "Cube_28_6",
+          "minX": 0.95,
+          "maxX": 2.83,
+          "minZ": -8.04,
+          "maxZ": -5.55
+        },
+        {
+          "id": "Cube_9_7",
+          "minX": -4.24,
+          "maxX": -0.97,
+          "minZ": -11.35,
+          "maxZ": -9.7
+        },
+        {
+          "id": "Cube_30_8",
+          "minX": 1.13,
+          "maxX": 2.42,
+          "minZ": -9.24,
+          "maxZ": -7.76
+        },
+        {
+          "id": "Cube_12_9",
+          "minX": 5.86,
+          "maxX": 10.45,
+          "minZ": -2.19,
+          "maxZ": -0.2
+        },
+        {
+          "id": "Cube_10_10",
+          "minX": -7.89,
+          "maxX": -7.58,
+          "minZ": -10.84,
+          "maxZ": -9.29
+        },
+        {
+          "id": "Cube_14_11",
+          "minX": 8.9,
+          "maxX": 10.1,
+          "minZ": 1.1,
+          "maxZ": 1.55
+        },
+        {
+          "id": "Cube_12",
+          "minX": -14.43,
+          "maxX": -7.87,
+          "minZ": -12.82,
+          "maxZ": 14.73
+        },
+        {
+          "id": "Cube_2_13",
+          "minX": -14.45,
+          "maxX": 16.97,
+          "minZ": 12.25,
+          "maxZ": 18.96
+        },
+        {
+          "id": "Cube_20_14",
+          "minX": -4.99,
+          "maxX": -4.5,
+          "minZ": 8.61,
+          "maxZ": 9.21
+        },
+        {
+          "id": "Cube_26_15",
+          "minX": -3.15,
+          "maxX": -2.46,
+          "minZ": 10.57,
+          "maxZ": 11.43
+        },
+        {
+          "id": "Cube_11_16",
+          "minX": -4.85,
+          "maxX": 0.29,
+          "minZ": -2.19,
+          "maxZ": -0.19
+        },
+        {
+          "id": "Cube_13_17",
+          "minX": 8.3,
+          "maxX": 10.08,
+          "minZ": -0.21,
+          "maxZ": 0.73
+        },
+        {
+          "id": "Cube_24_18",
+          "minX": -4.65,
+          "maxX": -4.02,
+          "minZ": 10.47,
+          "maxZ": 11.05
+        },
+        {
+          "id": "Cube_25_19",
+          "minX": -3.77,
+          "maxX": -2.97,
+          "minZ": 10.16,
+          "maxZ": 11.01
+        },
+        {
+          "id": "Cube_17_20",
+          "minX": -6.5,
+          "maxX": -5.96,
+          "minZ": 7.57,
+          "maxZ": 8.61
+        },
+        {
+          "id": "Cube_6_21",
+          "minX": 4.56,
+          "maxX": 5.91,
+          "minZ": -11.21,
+          "maxZ": -9.7
+        },
+        {
+          "id": "Cube_5_22",
+          "minX": 9.25,
+          "maxX": 9.74,
+          "minZ": -10.45,
+          "maxZ": -9.67
+        },
+        {
+          "id": "Cube_29_23",
+          "minX": 0.56,
+          "maxX": 0.94,
+          "minZ": -6.33,
+          "maxZ": -5.95
+        },
+        {
+          "id": "Cube_15_24",
+          "minX": -6.69,
+          "maxX": -6.07,
+          "minZ": 3.76,
+          "maxZ": 4.48
+        },
+        {
+          "id": "Cube_7_25",
+          "minX": 0.78,
+          "maxX": 1.91,
+          "minZ": -11.41,
+          "maxZ": -10.05
+        },
+        {
+          "id": "Cube_3_26",
+          "minX": -14.45,
+          "maxX": 16.97,
+          "minZ": -18.7,
+          "maxZ": -11.35
+        },
+        {
+          "id": "Cube_21_27",
+          "minX": -5.33,
+          "maxX": -4.72,
+          "minZ": 9.21,
+          "maxZ": 9.78
+        },
+        {
+          "id": "Cube_16_28",
+          "minX": -7.04,
+          "maxX": -6.01,
+          "minZ": 4.44,
+          "maxZ": 7.16
+        },
+        {
+          "id": "Cube_1_29",
+          "minX": 10.41,
+          "maxX": 16.97,
+          "minZ": -12.82,
+          "maxZ": 14.73
+        },
+        {
+          "id": "Cube_4_30",
+          "minX": 9.74,
+          "maxX": 10.28,
+          "minZ": -11.27,
+          "maxZ": -9.67
+        },
+        {
+          "id": "Cube_19_31",
+          "minX": -6.49,
+          "maxX": -6.06,
+          "minZ": 10.75,
+          "maxZ": 11.99
+        },
+        {
+          "id": "Cube_18_32",
+          "minX": -6.5,
+          "maxX": -6.3,
+          "minZ": 8.67,
+          "maxZ": 9.6
+        },
+        {
+          "id": "Cube_27_33",
+          "minX": -7.88,
+          "maxX": -7.43,
+          "minZ": 1.2,
+          "maxZ": 1.98
+        },
+        {
+          "id": "Cube_22_34",
+          "minX": -4.73,
+          "maxX": -4.08,
+          "minZ": 9.46,
+          "maxZ": 10.1
+        },
+        {
+          "id": "Cube_23_35",
+          "minX": -5.04,
+          "maxX": -4.52,
+          "minZ": 10.1,
+          "maxZ": 10.69
+        },
+        {
+          "id": "Cube_8_36",
+          "minX": -3.71,
+          "maxX": -2.52,
+          "minZ": -8.19,
+          "maxZ": -7.0
+        },
+        {
+          "id": "Cube_31_37",
+          "minX": 2.55,
+          "maxX": 3.5,
+          "minZ": -7.38,
+          "maxZ": -6.59
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_riosbot",
+          "label": "莉音巡逻机器人",
+          "actor": "seia",
+          "stand": {
+            "x": 0.0,
+            "z": 0.9,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_riosbot_start",
+            "ing": "field_riosbot_ing",
+            "end": "field_riosbot_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "f843_zone10_workbench",
+          "label": "工程部工作台",
+          "x": -6.53,
+          "z": 5.8,
+          "radius": 0.85,
+          "standX": -5.66,
+          "standZ": 6.067,
+          "faceYaw": -1.87,
+          "action": "interact",
+          "lines": [
+            "摆满了工具和改造图纸，真是充满热情的社团呢。"
+          ]
+        },
+        {
+          "id": "f843_zone10_desk",
+          "label": "控制台",
+          "x": -8.42,
+          "z": -8.01,
+          "radius": 0.85,
+          "standX": -7.552,
+          "standZ": -7.743,
+          "faceYaw": -1.87,
+          "action": "interact",
+          "lines": [
+            "监控着机库里各类实验装置的状态。"
+          ]
+        }
+      ]
+    },
+    "field_843_zone11_stage": {
+      "id": "field_843_zone11_stage",
+      "name": "千禧年训练健身房（探索场景）",
+      "model": "field_843_zone11_stage.glb",
+      "defaultActor": "seia",
+      "spawn": {
+        "x": 0.077,
+        "z": 0.185,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.31,
+        "maxX": 4.48,
+        "minZ": -5.11,
+        "maxZ": 5.31
+      },
+      "framingBounds": {
+        "min": [
+          -4.96,
+          -0.05,
+          -6.17
+        ],
+        "max": [
+          4.8,
+          4.87,
+          5.65
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_3_2",
+          "minX": -4.27,
+          "maxX": -3.29,
+          "minZ": 5.31,
+          "maxZ": 6.2
+        },
+        {
+          "id": "Cube_3",
+          "minX": -3.93,
+          "maxX": -2.13,
+          "minZ": 1.11,
+          "maxZ": 1.76
+        },
+        {
+          "id": "Cube_1_4",
+          "minX": -3.34,
+          "maxX": -2.73,
+          "minZ": 2.16,
+          "maxZ": 2.64
+        },
+        {
+          "id": "Cube_37_5",
+          "minX": 3.49,
+          "maxX": 4.48,
+          "minZ": -5.27,
+          "maxZ": -2.41
+        },
+        {
+          "id": "Cube_4_6",
+          "minX": -3.93,
+          "maxX": -2.13,
+          "minZ": -0.17,
+          "maxZ": 0.48
+        },
+        {
+          "id": "Cube_16_7",
+          "minX": -0.95,
+          "maxX": -0.39,
+          "minZ": -1.3,
+          "maxZ": -0.11
+        },
+        {
+          "id": "Cube_6_8",
+          "minX": -3.93,
+          "maxX": -2.13,
+          "minZ": -2.72,
+          "maxZ": -2.07
+        },
+        {
+          "id": "Cube_13_9",
+          "minX": 1.84,
+          "maxX": 3.21,
+          "minZ": -4.86,
+          "maxZ": -4.14
+        },
+        {
+          "id": "Cube_11_10",
+          "minX": -0.03,
+          "maxX": 0.5,
+          "minZ": -4.77,
+          "maxZ": -4.05
+        },
+        {
+          "id": "Cube_5_11",
+          "minX": -3.93,
+          "maxX": -2.13,
+          "minZ": -1.46,
+          "maxZ": -0.81
+        },
+        {
+          "id": "Cube_9_12",
+          "minX": -1.66,
+          "maxX": -1.32,
+          "minZ": -4.53,
+          "maxZ": -4.25
+        },
+        {
+          "id": "Cube_8_13",
+          "minX": -3.45,
+          "maxX": -1.65,
+          "minZ": -4.8,
+          "maxZ": -4.01
+        },
+        {
+          "id": "Cube_15_14",
+          "minX": -0.83,
+          "maxX": 0.23,
+          "minZ": -0.89,
+          "maxZ": -0.52
+        },
+        {
+          "id": "Cube_39_15",
+          "minX": 3.94,
+          "maxX": 4.93,
+          "minZ": -2.42,
+          "maxZ": -0.85
+        },
+        {
+          "id": "Cube_17_16",
+          "minX": -0.2,
+          "maxX": 0.1,
+          "minZ": -0.37,
+          "maxZ": -0.09
+        },
+        {
+          "id": "Cube_27_17",
+          "minX": 2.69,
+          "maxX": 2.99,
+          "minZ": 5.09,
+          "maxZ": 5.37
+        },
+        {
+          "id": "Cube_32_18",
+          "minX": 2.98,
+          "maxX": 3.95,
+          "minZ": -0.99,
+          "maxZ": -0.89
+        },
+        {
+          "id": "Cube_22_20",
+          "minX": -2.66,
+          "maxX": -2.29,
+          "minZ": 3.54,
+          "maxZ": 3.93
+        },
+        {
+          "id": "Cube_34_21",
+          "minX": 3.22,
+          "maxX": 3.95,
+          "minZ": -1.07,
+          "maxZ": -0.97
+        },
+        {
+          "id": "Cube_29_22",
+          "minX": 2.6,
+          "maxX": 3.08,
+          "minZ": 1.86,
+          "maxZ": 2.36
+        },
+        {
+          "id": "Cube_26_23",
+          "minX": 2.1,
+          "maxX": 2.41,
+          "minZ": 5.09,
+          "maxZ": 5.37
+        },
+        {
+          "id": "Cube_21_24",
+          "minX": -2.04,
+          "maxX": -0.09,
+          "minZ": 3.44,
+          "maxZ": 3.98
+        },
+        {
+          "id": "Cube_25_25",
+          "minX": 0.51,
+          "maxX": 1.55,
+          "minZ": 4.96,
+          "maxZ": 5.22
+        },
+        {
+          "id": "Cube_31_26",
+          "minX": 2.74,
+          "maxX": 3.29,
+          "minZ": -0.48,
+          "maxZ": -0.01
+        },
+        {
+          "id": "Cube_24_27",
+          "minX": -2.87,
+          "maxX": -0.1,
+          "minZ": 5.08,
+          "maxZ": 5.17
+        },
+        {
+          "id": "Cube_19_28",
+          "minX": -0.98,
+          "maxX": -0.39,
+          "minZ": 0.25,
+          "maxZ": 1.42
+        },
+        {
+          "id": "Cube_33_29",
+          "minX": 2.98,
+          "maxX": 3.95,
+          "minZ": -2.4,
+          "maxZ": -2.29
+        },
+        {
+          "id": "Cube_35_30",
+          "minX": 3.22,
+          "maxX": 3.95,
+          "minZ": -2.32,
+          "maxZ": -2.22
+        },
+        {
+          "id": "Cube_23_31",
+          "minX": -2.95,
+          "maxX": -2.68,
+          "minZ": 3.81,
+          "maxZ": 4.1
+        },
+        {
+          "id": "Cube_18_32",
+          "minX": -0.83,
+          "maxX": 0.19,
+          "minZ": 0.67,
+          "maxZ": 1.01
+        },
+        {
+          "id": "Cube_28_33",
+          "minX": 2.07,
+          "maxX": 2.57,
+          "minZ": 3.41,
+          "maxZ": 3.89
+        },
+        {
+          "id": "Cube_20_34",
+          "minX": -0.34,
+          "maxX": -0.07,
+          "minZ": 1.37,
+          "maxZ": 1.67
+        },
+        {
+          "id": "Cube_30_35",
+          "minX": 2.9,
+          "maxX": 3.17,
+          "minZ": 0.28,
+          "maxZ": 1.3
+        },
+        {
+          "id": "Cube_10_36",
+          "minX": -1.08,
+          "maxX": -0.51,
+          "minZ": -4.83,
+          "maxZ": -4.11
+        },
+        {
+          "id": "Cube_12_37",
+          "minX": 0.87,
+          "maxX": 1.4,
+          "minZ": -4.77,
+          "maxZ": -4.05
+        },
+        {
+          "id": "Cube_38_38",
+          "minX": 3.49,
+          "maxX": 4.48,
+          "minZ": -0.88,
+          "maxZ": 5.92
+        },
+        {
+          "id": "Cube_7_39",
+          "minX": -3.94,
+          "maxX": -2.14,
+          "minZ": -3.2,
+          "maxZ": -2.94
+        },
+        {
+          "id": "Cube_14_40",
+          "minX": -0.41,
+          "maxX": -0.01,
+          "minZ": -1.72,
+          "maxZ": -1.36
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_gymball",
+          "label": "训练瑜伽球",
+          "actor": "seia",
+          "stand": {
+            "x": 1.714,
+            "z": 4.336,
+            "yaw": 0.0
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_gymball_start",
+            "ing": "field_gymball_ing",
+            "end": "field_gymball_end"
+          }
+        },
+        {
+          "base": "field_vending02",
+          "label": "健身房饮料机",
+          "actor": "seia",
+          "stand": {
+            "x": 1.76,
+            "z": -3.868,
+            "yaw": 1.5708
+          },
+          "exitYaw": -1.5708,
+          "sequence": {
+            "start": "field_vending02_start",
+            "ing": "field_vending02_ing",
+            "end": "field_vending02_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "f843_zone11_treadmill",
+          "label": "跑步机",
+          "x": -3.31,
+          "z": -0.48,
+          "radius": 0.85,
+          "standX": -3.31,
+          "standZ": -0.484,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "训练部专门调校过的最新型号跑步机。"
+          ]
+        },
+        {
+          "id": "f843_zone11_inbody",
+          "label": "体测仪",
+          "x": -0.01,
+          "z": 1.01,
+          "radius": 0.85,
+          "standX": 0.261,
+          "standZ": 1.275,
+          "faceYaw": -2.356,
+          "action": "interact",
+          "lines": [
+            "还是不要轻易站上去测数据比较好…"
+          ]
+        }
+      ]
+    },
+    "field_ex2_zone01_stage": {
+      "id": "field_ex2_zone01_stage",
+      "name": "特别调查据点（探索场景）",
+      "model": "field_ex2_zone01_stage.glb",
+      "defaultActor": "np0283",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.92,
+        "maxX": 2.98,
+        "minZ": -3.37,
+        "maxZ": 3.68
+      },
+      "framingBounds": {
+        "min": [
+          -4.26,
+          -0.31,
+          -4.22
+        ],
+        "max": [
+          3.72,
+          3.36,
+          3.91
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_12_0",
+          "minX": 2.73,
+          "maxX": 3.98,
+          "minZ": -3.81,
+          "maxZ": -2.27
+        },
+        {
+          "id": "Cube_17_1",
+          "minX": -1.56,
+          "maxX": -0.8,
+          "minZ": 0.63,
+          "maxZ": 1.38
+        },
+        {
+          "id": "Cube_10_2",
+          "minX": -4.37,
+          "maxX": -3.53,
+          "minZ": -4.09,
+          "maxZ": -0.5
+        },
+        {
+          "id": "Cube_7_4",
+          "minX": -0.49,
+          "maxX": 2.88,
+          "minZ": -3.95,
+          "maxZ": -3.1
+        },
+        {
+          "id": "Cube_4_5",
+          "minX": -3.35,
+          "maxX": -1.9,
+          "minZ": -1.34,
+          "maxZ": 3.85
+        },
+        {
+          "id": "Cube_6_6",
+          "minX": -0.37,
+          "maxX": 2.09,
+          "minZ": -2.1,
+          "maxZ": -1.57
+        },
+        {
+          "id": "Cube_1_7",
+          "minX": -1.98,
+          "maxX": 0.98,
+          "minZ": 2.02,
+          "maxZ": 3.47
+        },
+        {
+          "id": "Cube_9_8",
+          "minX": -3.87,
+          "maxX": -3.25,
+          "minZ": -2.59,
+          "maxZ": -0.49
+        },
+        {
+          "id": "Cube_14_11",
+          "minX": 2.68,
+          "maxX": 3.89,
+          "minZ": -0.05,
+          "maxZ": 0.7
+        },
+        {
+          "id": "Cube_11_12",
+          "minX": -3.91,
+          "maxX": -2.35,
+          "minZ": -4.33,
+          "maxZ": -3.21
+        },
+        {
+          "id": "Cube_3_13",
+          "minX": -2.11,
+          "maxX": -1.17,
+          "minZ": -0.89,
+          "maxZ": 2.08
+        },
+        {
+          "id": "Cube_2_14",
+          "minX": -0.68,
+          "maxX": 0.98,
+          "minZ": 1.36,
+          "maxZ": 3.04
+        },
+        {
+          "id": "Cube_15_15",
+          "minX": 2.92,
+          "maxX": 3.83,
+          "minZ": 0.54,
+          "maxZ": 1.54
+        },
+        {
+          "id": "Cube_5_16",
+          "minX": 0.24,
+          "maxX": 1.56,
+          "minZ": -1.65,
+          "maxZ": 0.99
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "fex2_zone01_cabinet",
+          "label": "调查档案柜",
+          "x": -1.74,
+          "z": -0.68,
+          "radius": 0.85,
+          "standX": -1.529,
+          "standZ": -1.192,
+          "faceYaw": -0.393,
+          "action": "interact",
+          "lines": [
+            "整整齐齐收录着行动记录和联络资料。"
+          ]
+        },
+        {
+          "id": "fex2_zone01_book",
+          "label": "调查笔记",
+          "x": 0.94,
+          "z": -3.8,
+          "radius": 0.85,
+          "standX": 1.15,
+          "standZ": -2.857,
+          "faceYaw": -2.919,
+          "action": "interact",
+          "lines": [
+            "桌上摊开的笔记里标记了不少线索。"
+          ]
+        }
+      ]
+    },
+    "field_ex2_zone02_stage": {
+      "id": "field_ex2_zone02_stage",
+      "name": "港湾渔港码头 · 白天（探索场景）",
+      "model": "field_ex2_zone02_stage.glb",
+      "defaultActor": "np0283",
+      "spawn": {
+        "x": -0.145,
+        "z": -0.349,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -11.7,
+        "maxX": 11.7,
+        "minZ": -9.7,
+        "maxZ": 9.7
+      },
+      "framingBounds": {
+        "min": [
+          -12.6,
+          -0.4,
+          -10.6
+        ],
+        "max": [
+          12.6,
+          3.32,
+          10.6
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_16_3",
+          "minX": -26.98,
+          "maxX": 6.66,
+          "minZ": 4.87,
+          "maxZ": 16.86
+        },
+        {
+          "id": "Cube_27_19",
+          "minX": -6.38,
+          "maxX": -1.48,
+          "minZ": 3.78,
+          "maxZ": 5.03
+        },
+        {
+          "id": "Cube_21_24",
+          "minX": 4.2,
+          "maxX": 25.38,
+          "minZ": -7.45,
+          "maxZ": 8.44
+        },
+        {
+          "id": "Cube_26_25",
+          "minX": 2.35,
+          "maxX": 4.45,
+          "minZ": 1.85,
+          "maxZ": 5.14
+        },
+        {
+          "id": "Cube_29_31",
+          "minX": -3.87,
+          "maxX": 0.08,
+          "minZ": 0.01,
+          "maxZ": 0.74
+        },
+        {
+          "id": "Cube_25_33",
+          "minX": 1.11,
+          "maxX": 4.27,
+          "minZ": -6.15,
+          "maxZ": -0.96
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_bench",
+          "label": "海滨长椅",
+          "actor": "np0283",
+          "stand": {
+            "x": -0.77,
+            "z": 1.348,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_bench_start",
+            "ing": "field_bench_ing",
+            "end": "field_bench_end"
+          }
+        },
+        {
+          "base": "field_cat",
+          "label": "港湾小猫",
+          "actor": "np0283",
+          "stand": {
+            "x": 2.28,
+            "z": 0.7,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_cat_start",
+            "ing": "field_cat_ing",
+            "end": "field_cat_end"
+          }
+        }
+      ],
+      "inspectSpots": []
+    },
+    "field_ex2_zone03_stage": {
+      "id": "field_ex2_zone03_stage",
+      "name": "港湾渔港码头 · 夜晚（探索场景）",
+      "model": "field_ex2_zone03_stage.glb",
+      "defaultActor": "np0283",
+      "spawn": {
+        "x": -0.145,
+        "z": -0.349,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -11.7,
+        "maxX": 11.7,
+        "minZ": -9.7,
+        "maxZ": 9.7
+      },
+      "framingBounds": {
+        "min": [
+          -12.6,
+          -0.4,
+          -10.6
+        ],
+        "max": [
+          12.6,
+          3.32,
+          10.6
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_21_18",
+          "minX": 4.2,
+          "maxX": 25.38,
+          "minZ": -7.45,
+          "maxZ": 8.44
+        },
+        {
+          "id": "Cube_29_23",
+          "minX": -3.87,
+          "maxX": 0.08,
+          "minZ": 0.01,
+          "maxZ": 0.74
+        },
+        {
+          "id": "Cube_27_24",
+          "minX": -6.38,
+          "maxX": -1.48,
+          "minZ": 3.78,
+          "maxZ": 5.03
+        },
+        {
+          "id": "Cube_25_34",
+          "minX": 1.11,
+          "maxX": 4.27,
+          "minZ": -6.15,
+          "maxZ": -0.96
+        },
+        {
+          "id": "Cube_26_35",
+          "minX": 2.35,
+          "maxX": 4.45,
+          "minZ": 1.85,
+          "maxZ": 5.14
+        },
+        {
+          "id": "Cube_16_36",
+          "minX": -26.98,
+          "maxX": 6.66,
+          "minZ": 4.87,
+          "maxZ": 16.86
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_bench",
+          "label": "夜景长椅",
+          "actor": "np0283",
+          "stand": {
+            "x": -0.77,
+            "z": 1.348,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_bench_start",
+            "ing": "field_bench_ing",
+            "end": "field_bench_end"
+          }
+        },
+        {
+          "base": "field_cat",
+          "label": "夜巡小猫",
+          "actor": "np0283",
+          "stand": {
+            "x": 2.28,
+            "z": 0.7,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_cat_start",
+            "ing": "field_cat_ing",
+            "end": "field_cat_end"
+          }
+        }
+      ],
+      "inspectSpots": []
+    },
+    "field_ex2_zone04_stage": {
+      "id": "field_ex2_zone04_stage",
+      "name": "港湾物流仓库（探索场景）",
+      "model": "field_ex2_zone04_stage.glb",
+      "defaultActor": "np0283",
+      "spawn": {
+        "x": 0.068,
+        "z": 0.909,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -11.7,
+        "maxX": 11.7,
+        "minZ": -12.7,
+        "maxZ": 12.7
+      },
+      "framingBounds": {
+        "min": [
+          -12.6,
+          -0.4,
+          -13.6
+        ],
+        "max": [
+          8.6,
+          5.5,
+          13.6
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_3",
+          "minX": 8.45,
+          "maxX": 18.45,
+          "minZ": -70.0,
+          "maxZ": 30.0
+        },
+        {
+          "id": "Cube_9",
+          "minX": -14.82,
+          "maxX": -4.82,
+          "minZ": -2.12,
+          "maxZ": 28.88
+        },
+        {
+          "id": "Cube_10_15",
+          "minX": -1.3,
+          "maxX": 0.2,
+          "minZ": 4.7,
+          "maxZ": 10.7
+        },
+        {
+          "id": "Cube_13_18",
+          "minX": 3.89,
+          "maxX": 6.54,
+          "minZ": -2.97,
+          "maxZ": 0.88
+        },
+        {
+          "id": "Cube_14_21",
+          "minX": -2.15,
+          "maxX": 9.85,
+          "minZ": -17.1,
+          "maxZ": -4.9
+        },
+        {
+          "id": "Cube_54_25",
+          "minX": -6.3,
+          "maxX": -4.6,
+          "minZ": -10.95,
+          "maxZ": -9.25
+        },
+        {
+          "id": "Cube_20_26",
+          "minX": -12.7,
+          "maxX": -11.2,
+          "minZ": -14.95,
+          "maxZ": -7.05
+        },
+        {
+          "id": "Cube_53_32",
+          "minX": -6.55,
+          "maxX": -4.8,
+          "minZ": -11.12,
+          "maxZ": -8.9
+        },
+        {
+          "id": "Cube_16_35",
+          "minX": -2.6,
+          "maxX": -1.6,
+          "minZ": -5.6,
+          "maxZ": -4.9
+        },
+        {
+          "id": "Cube_12_36",
+          "minX": -0.77,
+          "maxX": 0.88,
+          "minZ": -2.42,
+          "maxZ": 0.67
+        },
+        {
+          "id": "Cube_18_41",
+          "minX": -12.5,
+          "maxX": -7.5,
+          "minZ": -5.6,
+          "maxZ": -4.2
+        },
+        {
+          "id": "Cube_49_44",
+          "minX": -6.65,
+          "maxX": -4.8,
+          "minZ": -9.48,
+          "maxZ": -7.62
+        },
+        {
+          "id": "Cube_51_45",
+          "minX": -6.95,
+          "maxX": -4.85,
+          "minZ": -13.05,
+          "maxZ": -10.75
+        },
+        {
+          "id": "Cube_50_51",
+          "minX": -6.65,
+          "maxX": -4.35,
+          "minZ": -12.74,
+          "maxZ": -10.26
+        },
+        {
+          "id": "Cube_11_54",
+          "minX": 3.9,
+          "maxX": 5.4,
+          "minZ": 4.7,
+          "maxZ": 10.7
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "fex2_zone04_buoy",
+          "label": "港湾浮标",
+          "x": -0.2,
+          "z": -13.72,
+          "radius": 0.85,
+          "standX": -2.402,
+          "standZ": -12.7,
+          "faceYaw": 2.006,
+          "action": "interact",
+          "lines": [
+            "海风里带着淡淡的咸味。"
+          ]
+        }
+      ]
+    },
+    "field_ex2_zone05_stage": {
+      "id": "field_ex2_zone05_stage",
+      "name": "特别调查据点 · 夜间（探索场景）",
+      "model": "field_ex2_zone05_stage.glb",
+      "defaultActor": "np0283",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.92,
+        "maxX": 2.98,
+        "minZ": -3.37,
+        "maxZ": 3.68
+      },
+      "framingBounds": {
+        "min": [
+          -4.26,
+          -0.31,
+          -4.22
+        ],
+        "max": [
+          3.72,
+          3.36,
+          3.91
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_12_0",
+          "minX": 2.73,
+          "maxX": 3.98,
+          "minZ": -3.81,
+          "maxZ": -2.27
+        },
+        {
+          "id": "Cube_17_1",
+          "minX": -1.56,
+          "maxX": -0.8,
+          "minZ": 0.63,
+          "maxZ": 1.38
+        },
+        {
+          "id": "Cube_10_2",
+          "minX": -4.37,
+          "maxX": -3.53,
+          "minZ": -4.09,
+          "maxZ": -0.5
+        },
+        {
+          "id": "Cube_7_4",
+          "minX": -0.49,
+          "maxX": 2.88,
+          "minZ": -3.95,
+          "maxZ": -3.1
+        },
+        {
+          "id": "Cube_4_5",
+          "minX": -3.35,
+          "maxX": -1.9,
+          "minZ": -1.34,
+          "maxZ": 3.85
+        },
+        {
+          "id": "Cube_6_6",
+          "minX": -0.37,
+          "maxX": 2.09,
+          "minZ": -2.1,
+          "maxZ": -1.57
+        },
+        {
+          "id": "Cube_1_7",
+          "minX": -1.98,
+          "maxX": 0.98,
+          "minZ": 2.02,
+          "maxZ": 3.47
+        },
+        {
+          "id": "Cube_9_8",
+          "minX": -3.87,
+          "maxX": -3.25,
+          "minZ": -2.59,
+          "maxZ": -0.49
+        },
+        {
+          "id": "Cube_14_11",
+          "minX": 2.68,
+          "maxX": 3.89,
+          "minZ": -0.05,
+          "maxZ": 0.7
+        },
+        {
+          "id": "Cube_11_12",
+          "minX": -3.91,
+          "maxX": -2.35,
+          "minZ": -4.33,
+          "maxZ": -3.21
+        },
+        {
+          "id": "Cube_3_13",
+          "minX": -2.11,
+          "maxX": -1.17,
+          "minZ": -0.89,
+          "maxZ": 2.08
+        },
+        {
+          "id": "Cube_2_14",
+          "minX": -0.68,
+          "maxX": 0.98,
+          "minZ": 1.36,
+          "maxZ": 3.04
+        },
+        {
+          "id": "Cube_15_15",
+          "minX": 2.92,
+          "maxX": 3.83,
+          "minZ": 0.54,
+          "maxZ": 1.54
+        },
+        {
+          "id": "Cube_5_16",
+          "minX": 0.24,
+          "maxX": 1.56,
+          "minZ": -1.65,
+          "maxZ": 0.99
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "fex2_zone05_cabinet",
+          "label": "夜间档案柜",
+          "x": -1.74,
+          "z": -0.68,
+          "radius": 0.85,
+          "standX": -1.529,
+          "standZ": -1.192,
+          "faceYaw": -0.393,
+          "action": "interact",
+          "lines": [
+            "夜深了，再整理完最后一份简报就休息吧。"
+          ]
+        },
+        {
+          "id": "fex2_zone05_book",
+          "label": "值班记录",
+          "x": 0.94,
+          "z": -3.8,
+          "radius": 0.85,
+          "standX": 1.15,
+          "standZ": -2.857,
+          "faceYaw": -2.919,
+          "action": "interact",
+          "lines": [
+            "大家都平安归队了，真让人放心。"
+          ]
+        }
+      ]
+    }
+  },
+  "presets": [
+    {
+      "id": "official-field843-zone01",
+      "name": "官方 · 探索地图：真理部活动室（话筒）",
+      "official": true,
+      "width": 12,
+      "depth": 18,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone01_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": [
+        {
+          "base": "field_mic",
+          "empty": "field_mic",
+          "mount": "floor",
+          "x": 1.4715,
+          "z": 4.3816,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "official-field843-zone02",
+      "name": "官方 · 探索地图：千禧年地下安保通道",
+      "official": true,
+      "width": 31,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone02_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field843-zone03",
+      "name": "官方 · 探索地图：千禧年监控控制室",
+      "official": true,
+      "width": 14,
+      "depth": 19,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone03_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field843-zone04",
+      "name": "官方 · 探索地图：千禧年服务器机房",
+      "official": true,
+      "width": 18,
+      "depth": 22,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone04_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field843-zone05",
+      "name": "官方 · 探索地图：游戏开发部活动室（档案柜）",
+      "official": true,
+      "width": 13,
+      "depth": 16,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone05_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": [
+        {
+          "base": "field_cabinet",
+          "empty": "field_cabinet",
+          "mount": "floor",
+          "x": -2.3453,
+          "z": -6.1148,
+          "height": 0.0,
+          "yaw": 270
+        }
+      ]
+    },
+    {
+      "id": "official-field843-zone06",
+      "name": "官方 · 探索地图：千禧年博览会科技展厅",
+      "official": true,
+      "width": 32,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone06_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field843-zone07",
+      "name": "官方 · 探索地图：千禧年中央广场（贩卖机）",
+      "official": true,
+      "width": 32,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone07_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": [
+        {
+          "base": "field_vending01",
+          "empty": "field_vending01",
+          "mount": "floor",
+          "x": -3.6333,
+          "z": 6.7317,
+          "height": 0.0,
+          "yaw": 161
+        },
+        {
+          "base": "field_vending02",
+          "empty": "field_vending02",
+          "mount": "floor",
+          "x": -4.185,
+          "z": 4.585,
+          "height": 0.0,
+          "yaw": 168
+        }
+      ]
+    },
+    {
+      "id": "official-field843-zone08",
+      "name": "官方 · 探索地图：千禧年阶梯教室",
+      "official": true,
+      "width": 15,
+      "depth": 21,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone08_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field843-zone09",
+      "name": "官方 · 探索地图：千禧年博览会主中庭（莉音机器人）",
+      "official": true,
+      "width": 32,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone09_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": [
+        {
+          "base": "field_vending01",
+          "empty": "field_vending01",
+          "mount": "floor",
+          "x": -7.6617,
+          "z": -13.3467,
+          "height": 0.0,
+          "yaw": 180
+        },
+        {
+          "base": "field_riosbot",
+          "empty": "field_riosbot",
+          "mount": "floor",
+          "x": 0.0,
+          "z": -4.1667,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "official-field843-zone10",
+      "name": "官方 · 探索地图：千禧年工程部机库（莉音机器人）",
+      "official": true,
+      "width": 32,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone10_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": [
+        {
+          "base": "field_riosbot",
+          "empty": "field_riosbot",
+          "mount": "floor",
+          "x": 0.0,
+          "z": 0.0,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "official-field843-zone11",
+      "name": "官方 · 探索地图：千禧年训练健身房（瑜伽球）",
+      "official": true,
+      "width": 16,
+      "depth": 20,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_843_zone11_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "seia"
+      ],
+      "items": [
+        {
+          "base": "field_gymball",
+          "empty": "field_gymball",
+          "mount": "floor",
+          "x": 3.9405,
+          "z": 6.476,
+          "height": 0.0,
+          "yaw": 0
+        },
+        {
+          "base": "field_vending02",
+          "empty": "field_vending02",
+          "mount": "floor",
+          "x": 4.2221,
+          "z": -6.754,
+          "height": 0.0,
+          "yaw": 270
+        }
+      ]
+    },
+    {
+      "id": "official-fieldex2-zone01",
+      "name": "官方 · 探索地图：特别调查据点（室内）",
+      "official": true,
+      "width": 13,
+      "depth": 14,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_ex2_zone01_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "np0283"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-fieldex2-zone02",
+      "name": "官方 · 探索地图：港湾渔港码头 · 白天（长椅 & 小猫）",
+      "official": true,
+      "width": 32,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_ex2_zone02_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "np0283"
+      ],
+      "items": [
+        {
+          "base": "field_bench",
+          "empty": "field_bench",
+          "mount": "floor",
+          "x": -1.2833,
+          "z": 0.83,
+          "height": 0.0,
+          "yaw": 270
+        },
+        {
+          "base": "field_cat",
+          "empty": "field_ex2_cat",
+          "mount": "floor",
+          "x": 3.8,
+          "z": -0.0833,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "official-fieldex2-zone03",
+      "name": "官方 · 探索地图：港湾渔港码头 · 夜晚（长椅 & 小猫）",
+      "official": true,
+      "width": 32,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_ex2_zone03_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "np0283"
+      ],
+      "items": [
+        {
+          "base": "field_bench",
+          "empty": "field_bench",
+          "mount": "floor",
+          "x": -1.2833,
+          "z": 0.83,
+          "height": 0.0,
+          "yaw": 270
+        },
+        {
+          "base": "field_cat",
+          "empty": "field_ex2_cat",
+          "mount": "floor",
+          "x": 3.8,
+          "z": -0.0833,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "official-fieldex2-zone04",
+      "name": "官方 · 探索地图：港湾物流仓库",
+      "official": true,
+      "width": 32,
+      "depth": 32,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_ex2_zone04_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "np0283"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-fieldex2-zone05",
+      "name": "官方 · 探索地图：特别调查据点 · 夜间",
+      "official": true,
+      "width": 13,
+      "depth": 14,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_ex2_zone05_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "np0283"
+      ],
+      "items": []
+    }
+  ]
+}

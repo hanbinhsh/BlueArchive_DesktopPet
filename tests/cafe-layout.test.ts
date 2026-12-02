@@ -111,8 +111,8 @@ test('validateCafe rejects malformed dimensions, duplicate item IDs, path traver
   assert.equal(validateCafe({...base, bgFeather: 30, bgBlur: 25}).bgFeather, 30);
 });
 
-test('all 30 official cafe & exploration presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
-  assert.equal(cafePresets.length, 30, `expected strictly 30 official presets (20 cafes + 10 field explorations), got ${cafePresets.length}`);
+test('all 46 official cafe & exploration presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
+  assert.equal(cafePresets.length, 46, `expected strictly 46 official presets (20 cafes + 26 field explorations), got ${cafePresets.length}`);
   assert.ok(cafePresets.every(p => p.official === true && p.id.startsWith('official-')), 'every preset must be an official BA template');
   const root = path.resolve(__dirname, '..');
   const charDir = path.join(root, 'characters');
@@ -170,11 +170,22 @@ test('all 30 official cafe & exploration presets are 100% official BA templates 
   const slid = resolveFieldCollision(stage, stage.spawn.x, stage.spawn.z, 99, stage.spawn.z);
   assert.ok(slid.x <= stage.walkBounds.maxX, 'wall collision should clamp X inside walkBounds');
 
-  // Verify ALL 10 Field833 exploration zones (Zone01..Zone10) have valid walkable spawns & stages
-  for (let z = 1; z <= 10; z++) {
-    const num = String(z).padStart(2, '0');
-    const pid = `official-field833-zone${num}`;
-    const sid = `field_833_zone${num}_stage`;
+  // Verify ALL 26 official exploration zones (Field833 x10 + Field843 x11 + FieldEx2 x5) have valid walkable spawns & stages
+  const allExplorationZones: Array<[string, string]> = [
+    ...Array.from({length: 10}, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      return [`official-field833-zone${n}`, `field_833_zone${n}_stage`] as [string, string];
+    }),
+    ...Array.from({length: 11}, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      return [`official-field843-zone${n}`, `field_843_zone${n}_stage`] as [string, string];
+    }),
+    ...Array.from({length: 5}, (_, i) => {
+      const n = String(i + 1).padStart(2, '0');
+      return [`official-fieldex2-zone${n}`, `field_ex2_zone${n}_stage`] as [string, string];
+    }),
+  ];
+  for (const [pid, sid] of allExplorationZones) {
     const built = buildPresetLayout(pid, catalog, 'visit');
     assert.ok(built, `${pid} should build`);
     assert.equal(built.fieldStage, sid);
