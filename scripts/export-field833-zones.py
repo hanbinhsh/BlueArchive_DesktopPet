@@ -216,6 +216,26 @@ ZONES = [
         'defaultActor': 'hina_dress',
         'lightingPreset': 'dim',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_833_zone01_BG_01', 'field_833_zone01_BG_02', 'field_833_zone01_BG_03', 'field_833_zone01_BG_04'},
+        'windowBackdrops': [
+            {
+                'textureName': 'field_833_zone01_bg',
+                'axis': 'x',
+                'x': -8.46,
+                'y0': 0.05,
+                'y1': 4.35,
+                'z0': -7.96,
+                'z1': 0.16,
+            },
+            {
+                'textureName': 'field_833_zone01_bg',
+                'axis': 'z',
+                'z': -8.00,
+                'x0': -8.44,
+                'x1': -5.85,
+                'y0': 0.05,
+                'y1': 4.35,
+            },
+        ],
         # Replace first interactive banquet table (interplay 83399010 at u=(4.426, 0, -1.438)) with live interactive GLB
         'skipSubtrees': {'field_833_common_table_04'},
         'props': [
@@ -1032,6 +1052,82 @@ def main():
             skirt_node_idx = len(nodes)
             nodes.append({'name': 'plinth_skirt', 'mesh': skirt_mesh_idx})
             root_children.append(skirt_node_idx)
+
+        # Optional exterior window backdrops clipped strictly to window frames (e.g. Zone10 starry night sky)
+        for wi, wbg in enumerate(zcfg.get('windowBackdrops', [])):
+            w_tex_idx = None
+            target_mat_name = wbg['textureName']
+            for o in sf.objects.values():
+                if o.type.name == 'MeshRenderer':
+                    mr = o.read()
+                    for mp in mr.m_Materials:
+                        if mp.path_id:
+                            try:
+                                mo = mp.deref()
+                                tt = mo.read_typetree()
+                                if tt.get('m_Name', '') == target_mat_name:
+                                    sp = tt.get('m_SavedProperties', {})
+                                    for k, v in sp.get('m_TexEnvs', []):
+                                        if k == '_MainTex' and v['m_Texture']['m_PathID']:
+                                            tobj = deref_pptr(mo.assets_file, v['m_Texture'])
+                                            if tobj is not None:
+                                                w_tex_idx = add_texture_from_unity(tobj.read())
+                            except Exception:
+                                pass
+                    if w_tex_idx is not None:
+                        break
+            if w_tex_idx is not None:
+                axis = wbg.get('axis', 'x')
+                wy0, wy1 = float(wbg['y0']), float(wbg['y1'])
+                if axis == 'z':
+                    wz = float(wbg['z'])
+                    wx0, wx1 = float(wbg['x0']), float(wbg['x1'])
+                    verts = np.array([
+                        [wx0, wy0, wz], [wx1, wy0, wz], [wx1, wy1, wz], [wx0, wy1, wz],
+                    ], dtype=np.float32)
+                    nvec = np.array([0.0, 0.0, 1.0], dtype=np.float32)
+                else:
+                    wx = float(wbg['x'])
+                    wz0, wz1 = float(wbg['z0']), float(wbg['z1'])
+                    verts = np.array([
+                        [wx, wy0, wz0], [wx, wy0, wz1], [wx, wy1, wz1], [wx, wy1, wz0],
+                    ], dtype=np.float32)
+                    nvec = np.array([1.0, 0.0, 0.0], dtype=np.float32)
+                norms = np.array([nvec] * 4, dtype=np.float32)
+                uvs = np.array([[0.05, 0.85], [0.95, 0.85], [0.95, 0.12], [0.05, 0.12]], dtype=np.float32)
+                # Ensure front-face winding matches inward normal so backface culling hides exterior view cleanly
+                face_n = np.cross(verts[1] - verts[0], verts[2] - verts[0])
+                idxs = np.array([0, 1, 2, 0, 2, 3] if np.dot(face_n, nvec) >= 0 else [0, 2, 1, 0, 3, 2], dtype=np.uint16)
+                wmat_idx = len(materials)
+                materials.append({
+                    'name': f'{zcfg["zone"]}_window_sky_{wi}',
+                    'pbrMetallicRoughness': {
+                        'baseColorFactor': [1.0, 1.0, 1.0, 1.0],
+                        'baseColorTexture': {'index': w_tex_idx},
+                        'metallicFactor': 0.0,
+                        'roughnessFactor': 1.0,
+                    },
+                    'extensions': {'KHR_materials_unlit': {}},
+                    'alphaMode': 'OPAQUE',
+                    'doubleSided': False,
+                    'extras': {'BA_fieldBackdrop': True, 'BA_fieldEmissive': True},
+                })
+                wm_idx = len(meshes)
+                meshes.append({
+                    'name': 'window_sky_backdrop',
+                    'primitives': [{
+                        'attributes': {
+                            'POSITION': add_accessor(verts, 5126, 'VEC3', 34962, include_minmax=True),
+                            'NORMAL': add_accessor(norms, 5126, 'VEC3', 34962),
+                            'TEXCOORD_0': add_accessor(uvs, 5126, 'VEC2', 34962),
+                        },
+                        'indices': add_accessor(idxs, 5123, 'SCALAR', 34963),
+                        'material': wmat_idx,
+                    }],
+                })
+                wn_idx = len(nodes)
+                nodes.append({'name': f'window_sky_backdrop_{wi}', 'mesh': wm_idx})
+                root_children.append(wn_idx)
 
         root_idx = len(nodes)
         nodes.append({'name': zcfg['stageId'], 'translation': [0.0, 0.0, 0.0], 'children': root_children})

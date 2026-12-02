@@ -360,26 +360,26 @@ EXTRA_ZONES = [
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_843_Zone11_BG_01'},
         'skipSubtrees': {'Prop_Field_843_Zone11_GymBall', 'Prop_Field_843_Zone07_VendingMachine'},
         'walkBoundsOverride': {'minX': -1.95, 'maxX': 2.95, 'minZ': -4.10, 'maxZ': 4.55},
-        # Exact outward-slanted 4-corner glass curtain wall backdrops matching wall_02 tilted pillars
-        # (bottom X=-3.46..+3.52, Z=-5.66; top X=-4.68..+4.65, Z=-5.86) — zero pillar clipping, zero corner gap!
+        # Exact outward-slanted 4-corner glass curtain wall backdrops strictly behind outer struts
+        # (outer struts at Y=0.12 sit at X=-3.86, leaning outward to X=-4.68 at Y=4.32; inward-facing single-sided)
         'windowBackdrops': [
             {
                 'textureName': 'field_843_zone08_06_out',
                 'corners': [
-                    [-3.46, 0.12, -5.66],
-                    [-3.46, 0.12, 5.38],
-                    [-4.68, 4.32, 5.38],
-                    [-4.68, 4.32, -5.86],
+                    [-3.88, 0.12, -5.66],
+                    [-3.88, 0.12, 5.38],
+                    [-4.70, 4.32, 5.38],
+                    [-4.70, 4.32, -5.86],
                 ],
                 'normal': [1.0, 0.0, 0.0],
             },
             {
                 'textureName': 'field_843_zone08_06_out',
                 'corners': [
-                    [-3.46, 0.12, -5.66],
+                    [-3.88, 0.12, -5.66],
                     [3.38, 0.12, -5.66],
                     [3.38, 4.32, -5.86],
-                    [-4.68, 4.32, -5.86],
+                    [-4.70, 4.32, -5.86],
                 ],
                 'normal': [0.0, 0.0, 1.0],
             },
@@ -459,8 +459,8 @@ EXTRA_ZONES = [
         'harborWater': {
             'y': -2.89,
             'skirtBottom': -3.95,
-            'x0': -12.5, 'x1': 19.5,
-            'z0': -10.5, 'z1': 13.8,
+            'x0': -12.30, 'x1': 19.20,
+            'z0': -6.20, 'z1': 13.8,
             'color': [0.09, 0.50, 0.84, 1.0],
             'foamColor': [0.58, 0.86, 0.99],
             'skirtColor': [0.05, 0.30, 0.56, 1.0],
@@ -527,8 +527,8 @@ EXTRA_ZONES = [
         'harborWater': {
             'y': -2.89,
             'skirtBottom': -3.95,
-            'x0': -12.5, 'x1': 19.5,
-            'z0': -10.5, 'z1': 13.8,
+            'x0': -12.30, 'x1': 19.20,
+            'z0': -6.20, 'z1': 13.8,
             'color': [0.05, 0.16, 0.36, 1.0],
             'foamColor': [0.22, 0.44, 0.72],
             'skirtColor': [0.03, 0.09, 0.22, 1.0],
@@ -1461,7 +1461,10 @@ def main():
                         ], dtype=np.float32)
                         norms = np.array([[1, 0, 0]] * 4, dtype=np.float32)
                 uvs = np.array([[0.05, 0.85], [0.95, 0.85], [0.95, 0.12], [0.05, 0.12]], dtype=np.float32)
-                idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
+                # Ensure front-face winding matches inward normal so single-sided backface culling never clips when orbiting behind walls!
+                face_n = np.cross(verts[1] - verts[0], verts[2] - verts[0])
+                inward_n = norms[0]
+                idxs = np.array([0, 1, 2, 0, 2, 3] if np.dot(face_n, inward_n) >= 0 else [0, 2, 1, 0, 3, 2], dtype=np.uint16)
                 wmat_idx = len(materials)
                 materials.append({
                     'name': f'{zcfg["zone"]}_window_sky_{wi}',
@@ -1473,7 +1476,7 @@ def main():
                     },
                     'extensions': {'KHR_materials_unlit': {}},
                     'alphaMode': 'OPAQUE',
-                    'doubleSided': True,
+                    'doubleSided': False,
                     'extras': {'BA_fieldBackdrop': True, 'BA_fieldEmissive': True},
                 })
                 wm_idx = len(meshes)
