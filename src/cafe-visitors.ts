@@ -368,6 +368,7 @@ export class CafeVisitors {
         mv.path = [];
         mv.worldPath = [];
         mv.object.visible = false;
+        this.clearBubble(mv);
       }
     } else if (grp.phase === 'swapping-out') {
       this.finishSwapOut(grp);
@@ -776,6 +777,7 @@ export class CafeVisitors {
           timer: Math.max(18, Math.round(28 / walkMult)),
         };
         this.groups.set(item.id, grp);
+        const allImmediate = memberPlans.every(p => p.path.length === 0);
         for (const { visitor: mv, path } of memberPlans) {
           mv.targetItemId = item.id;
           mv.path = path;
@@ -789,7 +791,8 @@ export class CafeVisitors {
             mv.view?.play('idle', ms, true);
           }
           // Official BA Cafe detail: pop '!' emote when spotting an interactive furniture
-          this.showEmote(mv, 'exclamation', 2.2);
+          // Skip when all members are already at the furniture and swapping in immediately.
+          if (!allImmediate) this.showEmote(mv, 'exclamation', 2.2);
         }
         this.checkGroupArrival(grp);
         return true;
@@ -838,6 +841,7 @@ export class CafeVisitors {
   }
 
   private showEmote(v: Visitor, kind: CafeEmoteKind, duration = 2.8) {
+    if (!v.object.visible || v.state === 'interact') return;
     this.clearBubble(v);
     const tex = getCafeEmoteTexture(kind);
     const mat = new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
@@ -924,6 +928,7 @@ export class CafeVisitors {
     const line = PAT_LINES[Math.floor(Math.random() * PAT_LINES.length)];
     let bond = 0;
     try { if (this.host.onPat) bond = await this.host.onPat(actor); } catch { /* ignore */ }
+    if (this.visitors.get(actor) !== v || (v.state as VisitorState) === 'interact' || !v.object.visible) return;
     const prevRank = bondRankFromPats(Math.max(0, bond - 1));
     const nextRank = bondRankFromPats(bond);
     if (bond > 0 && nextRank.level > prevRank.level) {
@@ -1271,6 +1276,9 @@ export class CafeVisitors {
 
     for (const v of visitorList) {
       // Update bubbles with elastic pop-in, subtle float, and clean fade-out
+      if (v.bubble && (!v.object.visible || v.state === 'interact') && v.bubbleKind?.startsWith('emote:')) {
+        this.clearBubble(v);
+      }
       if (v.bubble && v.bubbleTimer > 0) {
         v.bubbleAge += dt;
         v.bubbleTimer -= dt;

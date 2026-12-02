@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles, resolveCafeDaylight, resolveFieldLightingOverride, sampleDaylightAtHour} from '../src/ba-lighting';
 import {bondRankFromPats, evaluateCafeComfort} from '../src/cafe-comfort';
 import {applyInviteToRoster, currentVisitSlot, rollVisitRoster} from '../src/cafe-visit';
+import {CafeVisitors} from '../src/cafe-visitors';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
   return {
@@ -515,4 +516,68 @@ test('all 26 exploration stages have valid walkable spawns, framing bounds, nigh
     assert.ok(mat.pbrMetallicRoughness?.baseColorTexture !== undefined, `${rel} ${matName} must have gradient texture`);
     assert.ok(mat.pbrMetallicRoughness.baseColorFactor[3] > 0.05 && mat.pbrMetallicRoughness.baseColorFactor[3] < 0.5);
   }
+});
+
+test('CafeVisitors clears exclamation bubble when visitor enters furniture interaction', () => {
+  const host = {
+    editor: false,
+    camera: new THREE.OrthographicCamera(),
+    settings: normalizeSettings({}),
+    catalog: new Map(),
+    api: {} as never,
+    blockedCells: () => new Set<string>(),
+    itemCells: () => [],
+    itemWorldCenter: () => undefined,
+    overrideFurniture: () => {},
+    clearFurnitureOverride: () => {},
+  };
+  const mgr = new CafeVisitors(host);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial());
+  mgr.overlayGroup.add(sprite);
+  const obj = new THREE.Group();
+  obj.visible = true;
+  const visitor = {
+    actor: 'hina',
+    object: obj,
+    x: 1.5,
+    z: -0.5,
+    gx: 1,
+    gz: 0,
+    yaw: 0,
+    state: 'wait-group',
+    timer: 5,
+    path: [],
+    worldPath: [],
+    targetItemId: 'item-1',
+    placed: true,
+    bubble: sprite,
+    bubbleKind: 'emote:exclamation',
+    bubbleTimer: 2.0,
+    bubbleAge: 0.2,
+    bubbleDuration: 2.2,
+    bubbleCooldown: 5,
+    greetCooldown: 5,
+    walkBlend: 0,
+    hearts: [],
+  };
+  (mgr as unknown as {visitors: Map<string, unknown>}).visitors.set('hina', visitor);
+  (mgr as unknown as {groups: Map<string, unknown>}).groups.set('item-1', {
+    itemId: 'item-1',
+    primaryActor: 'hina',
+    interaction: 'f100_0',
+    members: ['hina'],
+    phase: 'swapping-in',
+    timer: 4,
+  });
+
+  mgr.onPartSwapped('item-1');
+  assert.equal(visitor.state, 'interact');
+  assert.equal(obj.visible, false);
+  assert.equal(visitor.bubble, undefined);
+  assert.equal(mgr.overlayGroup.children.length, 0);
+
+  // Emote bubbles must not spawn while visitor is hidden inside an interaction
+  (mgr as unknown as {showEmote: (v: unknown, kind: string, dur: number) => void}).showEmote(visitor, 'exclamation', 2.2);
+  assert.equal(visitor.bubble, undefined);
+  assert.equal(mgr.overlayGroup.children.length, 0);
 });
