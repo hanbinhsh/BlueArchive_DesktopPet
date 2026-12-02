@@ -16,7 +16,7 @@ import { attachLiquidReceiver } from './liquid-receiver';
 import { defaultCameraFrame,sampleCamera,visiblePoseBounds,type CameraFrame,type ClipFraming } from './framing';
 import npcFraming from './npc-framing.json';
 import { updateFxBillboard } from './fx-billboard';
-import { attachPoolWater } from './pool-water';
+import { attachHarborWater,attachPoolWater } from './pool-water';
 import { PlanarMirror } from './mirror-surface';
 import { AudioPlayer } from './audio-player';
 import { attachBaToonLighting,createBaLightUniforms,isHaloObject,lightDirectionFromAngles,resolveCafeDaylight,type BaLightOverride,type BaLightUniforms } from './ba-lighting';
@@ -141,7 +141,7 @@ export class SceneView {
    const event=parent.emissionState(spawn.event);o.position.copy(event.position);particleTransforms!.refresh(o);
    o.traverse(child=>{const particle=particleByName.get(child.name);if(particle){particle.startAt(event.time);particle.inheritFrom(event,spawn.properties||0);}});
   });
-  for(const material of this.materials){for(const update of [await attachPoolWater(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachWaterFx(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachCafeSmoke(material as THREE.MeshBasicMaterial,gltf.parser,this.textures,this.depth)])if(update)this.fxUpdates.push(update);}
+  for(const material of this.materials){for(const update of [await attachPoolWater(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),attachHarborWater(material as THREE.MeshBasicMaterial),await attachWaterFx(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachCafeSmoke(material as THREE.MeshBasicMaterial,gltf.parser,this.textures,this.depth)])if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){const update=attachLiquidReceiver(material,gltf.scene);if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){const update=await attachColourMaterial(material as THREE.MeshBasicMaterial,gltf.parser,this.textures);if(update)this.fxUpdates.push(update);}
   for(const material of this.materials){

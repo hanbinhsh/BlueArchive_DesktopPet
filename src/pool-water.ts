@@ -34,3 +34,87 @@ diffuseColor=(clamp(_BaseColor+foam*_FoamColor,0.,1.)+wave*_WaveColor+vec4(deep,
  };
  material.customProgramCacheKey=()=> 'BA-MX-Water-035';material.needsUpdate=true;return(time:number)=>{u.poolTime.value=time;};
 }
+
+export interface HarborWaterSpec {
+  deepColor: [number, number, number];
+  shallowColor: [number, number, number];
+  foamColor: [number, number, number];
+  sparkleColor: [number, number, number];
+  speed?: number;
+}
+
+/** Smooth animated world-space ocean shader for Field_Ex2 harbor maps (zero UV tiling repetition). */
+export function attachHarborWater(material: THREE.MeshBasicMaterial) {
+  const s = material.userData.BA_harborWater as HarborWaterSpec | undefined;
+  if (!s) return;
+  const u: Record<string, THREE.IUniform> = {
+    uHarborTime: { value: 0 },
+    uDeepCol: { value: new THREE.Vector3(...s.deepColor) },
+    uShallowCol: { value: new THREE.Vector3(...s.shallowColor) },
+    uFoamCol: { value: new THREE.Vector3(...s.foamColor) },
+    uSparkleCol: { value: new THREE.Vector3(...s.sparkleColor) },
+    uWaterSpeed: { value: s.speed ?? 0.55 },
+  };
+  material.onBeforeCompile = (shader) => {
+    Object.assign(shader.uniforms, u);
+    shader.vertexShader =
+      'varying vec3 vHarborWorld;\n' +
+      shader.vertexShader.replace(
+        '#include <begin_vertex>',
+        '#include <begin_vertex>\nvHarborWorld = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz;',
+      );
+    shader.fragmentShader =
+      `varying vec3 vHarborWorld;
+uniform float uHarborTime, uWaterSpeed;
+uniform vec3 uDeepCol, uShallowCol, uFoamCol, uSparkleCol;
+float baHash21(vec2 p){
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float baNoise2(vec2 p){
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = baHash21(i), b = baHash21(i + vec2(1.0, 0.0));
+  float c = baHash21(i + vec2(0.0, 1.0)), d = baHash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+float baFbmWave(vec2 p){
+  float v = 0.0, amp = 0.5;
+  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);
+  for(int i = 0; i < 3; i++){
+    v += amp * baNoise2(p);
+    p = rot * p * 2.03 + vec2(17.1, 31.7);
+    amp *= 0.5;
+  }
+  return v;
+}
+` +
+      shader.fragmentShader.replace(
+        '#include <map_fragment>',
+        `vec2 wp = vHarborWorld.xz;
+float t = uHarborTime * uWaterSpeed;
+// Multi-directional domain-warped organic ocean swells (non-periodic across entire harbor)
+vec2 drift1 = vec2(t * 0.42, t * 0.28);
+vec2 drift2 = vec2(-t * 0.31, t * 0.37);
+float warp = baFbmWave(wp * 0.24 + drift1 * 0.65);
+float w1 = baFbmWave(wp * 0.42 + drift1 + vec2(warp * 0.9, -warp * 0.7));
+float w2 = baFbmWave(wp * 0.68 + drift2 + vec2(-warp * 0.6, warp * 0.8));
+float swell = w1 * 0.58 + w2 * 0.42;
+// Soft depth gradient: slightly brighter turquoise near pier/seawall, deeper blue toward open sea
+float shore = clamp(1.0 - length(max(wp - vec2(2.5, 4.0), vec2(0.0))) / 18.0, 0.0, 1.0);
+vec3 col = mix(uDeepCol, uShallowCol, clamp(shore * 0.65 + swell * 0.45, 0.0, 1.0));
+// Gentle stylized anime water caustic ribbons & crests
+float crest = smoothstep(0.62, 0.82, swell);
+float ripple = smoothstep(0.69, 0.86, abs(w1 - w2) * 1.45 + w2 * 0.55);
+col = mix(col, uFoamCol, crest * 0.34);
+col += uSparkleCol * (ripple * 0.28 + pow(crest, 2.2) * 0.16);
+diffuseColor = vec4(col, 1.0);`,
+      );
+  };
+  material.customProgramCacheKey = () => 'BA-Harbor-Water-v1';
+  material.needsUpdate = true;
+  return (time: number) => {
+    u.uHarborTime.value = time;
+  };
+}

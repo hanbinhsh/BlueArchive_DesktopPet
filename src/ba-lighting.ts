@@ -281,6 +281,7 @@ export function isEligibleForBaToon(material: THREE.Material): material is THREE
     ud.BA_smokeFx ||
     ud.BA_waterFx ||
     ud.BA_poolWater ||
+    ud.BA_harborWater ||
     ud.BA_cafeParticle ||
     ud.BA_cafeTrail ||
     ud.BA_colourMat ||
@@ -423,6 +424,7 @@ export function isShadowCasterMesh(mesh: THREE.Mesh): boolean {
       ud.BA_smokeFx ||
       ud.BA_waterFx ||
       ud.BA_poolWater ||
+      ud.BA_harborWater ||
       ud.BA_stencil ||
       ud.BA_maskedFx ||
       ud.BA_mirrorSurface

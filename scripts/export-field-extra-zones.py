@@ -147,6 +147,7 @@ EXTRA_ZONES = [
         'defaultActor': 'seia',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'skipSubtrees': {'sb_01_destroyedhighway_p01_d'},
+        'forceActiveNames': {'Prop_Field_843_06_wall_01_Wall'},
         'originOverride': (-2.5, 0.0, 16.0),
         'cropBox': (-12.5, 11.5, -13.5, 13.5),
         'strictCropProps': True,
@@ -215,11 +216,11 @@ EXTRA_ZONES = [
             {
                 'textureName': 'field_843_zone08_06_out',
                 'axis': 'x',
-                'x': -4.22,
-                'y0': 0.50,
-                'y1': 4.18,
-                'z0': -4.85,
-                'z1': 5.35,
+                'x': -4.16,
+                'y0': 0.12,
+                'y1': 4.35,
+                'z0': -5.25,
+                'z1': 5.95,
             },
         ],
         'inspectHints': [
@@ -250,11 +251,12 @@ EXTRA_ZONES = [
                 'y1': 5.27,
             },
         ],
-        # Portal-occlude the 2 recessed doorway corridors sticking behind the left atrium wall
-        # so they are ONLY visible when looking inward through the doorway openings!
+        # Portal-occlude ONLY the 2 recessed doorway corridors sticking behind the left atrium wall
+        # while keeping the entire 2F balcony floor (Y=2.19, X=[-8.80,-6.55]) solid and visible!
         'portalCorridors': {
             'rules': [
-                {'mesh': 'Filed_843_Zone09_wall_01_02', 'maxX': -6.62, 'maxY': 2.25},
+                {'mesh': 'Filed_843_Zone09_wall_01_02', 'maxX': -6.62, 'maxY': 2.12},
+                {'mesh': 'Filed_843_Zone09_wall_01_02', 'maxX': -8.82},
                 {'mesh': 'Filed_843_Zone09_wall_01_04', 'maxX': -8.82, 'minY': 2.15},
             ],
             'holes': [
@@ -358,24 +360,28 @@ EXTRA_ZONES = [
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_843_Zone11_BG_01'},
         'skipSubtrees': {'Prop_Field_843_Zone11_GymBall', 'Prop_Field_843_Zone07_VendingMachine'},
         'walkBoundsOverride': {'minX': -1.95, 'maxX': 2.95, 'minZ': -4.10, 'maxZ': 4.55},
+        # Exact outward-slanted 4-corner glass curtain wall backdrops matching wall_02 tilted pillars
+        # (bottom X=-3.46..+3.52, Z=-5.66; top X=-4.68..+4.65, Z=-5.86) — zero pillar clipping, zero corner gap!
         'windowBackdrops': [
             {
                 'textureName': 'field_843_zone08_06_out',
-                'axis': 'x',
-                'x': -4.18,
-                'y0': 0.25,
-                'y1': 4.45,
-                'z0': -5.35,
-                'z1': 5.20,
+                'corners': [
+                    [-3.46, 0.12, -5.66],
+                    [-3.46, 0.12, 5.38],
+                    [-4.68, 4.32, 5.38],
+                    [-4.68, 4.32, -5.86],
+                ],
+                'normal': [1.0, 0.0, 0.0],
             },
             {
                 'textureName': 'field_843_zone08_06_out',
-                'axis': 'z',
-                'z': -5.58,
-                'x0': -4.10,
-                'x1': 3.65,
-                'y0': 0.25,
-                'y1': 4.45,
+                'corners': [
+                    [-3.46, 0.12, -5.66],
+                    [3.38, 0.12, -5.66],
+                    [3.38, 4.32, -5.86],
+                    [-4.68, 4.32, -5.86],
+                ],
+                'normal': [0.0, 0.0, 1.0],
             },
         ],
         'extraObstacles': [
@@ -458,6 +464,13 @@ EXTRA_ZONES = [
             'color': [0.09, 0.50, 0.84, 1.0],
             'foamColor': [0.58, 0.86, 0.99],
             'skirtColor': [0.05, 0.30, 0.56, 1.0],
+            'shader': {
+                'deepColor': [0.06, 0.37, 0.72],
+                'shallowColor': [0.16, 0.62, 0.90],
+                'foamColor': [0.68, 0.90, 1.00],
+                'sparkleColor': [0.52, 0.78, 0.95],
+                'speed': 0.55,
+            },
         },
         'props': [
             {
@@ -519,6 +532,13 @@ EXTRA_ZONES = [
             'color': [0.05, 0.16, 0.36, 1.0],
             'foamColor': [0.22, 0.44, 0.72],
             'skirtColor': [0.03, 0.09, 0.22, 1.0],
+            'shader': {
+                'deepColor': [0.03, 0.11, 0.26],
+                'shallowColor': [0.08, 0.22, 0.44],
+                'foamColor': [0.28, 0.48, 0.74],
+                'sparkleColor': [0.30, 0.52, 0.82],
+                'speed': 0.42,
+            },
         },
         'lampGlows': [
             {'pos': (-2.70, 3.04, 0.48), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
@@ -870,6 +890,7 @@ def main():
         skip_names = zcfg.get('skipNames', set())
         skip_subtrees = zcfg.get('skipSubtrees', set())
         skip_prefix = zcfg.get('skipPrefix', ())
+        force_active = zcfg.get('forceActiveNames', set())
         strict_crop_props = bool(zcfg.get('strictCropProps', False))
         crop_box = zcfg.get('cropBox')
 
@@ -1128,7 +1149,10 @@ def main():
         overall_max = np.array([-1e9, -1e9, -1e9])
         inspect_candidates = []
         portal_cfg = zcfg.get('portalCorridors')
-        portal_rules = {r['mesh']: r for r in portal_cfg['rules']} if portal_cfg else {}
+        portal_rules = {}
+        if portal_cfg:
+            for r in portal_cfg['rules']:
+                portal_rules.setdefault(r['mesh'], []).append(r)
         portal_mat_cache = {}
         portal_interior_prims = []
 
@@ -1149,7 +1173,10 @@ def main():
             if o.type.name != 'GameObject':
                 continue
             go = o.read()
-            if not go.m_IsActive or go.m_Name in skip_names:
+            if go.m_Name in skip_names:
+                continue
+            is_forced = go.m_Name in force_active
+            if not go.m_IsActive and not is_forced:
                 continue
             if skip_prefix and any(go.m_Name.startswith(pf) for pf in skip_prefix):
                 continue
@@ -1157,7 +1184,7 @@ def main():
             if 'MeshFilter' not in comps or 'MeshRenderer' not in comps:
                 continue
             tr = comps['Transform'].read()
-            if not is_active_in_hierarchy(tr):
+            if not is_forced and not is_active_in_hierarchy(tr):
                 continue
             anc = ancestor_names(tr)
             if any(a in skip_subtrees for a in anc):
@@ -1309,11 +1336,14 @@ def main():
                     tp = p_g[tris]
                     tcx = tp[:, :, 0].mean(axis=1)
                     tcy = tp[:, :, 1].mean(axis=1)
-                    mask_portal = tcx < prule['maxX']
-                    if 'maxY' in prule:
-                        mask_portal &= (tcy <= prule['maxY'])
-                    if 'minY' in prule:
-                        mask_portal &= (tcy >= prule['minY'])
+                    mask_portal = np.zeros(len(tris), dtype=bool)
+                    for r in prule:
+                        rm = tcx < r['maxX']
+                        if 'maxY' in r:
+                            rm &= (tcy <= r['maxY'])
+                        if 'minY' in r:
+                            rm &= (tcy >= r['minY'])
+                        mask_portal |= rm
                     solid_tris = tris[~mask_portal]
                     port_tris = tris[mask_portal]
                     pr_s = emit_prim(solid_tris, midx, update_bounds=True)
@@ -1409,22 +1439,27 @@ def main():
                 if w_tex_idx is not None:
                     break
             if w_tex_idx is not None:
-                axis = wbg.get('axis', 'x')
-                wy0, wy1 = float(wbg['y0']), float(wbg['y1'])
-                if axis == 'z':
-                    wz = float(wbg['z'])
-                    wx0, wx1 = float(wbg['x0']), float(wbg['x1'])
-                    verts = np.array([
-                        [wx0, wy0, wz], [wx1, wy0, wz], [wx1, wy1, wz], [wx0, wy1, wz],
-                    ], dtype=np.float32)
-                    norms = np.array([[0, 0, 1]] * 4, dtype=np.float32)
+                if 'corners' in wbg:
+                    verts = np.array(wbg['corners'], dtype=np.float32)
+                    nvec = wbg.get('normal', [0.0, 0.0, 1.0])
+                    norms = np.array([nvec] * 4, dtype=np.float32)
                 else:
-                    wx = float(wbg['x'])
-                    wz0, wz1 = float(wbg['z0']), float(wbg['z1'])
-                    verts = np.array([
-                        [wx, wy0, wz0], [wx, wy0, wz1], [wx, wy1, wz1], [wx, wy1, wz0],
-                    ], dtype=np.float32)
-                    norms = np.array([[1, 0, 0]] * 4, dtype=np.float32)
+                    axis = wbg.get('axis', 'x')
+                    wy0, wy1 = float(wbg['y0']), float(wbg['y1'])
+                    if axis == 'z':
+                        wz = float(wbg['z'])
+                        wx0, wx1 = float(wbg['x0']), float(wbg['x1'])
+                        verts = np.array([
+                            [wx0, wy0, wz], [wx1, wy0, wz], [wx1, wy1, wz], [wx0, wy1, wz],
+                        ], dtype=np.float32)
+                        norms = np.array([[0, 0, 1]] * 4, dtype=np.float32)
+                    else:
+                        wx = float(wbg['x'])
+                        wz0, wz1 = float(wbg['z0']), float(wbg['z1'])
+                        verts = np.array([
+                            [wx, wy0, wz0], [wx, wy0, wz1], [wx, wy1, wz1], [wx, wy1, wz0],
+                        ], dtype=np.float32)
+                        norms = np.array([[1, 0, 0]] * 4, dtype=np.float32)
                 uvs = np.array([[0.05, 0.85], [0.95, 0.85], [0.95, 0.12], [0.05, 0.12]], dtype=np.float32)
                 idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
                 wmat_idx = len(materials)
@@ -1491,6 +1526,9 @@ def main():
             idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
             is_opaque_water = alpha_val >= 0.99
             wmat_idx = len(materials)
+            wmat_extras = {'BA_fieldEmissive': True} if is_opaque_water else {'BA_depthWrite': False, 'BA_fieldEmissive': True}
+            if 'shader' in hw:
+                wmat_extras['BA_harborWater'] = hw['shader']
             materials.append({
                 'name': f'{zcfg["zone"]}_harbor_water',
                 'pbrMetallicRoughness': {
@@ -1502,7 +1540,7 @@ def main():
                 'extensions': {'KHR_materials_unlit': {}},
                 'alphaMode': 'OPAQUE' if is_opaque_water else 'BLEND',
                 'doubleSided': True,
-                'extras': {'BA_fieldEmissive': True} if is_opaque_water else {'BA_depthWrite': False, 'BA_fieldEmissive': True},
+                'extras': wmat_extras,
             })
             wm_idx = len(meshes)
             meshes.append({
