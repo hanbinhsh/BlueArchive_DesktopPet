@@ -1000,10 +1000,10 @@ export class CafeVisitors {
     return dest;
   }
 
-  /** Field Exploration: walk to & interact with a Field prop (Bed / Windowsofa) with official 3-stage / multi-pose behavior. */
-  fieldInteractItem(itemId: string, manual = true): boolean {
+  /** Field Exploration: walk to & interact with a Field prop (Bed / Windowsofa / VendingMachine / Bench / Cat) with official 3-stage / multi-pose behavior. */
+  fieldInteractItem(itemId: string, manual = true, actorOverride?: Visitor): boolean {
     const stage = this.activeFieldStage();
-    const v = this.controlledVisitor();
+    const v = actorOverride || this.controlledVisitor();
     if (!stage || !v || !v.placed || !v.view || !this.layout) return false;
     const item = this.layout.items.find(i => i.id === itemId);
     if (!item) return false;
@@ -1036,7 +1036,7 @@ export class CafeVisitors {
     if (v.targetItemId && v.targetItemId !== itemId && this.groups.has(v.targetItemId)) {
       const old = this.groups.get(v.targetItemId)!;
       if (old.phase === 'interacting' || old.phase === 'swapping-in') {
-        this.beginSwapOut(old.itemId, undefined, () => { this.fieldInteractItem(itemId, manual); });
+        this.beginSwapOut(old.itemId, undefined, () => { this.fieldInteractItem(itemId, manual, v); });
         return true;
       }
       this.cancelApproachingGroup(old.itemId);
@@ -1065,9 +1065,10 @@ export class CafeVisitors {
       return false;
     }
 
-    const stand = nearestWalkablePoint(stage, targetStand.x, targetStand.z);
+    const zStage = resolveFieldZoneForActor(stage, v.actor).stage;
+    const stand = nearestWalkablePoint(zStage, targetStand.x, targetStand.z);
     const wpath = Math.hypot(stand.x - v.x, stand.z - v.z) > 0.14
-      ? findFieldPath(stage, v.x, v.z, stand.x, stand.z)
+      ? findFieldPath(zStage, v.x, v.z, stand.x, stand.z)
       : [];
 
     const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
@@ -1101,7 +1102,7 @@ export class CafeVisitors {
     return true;
   }
 
-  /** Field Exploration: walk to a bedroom inspection spot (desk, bookcase, mirror, hanger, door) and react. */
+  /** Field Exploration: walk to an inspection spot (furniture / console / instrument / prop) and react. */
   fieldInteractSpot(spot: FieldInspectSpot, visitor?: Visitor): boolean {
     const stage = this.activeFieldStage();
     const v = visitor || this.controlledVisitor();
@@ -1117,9 +1118,10 @@ export class CafeVisitors {
     v.targetItemId = undefined;
     v.pendingSpot = spot;
     v.path = [];
-    const stand = nearestWalkablePoint(stage, spot.standX, spot.standZ);
+    const zStage = resolveFieldZoneForActor(stage, v.actor).stage;
+    const stand = nearestWalkablePoint(zStage, spot.standX, spot.standZ);
     const wpath = Math.hypot(stand.x - v.x, stand.z - v.z) > 0.16
-      ? findFieldPath(stage, v.x, v.z, stand.x, stand.z)
+      ? findFieldPath(zStage, v.x, v.z, stand.x, stand.z)
       : [];
     if (wpath.length) {
       v.worldPath = wpath;
@@ -1160,6 +1162,7 @@ export class CafeVisitors {
       this.beginSwapOut(v.targetItemId);
       return true;
     }
+    const zoneInfo = resolveFieldZoneForActor(stage, v.actor);
     let bestProp: { itemId: string; dist: number } | undefined;
     for (const item of this.layout.items) {
       const prop = stage.propInteractions.find(p => p.base === item.base && p.actor === v.actor);
@@ -1169,11 +1172,12 @@ export class CafeVisitors {
     }
     let bestSpot: { spot: FieldInspectSpot; dist: number } | undefined;
     for (const spot of stage.inspectSpots) {
+      if (spot.floorId && zoneInfo.zone && spot.floorId !== zoneInfo.zone.id) continue;
       const d = Math.hypot(spot.standX - v.x, spot.standZ - v.z);
-      if (d <= 1.15 && (!bestSpot || d < bestSpot.dist)) bestSpot = { spot, dist: d };
+      if (d <= 1.25 && (!bestSpot || d < bestSpot.dist)) bestSpot = { spot, dist: d };
     }
     if (bestProp && (!bestSpot || bestProp.dist <= bestSpot.dist)) {
-      return this.fieldInteractItem(bestProp.itemId, true);
+      return this.fieldInteractItem(bestProp.itemId, true, v);
     }
     if (bestSpot) return this.fieldInteractSpot(bestSpot.spot, v);
     // Otherwise play a quick standing think/interact animation
@@ -1189,26 +1193,83 @@ export class CafeVisitors {
     return false;
   }
 
+  private tryStartFieldPlacedFurniture(v: Visitor, zStage: FieldStageSpec): boolean {
+    if (!this.layout?.items.length) return false;
+    const candidates: Array<{ item: CafeItem; variant: FurnitureParticipantVariant }> = [];
+    for (const item of this.layout.items) {
+      if (this.groups.has(item.id)) continue;
+      const entry = this.host.catalog.get(item.base);
+      if (!entry?.variants?.length) continue;
+      for (const variant of entry.variants) {
+        if (variant.participants.length !== 1) continue;
+        if (variant.participants[0].characterId === v.actor) {
+          candidates.push({ item, variant });
+        }
+      }
+    }
+    if (!candidates.length) return false;
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+    const [ix, iz] = this.gridToWorld(pick.item.x, pick.item.z);
+    const stand = nearestWalkablePoint(zStage, ix, iz);
+    const wpath = Math.hypot(stand.x - v.x, stand.z - v.z) > 0.18
+      ? findFieldPath(zStage, v.x, v.z, stand.x, stand.z)
+      : [];
+    const walkMult = Math.max(0.4, Math.min(2.5, this.host.settings.cafeWalkSpeed || 1));
+    const grp: ActiveGroup = {
+      itemId: pick.item.id,
+      primaryActor: v.actor,
+      interaction: pick.variant.participants[0].furnitureId,
+      members: [v.actor],
+      phase: 'approaching',
+      timer: Math.max(18, Math.round(28 / walkMult)),
+    };
+    this.groups.set(pick.item.id, grp);
+    v.targetItemId = pick.item.id;
+    v.pendingSpot = undefined;
+    v.worldPath = wpath;
+    v.path = [];
+    v.walkBlend = 0;
+    if (wpath.length) {
+      v.state = 'walk';
+      if (v.view?.actions.has('walk')) v.view.play('walk', this.visitorSettings(v.actor, walkMult), true);
+    } else {
+      v.state = 'wait-group';
+      v.view?.play('idle', this.visitorSettings(v.actor), true);
+    }
+    this.checkGroupArrival(grp);
+    return true;
+  }
+
   private tryStartFieldAutoAction(v: Visitor, stage: FieldStageSpec): boolean {
     if (!this.layout) return false;
+    const zoneInfo = resolveFieldZoneForActor(stage, v.actor);
+    const zStage = zoneInfo.stage;
     const roll = Math.random();
-    // 48% interact with Bed or Windowsofa (official 3-stage / Bed poses)
+    // 1) Try official stage prop interactions (Bed / Windowsofa / VendingMachine / Bench / Cat)
     if (roll < 0.48) {
       const props = this.layout.items.filter(item =>
         !this.groups.has(item.id) && stage.propInteractions.some(p => p.base === item.base && p.actor === v.actor)
       );
       if (props.length) {
         const chosen = props[Math.floor(Math.random() * props.length)];
-        return this.fieldInteractItem(chosen.id, false);
+        return this.fieldInteractItem(chosen.id, false, v);
       }
+      // Also allow interacting with any regular interactive CafeItem furniture placed by the user on this stage!
+      if (this.tryStartFieldPlacedFurniture(v, zStage)) return true;
     }
-    // 27% inspect a bedroom spot (desk / bookcase / dressing table / hanger / door)
-    if (roll < 0.75 && stage.inspectSpots.length) {
-      const spot = stage.inspectSpots[Math.floor(Math.random() * stage.inspectSpots.length)];
+    // 2) Inspect a floor-appropriate baked furniture/prop spot (gaming console, kitchen, drums, piano, radar, etc.)
+    const floorSpots = stage.inspectSpots.filter(s => !s.floorId || !zoneInfo.zone || s.floorId === zoneInfo.zone.id);
+    if (roll < 0.78 && floorSpots.length) {
+      const busyIds = new Set<string>();
+      for (const other of this.visitors.values()) {
+        if (other !== v && other.pendingSpot) busyIds.add(other.pendingSpot.id);
+      }
+      const freeSpots = floorSpots.filter(s => !busyIds.has(s.id));
+      const pool = freeSpots.length ? freeSpots : floorSpots;
+      const spot = pool[Math.floor(Math.random() * pool.length)];
       return this.fieldInteractSpot(spot, v);
     }
-    // 25% stroll to a random walkable point on the actor's floor zone
-    const zStage = resolveFieldZoneForActor(stage, v.actor).stage;
+    // 3) Stroll to a random walkable point on the actor's floor zone
     const b = zStage.walkBounds;
     for (let attempt = 0; attempt < 12; attempt++) {
       const rx = b.minX + Math.random() * (b.maxX - b.minX);

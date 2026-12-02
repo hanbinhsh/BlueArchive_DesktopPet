@@ -263,7 +263,6 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad'},
         'floorKeywords': ('floor', 'bridge', 'deck', 'ground'),
-        'bridgeSkyBackdrop': 'day',
         'explicitWalkBounds': {'minX': -2.85, 'maxX': 2.85, 'minZ': -2.95, 'maxZ': 2.55},
         'explicitSpawn': {'x': 1.45, 'z': -0.35, 'yaw': -0.4},
         'explicitObstacles': [
@@ -271,6 +270,12 @@ SCENES = [
             {'id': 'bridge_front_console', 'minX': -2.95, 'maxX': 2.95, 'minZ': 2.35, 'maxZ': 4.10},
             {'id': 'bridge_left_console', 'minX': -3.85, 'maxX': -2.65, 'minZ': -3.20, 'maxZ': 2.60},
             {'id': 'bridge_right_console', 'minX': 2.65, 'maxX': 3.85, 'minZ': -3.20, 'maxZ': 2.60},
+        ],
+        'inspectSpots': [
+            {'id': 'bridge_helm', 'label': '主指挥控制台', 'x': 0.0, 'z': 2.8, 'radius': 0.9, 'standX': 0.0, 'standZ': 2.05, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['舰桥主控台一切正常，航向稳定！', '仪表盘上的航线数据清晰可见 ♪']},
+            {'id': 'bridge_left_radar', 'label': '左侧雷达终端', 'x': -3.1, 'z': -0.4, 'radius': 0.85, 'standX': -2.25, 'standZ': -0.4, 'faceYaw': -1.57, 'action': 'think', 'lines': ['雷达扫描范围清空，空域一切安全。', '让我确认一下周围的云层高度…']},
+            {'id': 'bridge_right_radar', 'label': '右侧通信终端', 'x': 3.1, 'z': -0.4, 'radius': 0.85, 'standX': 2.25, 'standZ': -0.4, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['已收到千禧年本部发来的联络信号！', '通信频道畅通无阻 ♪']},
+            {'id': 'bridge_captain_seat', 'label': '舰长席', 'x': 0.0, 'z': 0.85, 'radius': 0.85, 'standX': 1.25, 'standZ': 0.85, 'faceYaw': -1.57, 'action': 'interact', 'lines': ['舰长席的视野能把整个舰桥尽收眼底呢！', '老师，指挥席已经为您准备好啦。']},
         ],
         'idleLines': ['这里是飞空母舰的舰桥！视野真开阔！', '小桃也要帮忙看雷达屏幕哦 ♪', '云海上面飞行的感觉真棒！'],
     },
@@ -290,7 +295,6 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad'},
         'floorKeywords': ('floor', 'bridge', 'deck', 'ground'),
-        'bridgeSkyBackdrop': 'sunset',
         'explicitWalkBounds': {'minX': -2.85, 'maxX': 2.85, 'minZ': -2.95, 'maxZ': 2.55},
         'explicitSpawn': {'x': 1.45, 'z': -0.35, 'yaw': -0.4},
         'explicitObstacles': [
@@ -298,6 +302,11 @@ SCENES = [
             {'id': 'bridge_front_console', 'minX': -2.95, 'maxX': 2.95, 'minZ': 2.35, 'maxZ': 4.10},
             {'id': 'bridge_left_console', 'minX': -3.85, 'maxX': -2.65, 'minZ': -3.20, 'maxZ': 2.60},
             {'id': 'bridge_right_console', 'minX': 2.65, 'maxX': 3.85, 'minZ': -3.20, 'maxZ': 2.60},
+        ],
+        'inspectSpots': [
+            {'id': 'bridge_helm', 'label': '主指挥控制台', 'x': 0.0, 'z': 2.8, 'radius': 0.9, 'standX': 0.0, 'standZ': 2.05, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['黄昏巡航模式运行稳定，准备切换夜间照明。', '夕阳映在主控台上好温暖呀 ♪']},
+            {'id': 'bridge_left_radar', 'label': '左侧雷达终端', 'x': -3.1, 'z': -0.4, 'radius': 0.85, 'standX': -2.25, 'standZ': -0.4, 'faceYaw': -1.57, 'action': 'think', 'lines': ['傍晚的气流变化有点明显，稍微修正下航向吧。', '雷达回波正常，没有异常目标。']},
+            {'id': 'bridge_right_radar', 'label': '右侧通信终端', 'x': 3.1, 'z': -0.4, 'radius': 0.85, 'standX': 2.25, 'standZ': -0.4, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['正在整理今天的航行日志…', '大家今天的作战都很出色！']},
         ],
         'idleLines': ['夕阳把舰桥照得暖洋洋的呢…', '今天的作战也辛苦大家啦！', '再看一会儿晚霞吧 ♪'],
     },
@@ -317,7 +326,6 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad'},
         'floorKeywords': ('floor', 'bridge', 'deck', 'ground'),
-        'bridgeSkyBackdrop': 'night',
         'explicitWalkBounds': {'minX': -2.85, 'maxX': 2.85, 'minZ': -2.95, 'maxZ': 2.55},
         'explicitSpawn': {'x': 1.45, 'z': -0.35, 'yaw': -0.4},
         'explicitObstacles': [
@@ -325,6 +333,11 @@ SCENES = [
             {'id': 'bridge_front_console', 'minX': -2.95, 'maxX': 2.95, 'minZ': 2.35, 'maxZ': 4.10},
             {'id': 'bridge_left_console', 'minX': -3.85, 'maxX': -2.65, 'minZ': -3.20, 'maxZ': 2.60},
             {'id': 'bridge_right_console', 'minX': 2.65, 'maxX': 3.85, 'minZ': -3.20, 'maxZ': 2.60},
+        ],
+        'inspectSpots': [
+            {'id': 'bridge_helm', 'label': '夜间主控台', 'x': 0.0, 'z': 2.8, 'radius': 0.9, 'standX': 0.0, 'standZ': 2.05, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['夜间自动驾驶模式稳定运行中…', '仪表灯在夜里看起来格外醒目呢。']},
+            {'id': 'bridge_left_radar', 'label': '夜航雷达终端', 'x': -3.1, 'z': -0.4, 'radius': 0.85, 'standX': -2.25, 'standZ': -0.4, 'faceYaw': -1.57, 'action': 'think', 'lines': ['夜空很平静，没有任何敌方信号。', '稍微检查一下能耗曲线吧…']},
+            {'id': 'bridge_right_radar', 'label': '值班通信台', 'x': 3.1, 'z': -0.4, 'radius': 0.85, 'standX': 2.25, 'standZ': -0.4, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['深夜值班记录已更新，老师晚安。', '随时保持待命状态 ♪']},
         ],
         'idleLines': ['夜航值班中！舰桥的仪表灯亮晶晶的。', '星空下的云海好安静呀…', '老师，晚上也要注意休息哦。'],
     },
@@ -347,8 +360,15 @@ SCENES = [
         'rawDescription': '恢复原版机库背景围墙结构',
         'floorKeywords': ('avantguard', 'box_01', 'desk_01'),
         'floorUseMinY': True,
+        'explicitWalkBounds': {'minX': -4.5, 'maxX': 1.75, 'minZ': -3.9, 'maxZ': 4.2},
+        'explicitSpawn': {'x': 0.5, 'z': 1.8, 'yaw': -0.8},
         'autoObstacles': True,
         'obstacleSkipKeywords': ('wall', 'floor', 'ground', 'ceiling', 'light', 'stair', 'background', 'ev_01', 'pillar'),
+        'inspectSpots': [
+            {'id': 'hangar_avantguard', 'label': '先锋君整备位', 'x': -1.3, 'z': -0.2, 'radius': 1.1, 'standX': 0.65, 'standZ': -0.2, 'faceYaw': -1.57, 'action': 'interact', 'lines': ['先锋君的装甲与驱动单元运转良好！', '再检查一下能量回路吧…']},
+            {'id': 'hangar_desk', 'label': '整备终端桌', 'x': -1.0, 'z': -4.6, 'radius': 1.0, 'standX': -0.9, 'standZ': -3.45, 'faceYaw': 3.14, 'action': 'think', 'lines': ['这里记录着母舰全部装备的维护清单。', '下次出击的补给已经核对完毕 ♪']},
+            {'id': 'hangar_crates', 'label': '装备补给箱', 'x': 2.35, 'z': 1.2, 'radius': 0.9, 'standX': 1.35, 'standZ': 1.2, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['备用零件整整齐齐地码好了呢。', '随时都可以紧急更换装备！']},
+        ],
         'idleLines': ['机库里停着先锋君和强化舱呢…', '装备的整备状态都很良好。', '姐姐又跑到舰桥那边去了吗？'],
     },
     {
@@ -371,9 +391,22 @@ SCENES = [
         'visitors': ['aris_battle', 'kei', 'momoi_coat', 'midori_coat', 'yuzu_battle', 'rio_battle', 'himari_battle', 'toki_battle', 'eimi_battle'],
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV', 'FX'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'Carrier_Lobby_backupground'},
+        'clipLobbyFrontZ': 6.38,
+        'rawDescription': '恢复船舱大厅靠近镜头一侧的原版遮挡墙壁',
         'floorKeywords': ('floor', 'path', 'lobby'),
         'explicitOrigin': (0.0, 0.0, 0.0),
         'lobbyMultiFloor': True,
+        'inspectSpots': [
+            # 1F Lounge spots
+            {'id': 'lobby_1f_gamingspace', 'floorId': '1F', 'label': '游戏角沙发与主机', 'x': 4.45, 'z': -2.8, 'radius': 1.2, 'standX': 2.25, 'standZ': -2.2, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['这台大屏幕游戏机超棒！一起来联机吧 ♪', '爱丽丝准备挑战最高分记录！', '小绿，下一关要靠配合过关哦！']},
+            {'id': 'lobby_1f_arcade_left', 'floorId': '1F', 'label': '一楼街机柜', 'x': -0.75, 'z': 3.55, 'radius': 0.9, 'standX': 0.35, 'standZ': 3.15, 'faceYaw': -1.3, 'action': 'interact', 'lines': ['街机摇杆的手感真不错！', '要不要试试刷新排行榜第一名？']},
+            {'id': 'lobby_1f_arcade_right', 'floorId': '1F', 'label': '一楼双人街机', 'x': 5.65, 'z': 4.5, 'radius': 1.0, 'standX': 4.55, 'standZ': 3.35, 'faceYaw': 0.7, 'action': 'interact', 'lines': ['这里的街机屏幕亮着呢，来一局放松一下吧 ♪', '摇杆按键响应很灵敏！']},
+            {'id': 'lobby_1f_door', 'floorId': '1F', 'label': '船舱通道门', 'x': 1.45, 'z': -5.0, 'radius': 0.9, 'standX': 1.45, 'standZ': -3.95, 'faceYaw': 3.14, 'action': 'think', 'lines': ['门后面通往母舰的舰桥和整备区。', '随时都可以动身前往下一层呢。']},
+            # 2F Kitchen & Dining Balcony spots
+            {'id': 'lobby_2f_kitchen', 'floorId': '2F', 'label': '二楼简易厨房', 'x': -4.65, 'z': -3.3, 'radius': 1.1, 'standX': -3.05, 'standZ': -3.1, 'faceYaw': -1.57, 'action': 'interact', 'lines': ['厨房里备好了热茶和小点心，休息一会儿吧。', '母舰里的料理台功能意外地齐全呢 ♪']},
+            {'id': 'lobby_2f_table', 'floorId': '2F', 'label': '二楼休闲餐桌', 'x': -3.9, 'z': 1.65, 'radius': 1.1, 'standX': -3.6, 'standZ': -0.15, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['桌子上摆着茶点，顺便讨论一下作战计划吧。', '在这里俯瞰一楼游戏角也挺惬意的。']},
+            {'id': 'lobby_2f_vending', 'floorId': '2F', 'label': '二楼自动贩卖机', 'x': -6.15, 'z': 1.95, 'radius': 0.9, 'standX': -5.25, 'standZ': 0.15, 'faceYaw': -0.4, 'action': 'think', 'lines': ['看看贩卖机里今天有什么饮料吧…', '冰咖啡和能量饮料都补满货了呢。']},
+        ],
         'idleLines': ['欢迎来到飞空母舰船舱大厅！', '二楼有厨房和休息餐桌，一楼可以一起打游戏哦 ♪', '爱丽丝和大家随时准备出发冒险！'],
     },
     # ===== Minigame DreamMaker (2 rooms) =====
@@ -391,7 +424,7 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'DreamMaker_836_bg_01'},
         'rotY_deg': 180,
-        'clipMeshFrontX': ('DreamMaker_836_mainroom_01', 3.85, 0.12),
+        'dreammakerCutRightWall': 4.135,
         'rawDescription': '恢复原版排练室右侧完整墙面',
         'floorKeywords': ('mainroom', 'floor', 'room'),
         'explicitWalkBounds': {'minX': -3.45, 'maxX': 3.35, 'minZ': -2.55, 'maxZ': 2.45},
@@ -399,6 +432,13 @@ SCENES = [
         'autoObstacles': True,
         'obstacleSkipKeywords': ('mainroom', 'door', 'clock', 'aircon', 'note', 'sheetmusic'),
         'obstaclePad': 0.08,
+        'inspectSpots': [
+            {'id': 'dm_drum', 'label': '架子鼓组', 'x': 0.0, 'z': -1.0, 'radius': 1.0, 'standX': 0.0, 'standZ': 0.45, 'faceYaw': 3.14, 'action': 'interact', 'lines': ['试一下鼓点节奏——咚、哒、咚咚哒！', '架子鼓的音色已经调校得很稳了 ♪']},
+            {'id': 'dm_piano', 'label': '立式钢琴', 'x': 3.65, 'z': -0.75, 'radius': 0.9, 'standX': 2.85, 'standZ': -0.75, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['轻轻试弹一下副歌的和弦…', '钢琴键的手感好清脆呢 ♪']},
+            {'id': 'dm_keyboard', 'label': '电子合成器键盘', 'x': -1.95, 'z': -0.48, 'radius': 0.85, 'standX': -1.95, 'standZ': 0.45, 'faceYaw': 3.14, 'action': 'interact', 'lines': ['调好合成器的音色，准备跟大家合奏！', '薄荷巧克力味的轻快旋律 ♪']},
+            {'id': 'dm_whiteboard', 'label': '甜点悬赏白板', 'x': -1.45, 'z': -2.35, 'radius': 0.9, 'standX': -1.45, 'standZ': -1.45, 'faceYaw': 3.14, 'action': 'think', 'lines': ['白板上贴着限定甜点的情报和排练进度表呢！', '今天的曲目练习目标一定要达成 ♡']},
+            {'id': 'dm_amp', 'label': '吉他音箱', 'x': 2.2, 'z': -0.84, 'radius': 0.75, 'standX': 1.55, 'standZ': 0.15, 'faceYaw': 0.65, 'action': 'interact', 'lines': ['把音箱的音量和失真度再微调一点吧！', '嗯，这个吉他音色很有现场感！']},
+        ],
         'idleLines': ['大家准备好了吗？再来合奏一遍吧！', '贝斯和鼓点的节奏配合得不错呢 ♪', '学园祭的正式演出一定会成功的！'],
     },
     {
@@ -415,7 +455,7 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'DreamMaker_836_bg_01'},
         'rotY_deg': 180,
-        'clipMeshFrontX': ('DreamMaker_836_mainroom_01', 3.85, 0.12),
+        'dreammakerCutRightWall': 4.135,
         'rawDescription': '恢复原版排练室右侧完整墙面',
         'fallbackMaterials': {
             'Dreammaker_836_Desserttable': ['DreamMaker_836_studytable', 'DreamMaker_836_studytable_a', 'DreamMaker_836_desserttable'],
@@ -426,6 +466,13 @@ SCENES = [
         'autoObstacles': True,
         'obstacleSkipKeywords': ('mainroom', 'door', 'clock', 'aircon', 'note', 'sheetmusic'),
         'obstaclePad': 0.08,
+        'inspectSpots': [
+            {'id': 'dm_dessert_table', 'label': '甜点茶会餐桌', 'x': 0.0, 'z': 1.18, 'radius': 1.1, 'standX': 0.0, 'standZ': 2.15, 'faceYaw': 3.14, 'action': 'interact', 'lines': ['哇，桌上摆满了蛋糕、马卡龙和红茶呢 ♡', '排练间隙的甜点茶会最幸福了 ♪']},
+            {'id': 'dm_dessert_boxes', 'label': '甜点礼盒', 'x': -1.8, 'z': 1.25, 'radius': 0.85, 'standX': -1.05, 'standZ': 2.15, 'faceYaw': -2.4, 'action': 'interact', 'lines': ['还有好多盒新买来的限定甜品！', '等会儿每人再分一块吧 ♪']},
+            {'id': 'dm_drum', 'label': '架子鼓组', 'x': 0.0, 'z': -1.0, 'radius': 1.0, 'standX': 0.0, 'standZ': 0.15, 'faceYaw': 3.14, 'action': 'think', 'lines': ['吃完茶点再回来继续练习下一段鼓点！', '乐器都好好摆在原地呢。']},
+            {'id': 'dm_piano', 'label': '立式钢琴', 'x': 3.65, 'z': -0.75, 'radius': 0.9, 'standX': 2.85, 'standZ': -0.75, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['喝完红茶来弹一首轻松的小曲吧 ♪']},
+            {'id': 'dm_whiteboard', 'label': '甜点悬赏白板', 'x': -1.45, 'z': -2.35, 'radius': 0.9, 'standX': -1.45, 'standZ': -1.45, 'faceYaw': 3.14, 'action': 'think', 'lines': ['白板上画的甜点插图看着就让人饿了…']},
+        ],
         'idleLines': ['排练辛苦啦，一起吃薄荷巧克力甜点吧 ♪', '甜品补充完能量继续加油！', '这个味道真让人放松呢 ♡'],
     },
     # ===== Minigame Shooting (1 courtyard) =====
@@ -444,16 +491,19 @@ SCENES = [
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'ScenePPV', 'Timeline_FX_Door_Open', 'FX_Minigame_Shooting_Bg_Local'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'p01_roof_01', 'backwall_01'},
         'rawKeepNames': {'p01_roof_01', 'backwall_01'},
-        'rawDescription': '恢复未裁切的完整旧宅长廊、屋顶与后墙',
+        'skipForegroundX': 1.60,
+        'rawDescription': '恢复未裁切的完整旧宅长廊、前侧墙壁、屋顶与后墙',
         'cropBox': (-3.5, 3.5, -9.5, 7.5),
         'strictCropProps': True,
         'floorKeywords': ('maintop', 'carpet', 'floor', 'ground', 'tile'),
         'yOffsets': {
-            'p02_floor_02': 0.008,
-            'p02_floor_01': 0.015,
-            'p02_carpet_01': 0.018,
-            'p01_carpet_01': 0.018,
-            'ao_': 0.022,
+            'p02_maintop_02': 0.004,
+            'p02_maintop_01': 0.009,
+            'p02_floor_02': 0.014,
+            'p02_floor_01': 0.019,
+            'p02_carpet_01': 0.024,
+            'p01_carpet_01': 0.024,
+            'ao_': 0.028,
         },
         'mansionLampGlows': True,
         'explicitWalkBounds': {'minX': -1.65, 'maxX': 1.65, 'minZ': -6.2, 'maxZ': 5.6},
@@ -461,6 +511,12 @@ SCENES = [
         'autoObstacles': True,
         'obstacleSkipKeywords': ('maintop', 'carpet', 'floor', 'wall', 'roof', 'ao_', 'pillar_02_e', 'frame', 'curtain'),
         'obstaclePad': 0.06,
+        'inspectSpots': [
+            {'id': 'mansion_curtain', 'label': '深红丝绒门帘', 'x': 0.0, 'z': -6.4, 'radius': 1.0, 'standX': 0.0, 'standZ': -5.6, 'faceYaw': 3.14, 'action': 'think', 'lines': ['丝绒门帘后面好像通往洋馆的更深处呢…', '小心一点，先确认里面有没有机关吧！']},
+            {'id': 'mansion_carpet', 'label': '长廊中央地毯', 'x': 0.0, 'z': -3.8, 'radius': 0.9, 'standX': -0.85, 'standZ': -3.6, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['女仆清扫检查——地毯上已经打扫得一尘不染啦 ♪', '洋馆的花纹地毯真有复古气息。']},
+            {'id': 'mansion_sconce', 'label': '长廊复古壁灯', 'x': -1.9, 'z': -0.3, 'radius': 0.85, 'standX': -1.35, 'standZ': -0.3, 'faceYaw': -1.57, 'action': 'interact', 'lines': ['暖黄色的壁灯把整条长廊都照亮了呢 ♪', '灯罩擦得亮晶晶的！']},
+            {'id': 'mansion_oval_rug', 'label': '玄关椭圆地毯', 'x': 0.0, 'z': 4.8, 'radius': 0.95, 'standX': 0.0, 'standZ': 4.4, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['欢迎光临旧宅长廊，女仆队随时为您效劳！', '这里的地砖和地毯都整理好啦 ♪']},
+        ],
         'idleLines': ['旧宅长廊里好像藏着不少机关呢！', '女仆队出发，开始清扫作战！', '壁灯亮着真有洋馆的气氛 ♪'],
     },
     # ===== Minigame Defense (1 beach stage) =====
@@ -491,6 +547,12 @@ SCENES = [
         'autoObstacles': True,
         'obstacleSkipKeywords': ('beachstage_0', 'tile', 'sand', 'ground', 'floor', 'road', 'water', 'tube', 'starfish', 'shell'),
         'obstaclePad': 0.08,
+        'inspectSpots': [
+            {'id': 'beach_tiki_bar', 'label': '海滨冰饮吧台', 'x': -5.0, 'z': 3.9, 'radius': 1.1, 'standX': -3.0, 'standZ': 3.9, 'faceYaw': -1.57, 'action': 'interact', 'lines': ['要不要来一杯冰镇热带果汁？', '执勤间隙补充点水分吧 ♪']},
+            {'id': 'beach_parasol', 'label': '沙滩遮阳伞', 'x': -3.5, 'z': 0.3, 'radius': 0.95, 'standX': -1.9, 'standZ': 0.3, 'faceYaw': -1.57, 'action': 'think', 'lines': ['遮阳伞下面凉快多了…', '稍微观察一下海面动静吧。']},
+            {'id': 'beach_seating', 'label': '沙滩休息区', 'x': 3.4, 'z': -0.6, 'radius': 0.95, 'standX': 1.75, 'standZ': -0.6, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['阳光正好，沙滩椅看着真舒服 ♪', '防线平安无事，难得可以放松一下。']},
+            {'id': 'beach_shore', 'label': '海岸防线前沿', 'x': 0.0, 'z': -6.8, 'radius': 1.0, 'standX': 0.0, 'standZ': -6.2, 'faceYaw': 3.14, 'action': 'think', 'lines': ['远处的海浪波光粼粼的呢…', '海岸线一切正常，没有敌人靠近。']},
+        ],
         'idleLines': ['海风吹得好舒服，守好这片沙滩吧！', '海面上飘着泳圈呢 ♪', '夏天的海滨防线一切正常！'],
     },
     # ===== Minigame Janken (2 arenas: Day & Night) =====
@@ -517,6 +579,11 @@ SCENES = [
         'explicitObstacles': [
             {'id': 'palm_trunk_left', 'minX': -2.75, 'maxX': -1.45, 'minZ': -0.60, 'maxZ': 0.85},
         ],
+        'inspectSpots': [
+            {'id': 'janken_arena_center', 'label': '猜拳对决中央', 'x': 0.0, 'z': 2.8, 'radius': 0.9, 'standX': 0.0, 'standZ': 2.8, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['准备好了吗？剪刀、石头、布！', '哼哼，伊吹已经猜到老师要出什么啦 ♪']},
+            {'id': 'janken_palm', 'label': '海边棕榈树', 'x': -2.1, 'z': 0.3, 'radius': 0.9, 'standX': -2.1, 'standZ': 1.45, 'faceYaw': 3.14, 'action': 'think', 'lines': ['棕榈树影随海风轻轻摇晃，真舒服呀…', '在树荫底下稍微躲会儿太阳吧。']},
+            {'id': 'janken_shore', 'label': '沙滩水岸线', 'x': 2.4, 'z': 0.6, 'radius': 0.9, 'standX': 2.4, 'standZ': 1.35, 'faceYaw': 3.14, 'action': 'interact', 'lines': ['海水清凉透亮，浪花一闪一闪的 ♪', '赢了猜拳就一起去踩浪花吧！']},
+        ],
         'idleLines': ['剪刀、石头、布！老师要出什么呢？', '晴朗的天气真适合在外面玩猜拳 ♪', '伊吹这次一定会赢的！'],
     },
     {
@@ -542,6 +609,10 @@ SCENES = [
         'explicitSpawn': {'x': -0.5, 'z': 2.5, 'yaw': 0},
         'explicitObstacles': [
             {'id': 'palm_trunk_left', 'minX': -2.75, 'maxX': -1.45, 'minZ': -0.60, 'maxZ': 0.85},
+        ],
+        'inspectSpots': [
+            {'id': 'janken_night_center', 'label': '夜晚对决场地', 'x': 0.0, 'z': 2.8, 'radius': 0.9, 'standX': 0.0, 'standZ': 2.8, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['夜晚决胜局！剪刀、石头、布！', '星空下的海边对决也很浪漫呢 ♪']},
+            {'id': 'janken_night_shore', 'label': '夜色海岸线', 'x': 2.4, 'z': 0.6, 'radius': 0.9, 'standX': 2.4, 'standZ': 1.35, 'faceYaw': 3.14, 'action': 'think', 'lines': ['晚上的海风凉丝丝的，浪声听着好安心…', '月光映在海面上亮晶晶的呢。']},
         ],
         'idleLines': ['晚上的场地也很有气氛呢！', '再来最后一局猜拳决胜负吧 ♪', '夜风吹过来凉丝丝的…'],
     },
@@ -570,8 +641,8 @@ def walk_transform_tree(root_tr, skip_subtrees, force_root_active=False):
     return out
 
 
-def clip_triangles_x(p_g, nrm_u, uv_u, tris, x_min, x_max):
-    """Exact Sutherland-Hodgman polygon clipping against X in [x_min, x_max] so water edges are razor-sharp!"""
+def clip_triangles_axis(p_g, nrm_u, uv_u, tris, v_min, v_max, axis=0):
+    """Exact Sutherland-Hodgman polygon clipping against coordinate `axis` in [v_min, v_max]."""
     out_p = []
     out_n = []
     out_u = []
@@ -585,8 +656,8 @@ def clip_triangles_x(p_g, nrm_u, uv_u, tris, x_min, x_max):
         for i in range(n):
             a = poly[i]
             b = poly[(i + 1) % n]
-            da = (a[0][0] - axis_val) if keep_ge else (axis_val - a[0][0])
-            db = (b[0][0] - axis_val) if keep_ge else (axis_val - b[0][0])
+            da = (a[0][axis] - axis_val) if keep_ge else (axis_val - a[0][axis])
+            db = (b[0][axis] - axis_val) if keep_ge else (axis_val - b[0][axis])
             in_a = da >= -1e-6
             in_b = db >= -1e-6
             if in_a and in_b:
@@ -615,8 +686,8 @@ def clip_triangles_x(p_g, nrm_u, uv_u, tris, x_min, x_max):
             )
             for idx in tri
         ]
-        poly = clip_plane(poly, x_min, True)
-        poly = clip_plane(poly, x_max, False)
+        poly = clip_plane(poly, v_min, True)
+        poly = clip_plane(poly, v_max, False)
         if len(poly) < 3:
             continue
         base = len(out_p)
@@ -639,6 +710,14 @@ def clip_triangles_x(p_g, nrm_u, uv_u, tris, x_min, x_max):
     )
 
 
+def clip_triangles_x(p_g, nrm_u, uv_u, tris, x_min, x_max):
+    return clip_triangles_axis(p_g, nrm_u, uv_u, tris, x_min, x_max, axis=0)
+
+
+def clip_triangles_z(p_g, nrm_u, uv_u, tris, z_min, z_max):
+    return clip_triangles_axis(p_g, nrm_u, uv_u, tris, z_min, z_max, axis=2)
+
+
 def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=False):
     stage_id = cfg['stageId'] + ('_raw' if raw_mode else '')
     skip_subtrees = set(cfg.get('skipSubtrees', set()))
@@ -650,11 +729,17 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
         strict_crop = False
         clip_front = None
         clip_x = None
+        dreammaker_cut_x = None
+        clip_lobby_front_z = None
+        skip_fg_x = None
     else:
         crop_box = cfg.get('cropBox')
         strict_crop = cfg.get('strictCropProps', False)
         clip_front = cfg.get('clipMeshFrontX')
         clip_x = cfg.get('clipMeshX')
+        dreammaker_cut_x = cfg.get('dreammakerCutRightWall')
+        clip_lobby_front_z = cfg.get('clipLobbyFrontZ')
+        skip_fg_x = cfg.get('skipForegroundX')
 
     # Locate root Transform
     root_tr = None
@@ -1139,6 +1224,104 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
                 u_g = uv0[uniq].astype(np.float32).copy()
                 u_g[:, 1] = 1.0 - u_g[:, 1]
 
+            if skip_fg_x is not None:
+                # Hide foreground screen-blocking wall/pillars/sconces on +X side while preserving floor tiles!
+                if float(p_g[:, 0].min()) >= skip_fg_x and float(p_g[:, 1].max()) > 0.20:
+                    continue
+
+            if dreammaker_cut_x is not None and go.m_Name == 'DreamMaker_836_mainroom_01':
+                # CAD-exact right-wall removal:
+                # 1) Sample exact front floor skirt UV and left-wall end-cap UV before modifying geometry.
+                tri_pts = p_g[tris]
+                skirt_uv = np.array([0.05, 0.95], dtype=np.float32)
+                wall_cap_uv = np.array([0.5, 0.5], dtype=np.float32)
+                if u_g is not None:
+                    # Front floor skirt sits at Z ~ 3.29, Y in [-0.18, 0.01], X in [-2, 2]
+                    sm = (
+                        (tri_pts[:, :, 2].min(axis=1) > 3.24)
+                        & (tri_pts[:, :, 1].min(axis=1) < -0.08)
+                        & (tri_pts[:, :, 1].max(axis=1) < 0.03)
+                        & (np.abs(tri_pts[:, :, 0].mean(axis=1)) < 2.5)
+                    )
+                    if sm.any():
+                        su = u_g[tris[sm]].reshape(-1, 2)
+                        skirt_uv = su.mean(axis=0)
+                    # Back-wall top/edge trim UV (left wall front end-cap at X < -4.12, Z > 3.24, Y > 0.1)
+                    wm_cap = (
+                        (tri_pts[:, :, 0].max(axis=1) < -4.12)
+                        & (tri_pts[:, :, 2].min(axis=1) > 3.24)
+                        & (tri_pts[:, :, 1].max(axis=1) > 1.0)
+                    )
+                    if wm_cap.any():
+                        wu = u_g[tris[wm_cap]].reshape(-1, 2)
+                        wall_cap_uv = wu.mean(axis=0)
+
+                # 2) Drop strictly right-wall triangles (all verts X >= 4.125 and max Y > 0.02)
+                is_right_wall = (tri_pts[:, :, 0].min(axis=1) >= 4.125) & (tri_pts[:, :, 1].max(axis=1) > 0.02)
+                tris = tris[~is_right_wall]
+                if len(tris) == 0:
+                    continue
+                # 3) Exact Sutherland-Hodgman plane clip X <= dreammaker_cut_x (4.135)
+                #    Keeps back wall outer face 100% intact (no diagonal rear hole!) and trims top-right sliver flush!
+                p_g, n_g, u_g, tris = clip_triangles_x(p_g, n_g, u_g, tris, -100.0, float(dreammaker_cut_x))
+                if p_g is None or len(tris) == 0:
+                    continue
+
+                # 4) Append two clean sealing quads at X = dreammaker_cut_x (facing +X):
+                #    (a) Right floor edge skirt Y in [-0.18, 0.00], Z in [-3.292, 3.292]
+                #    (b) Back wall right end-cap Y in [0.00, 4.06], Z in [-3.292, -3.142]
+                xc = float(dreammaker_cut_x)
+                y_bot = float(p_g[:, 1].min())
+                y_top = float(p_g[:, 1].max())
+                z_min = float(p_g[:, 2].min())
+                z_max = float(p_g[:, 2].max())
+                cap_p = np.array([
+                    # Right floor skirt (+X normal: CCW from +X is z_max->z_min at bottom, then top)
+                    [xc, y_bot, z_max], [xc, y_bot, z_min], [xc, 0.0, z_min], [xc, 0.0, z_max],
+                    # Back wall right end-cap (+X normal)
+                    [xc, 0.0, -3.142], [xc, 0.0, z_min], [xc, y_top, z_min], [xc, y_top, -3.142],
+                ], dtype=np.float32)
+                cap_n = np.array([[1.0, 0.0, 0.0]] * 8, dtype=np.float32)
+                cap_u = np.array([
+                    skirt_uv, skirt_uv, skirt_uv, skirt_uv,
+                    wall_cap_uv, wall_cap_uv, wall_cap_uv, wall_cap_uv,
+                ], dtype=np.float32)
+                base_vi = len(p_g)
+                cap_t = np.array([
+                    [base_vi + 0, base_vi + 1, base_vi + 2],
+                    [base_vi + 0, base_vi + 2, base_vi + 3],
+                    [base_vi + 4, base_vi + 5, base_vi + 6],
+                    [base_vi + 4, base_vi + 6, base_vi + 7],
+                ], dtype=np.uint32)
+                p_g = np.vstack([p_g, cap_p])
+                if n_g is not None:
+                    n_g = np.vstack([n_g, cap_n])
+                if u_g is not None:
+                    u_g = np.vstack([u_g, cap_u])
+                tris = np.vstack([tris, cap_t])
+
+            if clip_lobby_front_z is not None:
+                if go.m_Name == 'Carrier_Lobby_wall_01':
+                    # Exact Sutherland-Hodgman Z-clip removes the foreground cutaway wall & hanging corner tabs cleanly!
+                    p_g, n_g, u_g, tris = clip_triangles_z(p_g, n_g, u_g, tris, -100.0, float(clip_lobby_front_z))
+                    if p_g is None or len(tris) == 0:
+                        continue
+                elif go.m_Name == 'Carrier_Lobby_doorstair_01':
+                    # Hide only the 2F doorway panel mounted on the removed front wall (Z > 6.45);
+                    # preserve the entire interior 1F->2F staircase (Z in [4.82, 6.36])!
+                    tc = p_g[tris].mean(axis=1)
+                    keep = ~(tc[:, 2] > 6.45)
+                    tris = tris[keep]
+                    if len(tris) == 0:
+                        continue
+                    used_v, new_inv = np.unique(tris.reshape(-1), return_inverse=True)
+                    p_g = p_g[used_v]
+                    if n_g is not None:
+                        n_g = n_g[used_v]
+                    if u_g is not None:
+                        u_g = u_g[used_v]
+                    tris = new_inv.reshape(-1, 3)
+
             if clip_front and go.m_Name == clip_front[0]:
                 _, fx_lim, fy_lim = clip_front
                 tc = p_g[tris].mean(axis=1)
@@ -1493,7 +1676,7 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
         'framingBounds': framing,
         'obstacles': obstacles,
         'propInteractions': [],
-        'inspectSpots': [],
+        'inspectSpots': cfg.get('inspectSpots', []),
         'idleLines': cfg.get('idleLines', []),
     }
     if cfg.get('lightingPreset'):
@@ -1514,29 +1697,28 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
                 continue
             box = {
                 'id': f'{mname}_{idx_o}',
-                'minX': round(float(gmin[0]) - 0.08, 2),
-                'maxX': round(float(gmax[0]) + 0.08, 2),
-                'minZ': round(float(gmin[2]) - 0.08, 2),
-                'maxZ': round(float(gmax[2]) + 0.08, 2),
+                'minX': round(float(gmin[0]) - 0.10, 2),
+                'maxX': round(float(gmax[0]) + 0.10, 2),
+                'minZ': round(float(gmin[2]) - 0.10, 2),
+                'maxZ': round(float(gmax[2]) + 0.10, 2),
             }
             if gmin[1] >= 1.5:
                 obs_2f.append(box)
             else:
                 obs_1f.append(box)
-        # Note: Carrier_Lobby GLB has OX=0, OY=0, OZ=0; GLB_Z = -Unity_Z!
-        # Let's confirm exact 1F & 2F floor X/Z ranges from Carrier_Lobby_floor_01 exported bounds:
-        # 1F floor: X in [-1.55, 6.95], Z in [-6.10, 4.15] (stair/divider at X < -1.8, planter near X=[-1.8, 0.2], Z=[-5.0,-3.5])
-        # 2F floor: X in [-6.55, -2.25], Z in [-5.40, 4.10] (Y = +2.10)
-        obs_1f.append({'id': 'lobby_planter', 'minX': -2.05, 'maxX': 0.55, 'minZ': -5.45, 'maxZ': -3.65})
-        stage_spec['spawn'] = {'x': 2.2, 'z': 0.4, 'yaw': 0}
-        stage_spec['walkBounds'] = {'minX': -1.35, 'maxX': 6.65, 'minZ': -5.65, 'maxZ': 3.85}
+        # Note: Carrier_Lobby_wall_01 back wall inner face sits at Z = -5.01, right wall at X = +7.33,
+        # left wall (2F) at X = -5.92, divider stair at X = -1.8. Keep >= 0.65m clearance from all walls!
+        obs_1f.append({'id': 'lobby_planter', 'minX': -2.05, 'maxX': 0.55, 'minZ': -5.45, 'maxZ': -3.60})
+        obs_1f.append({'id': 'lobby_gamingspace_back', 'minX': 2.70, 'maxX': 6.40, 'minZ': -5.40, 'maxZ': -1.05})
+        stage_spec['spawn'] = {'x': 1.8, 'z': 0.4, 'yaw': 0}
+        stage_spec['walkBounds'] = {'minX': -1.10, 'maxX': 6.05, 'minZ': -4.25, 'maxZ': 3.55}
         stage_spec['obstacles'] = obs_1f
         stage_spec['floorZones'] = [
             {
                 'id': '1F',
                 'y': 0.0,
-                'spawn': {'x': 2.2, 'z': 0.4, 'yaw': 0},
-                'walkBounds': {'minX': -1.35, 'maxX': 6.65, 'minZ': -5.65, 'maxZ': 3.85},
+                'spawn': {'x': 1.8, 'z': 0.4, 'yaw': 0},
+                'walkBounds': {'minX': -1.10, 'maxX': 6.05, 'minZ': -4.25, 'maxZ': 3.55},
                 'obstacles': obs_1f,
                 'actors': ['aris_battle', 'kei', 'momoi_coat', 'midori_coat', 'yuzu_battle'],
             },
@@ -1544,7 +1726,7 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
                 'id': '2F',
                 'y': 2.10,
                 'spawn': {'x': -3.1, 'z': -0.8, 'yaw': 1.2},
-                'walkBounds': {'minX': -6.05, 'maxX': -2.05, 'minZ': -4.85, 'maxZ': 3.55},
+                'walkBounds': {'minX': -5.45, 'maxX': -2.20, 'minZ': -4.25, 'maxZ': 3.25},
                 'obstacles': obs_2f,
                 'actors': ['rio_battle', 'himari_battle', 'toki_battle', 'eimi_battle'],
             },

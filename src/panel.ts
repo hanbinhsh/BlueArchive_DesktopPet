@@ -1,4 +1,5 @@
 import {openSavedLayout,renderCafeEditor,setupCafeEditor} from './cafe-editor';
+import {setupCustomSelects} from './custom-select';
 import {renderSavedCafes,setupSavedCafes} from './saved-cafes';
 import {CafeHoverPreview} from './cafe-preview';
 import {setupViewSettings,renderViewSettings} from './view-settings';
@@ -23,9 +24,19 @@ function missingPreview() {
   element.textContent = '暂无预览';
   return element;
 }
+let commandSeq = 0;
+let latestAppliedSeq = 0;
 async function command(name: string, value?: unknown) {
   if(name==='select'&&!leaveEditor())return false;
-  try { render(await api.command(name, value));return true; }
+  const seq = ++commandSeq;
+  try {
+    const res = await api.command(name, value);
+    if (seq >= latestAppliedSeq) {
+      latestAppliedSeq = seq;
+      render(res);
+    }
+    return true;
+  }
   catch (e) { el('error').textContent = `操作失败：${String(e)}`;return false; }
 }
 function render(value: PanelState) {
@@ -270,6 +281,7 @@ setupFurnitureOverview(command, hoverPreview);
 setupCharacterDetails(api);
 setupCafeEditor(command, hoverPreview);
 setupSavedCafes(command, openSavedLayout);
+setupCustomSelects();
 api.onState(render);
 void api.state().then(render).catch(e => { el('error').textContent = String(e); });
 

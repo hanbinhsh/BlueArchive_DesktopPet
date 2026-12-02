@@ -1,7 +1,7 @@
 import {CafeScene} from './cafe-scene';
 import {cafeItem,newCafe,cell,type CafeItem,type CafeLayout} from './cafe-layout';
 import {cafePresets,buildPresetLayout,matchingCafeVisitors} from './cafe-presets';
-import {getFieldStage} from './field-stages';
+import {getFieldStage,hasTallBuildingView} from './field-stages';
 import {bondRankFromPats,evaluateCafeComfort} from './cafe-comfort';
 import {applyInviteToRoster,currentVisitSlot,formatCountdown,INVITE_COOLDOWN_MS,rollVisitRoster} from './cafe-visit';
 import {formatVirtualClock,resolveCafeDaylight} from './ba-lighting';
@@ -21,6 +21,23 @@ const base=(id:string)=>state.furnitureCatalog.find(i=>i.id===id);
 const saved=()=>state.cafes?.layouts||[];
 const dirty=()=>!!draft&&JSON.stringify(draft)!==baseline;
 let seenLayouts='', seenVisitors='', libraryKey='', livePreview=false, liveTimer:number|undefined, viewTimer:number|undefined, lastViewKey='';
+const pendingSettings:{patch:Partial<PanelState['settings']>;until:number}={patch:{},until:0};
+function markPendingSetting<K extends keyof PanelState['settings']>(key:K,val:PanelState['settings'][K]){
+ pendingSettings.patch[key]=val;
+ pendingSettings.until=Date.now()+2500;
+}
+function mergePendingSettings(incoming:PanelState['settings']):PanelState['settings']{
+ const keys=Object.keys(pendingSettings.patch) as Array<keyof PanelState['settings']>;
+ if(!keys.length)return incoming;
+ if(Date.now()>=pendingSettings.until){pendingSettings.patch={};return incoming;}
+ const merged={...incoming};
+ for(const k of keys){
+  const expected=pendingSettings.patch[k];
+  if(incoming[k]===expected)delete pendingSettings.patch[k];
+  else (merged as Record<string,unknown>)[k]=expected;
+ }
+ return merged;
+}
 let drag:{id:number;x:number;y:number;before:CafeLayout;start:{x:number;y:number;z:number};moved:boolean}|undefined;
 let orbit:{id:number;x:number;y:number;axis:'orbit'|'x'|'y'|'z';yaw:number;pitch:number;roll:number}|undefined;
 function pushLive(immediate=false){
@@ -290,8 +307,10 @@ function renderVisitors(){
  const speed=state.settings.cafeWalkSpeed??1;
  input('WalkSpeed').value=String(speed);
  node('WalkSpeedVal').textContent=speed.toFixed(1)+'×';
- input('AutoExpandView').checked=state.settings.cafeAutoExpandView!==false;
  const stageSpec=getFieldStage(draft.fieldStage);
+ const autoExpandWrap=document.getElementById('cafeAutoExpandViewWrap');
+ if(autoExpandWrap)autoExpandWrap.hidden=!hasTallBuildingView(stageSpec);
+ input('AutoExpandView').checked=state.settings.cafeAutoExpandView!==false;
  const rawWrap=document.getElementById('cafeShowRawStageWrap');
  if(rawWrap){
   rawWrap.hidden=!stageSpec?.rawModel;
@@ -370,10 +389,10 @@ function renderLighting(){
  const mins=s.cafeCycleMinutes??20;
  const now=new Date();
  const dl=resolveCafeDaylight(s,now);
- select('TimeMode').value=mode;
+ const clock=formatVirtualClock(dl.virtualHour);
+ if(select('TimeMode').value!==mode)select('TimeMode').value=mode;
  node('CycleMinutesWrap').hidden=mode!=='cycle-custom';
  if(document.activeElement!==input('CycleMinutes'))input('CycleMinutes').value=String(mins);
- const clock=formatVirtualClock(dl.virtualHour);
  const cycleLabels:Partial<Record<CafeTimeMode,string>>={
   auto:'24h 同步',
   'cycle-1h':'1h 循环',
@@ -418,9 +437,12 @@ function draw(){
   const fc=select('FieldControl');
   if(fc)fc.value=draft.fieldControl||'auto';
   const fhint=document.getElementById('cafeFieldHint');
-  if(fhint)fhint.textContent=(draft.fieldControl||'auto')==='manual'
-   ?'左键点地走动 · WASD/方向键移动 · 点床/沙发/书桌或按 E 互动 · 右键旋转视角'
-   :'自动巡游模式：日奈会自主漫步、去窗边沙发小憩、上床休息或查看书桌/梳妆镜';
+  if(fhint){
+   const isHinaBed=draft.fieldStage==='field_833_zone01_stage';
+   fhint.textContent=(draft.fieldControl||'auto')==='manual'
+    ?(isHinaBed?'左键点地走动 · WASD/方向键移动 · 点床/沙发/书桌或按 E 互动 · 右键旋转视角':'左键点地走动 · WASD/方向键移动 · 点击场景设施或按 E 互动 · 右键旋转视角')
+    :(isHinaBed?'自动巡游模式：日奈会自主漫步、去窗边沙发小憩、上床休息或查看书桌/梳妆镜':'自动巡游模式：学生会自主漫步并前往场景家具与设施互动');
+  }
  }
  input('Name').value=draft.name;input('Width').value=String(draft.width);input('Depth').value=String(draft.depth);input('Snap').checked=draft.snap;
  input('Width').disabled=isField;input('Depth').disabled=isField;
@@ -478,13 +500,15 @@ export function openSavedLayout(layout?:CafeLayout){
  else if(scene)draw();
 }
 export function renderCafeEditor(value:PanelState){
- state=value;ensurePresets();
+ const mergedSettings=mergePendingSettings(value.settings);
+ state=mergedSettings===value.settings?value:{...value,settings:mergedSettings};
+ ensurePresets();
  if(draft&&!dirty()&&!saved().some(l=>l.id===draft.id)&&saved().length){
   const fallback=saved().find(l=>l.id===state.cafes?.active)||saved()[0];
   if(fallback){draft=structuredClone(fallback);baseline=JSON.stringify(draft);selected='';past=[];future=[];seenLayouts='';}
  }
  if(page().hidden)return;
- if(!scene){activate();return;}scene.settings=value.settings;syncStoredView();updateList();renderComfort();renderVisitors();renderLighting();
+ if(!scene){activate();return;}scene.settings=state.settings;syncStoredView();updateList();renderComfort();renderVisitors();renderLighting();
 }
 async function save(){
  const snapshot=structuredClone(draft);
@@ -614,6 +638,7 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  };
  input('UnlimitedVisitors').onchange=()=>{
   const v=input('UnlimitedVisitors').checked;
+  markPendingSetting('cafeUnlimitedVisitors',v);
   if(state)state={...state,settings:{...state.settings,cafeUnlimitedVisitors:v}};
   if(scene)scene.settings={...scene.settings,cafeUnlimitedVisitors:v};
   renderVisitors();
@@ -681,12 +706,14 @@ export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){
  };
  input('AutoExpandView').onchange=()=>{
   const v=input('AutoExpandView').checked;
+  markPendingSetting('cafeAutoExpandView',v);
   if(state)state={...state,settings:{...state.settings,cafeAutoExpandView:v}};
   if(scene){scene.settings={...scene.settings,cafeAutoExpandView:v};scene.resize();}
   void command('settings',{cafeAutoExpandView:v});
  };
  input('ShowRawStage').onchange=()=>{
   const v=input('ShowRawStage').checked;
+  markPendingSetting('cafeShowRawStage',v);
   if(state)state={...state,settings:{...state.settings,cafeShowRawStage:v}};
   if(scene&&draft){scene.settings={...scene.settings,cafeShowRawStage:v};scene.setLayout(draft);scene.resize();}
   void command('settings',{cafeShowRawStage:v});

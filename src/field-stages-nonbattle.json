@@ -59,7 +59,68 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "bridge_helm",
+          "label": "主指挥控制台",
+          "x": 0.0,
+          "z": 2.8,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 2.05,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "舰桥主控台一切正常，航向稳定！",
+            "仪表盘上的航线数据清晰可见 ♪"
+          ]
+        },
+        {
+          "id": "bridge_left_radar",
+          "label": "左侧雷达终端",
+          "x": -3.1,
+          "z": -0.4,
+          "radius": 0.85,
+          "standX": -2.25,
+          "standZ": -0.4,
+          "faceYaw": -1.57,
+          "action": "think",
+          "lines": [
+            "雷达扫描范围清空，空域一切安全。",
+            "让我确认一下周围的云层高度…"
+          ]
+        },
+        {
+          "id": "bridge_right_radar",
+          "label": "右侧通信终端",
+          "x": 3.1,
+          "z": -0.4,
+          "radius": 0.85,
+          "standX": 2.25,
+          "standZ": -0.4,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "已收到千禧年本部发来的联络信号！",
+            "通信频道畅通无阻 ♪"
+          ]
+        },
+        {
+          "id": "bridge_captain_seat",
+          "label": "舰长席",
+          "x": 0.0,
+          "z": 0.85,
+          "radius": 0.85,
+          "standX": 1.25,
+          "standZ": 0.85,
+          "faceYaw": -1.57,
+          "action": "interact",
+          "lines": [
+            "舰长席的视野能把整个舰桥尽收眼底呢！",
+            "老师，指挥席已经为您准备好啦。"
+          ]
+        }
+      ],
       "idleLines": [
         "这里是飞空母舰的舰桥！视野真开阔！",
         "小桃也要帮忙看雷达屏幕哦 ♪",
@@ -125,7 +186,53 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "bridge_helm",
+          "label": "主指挥控制台",
+          "x": 0.0,
+          "z": 2.8,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 2.05,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "黄昏巡航模式运行稳定，准备切换夜间照明。",
+            "夕阳映在主控台上好温暖呀 ♪"
+          ]
+        },
+        {
+          "id": "bridge_left_radar",
+          "label": "左侧雷达终端",
+          "x": -3.1,
+          "z": -0.4,
+          "radius": 0.85,
+          "standX": -2.25,
+          "standZ": -0.4,
+          "faceYaw": -1.57,
+          "action": "think",
+          "lines": [
+            "傍晚的气流变化有点明显，稍微修正下航向吧。",
+            "雷达回波正常，没有异常目标。"
+          ]
+        },
+        {
+          "id": "bridge_right_radar",
+          "label": "右侧通信终端",
+          "x": 3.1,
+          "z": -0.4,
+          "radius": 0.85,
+          "standX": 2.25,
+          "standZ": -0.4,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "正在整理今天的航行日志…",
+            "大家今天的作战都很出色！"
+          ]
+        }
+      ],
       "idleLines": [
         "夕阳把舰桥照得暖洋洋的呢…",
         "今天的作战也辛苦大家啦！",
@@ -192,7 +299,53 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "bridge_helm",
+          "label": "夜间主控台",
+          "x": 0.0,
+          "z": 2.8,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 2.05,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "夜间自动驾驶模式稳定运行中…",
+            "仪表灯在夜里看起来格外醒目呢。"
+          ]
+        },
+        {
+          "id": "bridge_left_radar",
+          "label": "夜航雷达终端",
+          "x": -3.1,
+          "z": -0.4,
+          "radius": 0.85,
+          "standX": -2.25,
+          "standZ": -0.4,
+          "faceYaw": -1.57,
+          "action": "think",
+          "lines": [
+            "夜空很平静，没有任何敌方信号。",
+            "稍微检查一下能耗曲线吧…"
+          ]
+        },
+        {
+          "id": "bridge_right_radar",
+          "label": "值班通信台",
+          "x": 3.1,
+          "z": -0.4,
+          "radius": 0.85,
+          "standX": 2.25,
+          "standZ": -0.4,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "深夜值班记录已更新，老师晚安。",
+            "随时保持待命状态 ♪"
+          ]
+        }
+      ],
       "idleLines": [
         "夜航值班中！舰桥的仪表灯亮晶晶的。",
         "星空下的云海好安静呀…",
@@ -206,15 +359,15 @@
       "model": "carrier_hangar_stage.glb",
       "defaultActor": "midori_coat",
       "spawn": {
-        "x": -5.13,
-        "z": 7.66,
-        "yaw": 0
+        "x": 0.5,
+        "z": 1.8,
+        "yaw": -0.8
       },
       "walkBounds": {
-        "minX": -9.85,
-        "maxX": -0.42,
-        "minZ": 1.66,
-        "maxZ": 13.66
+        "minX": -4.5,
+        "maxX": 1.75,
+        "minZ": -3.9,
+        "maxZ": 4.2
       },
       "framingBounds": {
         "min": [
@@ -230,29 +383,68 @@
       },
       "obstacles": [
         {
-          "id": "CO_UpgradeChamber_01_1_0",
-          "minX": -6.18,
-          "maxX": -3.43,
-          "minZ": 5.12,
-          "maxZ": 7.52
+          "id": "sb_hangar_01_desk_01_1",
+          "minX": -2.88,
+          "maxX": 0.8,
+          "minZ": -5.38,
+          "maxZ": -4.12
         },
         {
-          "id": "CO_UpgradeChamber_01_2_10",
-          "minX": -5.28,
-          "maxX": -4.33,
-          "minZ": 5.84,
-          "maxZ": 6.79
-        },
-        {
-          "id": "CO_UpgradeChamber_01_3_11",
-          "minX": -5.75,
-          "maxX": -3.86,
-          "minZ": 5.33,
-          "maxZ": 7.29
+          "id": "sb_hangar_01_avantguard_01_5",
+          "minX": -2.74,
+          "maxX": 0.16,
+          "minZ": -1.52,
+          "maxZ": 1.08
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "hangar_avantguard",
+          "label": "先锋君整备位",
+          "x": -1.3,
+          "z": -0.2,
+          "radius": 1.1,
+          "standX": 0.65,
+          "standZ": -0.2,
+          "faceYaw": -1.57,
+          "action": "interact",
+          "lines": [
+            "先锋君的装甲与驱动单元运转良好！",
+            "再检查一下能量回路吧…"
+          ]
+        },
+        {
+          "id": "hangar_desk",
+          "label": "整备终端桌",
+          "x": -1.0,
+          "z": -4.6,
+          "radius": 1.0,
+          "standX": -0.9,
+          "standZ": -3.45,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "这里记录着母舰全部装备的维护清单。",
+            "下次出击的补给已经核对完毕 ♪"
+          ]
+        },
+        {
+          "id": "hangar_crates",
+          "label": "装备补给箱",
+          "x": 2.35,
+          "z": 1.2,
+          "radius": 0.9,
+          "standX": 1.35,
+          "standZ": 1.2,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "备用零件整整齐齐地码好了呢。",
+            "随时都可以紧急更换装备！"
+          ]
+        }
+      ],
       "idleLines": [
         "机库里停着先锋君和强化舱呢…",
         "装备的整备状态都很良好。",
@@ -280,15 +472,15 @@
       "model": "carrier_lobby_stage.glb",
       "defaultActor": "aris_battle",
       "spawn": {
-        "x": 2.2,
+        "x": 1.8,
         "z": 0.4,
         "yaw": 0
       },
       "walkBounds": {
-        "minX": -1.35,
-        "maxX": 6.65,
-        "minZ": -5.65,
-        "maxZ": 3.85
+        "minX": -1.1,
+        "maxX": 6.05,
+        "minZ": -4.25,
+        "maxZ": 3.55
       },
       "framingBounds": {
         "min": [
@@ -299,76 +491,197 @@
         "max": [
           8.34,
           5.67,
-          7.04
+          6.61
         ]
       },
       "obstacles": [
         {
           "id": "my_event088_gamemachine_1_7",
-          "minX": 5.07,
-          "maxX": 6.59,
-          "minZ": 5.28,
-          "maxZ": 6.38
+          "minX": 5.05,
+          "maxX": 6.61,
+          "minZ": 5.26,
+          "maxZ": 6.4
         },
         {
           "id": "my_event088_gamemachine_2_8",
-          "minX": 5.07,
-          "maxX": 6.59,
-          "minZ": 4.15,
-          "maxZ": 5.25
+          "minX": 5.05,
+          "maxX": 6.61,
+          "minZ": 4.13,
+          "maxZ": 5.27
         },
         {
           "id": "my_event088_gamemachine_14",
-          "minX": -1.3,
-          "maxX": -0.2,
-          "minZ": 2.97,
-          "maxZ": 4.49
+          "minX": -1.32,
+          "maxX": -0.18,
+          "minZ": 2.95,
+          "maxZ": 4.51
         },
         {
           "id": "my_event088_gamingspace_17",
-          "minX": 2.73,
-          "maxX": 6.21,
-          "minZ": -5.39,
-          "maxZ": -1.07
+          "minX": 2.71,
+          "maxX": 6.23,
+          "minZ": -5.41,
+          "maxZ": -1.05
         },
         {
           "id": "my_event088_gamingspace_cushion_18",
-          "minX": 3.21,
-          "maxX": 3.62,
-          "minZ": -2.6,
-          "maxZ": -1.95
+          "minX": 3.19,
+          "maxX": 3.64,
+          "minZ": -2.62,
+          "maxZ": -1.93
         },
         {
           "id": "my_event088_gamingspace_gameboy_20",
-          "minX": 4.53,
-          "maxX": 4.88,
-          "minZ": -2.02,
-          "maxZ": -1.67
+          "minX": 4.51,
+          "maxX": 4.9,
+          "minZ": -2.04,
+          "maxZ": -1.65
         },
         {
           "id": "my_event088_gamingspace_gameconsole_21",
-          "minX": 3.72,
-          "maxX": 5.5,
-          "minZ": -4.87,
-          "maxZ": -2.28
+          "minX": 3.7,
+          "maxX": 5.52,
+          "minZ": -4.89,
+          "maxZ": -2.26
         },
         {
           "id": "my_event088_gamingspace_book_22",
-          "minX": 3.77,
-          "maxX": 4.21,
-          "minZ": -3.75,
-          "maxZ": -3.27
+          "minX": 3.75,
+          "maxX": 4.23,
+          "minZ": -3.77,
+          "maxZ": -3.25
         },
         {
           "id": "lobby_planter",
           "minX": -2.05,
           "maxX": 0.55,
           "minZ": -5.45,
-          "maxZ": -3.65
+          "maxZ": -3.6
+        },
+        {
+          "id": "lobby_gamingspace_back",
+          "minX": 2.7,
+          "maxX": 6.4,
+          "minZ": -5.4,
+          "maxZ": -1.05
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "lobby_1f_gamingspace",
+          "floorId": "1F",
+          "label": "游戏角沙发与主机",
+          "x": 4.45,
+          "z": -2.8,
+          "radius": 1.2,
+          "standX": 2.25,
+          "standZ": -2.2,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "这台大屏幕游戏机超棒！一起来联机吧 ♪",
+            "爱丽丝准备挑战最高分记录！",
+            "小绿，下一关要靠配合过关哦！"
+          ]
+        },
+        {
+          "id": "lobby_1f_arcade_left",
+          "floorId": "1F",
+          "label": "一楼街机柜",
+          "x": -0.75,
+          "z": 3.55,
+          "radius": 0.9,
+          "standX": 0.35,
+          "standZ": 3.15,
+          "faceYaw": -1.3,
+          "action": "interact",
+          "lines": [
+            "街机摇杆的手感真不错！",
+            "要不要试试刷新排行榜第一名？"
+          ]
+        },
+        {
+          "id": "lobby_1f_arcade_right",
+          "floorId": "1F",
+          "label": "一楼双人街机",
+          "x": 5.65,
+          "z": 4.5,
+          "radius": 1.0,
+          "standX": 4.55,
+          "standZ": 3.35,
+          "faceYaw": 0.7,
+          "action": "interact",
+          "lines": [
+            "这里的街机屏幕亮着呢，来一局放松一下吧 ♪",
+            "摇杆按键响应很灵敏！"
+          ]
+        },
+        {
+          "id": "lobby_1f_door",
+          "floorId": "1F",
+          "label": "船舱通道门",
+          "x": 1.45,
+          "z": -5.0,
+          "radius": 0.9,
+          "standX": 1.45,
+          "standZ": -3.95,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "门后面通往母舰的舰桥和整备区。",
+            "随时都可以动身前往下一层呢。"
+          ]
+        },
+        {
+          "id": "lobby_2f_kitchen",
+          "floorId": "2F",
+          "label": "二楼简易厨房",
+          "x": -4.65,
+          "z": -3.3,
+          "radius": 1.1,
+          "standX": -3.05,
+          "standZ": -3.1,
+          "faceYaw": -1.57,
+          "action": "interact",
+          "lines": [
+            "厨房里备好了热茶和小点心，休息一会儿吧。",
+            "母舰里的料理台功能意外地齐全呢 ♪"
+          ]
+        },
+        {
+          "id": "lobby_2f_table",
+          "floorId": "2F",
+          "label": "二楼休闲餐桌",
+          "x": -3.9,
+          "z": 1.65,
+          "radius": 1.1,
+          "standX": -3.6,
+          "standZ": -0.15,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "桌子上摆着茶点，顺便讨论一下作战计划吧。",
+            "在这里俯瞰一楼游戏角也挺惬意的。"
+          ]
+        },
+        {
+          "id": "lobby_2f_vending",
+          "floorId": "2F",
+          "label": "二楼自动贩卖机",
+          "x": -6.15,
+          "z": 1.95,
+          "radius": 0.9,
+          "standX": -5.25,
+          "standZ": 0.15,
+          "faceYaw": -0.4,
+          "action": "think",
+          "lines": [
+            "看看贩卖机里今天有什么饮料吧…",
+            "冰咖啡和能量饮料都补满货了呢。"
+          ]
+        }
+      ],
       "idleLines": [
         "欢迎来到飞空母舰船舱大厅！",
         "二楼有厨房和休息餐桌，一楼可以一起打游戏哦 ♪",
@@ -379,79 +692,86 @@
           "id": "1F",
           "y": 0.0,
           "spawn": {
-            "x": 2.2,
+            "x": 1.8,
             "z": 0.4,
             "yaw": 0
           },
           "walkBounds": {
-            "minX": -1.35,
-            "maxX": 6.65,
-            "minZ": -5.65,
-            "maxZ": 3.85
+            "minX": -1.1,
+            "maxX": 6.05,
+            "minZ": -4.25,
+            "maxZ": 3.55
           },
           "obstacles": [
             {
               "id": "my_event088_gamemachine_1_7",
-              "minX": 5.07,
-              "maxX": 6.59,
-              "minZ": 5.28,
-              "maxZ": 6.38
+              "minX": 5.05,
+              "maxX": 6.61,
+              "minZ": 5.26,
+              "maxZ": 6.4
             },
             {
               "id": "my_event088_gamemachine_2_8",
-              "minX": 5.07,
-              "maxX": 6.59,
-              "minZ": 4.15,
-              "maxZ": 5.25
+              "minX": 5.05,
+              "maxX": 6.61,
+              "minZ": 4.13,
+              "maxZ": 5.27
             },
             {
               "id": "my_event088_gamemachine_14",
-              "minX": -1.3,
-              "maxX": -0.2,
-              "minZ": 2.97,
-              "maxZ": 4.49
+              "minX": -1.32,
+              "maxX": -0.18,
+              "minZ": 2.95,
+              "maxZ": 4.51
             },
             {
               "id": "my_event088_gamingspace_17",
-              "minX": 2.73,
-              "maxX": 6.21,
-              "minZ": -5.39,
-              "maxZ": -1.07
+              "minX": 2.71,
+              "maxX": 6.23,
+              "minZ": -5.41,
+              "maxZ": -1.05
             },
             {
               "id": "my_event088_gamingspace_cushion_18",
-              "minX": 3.21,
-              "maxX": 3.62,
-              "minZ": -2.6,
-              "maxZ": -1.95
+              "minX": 3.19,
+              "maxX": 3.64,
+              "minZ": -2.62,
+              "maxZ": -1.93
             },
             {
               "id": "my_event088_gamingspace_gameboy_20",
-              "minX": 4.53,
-              "maxX": 4.88,
-              "minZ": -2.02,
-              "maxZ": -1.67
+              "minX": 4.51,
+              "maxX": 4.9,
+              "minZ": -2.04,
+              "maxZ": -1.65
             },
             {
               "id": "my_event088_gamingspace_gameconsole_21",
-              "minX": 3.72,
-              "maxX": 5.5,
-              "minZ": -4.87,
-              "maxZ": -2.28
+              "minX": 3.7,
+              "maxX": 5.52,
+              "minZ": -4.89,
+              "maxZ": -2.26
             },
             {
               "id": "my_event088_gamingspace_book_22",
-              "minX": 3.77,
-              "maxX": 4.21,
-              "minZ": -3.75,
-              "maxZ": -3.27
+              "minX": 3.75,
+              "maxX": 4.23,
+              "minZ": -3.77,
+              "maxZ": -3.25
             },
             {
               "id": "lobby_planter",
               "minX": -2.05,
               "maxX": 0.55,
               "minZ": -5.45,
-              "maxZ": -3.65
+              "maxZ": -3.6
+            },
+            {
+              "id": "lobby_gamingspace_back",
+              "minX": 2.7,
+              "maxX": 6.4,
+              "minZ": -5.4,
+              "maxZ": -1.05
             }
           ],
           "actors": [
@@ -471,60 +791,60 @@
             "yaw": 1.2
           },
           "walkBounds": {
-            "minX": -6.05,
-            "maxX": -2.05,
-            "minZ": -4.85,
-            "maxZ": 3.55
+            "minX": -5.45,
+            "maxX": -2.2,
+            "minZ": -4.25,
+            "maxZ": 3.25
           },
           "obstacles": [
             {
               "id": "my_carrier_01_table_01_9",
-              "minX": -5.35,
-              "maxX": -2.44,
-              "minZ": 0.55,
-              "maxZ": 2.74
+              "minX": -5.37,
+              "maxX": -2.42,
+              "minZ": 0.53,
+              "maxZ": 2.76
             },
             {
               "id": "my_carrier_01_table_01_snack_10",
-              "minX": -4.66,
-              "maxX": -3.68,
-              "minZ": 1.68,
-              "maxZ": 2.09
+              "minX": -4.68,
+              "maxX": -3.66,
+              "minZ": 1.66,
+              "maxZ": 2.11
             },
             {
               "id": "my_carrier_01_table_01_prop_11",
-              "minX": -5.21,
-              "maxX": -4.67,
-              "minZ": 1.64,
-              "maxZ": 2.19
+              "minX": -5.23,
+              "maxX": -4.65,
+              "minZ": 1.62,
+              "maxZ": 2.21
             },
             {
               "id": "my_carrier_01_vendingmachine_01_12",
-              "minX": -6.52,
-              "maxX": -5.82,
-              "minZ": 0.92,
-              "maxZ": 2.0
+              "minX": -6.54,
+              "maxX": -5.8,
+              "minZ": 0.9,
+              "maxZ": 2.02
             },
             {
               "id": "my_carrier_01_vendingmachine_02_13",
-              "minX": -6.52,
-              "maxX": -5.82,
-              "minZ": 1.97,
-              "maxZ": 3.05
+              "minX": -6.54,
+              "maxX": -5.8,
+              "minZ": 1.95,
+              "maxZ": 3.07
             },
             {
               "id": "my_event088_simplekitchen_15",
-              "minX": -5.78,
-              "maxX": -3.53,
-              "minZ": -5.37,
-              "maxZ": -1.77
+              "minX": -5.8,
+              "maxX": -3.51,
+              "minZ": -5.39,
+              "maxZ": -1.75
             },
             {
               "id": "my_event088_simplekitchen_prop_16",
-              "minX": -4.35,
-              "maxX": -3.99,
-              "minZ": -3.96,
-              "maxZ": -3.48
+              "minX": -4.37,
+              "maxX": -3.97,
+              "minZ": -3.98,
+              "maxZ": -3.46
             }
           ],
           "actors": [
@@ -534,7 +854,21 @@
             "eimi_battle"
           ]
         }
-      ]
+      ],
+      "rawModel": "carrier_lobby_stage_raw.glb",
+      "rawFramingBounds": {
+        "min": [
+          -6.7,
+          -0.81,
+          -7.82
+        ],
+        "max": [
+          8.34,
+          5.67,
+          7.04
+        ]
+      },
+      "rawDescription": "恢复船舱大厅靠近镜头一侧的原版遮挡墙壁"
     },
     "minigame_dreammaker_band_stage": {
       "id": "minigame_dreammaker_band_stage",
@@ -559,7 +893,7 @@
           -3.29
         ],
         "max": [
-          4.29,
+          4.14,
           4.06,
           3.29
         ]
@@ -672,7 +1006,83 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "dm_drum",
+          "label": "架子鼓组",
+          "x": 0.0,
+          "z": -1.0,
+          "radius": 1.0,
+          "standX": 0.0,
+          "standZ": 0.45,
+          "faceYaw": 3.14,
+          "action": "interact",
+          "lines": [
+            "试一下鼓点节奏——咚、哒、咚咚哒！",
+            "架子鼓的音色已经调校得很稳了 ♪"
+          ]
+        },
+        {
+          "id": "dm_piano",
+          "label": "立式钢琴",
+          "x": 3.65,
+          "z": -0.75,
+          "radius": 0.9,
+          "standX": 2.85,
+          "standZ": -0.75,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "轻轻试弹一下副歌的和弦…",
+            "钢琴键的手感好清脆呢 ♪"
+          ]
+        },
+        {
+          "id": "dm_keyboard",
+          "label": "电子合成器键盘",
+          "x": -1.95,
+          "z": -0.48,
+          "radius": 0.85,
+          "standX": -1.95,
+          "standZ": 0.45,
+          "faceYaw": 3.14,
+          "action": "interact",
+          "lines": [
+            "调好合成器的音色，准备跟大家合奏！",
+            "薄荷巧克力味的轻快旋律 ♪"
+          ]
+        },
+        {
+          "id": "dm_whiteboard",
+          "label": "甜点悬赏白板",
+          "x": -1.45,
+          "z": -2.35,
+          "radius": 0.9,
+          "standX": -1.45,
+          "standZ": -1.45,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "白板上贴着限定甜点的情报和排练进度表呢！",
+            "今天的曲目练习目标一定要达成 ♡"
+          ]
+        },
+        {
+          "id": "dm_amp",
+          "label": "吉他音箱",
+          "x": 2.2,
+          "z": -0.84,
+          "radius": 0.75,
+          "standX": 1.55,
+          "standZ": 0.15,
+          "faceYaw": 0.65,
+          "action": "interact",
+          "lines": [
+            "把音箱的音量和失真度再微调一点吧！",
+            "嗯，这个吉他音色很有现场感！"
+          ]
+        }
+      ],
       "idleLines": [
         "大家准备好了吗？再来合奏一遍吧！",
         "贝斯和鼓点的节奏配合得不错呢 ♪",
@@ -716,7 +1126,7 @@
           -3.29
         ],
         "max": [
-          4.29,
+          4.14,
           4.06,
           3.29
         ]
@@ -857,7 +1267,81 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "dm_dessert_table",
+          "label": "甜点茶会餐桌",
+          "x": 0.0,
+          "z": 1.18,
+          "radius": 1.1,
+          "standX": 0.0,
+          "standZ": 2.15,
+          "faceYaw": 3.14,
+          "action": "interact",
+          "lines": [
+            "哇，桌上摆满了蛋糕、马卡龙和红茶呢 ♡",
+            "排练间隙的甜点茶会最幸福了 ♪"
+          ]
+        },
+        {
+          "id": "dm_dessert_boxes",
+          "label": "甜点礼盒",
+          "x": -1.8,
+          "z": 1.25,
+          "radius": 0.85,
+          "standX": -1.05,
+          "standZ": 2.15,
+          "faceYaw": -2.4,
+          "action": "interact",
+          "lines": [
+            "还有好多盒新买来的限定甜品！",
+            "等会儿每人再分一块吧 ♪"
+          ]
+        },
+        {
+          "id": "dm_drum",
+          "label": "架子鼓组",
+          "x": 0.0,
+          "z": -1.0,
+          "radius": 1.0,
+          "standX": 0.0,
+          "standZ": 0.15,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "吃完茶点再回来继续练习下一段鼓点！",
+            "乐器都好好摆在原地呢。"
+          ]
+        },
+        {
+          "id": "dm_piano",
+          "label": "立式钢琴",
+          "x": 3.65,
+          "z": -0.75,
+          "radius": 0.9,
+          "standX": 2.85,
+          "standZ": -0.75,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "喝完红茶来弹一首轻松的小曲吧 ♪"
+          ]
+        },
+        {
+          "id": "dm_whiteboard",
+          "label": "甜点悬赏白板",
+          "x": -1.45,
+          "z": -2.35,
+          "radius": 0.9,
+          "standX": -1.45,
+          "standZ": -1.45,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "白板上画的甜点插图看着就让人饿了…"
+          ]
+        }
+      ],
       "idleLines": [
         "排练辛苦啦，一起吃薄荷巧克力甜点吧 ♪",
         "甜品补充完能量继续加油！",
@@ -901,7 +1385,7 @@
           -9.6
         ],
         "max": [
-          3.04,
+          2.66,
           3.57,
           7.65
         ]
@@ -927,31 +1411,71 @@
           "maxX": -1.81,
           "minZ": -5.53,
           "maxZ": -4.49
-        },
-        {
-          "id": "p01_pillar_02_3",
-          "minX": 1.81,
-          "maxX": 2.8,
-          "minZ": 4.05,
-          "maxZ": 5.09
-        },
-        {
-          "id": "p01_pillar_02_4",
-          "minX": 1.81,
-          "maxX": 2.8,
-          "minZ": -5.53,
-          "maxZ": -4.49
-        },
-        {
-          "id": "p01_pillar_02_5",
-          "minX": 1.81,
-          "maxX": 2.8,
-          "minZ": -0.85,
-          "maxZ": 0.19
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "mansion_curtain",
+          "label": "深红丝绒门帘",
+          "x": 0.0,
+          "z": -6.4,
+          "radius": 1.0,
+          "standX": 0.0,
+          "standZ": -5.6,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "丝绒门帘后面好像通往洋馆的更深处呢…",
+            "小心一点，先确认里面有没有机关吧！"
+          ]
+        },
+        {
+          "id": "mansion_carpet",
+          "label": "长廊中央地毯",
+          "x": 0.0,
+          "z": -3.8,
+          "radius": 0.9,
+          "standX": -0.85,
+          "standZ": -3.6,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "女仆清扫检查——地毯上已经打扫得一尘不染啦 ♪",
+            "洋馆的花纹地毯真有复古气息。"
+          ]
+        },
+        {
+          "id": "mansion_sconce",
+          "label": "长廊复古壁灯",
+          "x": -1.9,
+          "z": -0.3,
+          "radius": 0.85,
+          "standX": -1.35,
+          "standZ": -0.3,
+          "faceYaw": -1.57,
+          "action": "interact",
+          "lines": [
+            "暖黄色的壁灯把整条长廊都照亮了呢 ♪",
+            "灯罩擦得亮晶晶的！"
+          ]
+        },
+        {
+          "id": "mansion_oval_rug",
+          "label": "玄关椭圆地毯",
+          "x": 0.0,
+          "z": 4.8,
+          "radius": 0.95,
+          "standX": 0.0,
+          "standZ": 4.4,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "欢迎光临旧宅长廊，女仆队随时为您效劳！",
+            "这里的地砖和地毯都整理好啦 ♪"
+          ]
+        }
+      ],
       "idleLines": [
         "旧宅长廊里好像藏着不少机关呢！",
         "女仆队出发，开始清扫作战！",
@@ -970,7 +1494,7 @@
           98.81
         ]
       },
-      "rawDescription": "恢复未裁切的完整旧宅长廊、屋顶与后墙"
+      "rawDescription": "恢复未裁切的完整旧宅长廊、前侧墙壁、屋顶与后墙"
     },
     "minigame_defense_beach_stage": {
       "id": "minigame_defense_beach_stage",
@@ -1031,7 +1555,68 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "beach_tiki_bar",
+          "label": "海滨冰饮吧台",
+          "x": -5.0,
+          "z": 3.9,
+          "radius": 1.1,
+          "standX": -3.0,
+          "standZ": 3.9,
+          "faceYaw": -1.57,
+          "action": "interact",
+          "lines": [
+            "要不要来一杯冰镇热带果汁？",
+            "执勤间隙补充点水分吧 ♪"
+          ]
+        },
+        {
+          "id": "beach_parasol",
+          "label": "沙滩遮阳伞",
+          "x": -3.5,
+          "z": 0.3,
+          "radius": 0.95,
+          "standX": -1.9,
+          "standZ": 0.3,
+          "faceYaw": -1.57,
+          "action": "think",
+          "lines": [
+            "遮阳伞下面凉快多了…",
+            "稍微观察一下海面动静吧。"
+          ]
+        },
+        {
+          "id": "beach_seating",
+          "label": "沙滩休息区",
+          "x": 3.4,
+          "z": -0.6,
+          "radius": 0.95,
+          "standX": 1.75,
+          "standZ": -0.6,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "阳光正好，沙滩椅看着真舒服 ♪",
+            "防线平安无事，难得可以放松一下。"
+          ]
+        },
+        {
+          "id": "beach_shore",
+          "label": "海岸防线前沿",
+          "x": 0.0,
+          "z": -6.8,
+          "radius": 1.0,
+          "standX": 0.0,
+          "standZ": -6.2,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "远处的海浪波光粼粼的呢…",
+            "海岸线一切正常，没有敌人靠近。"
+          ]
+        }
+      ],
       "idleLines": [
         "海风吹得好舒服，守好这片沙滩吧！",
         "海面上飘着泳圈呢 ♪",
@@ -1076,7 +1661,53 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "janken_arena_center",
+          "label": "猜拳对决中央",
+          "x": 0.0,
+          "z": 2.8,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 2.8,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "准备好了吗？剪刀、石头、布！",
+            "哼哼，伊吹已经猜到老师要出什么啦 ♪"
+          ]
+        },
+        {
+          "id": "janken_palm",
+          "label": "海边棕榈树",
+          "x": -2.1,
+          "z": 0.3,
+          "radius": 0.9,
+          "standX": -2.1,
+          "standZ": 1.45,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "棕榈树影随海风轻轻摇晃，真舒服呀…",
+            "在树荫底下稍微躲会儿太阳吧。"
+          ]
+        },
+        {
+          "id": "janken_shore",
+          "label": "沙滩水岸线",
+          "x": 2.4,
+          "z": 0.6,
+          "radius": 0.9,
+          "standX": 2.4,
+          "standZ": 1.35,
+          "faceYaw": 3.14,
+          "action": "interact",
+          "lines": [
+            "海水清凉透亮，浪花一闪一闪的 ♪",
+            "赢了猜拳就一起去踩浪花吧！"
+          ]
+        }
+      ],
       "idleLines": [
         "剪刀、石头、布！老师要出什么呢？",
         "晴朗的天气真适合在外面玩猜拳 ♪",
@@ -1135,7 +1766,38 @@
         }
       ],
       "propInteractions": [],
-      "inspectSpots": [],
+      "inspectSpots": [
+        {
+          "id": "janken_night_center",
+          "label": "夜晚对决场地",
+          "x": 0.0,
+          "z": 2.8,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 2.8,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "夜晚决胜局！剪刀、石头、布！",
+            "星空下的海边对决也很浪漫呢 ♪"
+          ]
+        },
+        {
+          "id": "janken_night_shore",
+          "label": "夜色海岸线",
+          "x": 2.4,
+          "z": 0.6,
+          "radius": 0.9,
+          "standX": 2.4,
+          "standZ": 1.35,
+          "faceYaw": 3.14,
+          "action": "think",
+          "lines": [
+            "晚上的海风凉丝丝的，浪声听着好安心…",
+            "月光映在海面上亮晶晶的呢。"
+          ]
+        }
+      ],
       "idleLines": [
         "晚上的场地也很有气氛呢！",
         "再来最后一局猜拳决胜负吧 ♪",
@@ -1251,7 +1913,7 @@
       "name": "母舰场景：飞空母舰 · 船舱大厅",
       "official": true,
       "width": 15,
-      "depth": 15,
+      "depth": 14,
       "floor": "",
       "wall": "",
       "background": "",
@@ -1275,7 +1937,7 @@
       "id": "official-minigame-dreammaker-band",
       "name": "小游戏场景：甜点部乐队排练室 · 合奏",
       "official": true,
-      "width": 9,
+      "width": 8,
       "depth": 8,
       "floor": "",
       "wall": "",
@@ -1295,7 +1957,7 @@
       "id": "official-minigame-dreammaker-tea",
       "name": "小游戏场景：甜点部乐队排练室 · 甜点茶会",
       "official": true,
-      "width": 9,
+      "width": 8,
       "depth": 8,
       "floor": "",
       "wall": "",

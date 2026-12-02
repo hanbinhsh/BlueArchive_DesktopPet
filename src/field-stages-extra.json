@@ -937,7 +937,7 @@
         "minX": -11.7,
         "maxX": 10.7,
         "minZ": -12.7,
-        "maxZ": 12.7
+        "maxZ": 17.4
       },
       "framingBounds": {
         "min": [
@@ -948,7 +948,7 @@
         "max": [
           8.55,
           7.25,
-          13.71
+          18.3
         ]
       },
       "obstacles": [
@@ -979,6 +979,13 @@
           "maxX": 6.57,
           "minZ": 4.5,
           "maxZ": 6.12
+        },
+        {
+          "id": "Cube_21_4",
+          "minX": -0.05,
+          "maxX": 0.51,
+          "minZ": 13.84,
+          "maxZ": 14.4
         },
         {
           "id": "Cube_8_5",
@@ -1030,6 +1037,13 @@
           "maxZ": 4.96
         },
         {
+          "id": "Cube_26_12",
+          "minX": -2.67,
+          "maxX": -1.25,
+          "minZ": 13.94,
+          "maxZ": 14.39
+        },
+        {
           "id": "Cube_37_13",
           "minX": 5.55,
           "maxX": 6.55,
@@ -1044,11 +1058,25 @@
           "maxZ": -0.87
         },
         {
+          "id": "Cube_32_15",
+          "minX": 4.47,
+          "maxX": 7.97,
+          "minZ": 14.69,
+          "maxZ": 16.19
+        },
+        {
           "id": "Cube_16",
           "minX": 7.36,
           "maxX": 17.76,
           "minZ": -25.5,
           "maxZ": 16.14
+        },
+        {
+          "id": "Cube_31_17",
+          "minX": -4.62,
+          "maxX": -3.76,
+          "minZ": 13.03,
+          "maxZ": 13.63
         },
         {
           "id": "Cube_17_18",
@@ -1100,6 +1128,13 @@
           "maxZ": 11.97
         },
         {
+          "id": "Cube_2_25",
+          "minX": -17.98,
+          "maxX": 1.52,
+          "minZ": 16.01,
+          "maxZ": 23.73
+        },
+        {
           "id": "Cube_22_26",
           "minX": -0.62,
           "maxX": -0.06,
@@ -1135,11 +1170,25 @@
           "maxZ": -0.25
         },
         {
+          "id": "Cube_4_31",
+          "minX": 0.94,
+          "maxX": 4.18,
+          "minZ": 16.26,
+          "maxZ": 23.18
+        },
+        {
           "id": "Cube_14_32",
           "minX": -2.5,
           "maxX": -1.82,
           "minZ": -1.02,
           "maxZ": -0.32
+        },
+        {
+          "id": "Cube_3_33",
+          "minX": 3.45,
+          "maxX": 17.83,
+          "minZ": 16.01,
+          "maxZ": 23.73
         },
         {
           "id": "Cube_30_34",
@@ -1217,7 +1266,7 @@
         "max": [
           8.55,
           7.42,
-          13.71
+          18.3
         ]
       },
       "rawModel": "field_843_zone06_stage_raw.glb",
@@ -3195,17 +3244,17 @@
       "rawModel": "field_ex2_zone02_stage_raw.glb",
       "rawFramingBounds": {
         "min": [
-          -110.65,
+          -51.65,
           -5.0,
-          -104.33
+          -43.65
         ],
         "max": [
-          73.41,
+          27.65,
           10.99,
-          79.73
+          28.65
         ]
       },
-      "rawDescription": "恢复未裁切的完整渔港码头（保留完整船体与原版海底）"
+      "rawDescription": "恢复未裁切的完整渔港码头、灯塔与双渔船全貌"
     },
     "field_ex2_zone03_stage": {
       "id": "field_ex2_zone03_stage",
@@ -3318,17 +3367,17 @@
       "rawModel": "field_ex2_zone03_stage_raw.glb",
       "rawFramingBounds": {
         "min": [
-          -110.65,
+          -51.65,
           -5.0,
-          -104.33
+          -43.65
         ],
         "max": [
-          73.41,
+          27.65,
           10.99,
-          79.73
+          28.65
         ]
       },
-      "rawDescription": "恢复未裁切的完整夜间渔港码头（保留完整船体与原版海底）"
+      "rawDescription": "恢复未裁切的完整夜间渔港码头、灯塔与双渔船全貌"
     },
     "field_ex2_zone04_stage": {
       "id": "field_ex2_zone04_stage",

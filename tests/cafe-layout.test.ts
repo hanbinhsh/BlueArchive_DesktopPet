@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '../src/cafe-layout';
 import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-presets';
-import {FIELD_STAGES, findFieldPath, getFieldStage, isWalkableOnFieldStage, resolveFieldCollision, resolveFieldZoneForActor} from '../src/field-stages';
+import {FIELD_STAGES, findFieldPath, getFieldStage, hasTallBuildingView, isWalkableOnFieldStage, resolveFieldCollision, resolveFieldZoneForActor} from '../src/field-stages';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
 import * as THREE from 'three';
@@ -467,9 +467,10 @@ test('all 37 exploration, carrier & minigame stages have valid walkable spawns, 
       `${st.id} framingBounds must be non-empty`,
     );
     for (const spot of st.inspectSpots) {
+      const wb = (spot.floorId && st.floorZones?.find(z => z.id === spot.floorId)?.walkBounds) || st.walkBounds;
       assert.ok(
-        spot.standX >= st.walkBounds.minX && spot.standX <= st.walkBounds.maxX &&
-        spot.standZ >= st.walkBounds.minZ && spot.standZ <= st.walkBounds.maxZ,
+        spot.standX >= wb.minX && spot.standX <= wb.maxX &&
+        spot.standZ >= wb.minZ && spot.standZ <= wb.maxZ,
         `${st.id} inspectSpot ${spot.id} stand must be inside walkBounds`,
       );
     }
@@ -631,5 +632,24 @@ test('Carrier Lobby supports 1F/2F multi-floor zones with all 9 official charact
   ]) {
     const st = getFieldStage(sid)!;
     assert.ok(st.obstacles.length > 0, `${sid} should have non-empty obstacle AABBs`);
+    assert.ok(st.inspectSpots.length >= 2, `${sid} should have furniture inspectSpots`);
   }
+
+  // Carrier Lobby keeps characters clear of back wall (-5.01) and provides rawModel for foreground cutaway wall
+  assert.ok(lobby.walkBounds.minZ >= -4.3, '1F minZ must stay clear of back wall at Z=-5.01');
+  assert.equal(lobby.rawModel, 'carrier_lobby_stage_raw.glb');
+  assert.ok(lobby.inspectSpots.some(s => s.floorId === '1F') && lobby.inspectSpots.some(s => s.floorId === '2F'));
+
+  // hasTallBuildingView only matches tall landmark stages (like Millennium Tower), not regular rooms/maps
+  assert.equal(hasTallBuildingView(getFieldStage('field_843_zone07_stage')), true);
+  assert.equal(hasTallBuildingView(getFieldStage('carrier_lobby_stage')), false);
+  assert.equal(hasTallBuildingView(getFieldStage('minigame_dreammaker_band_stage')), false);
+  assert.equal(hasTallBuildingView(getFieldStage('field_843_zone06_stage')), false);
+  assert.equal(hasTallBuildingView(getFieldStage('field_ex2_zone03_stage')), false);
+
+  // Tech Hall cropped keeps bottom 2 tiles + turnstiles; Harbor Pier raw trims 185m seabed void
+  const techHall = getFieldStage('field_843_zone06_stage')!;
+  assert.ok(techHall.framingBounds.max[2] >= 17.5, 'Tech Hall cropped should retain bottom 2 tiles & turnstiles');
+  const harborNight = getFieldStage('field_ex2_zone03_stage')!;
+  assert.ok(harborNight.rawFramingBounds && harborNight.rawFramingBounds.min[0] > -60, 'Harbor Pier raw should exclude 185m empty seabed');
 });

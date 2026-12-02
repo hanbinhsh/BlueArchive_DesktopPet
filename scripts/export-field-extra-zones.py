@@ -149,7 +149,7 @@ EXTRA_ZONES = [
         'skipSubtrees': {'sb_01_destroyedhighway_p01_d'},
         'forceActiveNames': {'Prop_Field_843_06_wall_01_Wall'},
         'originOverride': (-2.5, 0.0, 16.0),
-        'cropBox': (-12.5, 11.5, -13.5, 13.5),
+        'cropBox': (-12.5, 11.5, -13.5, 18.2),
         'strictCropProps': True,
         'inspectHints': [
             ('diorama', '微缩展台', '精巧的博览会微缩模型，细节十分考究。'),
@@ -892,8 +892,8 @@ def main():
         'field_843_zone07_stage': '恢复未裁切的完整地下安保通道',
         'field_843_zone09_stage': '恢复未裁切的完整博览会主中庭（保留原版走廊外墙）',
         'field_843_zone10_stage': '恢复未裁切的完整工程部机库',
-        'field_ex2_zone02_stage': '恢复未裁切的完整渔港码头（保留完整船体与原版海底）',
-        'field_ex2_zone03_stage': '恢复未裁切的完整夜间渔港码头（保留完整船体与原版海底）',
+        'field_ex2_zone02_stage': '恢复未裁切的完整渔港码头、灯塔与双渔船全貌',
+        'field_ex2_zone03_stage': '恢复未裁切的完整夜间渔港码头、灯塔与双渔船全貌',
         'field_ex2_zone04_stage': '恢复未裁切的完整港湾集装箱堆场',
     }
 
@@ -907,7 +907,17 @@ def main():
             zcfg.pop('strictCropProps', None)
             zcfg.pop('portalCorridors', None)
             sn = set(zcfg.get('skipNames', set()))
-            sn.discard('field_ex2_zone02_floor02')
+            # Keep giant 185m empty seabed void (field_ex2_zone02_floor02) hidden even in raw harbor view
+            # and expand the animated ocean water basin to frame the full lighthouse, pier, buildings & ships!
+            if 'harborWater' in zcfg:
+                hw_raw = dict(zcfg['harborWater'])
+                hw_raw['x0'] = -51.5
+                hw_raw['x1'] = 27.5
+                hw_raw['z0'] = -43.5
+                hw_raw['z1'] = 28.5
+                hw_raw['skirtBottom'] = -6.2
+                hw_raw['uvTiles'] = 18
+                zcfg['harborWater'] = hw_raw
             zcfg['skipNames'] = sn
         bf = next(bf for k, bf in env.files.items() if zcfg['bundleKey'] in k)
         sf = bf.files[zcfg['cab']]
@@ -1550,7 +1560,8 @@ def main():
                 [x0, wy, z0], [x0, wy, z1], [x1, wy, z1], [x1, wy, z0],
             ], dtype=np.float32)
             norms = np.array([[0, 1, 0]] * 4, dtype=np.float32)
-            uvs = np.array([[0, 0], [0, 7], [7, 7], [7, 0]], dtype=np.float32)
+            uv_t = float(hw.get('uvTiles', 7))
+            uvs = np.array([[0, 0], [0, uv_t], [uv_t, uv_t], [uv_t, 0]], dtype=np.float32)
             idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
             is_opaque_water = alpha_val >= 0.99
             wmat_idx = len(materials)

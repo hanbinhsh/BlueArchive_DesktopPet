@@ -35,6 +35,8 @@ export interface FieldPropInteraction {
 export interface FieldInspectSpot {
   id: string;
   label: string;
+  /** Optional floor zone ID (e.g. '1F' / '2F') on multi-floor stages so actors only inspect spots on their own floor. */
+  floorId?: string;
   /** Visual center of the object for clicking/proximity detection. */
   x: number;
   z: number;
@@ -224,6 +226,12 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
 
 export function getFieldStage(id?: string): FieldStageSpec | undefined {
   return id ? FIELD_STAGES[id] : undefined;
+}
+
+/** True only for scenes that actually contain a tall landmark clipped by default framing (e.g. Millennium Tower). */
+export function hasTallBuildingView(stage?: FieldStageSpec): boolean {
+  if (!stage?.fullFramingBounds) return false;
+  return (stage.fullFramingBounds.max[1] - stage.framingBounds.max[1]) > 1.5;
 }
 
 /** Resolve the floor-scoped navigation stage & elevation Y for a given actor on single- or multi-floor stages. */

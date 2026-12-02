@@ -15308,6 +15308,18 @@
     "sourceTimeline": "carrier_hangar_stage_raw"
   },
   {
+    "id": "carrier_lobby_stage_raw",
+    "name": "飞空母舰 · 船舱大厅（原版未处理）",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "carrier_lobby_stage_raw.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "carrier_lobby_stage_raw"
+  },
+  {
     "id": "minigame_dreammaker_band_stage_raw",
     "name": "甜点部乐队排练室 · 合奏（原版未处理）",
     "category": "Special",
