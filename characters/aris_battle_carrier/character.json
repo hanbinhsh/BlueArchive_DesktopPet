@@ -30,6 +30,20 @@
       "label": "携带走路",
       "clip": "CH0334_Carrier_Walk--50892ca55d500a62",
       "category": "常用"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0334_Victory_Start_interaction--ef9f6f5f349f3a7c",
+      "sourceName": "CH0334_Victory_Start_interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0334_Victory_End_interaction--52ffb223bfcf4e91",
+      "sourceName": "CH0334_Victory_End_interaction",
+      "category": "编队与胜利"
     }
   ],
   "note": "临战的携带武器形态，使用独立的原版待机和走路动作；单击播放走路，无提起动画。",
@@ -49,6 +63,22 @@
         {
           "time": 0,
           "tile": 704
+        }
+      ],
+      "CH0334_Victory_Start_interaction--ef9f6f5f349f3a7c": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 2.3333335,
+          "tile": 501
+        }
+      ],
+      "CH0334_Victory_End_interaction--52ffb223bfcf4e91": [
+        {
+          "time": 0,
+          "tile": 501
         }
       ]
     }

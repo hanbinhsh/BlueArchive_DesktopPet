@@ -211,6 +211,20 @@
       "clip": "CH0263_Normal01_Idle--786c8f1abcbf370c",
       "sourceName": "CH0263_Normal01_Idle",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_end_interaction_01",
+      "label": "胜利 · 结束 · 互动 · 01",
+      "clip": "CH0263_Victory_End_Interaction_01--7592535ad6857b13",
+      "sourceName": "CH0263_Victory_End_Interaction_01",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction_01",
+      "label": "胜利 · 开始 · 互动 · 01",
+      "clip": "CH0263_Victory_Start_Interaction_01--7c53b9d263415879",
+      "sourceName": "CH0263_Victory_Start_Interaction_01",
+      "category": "编队与胜利"
     }
   ],
   "note": "与 Terror 相同服装，使用剧情版光环。",
@@ -439,6 +453,21 @@
       "CH0263_Normal01_Idle--786c8f1abcbf370c": [
         {
           "time": 0,
+          "tile": 401
+        }
+      ],
+      "CH0263_Victory_End_Interaction_01--7592535ad6857b13": [],
+      "CH0263_Victory_Start_Interaction_01--7c53b9d263415879": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 0.5,
+          "tile": 402
+        },
+        {
+          "time": 2.3000002,
           "tile": 401
         }
       ]

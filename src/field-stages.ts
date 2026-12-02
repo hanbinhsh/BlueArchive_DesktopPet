@@ -1,5 +1,6 @@
 import generatedData from './field-stages-generated.json';
 import extraData from './field-stages-extra.json';
+import nonbattleData from './field-stages-nonbattle.json';
 
 export interface FieldObstacle {
   id: string;
@@ -203,6 +204,7 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
   },
   ...((generatedData as unknown as { stages: Record<string, FieldStageSpec> }).stages),
   ...((extraData as unknown as { stages: Record<string, FieldStageSpec> }).stages),
+  ...((nonbattleData as unknown as { stages: Record<string, FieldStageSpec> }).stages),
 };
 
 export function getFieldStage(id?: string): FieldStageSpec | undefined {

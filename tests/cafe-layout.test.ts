@@ -112,8 +112,8 @@ test('validateCafe rejects malformed dimensions, duplicate item IDs, path traver
   assert.equal(validateCafe({...base, bgFeather: 30, bgBlur: 25}).bgFeather, 30);
 });
 
-test('all 46 official cafe & exploration presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
-  assert.equal(cafePresets.length, 46, `expected strictly 46 official presets (20 cafes + 26 field explorations), got ${cafePresets.length}`);
+test('all 57 official cafe, exploration, carrier & minigame presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
+  assert.equal(cafePresets.length, 57, `expected strictly 57 official presets (20 cafes + 26 field explorations + 11 carrier/minigame scenes), got ${cafePresets.length}`);
   assert.ok(cafePresets.every(p => p.official === true && p.id.startsWith('official-')), 'every preset must be an official BA template');
   const root = path.resolve(__dirname, '..');
   const charDir = path.join(root, 'characters');
@@ -449,9 +449,9 @@ test('centered empty furniture GLBs have zero stray prefab/animation XZ offset',
   }
 });
 
-test('all 26 exploration stages have valid walkable spawns, framing bounds, night lighting presets, and cafeAutoExpandView toggle', () => {
+test('all 37 exploration, carrier & minigame stages have valid walkable spawns, framing bounds, night lighting presets, and cafeAutoExpandView toggle', () => {
   const stages = Object.values(FIELD_STAGES);
-  assert.equal(stages.length, 26, 'should include all 26 official exploration maps');
+  assert.equal(stages.length, 37, 'should include all 37 official 3D stages (26 field explorations + 11 carrier/minigame scenes)');
   for (const st of stages) {
     assert.ok(st.walkBounds.maxX > st.walkBounds.minX, `${st.id} walkBounds X`);
     assert.ok(st.walkBounds.maxZ > st.walkBounds.minZ, `${st.id} walkBounds Z`);

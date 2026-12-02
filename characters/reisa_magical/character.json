@@ -64,6 +64,20 @@
       "clip": "CH0326_Formation_Idle_Random--79d19886a4b6dae5",
       "sourceName": "CH0326_Formation_Idle_Random",
       "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0326_Victory_End_Interaction--98241970a93f4c62",
+      "sourceName": "CH0326_Victory_End_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0326_Victory_Start_Interaction--2a65f818ac27930a",
+      "sourceName": "CH0326_Victory_Start_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -182,6 +196,26 @@
         {
           "time": 0,
           "tile": 404
+        }
+      ],
+      "CH0326_Victory_End_Interaction--98241970a93f4c62": [
+        {
+          "time": 0,
+          "tile": 504
+        }
+      ],
+      "CH0326_Victory_Start_Interaction--2a65f818ac27930a": [
+        {
+          "time": 0,
+          "tile": 105
+        },
+        {
+          "time": 1.3000001,
+          "tile": 100
+        },
+        {
+          "time": 1.7333335,
+          "tile": 504
         }
       ]
     }

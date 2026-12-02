@@ -209,6 +209,20 @@
       "clip": "CH0221_Vital_Death--7c852580d8baffa8",
       "sourceName": "CH0221_Vital_Death",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0221_Victory_End_Interaction--b5bb70c33c9e6bf7",
+      "sourceName": "CH0221_Victory_End_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0221_Victory_Start_Interaction--69376775182e70af",
+      "sourceName": "CH0221_Victory_Start_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -245,7 +259,9 @@
       "CH0221_Kneel_Attack_Ing--34a35811ce7f9f30": [],
       "CH0221_Kneel_Idle--34bbbb0a935ee9b6": [],
       "CH0221_Normal_Idle--4beef6cacb513f4b": [],
-      "CH0221_Vital_Death--7c852580d8baffa8": []
+      "CH0221_Vital_Death--7c852580d8baffa8": [],
+      "CH0221_Victory_End_Interaction--b5bb70c33c9e6bf7": [],
+      "CH0221_Victory_Start_Interaction--69376775182e70af": []
     }
   },
   "furniture": [

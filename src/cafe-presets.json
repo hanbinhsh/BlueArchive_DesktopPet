@@ -12015,5 +12015,226 @@
       "np0283"
     ],
     "items": []
+  },
+  {
+    "id": "official-carrier-bridge-day",
+    "name": "母舰场景：飞空母舰 · 舰桥（白天）",
+    "official": true,
+    "width": 8,
+    "depth": 9,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "carrier_bridge_day_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "momoi_coat",
+      "midori_coat",
+      "aris_battle",
+      "kei",
+      "rio_battle"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-carrier-bridge-sunset",
+    "name": "母舰场景：飞空母舰 · 舰桥（黄昏）",
+    "official": true,
+    "width": 8,
+    "depth": 9,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "carrier_bridge_sunset_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "momoi_coat",
+      "midori_coat",
+      "aris_battle",
+      "kei",
+      "rio_battle"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-carrier-bridge-night",
+    "name": "母舰场景：飞空母舰 · 舰桥（夜晚）",
+    "official": true,
+    "width": 8,
+    "depth": 9,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "carrier_bridge_night_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "momoi_coat",
+      "midori_coat",
+      "aris_battle",
+      "kei",
+      "rio_battle"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-carrier-hangar",
+    "name": "母舰场景：飞空母舰 · 机库",
+    "official": true,
+    "width": 17,
+    "depth": 18,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "carrier_hangar_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "midori_coat",
+      "rio_battle",
+      "himari_battle",
+      "eimi_battle",
+      "toki_battle"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-carrier-lobby",
+    "name": "母舰场景：飞空母舰 · 船舱大厅",
+    "official": true,
+    "width": 15,
+    "depth": 15,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "carrier_lobby_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "aris_battle",
+      "kei",
+      "momoi_coat",
+      "midori_coat",
+      "toki_battle"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-dreammaker-band",
+    "name": "小游戏场景：甜点部乐队排练室 · 合奏",
+    "official": true,
+    "width": 9,
+    "depth": 8,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_dreammaker_band_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "kazusa_band",
+      "airi_band",
+      "yoshimi_band",
+      "natsu_band"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-dreammaker-tea",
+    "name": "小游戏场景：甜点部乐队排练室 · 甜点茶会",
+    "official": true,
+    "width": 9,
+    "depth": 8,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_dreammaker_tea_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "airi_band",
+      "kazusa_band",
+      "yoshimi_band",
+      "natsu_band"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-shooting-mansion",
+    "name": "小游戏场景：旧宅长廊（射击小游戏）",
+    "official": true,
+    "width": 8,
+    "depth": 17,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_shooting_mansion_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "aris_maid",
+      "momoi_maid",
+      "midori_maid",
+      "yuzu_maid"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-defense-beach",
+    "name": "小游戏场景：海滨沙滩防线（塔防小游戏）",
+    "official": true,
+    "width": 18,
+    "depth": 18,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_defense_beach_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "saori_swimsuit",
+      "atsuko_swimsuit",
+      "hiyori_swimsuit",
+      "misaki_swimsuit"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-janken-day",
+    "name": "小游戏场景：猜拳对决场地 · 白天",
+    "official": true,
+    "width": 13,
+    "depth": 11,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_janken_day_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "iroha_swimsuit",
+      "ibuki_swimsuit"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-janken-night",
+    "name": "小游戏场景：猜拳对决场地 · 夜晚",
+    "official": true,
+    "width": 13,
+    "depth": 11,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_janken_night_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "ibuki_swimsuit",
+      "iroha_swimsuit"
+    ],
+    "items": []
   }
 ]

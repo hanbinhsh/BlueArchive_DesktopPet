@@ -85,6 +85,13 @@
       "clip": "CH0293_Exs_Cutin_Desk_01--c1a417d4cd7ca6fe",
       "sourceName": "CH0293_Exs_Cutin_Desk_01",
       "category": "技能"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0293_Victory_Start_Interaction--bc8c7b473231834a",
+      "sourceName": "CH0293_Victory_Start_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {

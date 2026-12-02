@@ -223,6 +223,20 @@
       "clip": "Kirara_Original_Kneel_Attack_Delay--b66aab09894bcb7",
       "sourceName": "Kirara_Original_Kneel_Attack_Delay",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "Kirara_Original_Victory_Start_Interaction--26a18f48bc3e6e9a",
+      "sourceName": "Kirara_Original_Victory_Start_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "Kirara_Original_Victory_End_Interaction--28c1ac818354a679",
+      "sourceName": "Kirara_Original_Victory_End_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -540,6 +554,38 @@
         {
           "time": 0,
           "tile": 704
+        }
+      ],
+      "Kirara_Original_Victory_Start_Interaction--26a18f48bc3e6e9a": [
+        {
+          "time": 0,
+          "tile": 707
+        },
+        {
+          "time": 0.13333334,
+          "tile": 701
+        },
+        {
+          "time": 0.3,
+          "tile": 704
+        },
+        {
+          "time": 0.7666667,
+          "tile": 701
+        },
+        {
+          "time": 1.5666667,
+          "tile": 704
+        },
+        {
+          "time": 2,
+          "tile": 707
+        }
+      ],
+      "Kirara_Original_Victory_End_Interaction--28c1ac818354a679": [
+        {
+          "time": 0,
+          "tile": 707
         }
       ]
     }

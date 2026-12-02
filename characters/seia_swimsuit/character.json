@@ -223,6 +223,20 @@
       "clip": "CH0295_Kneel_Idle--8cfe74234ca03aaf",
       "sourceName": "CH0295_Kneel_Idle",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0295_Victory_End_Interaction--dfd22aa032bbfc00",
+      "sourceName": "CH0295_Victory_End_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0295_Victory_Start_Interaction--13ccac43697abe49",
+      "sourceName": "CH0295_Victory_Start_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -651,6 +665,26 @@
         {
           "time": 2,
           "tile": 602
+        }
+      ],
+      "CH0295_Victory_End_Interaction--dfd22aa032bbfc00": [
+        {
+          "time": 0,
+          "tile": 300
+        }
+      ],
+      "CH0295_Victory_Start_Interaction--13ccac43697abe49": [
+        {
+          "time": 0,
+          "tile": 200
+        },
+        {
+          "time": 1.2666668,
+          "tile": 402
+        },
+        {
+          "time": 2.1666667,
+          "tile": 300
         }
       ]
     }

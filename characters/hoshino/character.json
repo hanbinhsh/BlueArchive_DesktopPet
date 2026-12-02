@@ -237,6 +237,13 @@
       "clip": "Hoshino_Original_Rearrange_Idle--7867f5dbd3c0792f",
       "sourceName": "Hoshino_Original_Rearrange_Idle",
       "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end",
+      "label": "胜利 · 结束",
+      "clip": "Hoshino_Original_Victory_End--2f44a6a43b323ccd",
+      "sourceName": "Hoshino_Original_Victory_End",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {

@@ -216,6 +216,20 @@
       "clip": "CH0273_Public01--7acfc7c82580102a",
       "sourceName": "CH0273_Public01",
       "category": "技能"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0273_Victory_Start_Interaction--d2f33f98b9072769",
+      "sourceName": "CH0273_Victory_Start_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0273_Victory_End_Interaction--f66bf6f3924ece90",
+      "sourceName": "CH0273_Victory_End_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -498,6 +512,26 @@
         },
         {
           "time": 1.899981,
+          "tile": 704
+        }
+      ],
+      "CH0273_Victory_Start_Interaction--d2f33f98b9072769": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 0.6,
+          "tile": 705
+        },
+        {
+          "time": 2,
+          "tile": 704
+        }
+      ],
+      "CH0273_Victory_End_Interaction--f66bf6f3924ece90": [
+        {
+          "time": 0,
           "tile": 704
         }
       ]

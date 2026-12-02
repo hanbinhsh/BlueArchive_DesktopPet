@@ -78,6 +78,34 @@
       "clip": "CH0335_Carrier_Idle--7563dec9f403765c",
       "category": "剧情",
       "sourceName": "CH0335_Carrier_Idle"
+    },
+    {
+      "id": "original_victory_start_interaction_02",
+      "label": "胜利 · 开始 · 互动 · 02",
+      "clip": "CH0335_Victory_Start_Interaction_02--f6f0ab3cfbe23a51",
+      "sourceName": "CH0335_Victory_Start_Interaction_02",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction_01",
+      "label": "胜利 · 结束 · 互动 · 01",
+      "clip": "CH0335_Victory_End_interaction_01--982582ae483669e2",
+      "sourceName": "CH0335_Victory_End_interaction_01",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction_01",
+      "label": "胜利 · 开始 · 互动 · 01",
+      "clip": "CH0335_Victory_Start_interaction_01--331e7c1e53cebaf3",
+      "sourceName": "CH0335_Victory_Start_interaction_01",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction_02",
+      "label": "胜利 · 结束 · 互动 · 02",
+      "clip": "CH0335_Victory_End_Interaction_02--75e93d4aa79efa9f",
+      "sourceName": "CH0335_Victory_End_Interaction_02",
+      "category": "编队与胜利"
     }
   ],
   "note": "白色剧情服，保留持武器的原版动作。没有提起动作，拖动时保持待机。",
@@ -229,6 +257,50 @@
         {
           "time": 0,
           "tile": 401
+        }
+      ],
+      "CH0335_Victory_Start_Interaction_02--f6f0ab3cfbe23a51": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 1.366653,
+          "tile": 200
+        },
+        {
+          "time": 2.33331,
+          "tile": 300
+        },
+        {
+          "time": 2.99997,
+          "tile": 300
+        }
+      ],
+      "CH0335_Victory_End_interaction_01--982582ae483669e2": [
+        {
+          "time": 0,
+          "tile": 205
+        }
+      ],
+      "CH0335_Victory_Start_interaction_01--331e7c1e53cebaf3": [
+        {
+          "time": 0,
+          "tile": 602
+        },
+        {
+          "time": 1.8000002,
+          "tile": 605
+        },
+        {
+          "time": 2.2,
+          "tile": 205
+        }
+      ],
+      "CH0335_Victory_End_Interaction_02--75e93d4aa79efa9f": [
+        {
+          "time": 0,
+          "tile": 300
         }
       ]
     }

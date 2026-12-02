@@ -223,6 +223,20 @@
       "clip": "CH0325_Kneel_Reload--76f1282e34a9c75c",
       "sourceName": "CH0325_Kneel_Reload",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0325_Victory_Start_Interaction--61a8fec02d4d45",
+      "sourceName": "CH0325_Victory_Start_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0325_Victory_End_Interaction--736991b15886d526",
+      "sourceName": "CH0325_Victory_End_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -894,6 +908,26 @@
         {
           "time": 2.3333333,
           "tile": 305
+        }
+      ],
+      "CH0325_Victory_Start_Interaction--61a8fec02d4d45": [
+        {
+          "time": 0,
+          "tile": 305
+        },
+        {
+          "time": 1.5333334,
+          "tile": 705
+        },
+        {
+          "time": 2.0333335,
+          "tile": 704
+        }
+      ],
+      "CH0325_Victory_End_Interaction--736991b15886d526": [
+        {
+          "time": 0,
+          "tile": 704
         }
       ]
     }

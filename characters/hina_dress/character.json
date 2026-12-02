@@ -216,6 +216,20 @@
       "clip": "CH0230_Vital_Dying_Ing--774ce7b4dedaa6a7",
       "sourceName": "CH0230_Vital_Dying_Ing",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0230_Victory_End_Interaction--2d2d7005e94ac65a",
+      "sourceName": "CH0230_Victory_End_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0230_Victory_Start_Interaction--5a6d3f2e3d2eb22",
+      "sourceName": "CH0230_Victory_Start_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -452,6 +466,38 @@
         {
           "time": 0,
           "tile": 401
+        }
+      ],
+      "CH0230_Victory_End_Interaction--2d2d7005e94ac65a": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 2.533308,
+          "tile": 402
+        },
+        {
+          "time": 3.933294,
+          "tile": 704
+        }
+      ],
+      "CH0230_Victory_Start_Interaction--5a6d3f2e3d2eb22": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 0.966657,
+          "tile": 402
+        },
+        {
+          "time": 1.733316,
+          "tile": 402
+        },
+        {
+          "time": 1.966647,
+          "tile": 704
         }
       ]
     }

@@ -64,6 +64,20 @@
       "clip": "CH0380_Tactical_Start--6ad2b052e6f9e76e",
       "sourceName": "CH0380_Tactical_Start",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0380_Victory_End_Interaction--c7b876b6b09ec60c",
+      "sourceName": "CH0380_Victory_End_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0380_Victory_Start_Interaction--9d090937acd0c650",
+      "sourceName": "CH0380_Victory_Start_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -142,6 +156,46 @@
         {
           "time": 0,
           "tile": 602
+        }
+      ],
+      "CH0380_Victory_End_Interaction--c7b876b6b09ec60c": [
+        {
+          "time": 1.6666499,
+          "tile": 704
+        },
+        {
+          "time": 4.499955,
+          "tile": 707
+        },
+        {
+          "time": 8.833245,
+          "tile": 704
+        },
+        {
+          "time": 11.66655,
+          "tile": 704
+        }
+      ],
+      "CH0380_Victory_Start_Interaction--9d090937acd0c650": [
+        {
+          "time": 0,
+          "tile": 205
+        },
+        {
+          "time": 0.066666,
+          "tile": 205
+        },
+        {
+          "time": 1.366653,
+          "tile": 506
+        },
+        {
+          "time": 1.6666499,
+          "tile": 401
+        },
+        {
+          "time": 2.133312,
+          "tile": 402
         }
       ]
     }

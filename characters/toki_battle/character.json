@@ -230,6 +230,20 @@
       "clip": "CH0333_Normal_Callsign--70a35dfc4368ee10",
       "sourceName": "CH0333_Normal_Callsign",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0333_Victory_Start_Interaction--d8acdcf908911330",
+      "sourceName": "CH0333_Victory_Start_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0333_Victory_End_Interaction--36812b6e12ce01f5",
+      "sourceName": "CH0333_Victory_End_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -515,6 +529,22 @@
         {
           "time": 0,
           "tile": 401
+        }
+      ],
+      "CH0333_Victory_Start_Interaction--d8acdcf908911330": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 2.0666668,
+          "tile": 300
+        }
+      ],
+      "CH0333_Victory_End_Interaction--36812b6e12ce01f5": [
+        {
+          "time": 0,
+          "tile": 300
         }
       ]
     }

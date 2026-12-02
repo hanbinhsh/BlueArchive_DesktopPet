@@ -307,6 +307,20 @@
       "clip": "Shiroko_Original_Vital_Dying_Ing--7f787782f602f826",
       "sourceName": "Shiroko_Original_Vital_Dying_Ing",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_start_interaction_01",
+      "label": "胜利 · 开始 · 互动 · 01",
+      "clip": "Shiroko_Original_Victory_Start_Interaction_01--5f965a6b158bdbe2",
+      "sourceName": "Shiroko_Original_Victory_Start_Interaction_01",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction_01",
+      "label": "胜利 · 结束 · 互动 · 01",
+      "clip": "Shiroko_Original_Victory_End_Interaction_01--b3fb9b1b1dacd09",
+      "sourceName": "Shiroko_Original_Victory_End_Interaction_01",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -393,7 +407,27 @@
       "Shiroko_Original_Vital_Panic--643e3626a47d29f7": [],
       "Shiroko_Original_Normal_Attack_End--6e19c3eb46aa42da": [],
       "Shiroko_Original_Normal_Attack_Delay--730e87ef921b3a47": [],
-      "Shiroko_Original_Vital_Dying_Ing--7f787782f602f826": []
+      "Shiroko_Original_Vital_Dying_Ing--7f787782f602f826": [],
+      "Shiroko_Original_Victory_Start_Interaction_01--5f965a6b158bdbe2": [
+        {
+          "time": 0,
+          "tile": 401
+        }
+      ],
+      "Shiroko_Original_Victory_End_Interaction_01--b3fb9b1b1dacd09": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 2.5666668,
+          "tile": 402
+        },
+        {
+          "time": 6.3333335,
+          "tile": 401
+        }
+      ]
     }
   },
   "furniture": [

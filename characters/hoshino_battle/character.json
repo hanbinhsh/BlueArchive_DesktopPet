@@ -196,6 +196,41 @@
       "clip": "CH0258_02_Normal_Reload_Random--7b26b87022ab6ea0",
       "sourceName": "CH0258_02_Normal_Reload_Random",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_end_random_27",
+      "label": "胜利 · 结束 · 随机",
+      "clip": "CH0258_01_Victory_End_Random--ebbd0dae724cad0b",
+      "sourceName": "CH0258_01_Victory_End_Random",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_random_28",
+      "label": "胜利 · 开始 · 随机",
+      "clip": "CH0258_01_Victory_Start_Random--d57777b0a19a3428",
+      "sourceName": "CH0258_01_Victory_Start_Random",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_formation_formchange_attacker",
+      "label": "编队 · 切换形态 · 攻击形态",
+      "clip": "CH0258_01_Formation_FormChange_Attacker--d2d37cadb458a2ae",
+      "sourceName": "CH0258_01_Formation_FormChange_Attacker",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_30",
+      "label": "胜利 · 结束",
+      "clip": "CH0258_01_Victory_End--9cd020bc1732d28d",
+      "sourceName": "CH0258_01_Victory_End",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_formation_idle_31",
+      "label": "编队 · 待机",
+      "clip": "CH0258_01_Formation_Idle--23f90c868270e243",
+      "sourceName": "CH0258_01_Formation_Idle",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -445,6 +480,52 @@
         }
       ],
       "CH0258_02_Normal_Reload_Random--7b26b87022ab6ea0": [
+        {
+          "time": 0,
+          "tile": 404
+        }
+      ],
+      "CH0258_01_Victory_End_Random--ebbd0dae724cad0b": [
+        {
+          "time": 0,
+          "tile": 206
+        }
+      ],
+      "CH0258_01_Victory_Start_Random--d57777b0a19a3428": [
+        {
+          "time": 0,
+          "tile": 401
+        },
+        {
+          "time": 0.7666667,
+          "tile": 404
+        },
+        {
+          "time": 2.1666667,
+          "tile": 206
+        }
+      ],
+      "CH0258_01_Formation_FormChange_Attacker--d2d37cadb458a2ae": [
+        {
+          "time": 0,
+          "tile": 404
+        },
+        {
+          "time": 0.233331,
+          "tile": 401
+        },
+        {
+          "time": 1.399986,
+          "tile": 404
+        }
+      ],
+      "CH0258_01_Victory_End--9cd020bc1732d28d": [
+        {
+          "time": 0,
+          "tile": 404
+        }
+      ],
+      "CH0258_01_Formation_Idle--23f90c868270e243": [
         {
           "time": 0,
           "tile": 404

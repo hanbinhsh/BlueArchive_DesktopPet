@@ -24,6 +24,20 @@
       "id": "interact",
       "label": "伸懒腰",
       "clip": "CH0221_NonWeapon_Stretching"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0221_Victory_End_Interaction--b5bb70c33c9e6bf7",
+      "sourceName": "CH0221_Victory_End_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0221_Victory_Start_Interaction--69376775182e70af",
+      "sourceName": "CH0221_Victory_Start_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "note": "乐队服的场景形态，使用原版休息、伸懒腰动画；桌椅与鼓的动作需在配套家具中播放。没有提起动画。",
@@ -52,7 +66,9 @@
           "time": 10.233333587646484,
           "tile": 200
         }
-      ]
+      ],
+      "CH0221_Victory_End_Interaction--b5bb70c33c9e6bf7": [],
+      "CH0221_Victory_Start_Interaction--69376775182e70af": []
     }
   },
   "audio": {

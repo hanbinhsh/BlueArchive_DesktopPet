@@ -216,6 +216,20 @@
       "clip": "CH0243_Exs--de6025fe2324914",
       "sourceName": "CH0243_Exs",
       "category": "技能"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0243_Victory_Start_Interaction--d94ee4fd262caee4",
+      "sourceName": "CH0243_Victory_Start_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0243_Victory_End_Interaction--994cd4da5ba413c7",
+      "sourceName": "CH0243_Victory_End_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -524,7 +538,22 @@
           "time": 3.533298,
           "tile": 304
         }
-      ]
+      ],
+      "CH0243_Victory_Start_Interaction--d94ee4fd262caee4": [
+        {
+          "time": 0,
+          "tile": 102
+        },
+        {
+          "time": 1.4333334,
+          "tile": 404
+        },
+        {
+          "time": 2,
+          "tile": 405
+        }
+      ],
+      "CH0243_Victory_End_Interaction--994cd4da5ba413c7": []
     }
   },
   "furniture": [

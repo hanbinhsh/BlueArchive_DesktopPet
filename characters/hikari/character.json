@@ -216,6 +216,20 @@
       "clip": "CH0242_Vital_Panic--7da79d973944014a",
       "sourceName": "CH0242_Vital_Panic",
       "category": "战斗"
+    },
+    {
+      "id": "original_victory_start_interaction",
+      "label": "胜利 · 开始 · 互动",
+      "clip": "CH0242_Victory_Start_Interaction--90b52eaba282483c",
+      "sourceName": "CH0242_Victory_Start_Interaction",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction",
+      "label": "胜利 · 结束 · 互动",
+      "clip": "CH0242_Victory_End_Interaction--4ef4cf0782edf395",
+      "sourceName": "CH0242_Victory_End_Interaction",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -551,6 +565,22 @@
           "time": 0,
           "tile": 200,
           "flipped": true
+        }
+      ],
+      "CH0242_Victory_Start_Interaction--90b52eaba282483c": [
+        {
+          "time": 0,
+          "tile": 602
+        },
+        {
+          "time": 1.6333334,
+          "tile": 200
+        }
+      ],
+      "CH0242_Victory_End_Interaction--4ef4cf0782edf395": [
+        {
+          "time": 0,
+          "tile": 200
         }
       ]
     }
