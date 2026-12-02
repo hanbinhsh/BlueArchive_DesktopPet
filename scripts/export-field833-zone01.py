@@ -499,6 +499,64 @@ def build_stage_glb():
             root_children.append(node_idx)
             exported_count += 1
 
+    # Add soft warm-gold radial bloom halo billboard over the official HDR bedside lamp bulb
+    # (official field_833_zone01_light has HDR _Color=[36.8, 22.6, 12.7] + active Point Light at (-1.54, 1.05, 0.19)).
+    glow_sz = 64
+    yy, xx = np.mgrid[0:glow_sz, 0:glow_sz].astype(np.float32)
+    rr = np.hypot((xx + 0.5) / glow_sz - 0.5, (yy + 0.5) / glow_sz - 0.5) * 2.0
+    falloff = np.clip(1.0 - rr, 0.0, 1.0)
+    glow_a = np.power(falloff, 2.4)
+    glow_rgba = np.zeros((glow_sz, glow_sz, 4), dtype=np.uint8)
+    glow_rgba[:, :, 0] = np.clip(255 * glow_a, 0, 255).astype(np.uint8)
+    glow_rgba[:, :, 1] = np.clip(226 * glow_a, 0, 255).astype(np.uint8)
+    glow_rgba[:, :, 2] = np.clip(158 * glow_a, 0, 255).astype(np.uint8)
+    glow_rgba[:, :, 3] = np.clip(165 * glow_a, 0, 255).astype(np.uint8)
+    gbio = io.BytesIO()
+    Image.fromarray(glow_rgba, 'RGBA').save(gbio, format='PNG', optimize=True)
+    gbv = add_bytes(gbio.getvalue())
+    g_img_idx = len(images)
+    images.append({'bufferView': gbv, 'mimeType': 'image/png', 'name': 'bedside_lamp_glow'})
+    g_tex_idx = len(textures)
+    textures.append({'sampler': 0, 'source': g_img_idx, 'name': 'bedside_lamp_glow'})
+    g_mat_idx = len(materials)
+    materials.append({
+        'name': 'field_833_zone01_lamp_glow',
+        'pbrMetallicRoughness': {
+            'baseColorFactor': [1.0, 0.92, 0.72, 0.55],
+            'baseColorTexture': {'index': g_tex_idx},
+            'metallicFactor': 0.0,
+            'roughnessFactor': 1.0,
+        },
+        'extensions': {'KHR_materials_unlit': {}},
+        'alphaMode': 'BLEND',
+        'doubleSided': True,
+        'extras': {'BA_additive': True, 'BA_depthWrite': False, 'BA_fieldEmissive': True, 'BA_renderOrder': 6},
+    })
+    hr = 0.34
+    g_pos = np.array([[-hr, -hr, 0.0], [hr, -hr, 0.0], [hr, hr, 0.0], [-hr, hr, 0.0]], dtype=np.float32)
+    g_uv = np.array([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]], dtype=np.float32)
+    g_idx = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
+    g_mesh_idx = len(meshes)
+    meshes.append({
+        'name': 'bedside_lamp_glow',
+        'primitives': [{
+            'attributes': {
+                'POSITION': add_accessor(g_pos, 5126, 'VEC3', 34962, include_minmax=True),
+                'TEXCOORD_0': add_accessor(g_uv, 5126, 'VEC2', 34962),
+            },
+            'indices': add_accessor(g_idx, 5123, 'SCALAR', 34963),
+            'material': g_mat_idx,
+        }],
+    })
+    g_node_idx = len(nodes)
+    nodes.append({
+        'name': 'bedside_lamp_glow',
+        'mesh': g_mesh_idx,
+        'translation': [-1.828, 0.945, 0.064],
+        'extras': {'BA_fxBillboard': {'fixedY': False}},
+    })
+    root_children.append(g_node_idx)
+
     root_idx = len(nodes)
     nodes.append({'name': 'field_833_zone01_stage', 'translation': [0.0, 0.0, 0.0], 'children': root_children})
 

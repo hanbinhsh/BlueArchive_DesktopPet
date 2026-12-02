@@ -111,8 +111,8 @@ test('validateCafe rejects malformed dimensions, duplicate item IDs, path traver
   assert.equal(validateCafe({...base, bgFeather: 30, bgBlur: 25}).bgFeather, 30);
 });
 
-test('all 21 official cafe & exploration presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
-  assert.equal(cafePresets.length, 21, `expected strictly 21 official presets (20 cafes + 1 field exploration), got ${cafePresets.length}`);
+test('all 30 official cafe & exploration presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
+  assert.equal(cafePresets.length, 30, `expected strictly 30 official presets (20 cafes + 10 field explorations), got ${cafePresets.length}`);
   assert.ok(cafePresets.every(p => p.official === true && p.id.startsWith('official-')), 'every preset must be an official BA template');
   const root = path.resolve(__dirname, '..');
   const charDir = path.join(root, 'characters');
@@ -133,7 +133,7 @@ test('all 21 official cafe & exploration presets are 100% official BA templates 
       assert.ok(built, `failed to build preset ${preset.id}`);
       assert.equal(validateCafe(built), built);
       assert.equal(built.mode, mode);
-      assert.ok(built.items.length > 0, `preset ${preset.id} should contain furniture`);
+      assert.ok(built.items.length > 0 || !!built.fieldStage, `preset ${preset.id} should contain furniture or a field stage`);
     }
   }
   // Verify official-01 (咖啡厅系列) includes Tsukuyo (月咏, f4106 龟背竹白色花盆) & all 7 interactive students in visit mode
@@ -169,6 +169,19 @@ test('all 21 official cafe & exploration presets are 100% official BA templates 
   assert.ok(pathToBed.length >= 1, 'should find path from PlayerStart to Bed stand point');
   const slid = resolveFieldCollision(stage, stage.spawn.x, stage.spawn.z, 99, stage.spawn.z);
   assert.ok(slid.x <= stage.walkBounds.maxX, 'wall collision should clamp X inside walkBounds');
+
+  // Verify ALL 10 Field833 exploration zones (Zone01..Zone10) have valid walkable spawns & stages
+  for (let z = 1; z <= 10; z++) {
+    const num = String(z).padStart(2, '0');
+    const pid = `official-field833-zone${num}`;
+    const sid = `field_833_zone${num}_stage`;
+    const built = buildPresetLayout(pid, catalog, 'visit');
+    assert.ok(built, `${pid} should build`);
+    assert.equal(built.fieldStage, sid);
+    const st = getFieldStage(sid);
+    assert.ok(st, `${sid} spec must exist`);
+    assert.equal(isWalkableOnFieldStage(st, st.spawn.x, st.spawn.z), true, `${sid} spawn must be walkable`);
+  }
 });
 
 test('diving pool and recessed portal wall furniture GLBs use BA_clipStencil=7 without bogus BA_liquidReceiver', () => {

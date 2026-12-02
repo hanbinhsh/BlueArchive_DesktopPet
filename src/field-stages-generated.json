@@ -1,0 +1,2283 @@
+{
+  "stages": {
+    "field_833_zone02_stage": {
+      "id": "field_833_zone02_stage",
+      "name": "格黑娜正门大厅（探索场景）",
+      "model": "field_833_zone02_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.88,
+        "maxX": 3.88,
+        "minZ": -7.38,
+        "maxZ": 8.22
+      },
+      "framingBounds": {
+        "min": [
+          -8.23,
+          -0.4,
+          -8.55
+        ],
+        "max": [
+          3.96,
+          5.2,
+          8.48
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_11_0",
+          "minX": -4.46,
+          "maxX": -3.72,
+          "minZ": 1.85,
+          "maxZ": 3.03
+        },
+        {
+          "id": "Cube_7_1",
+          "minX": -4.02,
+          "maxX": -3.12,
+          "minZ": 5.76,
+          "maxZ": 6.74
+        },
+        {
+          "id": "Cube_6_3",
+          "minX": -4.46,
+          "maxX": -3.72,
+          "minZ": 6.71,
+          "maxZ": 7.89
+        },
+        {
+          "id": "Cube_10_4",
+          "minX": -4.02,
+          "maxX": -3.12,
+          "minZ": 0.73,
+          "maxZ": 1.71
+        },
+        {
+          "id": "Cube_9_5",
+          "minX": -4.02,
+          "maxX": -3.12,
+          "minZ": 2.98,
+          "maxZ": 3.96
+        },
+        {
+          "id": "Cube_12_6",
+          "minX": -4.02,
+          "maxX": -3.12,
+          "minZ": -2.21,
+          "maxZ": -1.23
+        },
+        {
+          "id": "Cube_13_7",
+          "minX": -0.89,
+          "maxX": -0.64,
+          "minZ": 6.99,
+          "maxZ": 7.85
+        },
+        {
+          "id": "Cube_14_8",
+          "minX": 0.36,
+          "maxX": 0.63,
+          "minZ": 6.99,
+          "maxZ": 7.85
+        },
+        {
+          "id": "Cube_4_10",
+          "minX": 0.77,
+          "maxX": 5.41,
+          "minZ": 7.76,
+          "maxZ": 8.48
+        },
+        {
+          "id": "Cube_2_11",
+          "minX": 3.81,
+          "maxX": 5.61,
+          "minZ": -8.52,
+          "maxZ": 8.46
+        },
+        {
+          "id": "Cube_5_12",
+          "minX": -1.16,
+          "maxX": 0.84,
+          "minZ": 7.58,
+          "maxZ": 8.74
+        },
+        {
+          "id": "Cube_3_13",
+          "minX": -4.36,
+          "maxX": -1.06,
+          "minZ": 7.78,
+          "maxZ": 8.5
+        },
+        {
+          "id": "Cube_8_15",
+          "minX": -4.46,
+          "maxX": -3.72,
+          "minZ": -3.13,
+          "maxZ": -1.95
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "zone02_gate",
+          "label": "正门大厅",
+          "x": 0.28,
+          "z": 7.43,
+          "radius": 0.85,
+          "standX": 0.14,
+          "standZ": 7.287,
+          "faceYaw": 0.787,
+          "action": "interact",
+          "lines": [
+            "今晚的派对就要开始了，再去确认一下正门警备吧。"
+          ]
+        },
+        {
+          "id": "zone02_flag",
+          "label": "格黑娜校旗",
+          "x": -4.06,
+          "z": 4.02,
+          "radius": 0.85,
+          "standX": -3.88,
+          "standZ": 4.207,
+          "faceYaw": -2.367,
+          "action": "interact",
+          "lines": [
+            "风纪委员会的旗帜…必须保持整洁端正。"
+          ]
+        },
+        {
+          "id": "zone02_vase",
+          "label": "装饰花瓶",
+          "x": 2.45,
+          "z": -7.83,
+          "radius": 0.85,
+          "standX": 2.451,
+          "standZ": -7.38,
+          "faceYaw": 3.141,
+          "action": "interact",
+          "lines": [
+            "大厅里的花瓶都摆放得很整齐。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone03_stage": {
+      "id": "field_833_zone03_stage",
+      "name": "风纪委员会资料室（探索场景）",
+      "model": "field_833_zone03_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -4.51,
+        "maxX": 4.63,
+        "minZ": -6.05,
+        "maxZ": 6.42
+      },
+      "framingBounds": {
+        "min": [
+          -5.1,
+          -0.4,
+          -7.08
+        ],
+        "max": [
+          4.65,
+          4.96,
+          6.97
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_4_1",
+          "minX": -4.98,
+          "maxX": -4.04,
+          "minZ": 6.18,
+          "maxZ": 6.92
+        },
+        {
+          "id": "Cube_13_2",
+          "minX": 3.61,
+          "maxX": 5.65,
+          "minZ": -6.7,
+          "maxZ": -4.28
+        },
+        {
+          "id": "Cube_8_3",
+          "minX": -1.78,
+          "maxX": 0.72,
+          "minZ": -3.09,
+          "maxZ": -2.22
+        },
+        {
+          "id": "Cube_2_4",
+          "minX": -5.09,
+          "maxX": -3.67,
+          "minZ": -1.45,
+          "maxZ": 1.25
+        },
+        {
+          "id": "Cube_7_6",
+          "minX": -2.19,
+          "maxX": -1.5,
+          "minZ": -1.34,
+          "maxZ": 0.55
+        },
+        {
+          "id": "Cube_17_7",
+          "minX": 3.25,
+          "maxX": 4.31,
+          "minZ": -6.76,
+          "maxZ": -5.88
+        },
+        {
+          "id": "Cube_11_9",
+          "minX": 3.61,
+          "maxX": 5.65,
+          "minZ": -1.92,
+          "maxZ": 1.76
+        },
+        {
+          "id": "Cube_10_10",
+          "minX": 0.07,
+          "maxX": 0.95,
+          "minZ": -1.15,
+          "maxZ": -0.25
+        },
+        {
+          "id": "Cube_16_11",
+          "minX": -4.95,
+          "maxX": -3.89,
+          "minZ": -4.0,
+          "maxZ": -2.04
+        },
+        {
+          "id": "Cube_5_12",
+          "minX": -1.44,
+          "maxX": 0.36,
+          "minZ": 3.75,
+          "maxZ": 4.61
+        },
+        {
+          "id": "Cube_3_13",
+          "minX": -4.95,
+          "maxX": -3.89,
+          "minZ": 2.03,
+          "maxZ": 3.99
+        },
+        {
+          "id": "Cube_12_14",
+          "minX": 3.61,
+          "maxX": 5.65,
+          "minZ": 4.1,
+          "maxZ": 6.52
+        },
+        {
+          "id": "Cube_6_16",
+          "minX": -0.83,
+          "maxX": -0.13,
+          "minZ": 3.74,
+          "maxZ": 5.12
+        },
+        {
+          "id": "Cube_14_17",
+          "minX": 4.47,
+          "maxX": 6.51,
+          "minZ": -6.91,
+          "maxZ": 7.49
+        },
+        {
+          "id": "Cube_9_18",
+          "minX": -0.83,
+          "maxX": -0.2,
+          "minZ": -1.06,
+          "maxZ": -0.4
+        },
+        {
+          "id": "Cube_18_19",
+          "minX": -1.68,
+          "maxX": -1.24,
+          "minZ": 4.28,
+          "maxZ": 4.66
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_bookshelf",
+          "label": "资料书架",
+          "actor": "hina",
+          "stand": {
+            "x": 0.887,
+            "z": -5.311,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_bookshelf_start",
+            "ing": "field_bookshelf_ing",
+            "end": "field_bookshelf_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "zone03_sofa",
+          "label": "会客沙发",
+          "x": -1.86,
+          "z": 0.16,
+          "radius": 0.85,
+          "standX": -1.161,
+          "standZ": 0.162,
+          "faceYaw": -1.571,
+          "action": "interact",
+          "lines": [
+            "处理完文件后稍微在这里坐一会儿吧。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone04_stage": {
+      "id": "field_833_zone04_stage",
+      "name": "格黑娜拘留室（探索场景）",
+      "model": "field_833_zone04_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.22,
+        "maxX": 3.28,
+        "minZ": -6.14,
+        "maxZ": 6.14
+      },
+      "framingBounds": {
+        "min": [
+          -5.84,
+          -0.38,
+          -6.62
+        ],
+        "max": [
+          3.81,
+          4.39,
+          6.42
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_19_1",
+          "minX": -0.82,
+          "maxX": -0.46,
+          "minZ": 3.2,
+          "maxZ": 3.96
+        },
+        {
+          "id": "Cube_7_3",
+          "minX": -3.72,
+          "maxX": -0.28,
+          "minZ": -3.31,
+          "maxZ": -2.95
+        },
+        {
+          "id": "Cube_22_4",
+          "minX": -0.82,
+          "maxX": -0.46,
+          "minZ": -1.67,
+          "maxZ": -0.01
+        },
+        {
+          "id": "Cube_8_6",
+          "minX": -3.72,
+          "maxX": -0.28,
+          "minZ": 3.09,
+          "maxZ": 3.45
+        },
+        {
+          "id": "Cube_20_8",
+          "minX": -0.82,
+          "maxX": -0.46,
+          "minZ": 1.58,
+          "maxZ": 3.24
+        },
+        {
+          "id": "Cube_21_9",
+          "minX": -0.82,
+          "maxX": -0.46,
+          "minZ": -0.01,
+          "maxZ": 0.75
+        },
+        {
+          "id": "Cube_17_10",
+          "minX": -3.67,
+          "maxX": -3.09,
+          "minZ": -1.12,
+          "maxZ": -0.56
+        },
+        {
+          "id": "Cube_18_11",
+          "minX": -0.82,
+          "maxX": -0.46,
+          "minZ": 4.79,
+          "maxZ": 6.45
+        },
+        {
+          "id": "Cube_11_12",
+          "minX": -3.67,
+          "maxX": -3.09,
+          "minZ": 5.26,
+          "maxZ": 5.82
+        },
+        {
+          "id": "Cube_23_15",
+          "minX": -0.82,
+          "maxX": -0.46,
+          "minZ": -3.26,
+          "maxZ": -2.5
+        },
+        {
+          "id": "Cube_6_22",
+          "minX": -3.72,
+          "maxX": -0.28,
+          "minZ": -0.08,
+          "maxZ": 0.28
+        },
+        {
+          "id": "Cube_14_24",
+          "minX": -3.67,
+          "maxX": -3.09,
+          "minZ": 2.02,
+          "maxZ": 2.58
+        },
+        {
+          "id": "Cube_2_26",
+          "minX": 1.73,
+          "maxX": 4.22,
+          "minZ": -6.24,
+          "maxZ": -5.88
+        },
+        {
+          "id": "Cube_29_27",
+          "minX": -5.87,
+          "maxX": -3.01,
+          "minZ": -6.58,
+          "maxZ": -3.0
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "zone04_jail",
+          "label": "拘留铁栏",
+          "x": -1.32,
+          "z": 0.07,
+          "radius": 0.85,
+          "standX": -1.115,
+          "standZ": 0.555,
+          "faceYaw": -2.749,
+          "action": "interact",
+          "lines": [
+            "希望今晚不会再有捣蛋鬼被关进来…"
+          ]
+        },
+        {
+          "id": "zone04_table",
+          "label": "审讯桌",
+          "x": 2.29,
+          "z": -4.42,
+          "radius": 0.85,
+          "standX": 2.293,
+          "standZ": -4.416,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "桌上还留着之前的记录本。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone05_stage": {
+      "id": "field_833_zone05_stage",
+      "name": "旧校舍音乐教室（探索场景）",
+      "model": "field_833_zone05_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": -0.492,
+        "z": 0.492,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -4.15,
+        "maxX": 4.1,
+        "minZ": -4.18,
+        "maxZ": 4.18
+      },
+      "framingBounds": {
+        "min": [
+          -5.48,
+          -0.4,
+          -5.05
+        ],
+        "max": [
+          4.58,
+          6.1,
+          6.47
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_16_0",
+          "minX": -2.35,
+          "maxX": -1.62,
+          "minZ": -4.65,
+          "maxZ": -4.16
+        },
+        {
+          "id": "Cube_17_1",
+          "minX": -1.83,
+          "maxX": -0.24,
+          "minZ": -4.69,
+          "maxZ": -3.76
+        },
+        {
+          "id": "Cube_10_2",
+          "minX": -4.2,
+          "maxX": -3.42,
+          "minZ": -0.49,
+          "maxZ": 2.19
+        },
+        {
+          "id": "Cube_21_4",
+          "minX": -0.68,
+          "maxX": 0.46,
+          "minZ": -1.54,
+          "maxZ": -0.42
+        },
+        {
+          "id": "Cube_13_5",
+          "minX": -4.49,
+          "maxX": -3.72,
+          "minZ": -1.72,
+          "maxZ": -1.08
+        },
+        {
+          "id": "Cube_25_8",
+          "minX": 2.88,
+          "maxX": 3.76,
+          "minZ": -5.34,
+          "maxZ": -4.04
+        },
+        {
+          "id": "Cube_22_9",
+          "minX": -0.1,
+          "maxX": 0.66,
+          "minZ": 0.23,
+          "maxZ": 0.63
+        },
+        {
+          "id": "Cube_24_10",
+          "minX": 3.23,
+          "maxX": 4.53,
+          "minZ": -4.5,
+          "maxZ": -3.62
+        },
+        {
+          "id": "Cube_23_13",
+          "minX": 0.34,
+          "maxX": 1.56,
+          "minZ": -4.51,
+          "maxZ": -3.33
+        },
+        {
+          "id": "Cube_9_14",
+          "minX": -4.39,
+          "maxX": -1.89,
+          "minZ": 2.11,
+          "maxZ": 4.59
+        },
+        {
+          "id": "Cube_18_15",
+          "minX": 2.34,
+          "maxX": 3.07,
+          "minZ": -3.73,
+          "maxZ": -3.04
+        },
+        {
+          "id": "Cube_20_17",
+          "minX": -0.68,
+          "maxX": 1.26,
+          "minZ": -0.91,
+          "maxZ": 0.21
+        },
+        {
+          "id": "Cube_11_19",
+          "minX": -4.02,
+          "maxX": -1.9,
+          "minZ": 1.24,
+          "maxZ": 2.22
+        },
+        {
+          "id": "Cube_14_20",
+          "minX": -2.94,
+          "maxX": -2.36,
+          "minZ": -3.08,
+          "maxZ": -2.62
+        },
+        {
+          "id": "Cube_19_21",
+          "minX": 2.87,
+          "maxX": 4.0,
+          "minZ": -4.43,
+          "maxZ": -3.22
+        },
+        {
+          "id": "Cube_26_22",
+          "minX": 0.35,
+          "maxX": 1.23,
+          "minZ": -5.23,
+          "maxZ": -3.93
+        },
+        {
+          "id": "Cube_8_23",
+          "minX": -1.91,
+          "maxX": 0.59,
+          "minZ": 2.11,
+          "maxZ": 4.59
+        },
+        {
+          "id": "Cube_12_27",
+          "minX": -4.01,
+          "maxX": -2.82,
+          "minZ": -0.24,
+          "maxZ": 1.54
+        },
+        {
+          "id": "Cube_15_28",
+          "minX": -3.77,
+          "maxX": -2.93,
+          "minZ": -3.42,
+          "maxZ": -2.39
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_piano",
+          "label": "旧校舍钢琴",
+          "actor": "hina",
+          "stand": {
+            "x": 0.383,
+            "z": 1.304,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "poses": [
+            {
+              "id": "field_piano_ing",
+              "label": "弹奏钢琴",
+              "loop": true
+            }
+          ]
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "zone05_window",
+          "label": "阳光窗台",
+          "x": -2.75,
+          "z": -2.73,
+          "radius": 0.85,
+          "standX": -2.609,
+          "standZ": -2.391,
+          "faceYaw": -2.748,
+          "action": "interact",
+          "lines": [
+            "旧校舍的窗户透进来的光线很柔和…"
+          ]
+        },
+        {
+          "id": "zone05_prop",
+          "label": "乐谱架",
+          "x": 2.58,
+          "z": -2.46,
+          "radius": 0.85,
+          "standX": 2.578,
+          "standZ": -2.46,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "再练习一遍小夜曲的旋律吧。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone06_stage": {
+      "id": "field_833_zone06_stage",
+      "name": "格黑娜给食部厨房（探索场景）",
+      "model": "field_833_zone06_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -0.72,
+        "maxX": 4.75,
+        "minZ": -4.62,
+        "maxZ": 4.62
+      },
+      "framingBounds": {
+        "min": [
+          -6.73,
+          -0.34,
+          -6.96
+        ],
+        "max": [
+          5.57,
+          5.38,
+          5.39
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_0",
+          "minX": -5.67,
+          "maxX": -4.29,
+          "minZ": -2.88,
+          "maxZ": 5.1
+        },
+        {
+          "id": "Cube_28_1",
+          "minX": 0.27,
+          "maxX": 1.65,
+          "minZ": 2.37,
+          "maxZ": 3.83
+        },
+        {
+          "id": "Cube_24_2",
+          "minX": 3.7,
+          "maxX": 4.16,
+          "minZ": -5.22,
+          "maxZ": -4.52
+        },
+        {
+          "id": "Cube_13_3",
+          "minX": 4.86,
+          "maxX": 5.96,
+          "minZ": -4.64,
+          "maxZ": -4.18
+        },
+        {
+          "id": "Cube_14_4",
+          "minX": 4.88,
+          "maxX": 5.98,
+          "minZ": -1.89,
+          "maxZ": -1.43
+        },
+        {
+          "id": "Cube_8_5",
+          "minX": -5.07,
+          "maxX": -3.67,
+          "minZ": -5.09,
+          "maxZ": -4.59
+        },
+        {
+          "id": "Cube_4_6",
+          "minX": -5.59,
+          "maxX": -3.67,
+          "minZ": -5.31,
+          "maxZ": -3.37
+        },
+        {
+          "id": "Cube_26_7",
+          "minX": 0.27,
+          "maxX": 1.65,
+          "minZ": -0.27,
+          "maxZ": 1.19
+        },
+        {
+          "id": "Cube_25_8",
+          "minX": 2.6,
+          "maxX": 3.98,
+          "minZ": -2.9,
+          "maxZ": -1.44
+        },
+        {
+          "id": "Cube_11_11",
+          "minX": 4.89,
+          "maxX": 5.35,
+          "minZ": -5.28,
+          "maxZ": -4.18
+        },
+        {
+          "id": "Cube_16_13",
+          "minX": 1.48,
+          "maxX": 3.76,
+          "minZ": -5.1,
+          "maxZ": -4.28
+        },
+        {
+          "id": "Cube_27_14",
+          "minX": 2.6,
+          "maxX": 3.98,
+          "minZ": -0.27,
+          "maxZ": 1.19
+        },
+        {
+          "id": "Cube_29_15",
+          "minX": 2.6,
+          "maxX": 3.98,
+          "minZ": 2.37,
+          "maxZ": 3.83
+        },
+        {
+          "id": "Cube_23_18",
+          "minX": 0.66,
+          "maxX": 1.56,
+          "minZ": -4.97,
+          "maxZ": -4.27
+        },
+        {
+          "id": "Cube_17_22",
+          "minX": 0.27,
+          "maxX": 1.65,
+          "minZ": -2.9,
+          "maxZ": -1.44
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_cat",
+          "label": "厨房小猫",
+          "actor": "hina",
+          "stand": {
+            "x": -0.33,
+            "z": -0.04,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_cat_start",
+            "ing": "field_cat_ing",
+            "end": "field_cat_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "zone06_oven",
+          "label": "烘焙烤箱",
+          "x": -4.75,
+          "z": 1.81,
+          "radius": 0.85,
+          "standX": -0.72,
+          "standZ": 1.812,
+          "faceYaw": -1.571,
+          "action": "interact",
+          "lines": [
+            "给食部今天也在热火朝天地准备点心呢。"
+          ]
+        },
+        {
+          "id": "zone06_sink",
+          "label": "料理台",
+          "x": -2.88,
+          "z": 1.29,
+          "radius": 0.85,
+          "standX": -0.72,
+          "standZ": 1.29,
+          "faceYaw": -1.571,
+          "action": "interact",
+          "lines": [
+            "风香整理过的厨房总是干干净净的。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone07_stage": {
+      "id": "field_833_zone07_stage",
+      "name": "格黑娜医务室（探索场景）",
+      "model": "field_833_zone07_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.17,
+        "maxX": 3.03,
+        "minZ": -5.66,
+        "maxZ": 5.83
+      },
+      "framingBounds": {
+        "min": [
+          -4.02,
+          -0.35,
+          -6.66
+        ],
+        "max": [
+          4.07,
+          4.49,
+          6.8
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_23_0",
+          "minX": 2.76,
+          "maxX": 3.26,
+          "minZ": 4.42,
+          "maxZ": 5.16
+        },
+        {
+          "id": "Cube_27_1",
+          "minX": 1.63,
+          "maxX": 3.25,
+          "minZ": -2.03,
+          "maxZ": -1.97
+        },
+        {
+          "id": "Cube_38_2",
+          "minX": 1.74,
+          "maxX": 2.09,
+          "minZ": -0.52,
+          "maxZ": -0.14
+        },
+        {
+          "id": "Cube_10_3",
+          "minX": 3.15,
+          "maxX": 4.29,
+          "minZ": -6.71,
+          "maxZ": -5.39
+        },
+        {
+          "id": "Cube_41_4",
+          "minX": -2.56,
+          "maxX": -2.2,
+          "minZ": -1.85,
+          "maxZ": -1.47
+        },
+        {
+          "id": "Cube_18_5",
+          "minX": -3.56,
+          "maxX": -2.06,
+          "minZ": 5.24,
+          "maxZ": 6.02
+        },
+        {
+          "id": "Cube_34_6",
+          "minX": -3.59,
+          "maxX": -3.1,
+          "minZ": 1.49,
+          "maxZ": 2.41
+        },
+        {
+          "id": "Cube_13_7",
+          "minX": -3.6,
+          "maxX": -2.46,
+          "minZ": -4.2,
+          "maxZ": -2.82
+        },
+        {
+          "id": "Cube_28_8",
+          "minX": 1.47,
+          "maxX": 3.31,
+          "minZ": 2.1,
+          "maxZ": 2.18
+        },
+        {
+          "id": "Cube_20_9",
+          "minX": 1.6,
+          "maxX": 3.19,
+          "minZ": 0.71,
+          "maxZ": 1.47
+        },
+        {
+          "id": "Cube_29_11",
+          "minX": 1.47,
+          "maxX": 3.31,
+          "minZ": 4.33,
+          "maxZ": 4.39
+        },
+        {
+          "id": "Cube_24_12",
+          "minX": 2.76,
+          "maxX": 3.26,
+          "minZ": 2.18,
+          "maxZ": 2.96
+        },
+        {
+          "id": "Cube_40_13",
+          "minX": -3.84,
+          "maxX": -2.0,
+          "minZ": -2.01,
+          "maxZ": -1.96
+        },
+        {
+          "id": "Cube_17_14",
+          "minX": -3.56,
+          "maxX": -2.06,
+          "minZ": 3.08,
+          "maxZ": 3.88
+        },
+        {
+          "id": "Cube_35_15",
+          "minX": 0.42,
+          "maxX": 1.43,
+          "minZ": -0.85,
+          "maxZ": 0.28
+        },
+        {
+          "id": "Cube_26_17",
+          "minX": 2.76,
+          "maxX": 3.26,
+          "minZ": -3.13,
+          "maxZ": -1.23
+        },
+        {
+          "id": "Cube_33_18",
+          "minX": -3.84,
+          "maxX": -2.0,
+          "minZ": 0.23,
+          "maxZ": 0.29
+        },
+        {
+          "id": "Cube_15_19",
+          "minX": -3.61,
+          "maxX": -2.12,
+          "minZ": -1.31,
+          "maxZ": -0.5
+        },
+        {
+          "id": "Cube_14_20",
+          "minX": -3.67,
+          "maxX": -3.13,
+          "minZ": -6.33,
+          "maxZ": -4.03
+        },
+        {
+          "id": "Cube_30_21",
+          "minX": 1.6,
+          "maxX": 3.19,
+          "minZ": -1.26,
+          "maxZ": -0.45
+        },
+        {
+          "id": "Cube_22_22",
+          "minX": 1.59,
+          "maxX": 3.23,
+          "minZ": 5.15,
+          "maxZ": 5.96
+        },
+        {
+          "id": "Cube_39_23",
+          "minX": 2.77,
+          "maxX": 3.21,
+          "minZ": 0.03,
+          "maxZ": 0.63
+        },
+        {
+          "id": "Cube_31_25",
+          "minX": -2.76,
+          "maxX": -2.41,
+          "minZ": 1.78,
+          "maxZ": 2.16
+        },
+        {
+          "id": "Cube_36_27",
+          "minX": -0.98,
+          "maxX": 0.02,
+          "minZ": -5.11,
+          "maxZ": -4.53
+        },
+        {
+          "id": "Cube_21_28",
+          "minX": 1.59,
+          "maxX": 3.23,
+          "minZ": 2.96,
+          "maxZ": 3.75
+        },
+        {
+          "id": "Cube_16_31",
+          "minX": -3.56,
+          "maxX": -2.06,
+          "minZ": 0.95,
+          "maxZ": 1.75
+        },
+        {
+          "id": "Cube_32_32",
+          "minX": -4.04,
+          "maxX": -2.2,
+          "minZ": 4.45,
+          "maxZ": 4.51
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "zone07_bed",
+          "label": "医务病床",
+          "x": -2.92,
+          "z": -0.91,
+          "radius": 0.85,
+          "standX": -3.17,
+          "standZ": -1.553,
+          "faceYaw": 0.376,
+          "action": "interact",
+          "lines": [
+            "如果累了，也可以在这里稍微躺一会儿。"
+          ]
+        },
+        {
+          "id": "zone07_cabinet",
+          "label": "药品柜",
+          "x": 0.37,
+          "z": -6.16,
+          "radius": 0.85,
+          "standX": 0.375,
+          "standZ": -5.66,
+          "faceYaw": -3.141,
+          "action": "interact",
+          "lines": [
+            "急救药品都按标签整齐分类好了。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone08_stage": {
+      "id": "field_833_zone08_stage",
+      "name": "格黑娜中庭花园（探索场景）",
+      "model": "field_833_zone08_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": 0.0,
+        "z": 0.0,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -9.4,
+        "maxX": 9.4,
+        "minZ": -10.4,
+        "maxZ": 10.4
+      },
+      "framingBounds": {
+        "min": [
+          -10.1,
+          -0.4,
+          -14.29
+        ],
+        "max": [
+          11.43,
+          4.46,
+          13.0
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_30_0",
+          "minX": -3.02,
+          "maxX": -0.18,
+          "minZ": 8.35,
+          "maxZ": 10.03
+        },
+        {
+          "id": "Cube_33_1",
+          "minX": -1.66,
+          "maxX": 1.48,
+          "minZ": 4.84,
+          "maxZ": 7.36
+        },
+        {
+          "id": "Cube_11_4",
+          "minX": 4.99,
+          "maxX": 6.49,
+          "minZ": -11.43,
+          "maxZ": -9.3
+        },
+        {
+          "id": "Cube_7_6",
+          "minX": -6.27,
+          "maxX": -2.77,
+          "minZ": -11.81,
+          "maxZ": -8.41
+        },
+        {
+          "id": "Cube_15_7",
+          "minX": -0.31,
+          "maxX": 0.53,
+          "minZ": -10.6,
+          "maxZ": -9.79
+        },
+        {
+          "id": "Cube_18_11",
+          "minX": -6.86,
+          "maxX": -5.68,
+          "minZ": 8.78,
+          "maxZ": 11.32
+        },
+        {
+          "id": "Cube_23_12",
+          "minX": 2.88,
+          "maxX": 3.44,
+          "minZ": 10.02,
+          "maxZ": 11.05
+        },
+        {
+          "id": "Cube_34_13",
+          "minX": 1.87,
+          "maxX": 3.51,
+          "minZ": 8.37,
+          "maxZ": 9.73
+        },
+        {
+          "id": "Cube_17_16",
+          "minX": -6.86,
+          "maxX": -5.68,
+          "minZ": 3.25,
+          "maxZ": 5.79
+        },
+        {
+          "id": "Cube_21_17",
+          "minX": -0.22,
+          "maxX": 2.84,
+          "minZ": 3.69,
+          "maxZ": 7.31
+        },
+        {
+          "id": "Cube_32_19",
+          "minX": 0.69,
+          "maxX": 2.51,
+          "minZ": 6.84,
+          "maxZ": 9.82
+        },
+        {
+          "id": "Cube_8_20",
+          "minX": -5.98,
+          "maxX": -4.64,
+          "minZ": -9.3,
+          "maxZ": -7.24
+        },
+        {
+          "id": "Cube_12_22",
+          "minX": -0.62,
+          "maxX": 0.3,
+          "minZ": -11.83,
+          "maxZ": -10.28
+        },
+        {
+          "id": "Cube_16_24",
+          "minX": 0.32,
+          "maxX": 1.58,
+          "minZ": -10.73,
+          "maxZ": -9.6
+        },
+        {
+          "id": "Cube_31_27",
+          "minX": -1.05,
+          "maxX": 2.09,
+          "minZ": 8.44,
+          "maxZ": 11.18
+        },
+        {
+          "id": "Cube_20_29",
+          "minX": -4.09,
+          "maxX": -0.93,
+          "minZ": 5.23,
+          "maxZ": 8.91
+        },
+        {
+          "id": "Cube_22_30",
+          "minX": 4.13,
+          "maxX": 4.91,
+          "minZ": 6.67,
+          "maxZ": 9.63
+        },
+        {
+          "id": "Cube_28_31",
+          "minX": -3.07,
+          "maxX": 0.23,
+          "minZ": 8.92,
+          "maxZ": 12.38
+        },
+        {
+          "id": "Cube_25_32",
+          "minX": -4.31,
+          "maxX": -3.25,
+          "minZ": 8.2,
+          "maxZ": 9.24
+        },
+        {
+          "id": "Cube_1_33",
+          "minX": 6.4,
+          "maxX": 14.52,
+          "minZ": -38.23,
+          "maxZ": 34.29
+        },
+        {
+          "id": "Cube_66_35",
+          "minX": -2.71,
+          "maxX": -1.01,
+          "minZ": 4.07,
+          "maxZ": 5.63
+        },
+        {
+          "id": "Cube_68_36",
+          "minX": 3.26,
+          "maxX": 4.52,
+          "minZ": 9.05,
+          "maxZ": 10.47
+        },
+        {
+          "id": "Cube_52_37",
+          "minX": -8.26,
+          "maxX": -7.08,
+          "minZ": 9.15,
+          "maxZ": 10.45
+        },
+        {
+          "id": "Cube_38",
+          "minX": -21.94,
+          "maxX": -9.2,
+          "minZ": -39.62,
+          "maxZ": 33.22
+        },
+        {
+          "id": "Cube_54_41",
+          "minX": -1.51,
+          "maxX": -0.95,
+          "minZ": 4.04,
+          "maxZ": 4.54
+        },
+        {
+          "id": "Cube_72_46",
+          "minX": -0.25,
+          "maxX": 1.42,
+          "minZ": -11.61,
+          "maxZ": -10.02
+        },
+        {
+          "id": "Cube_65_49",
+          "minX": -4.06,
+          "maxX": -3.84,
+          "minZ": 8.81,
+          "maxZ": 10.99
+        },
+        {
+          "id": "Cube_64_51",
+          "minX": -4.6,
+          "maxX": -3.68,
+          "minZ": -9.39,
+          "maxZ": -8.47
+        },
+        {
+          "id": "Cube_37_58",
+          "minX": -8.55,
+          "maxX": -7.37,
+          "minZ": -4.19,
+          "maxZ": -2.89
+        },
+        {
+          "id": "Cube_67_59",
+          "minX": 1.65,
+          "maxX": 3.23,
+          "minZ": 10.26,
+          "maxZ": 11.3
+        },
+        {
+          "id": "Cube_53_60",
+          "minX": -8.26,
+          "maxX": -7.08,
+          "minZ": 4.53,
+          "maxZ": 5.83
+        },
+        {
+          "id": "Cube_38_62",
+          "minX": -8.55,
+          "maxX": -7.37,
+          "minZ": -8.52,
+          "maxZ": -7.22
+        },
+        {
+          "id": "Cube_48_64",
+          "minX": 8.49,
+          "maxX": 9.67,
+          "minZ": -2.88,
+          "maxZ": -1.58
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "zone08_tree",
+          "label": "中庭树木",
+          "x": -7.71,
+          "z": -3.68,
+          "radius": 0.85,
+          "standX": -7.01,
+          "standZ": -3.678,
+          "faceYaw": -1.57,
+          "action": "interact",
+          "lines": [
+            "外面的微风吹过来很舒服。"
+          ]
+        },
+        {
+          "id": "zone08_flower",
+          "label": "花坛",
+          "x": 8.15,
+          "z": -4.97,
+          "radius": 0.85,
+          "standX": 6.148,
+          "standZ": -4.703,
+          "faceYaw": 1.702,
+          "action": "interact",
+          "lines": [
+            "中庭的花开得正好。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone09_stage": {
+      "id": "field_833_zone09_stage",
+      "name": "格黑娜教室（探索场景）",
+      "model": "field_833_zone09_stage.glb",
+      "defaultActor": "hina",
+      "spawn": {
+        "x": -0.0,
+        "z": -0.53,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -3.12,
+        "maxX": 3.12,
+        "minZ": -4.73,
+        "maxZ": 4.85
+      },
+      "framingBounds": {
+        "min": [
+          -3.73,
+          -0.4,
+          -5.47
+        ],
+        "max": [
+          3.61,
+          4.96,
+          5.56
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_22_0",
+          "minX": -0.59,
+          "maxX": 0.17,
+          "minZ": -3.82,
+          "maxZ": -3.32
+        },
+        {
+          "id": "Cube_8_2",
+          "minX": 2.92,
+          "maxX": 3.78,
+          "minZ": 2.43,
+          "maxZ": 2.75
+        },
+        {
+          "id": "Cube_34_3",
+          "minX": 1.17,
+          "maxX": 2.01,
+          "minZ": -0.27,
+          "maxZ": 0.23
+        },
+        {
+          "id": "Cube_29_4",
+          "minX": -0.53,
+          "maxX": -0.05,
+          "minZ": -1.82,
+          "maxZ": -1.32
+        },
+        {
+          "id": "Cube_24_5",
+          "minX": -2.58,
+          "maxX": -1.74,
+          "minZ": -0.26,
+          "maxZ": 0.24
+        },
+        {
+          "id": "Cube_14_6",
+          "minX": -3.82,
+          "maxX": -3.08,
+          "minZ": -1.65,
+          "maxZ": -0.97
+        },
+        {
+          "id": "Cube_35_8",
+          "minX": 1.35,
+          "maxX": 1.83,
+          "minZ": 0.07,
+          "maxZ": 0.57
+        },
+        {
+          "id": "Cube_25_9",
+          "minX": -2.4,
+          "maxX": -1.92,
+          "minZ": 0.08,
+          "maxZ": 0.58
+        },
+        {
+          "id": "Cube_4_10",
+          "minX": 2.93,
+          "maxX": 3.25,
+          "minZ": -2.61,
+          "maxZ": 2.69
+        },
+        {
+          "id": "Cube_27_11",
+          "minX": -2.4,
+          "maxX": -1.92,
+          "minZ": -1.82,
+          "maxZ": -1.32
+        },
+        {
+          "id": "Cube_15_12",
+          "minX": -3.82,
+          "maxX": -3.08,
+          "minZ": -4.77,
+          "maxZ": -4.09
+        },
+        {
+          "id": "Cube_36_13",
+          "minX": 1.17,
+          "maxX": 2.01,
+          "minZ": -2.17,
+          "maxZ": -1.67
+        },
+        {
+          "id": "Cube_5_15",
+          "minX": 2.88,
+          "maxX": 3.2,
+          "minZ": -5.39,
+          "maxZ": -4.53
+        },
+        {
+          "id": "Cube_39_16",
+          "minX": -0.53,
+          "maxX": 0.32,
+          "minZ": 0.08,
+          "maxZ": 0.58
+        },
+        {
+          "id": "Cube_38_17",
+          "minX": -0.71,
+          "maxX": 0.13,
+          "minZ": -0.28,
+          "maxZ": 0.22
+        },
+        {
+          "id": "Cube_13_18",
+          "minX": -2.58,
+          "maxX": -1.74,
+          "minZ": 1.62,
+          "maxZ": 2.12
+        },
+        {
+          "id": "Cube_6_19",
+          "minX": 2.93,
+          "maxX": 3.25,
+          "minZ": 4.61,
+          "maxZ": 5.47
+        },
+        {
+          "id": "Cube_37_20",
+          "minX": 1.35,
+          "maxX": 1.83,
+          "minZ": -1.83,
+          "maxZ": -1.33
+        },
+        {
+          "id": "Cube_2_21",
+          "minX": -3.27,
+          "maxX": -0.47,
+          "minZ": 4.84,
+          "maxZ": 5.5
+        },
+        {
+          "id": "Cube_31_22",
+          "minX": -0.53,
+          "maxX": -0.05,
+          "minZ": 1.95,
+          "maxZ": 2.45
+        },
+        {
+          "id": "Cube_23_23",
+          "minX": -2.4,
+          "maxX": -1.92,
+          "minZ": 1.96,
+          "maxZ": 2.46
+        },
+        {
+          "id": "Cube_10_24",
+          "minX": 2.89,
+          "maxX": 3.75,
+          "minZ": -4.79,
+          "maxZ": -4.47
+        },
+        {
+          "id": "Cube_28_25",
+          "minX": -0.71,
+          "maxX": 0.13,
+          "minZ": -2.16,
+          "maxZ": -1.66
+        },
+        {
+          "id": "Cube_30_27",
+          "minX": -0.71,
+          "maxX": 0.13,
+          "minZ": 1.61,
+          "maxZ": 2.11
+        },
+        {
+          "id": "Cube_26_28",
+          "minX": -2.58,
+          "maxX": -1.74,
+          "minZ": -2.16,
+          "maxZ": -1.66
+        },
+        {
+          "id": "Cube_40_30",
+          "minX": -3.3,
+          "maxX": -2.54,
+          "minZ": -5.18,
+          "maxZ": -4.68
+        },
+        {
+          "id": "Cube_9_31",
+          "minX": 2.91,
+          "maxX": 3.77,
+          "minZ": -2.66,
+          "maxZ": -2.34
+        },
+        {
+          "id": "Cube_7_33",
+          "minX": 2.94,
+          "maxX": 3.8,
+          "minZ": 4.54,
+          "maxZ": 4.86
+        },
+        {
+          "id": "Cube_33_34",
+          "minX": 1.35,
+          "maxX": 1.83,
+          "minZ": 1.95,
+          "maxZ": 2.45
+        },
+        {
+          "id": "Cube_32_35",
+          "minX": 1.17,
+          "maxX": 2.01,
+          "minZ": 1.61,
+          "maxZ": 2.11
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "zone09_blackboard",
+          "label": "教室黑板",
+          "x": -0.23,
+          "z": -4.98,
+          "radius": 0.85,
+          "standX": -0.231,
+          "standZ": -4.73,
+          "faceYaw": 3.141,
+          "action": "interact",
+          "lines": [
+            "黑板上写着派对筹备的时间表。"
+          ]
+        },
+        {
+          "id": "zone09_desk",
+          "label": "课桌",
+          "x": -0.28,
+          "z": 2.05,
+          "radius": 0.85,
+          "standX": 0.414,
+          "standZ": 2.048,
+          "faceYaw": -1.571,
+          "action": "interact",
+          "lines": [
+            "课桌排列得整整齐齐。"
+          ]
+        }
+      ]
+    },
+    "field_833_zone10_stage": {
+      "id": "field_833_zone10_stage",
+      "name": "格黑娜派对大礼堂（探索场景）",
+      "model": "field_833_zone10_stage.glb",
+      "defaultActor": "hina_dress",
+      "spawn": {
+        "x": 0.077,
+        "z": 0.185,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -7.84,
+        "maxX": 7.6,
+        "minZ": -7.44,
+        "maxZ": 7.17
+      },
+      "framingBounds": {
+        "min": [
+          -11.57,
+          -0.4,
+          -8.68
+        ],
+        "max": [
+          8.5,
+          4.96,
+          8.01
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "Cube_132_1",
+          "minX": -0.73,
+          "maxX": 1.15,
+          "minZ": 2.49,
+          "maxZ": 3.14
+        },
+        {
+          "id": "Cube_114_4",
+          "minX": 5.49,
+          "maxX": 8.17,
+          "minZ": 4.72,
+          "maxZ": 7.68
+        },
+        {
+          "id": "Cube_101_5",
+          "minX": -5.46,
+          "maxX": -4.6,
+          "minZ": -8.04,
+          "maxZ": -7.12
+        },
+        {
+          "id": "Cube_105_7",
+          "minX": 0.34,
+          "maxX": 2.46,
+          "minZ": -8.08,
+          "maxZ": -6.96
+        },
+        {
+          "id": "Cube_137_8",
+          "minX": 3.89,
+          "maxX": 4.55,
+          "minZ": -1.33,
+          "maxZ": 0.54
+        },
+        {
+          "id": "Cube_97_10",
+          "minX": -8.06,
+          "maxX": -7.52,
+          "minZ": -4.16,
+          "maxZ": -3.73
+        },
+        {
+          "id": "Cube_127_11",
+          "minX": 1.02,
+          "maxX": 1.68,
+          "minZ": -4.43,
+          "maxZ": -2.55
+        },
+        {
+          "id": "Cube_121_14",
+          "minX": -8.3,
+          "maxX": -5.9,
+          "minZ": 4.74,
+          "maxZ": 7.48
+        },
+        {
+          "id": "Cube_98_16",
+          "minX": -8.06,
+          "maxX": -7.52,
+          "minZ": -3.51,
+          "maxZ": -3.09
+        },
+        {
+          "id": "Cube_115_17",
+          "minX": 7.43,
+          "maxX": 7.97,
+          "minZ": 4.11,
+          "maxZ": 5.01
+        },
+        {
+          "id": "Cube_104_18",
+          "minX": -0.46,
+          "maxX": 0.38,
+          "minZ": -8.18,
+          "maxZ": -6.4
+        },
+        {
+          "id": "Cube_122_19",
+          "minX": -4.05,
+          "maxX": -2.18,
+          "minZ": 2.49,
+          "maxZ": 3.14
+        },
+        {
+          "id": "Cube_124_20",
+          "minX": -3.37,
+          "maxX": -1.49,
+          "minZ": -0.72,
+          "maxZ": -0.07
+        },
+        {
+          "id": "Cube_95_23",
+          "minX": -7.8,
+          "maxX": -6.63,
+          "minZ": -5.83,
+          "maxZ": -4.1
+        },
+        {
+          "id": "Cube_128_24",
+          "minX": 0.41,
+          "maxX": 2.29,
+          "minZ": -3.81,
+          "maxZ": -3.16
+        },
+        {
+          "id": "Cube_133_25",
+          "minX": 3.21,
+          "maxX": 3.87,
+          "minZ": 1.88,
+          "maxZ": 3.75
+        },
+        {
+          "id": "Cube_126_26",
+          "minX": -2.86,
+          "maxX": -0.98,
+          "minZ": -3.81,
+          "maxZ": -3.16
+        },
+        {
+          "id": "Cube_118_27",
+          "minX": -4.24,
+          "maxX": -3.84,
+          "minZ": 6.28,
+          "maxZ": 6.98
+        },
+        {
+          "id": "Cube_136_28",
+          "minX": -0.07,
+          "maxX": 1.8,
+          "minZ": -0.72,
+          "maxZ": -0.07
+        },
+        {
+          "id": "Cube_138_29",
+          "minX": 3.28,
+          "maxX": 5.16,
+          "minZ": -0.72,
+          "maxZ": -0.07
+        },
+        {
+          "id": "Cube_131_31",
+          "minX": -0.12,
+          "maxX": 0.54,
+          "minZ": 1.88,
+          "maxZ": 3.75
+        },
+        {
+          "id": "Cube_94_33",
+          "minX": -7.67,
+          "maxX": -5.86,
+          "minZ": -5.23,
+          "maxZ": -4.02
+        },
+        {
+          "id": "Cube_135_34",
+          "minX": 0.53,
+          "maxX": 1.2,
+          "minZ": -1.33,
+          "maxZ": 0.54
+        },
+        {
+          "id": "Cube_96_35",
+          "minX": -7.19,
+          "maxX": -6.42,
+          "minZ": -4.09,
+          "maxZ": -3.67
+        },
+        {
+          "id": "Cube_119_36",
+          "minX": -3.44,
+          "maxX": -2.78,
+          "minZ": 1.88,
+          "maxZ": 3.75
+        },
+        {
+          "id": "Cube_113_37",
+          "minX": 5.01,
+          "maxX": 5.91,
+          "minZ": 6.96,
+          "maxZ": 7.5
+        },
+        {
+          "id": "Cube_106_38",
+          "minX": 4.44,
+          "maxX": 7.76,
+          "minZ": -7.69,
+          "maxZ": -6.57
+        },
+        {
+          "id": "Cube_140_39",
+          "minX": -3.4,
+          "maxX": -2.34,
+          "minZ": 6.07,
+          "maxZ": 7.71
+        },
+        {
+          "id": "Cube_116_40",
+          "minX": 2.72,
+          "maxX": 3.44,
+          "minZ": 6.76,
+          "maxZ": 7.32
+        },
+        {
+          "id": "Cube_100_41",
+          "minX": -6.05,
+          "maxX": -5.21,
+          "minZ": -8.18,
+          "maxZ": -6.4
+        },
+        {
+          "id": "Cube_134_44",
+          "minX": 2.6,
+          "maxX": 4.48,
+          "minZ": 2.49,
+          "maxZ": 3.14
+        },
+        {
+          "id": "Cube_102_46",
+          "minX": -3.12,
+          "maxX": -0.86,
+          "minZ": -7.83,
+          "maxZ": -6.01
+        },
+        {
+          "id": "Cube_99_47",
+          "minX": -8.27,
+          "maxX": -7.32,
+          "minZ": -7.93,
+          "maxZ": -6.87
+        },
+        {
+          "id": "Cube_120_48",
+          "minX": -7.29,
+          "maxX": -6.41,
+          "minZ": 2.72,
+          "maxZ": 3.6
+        },
+        {
+          "id": "Cube_129_49",
+          "minX": 4.38,
+          "maxX": 5.04,
+          "minZ": -4.43,
+          "maxZ": -2.55
+        },
+        {
+          "id": "Cube_130_50",
+          "minX": 3.77,
+          "maxX": 5.65,
+          "minZ": -3.81,
+          "maxZ": -3.16
+        },
+        {
+          "id": "Cube_117_51",
+          "minX": 1.09,
+          "maxX": 2.15,
+          "minZ": 6.07,
+          "maxZ": 7.71
+        },
+        {
+          "id": "Cube_123_52",
+          "minX": -2.76,
+          "maxX": -2.1,
+          "minZ": -1.33,
+          "maxZ": 0.54
+        },
+        {
+          "id": "Cube_125_53",
+          "minX": -2.25,
+          "maxX": -1.59,
+          "minZ": -4.43,
+          "maxZ": -2.55
+        },
+        {
+          "id": "Cube_139_54",
+          "minX": -1.15,
+          "maxX": -0.09,
+          "minZ": 6.07,
+          "maxZ": 7.71
+        },
+        {
+          "id": "Cube_91_56",
+          "minX": -8.56,
+          "maxX": 8.6,
+          "minZ": -8.65,
+          "maxZ": -7.19
+        }
+      ],
+      "propInteractions": [
+        {
+          "base": "field_table",
+          "label": "宴会餐桌",
+          "actor": "hina_dress",
+          "stand": {
+            "x": -2.065,
+            "z": 7.17,
+            "yaw": 3.1416
+          },
+          "exitYaw": 0.0,
+          "sequence": {
+            "start": "field_table_start",
+            "ing": "field_table_ing",
+            "end": "field_table_end"
+          }
+        }
+      ],
+      "inspectSpots": [
+        {
+          "id": "zone10_piano",
+          "label": "大礼堂钢琴",
+          "x": -6.81,
+          "z": -4.74,
+          "radius": 0.85,
+          "standX": -6.298,
+          "standZ": -5.631,
+          "faceYaw": -0.524,
+          "action": "interact",
+          "lines": [
+            "一会儿就要在这里为大家演奏小夜曲了…"
+          ]
+        },
+        {
+          "id": "zone10_fountain",
+          "label": "大厅喷泉",
+          "x": 5.38,
+          "z": 7.44,
+          "radius": 0.85,
+          "standX": 5.173,
+          "standZ": 6.68,
+          "faceYaw": 0.26,
+          "action": "interact",
+          "lines": [
+            "华丽的礼堂装饰，今天真是特别的夜晚。"
+          ]
+        }
+      ]
+    }
+  },
+  "presets": [
+    {
+      "id": "official-field833-zone02",
+      "name": "官方 · 探索地图：格黑娜正门大厅",
+      "official": true,
+      "width": 20,
+      "depth": 28,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone02_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field833-zone03",
+      "name": "官方 · 探索地图：风纪委员会资料室",
+      "official": true,
+      "width": 16,
+      "depth": 23,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone03_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": [
+        {
+          "base": "field_bookshelf",
+          "empty": "field_bookshelf",
+          "mount": "floor",
+          "x": 1.4783,
+          "z": -10.0517,
+          "height": 0.0,
+          "yaw": 270
+        }
+      ]
+    },
+    {
+      "id": "official-field833-zone04",
+      "name": "官方 · 探索地图：格黑娜拘留室",
+      "official": true,
+      "width": 16,
+      "depth": 22,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone04_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field833-zone05",
+      "name": "官方 · 探索地图：旧校舍音乐教室（钢琴）",
+      "official": true,
+      "width": 17,
+      "depth": 19,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone05_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": [
+        {
+          "base": "field_piano",
+          "empty": "field_piano",
+          "mount": "floor",
+          "x": 0.6383,
+          "z": 0.59,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "official-field833-zone06",
+      "name": "官方 · 探索地图：格黑娜给食部厨房",
+      "official": true,
+      "width": 21,
+      "depth": 21,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone06_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": [
+        {
+          "base": "field_cat",
+          "empty": "field_cat",
+          "mount": "floor",
+          "x": -0.55,
+          "z": -1.2667,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    },
+    {
+      "id": "official-field833-zone07",
+      "name": "官方 · 探索地图：格黑娜医务室",
+      "official": true,
+      "width": 13,
+      "depth": 22,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone07_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field833-zone08",
+      "name": "官方 · 探索地图：格黑娜中庭花园",
+      "official": true,
+      "width": 28,
+      "depth": 28,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone08_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field833-zone09",
+      "name": "官方 · 探索地图：格黑娜教室",
+      "official": true,
+      "width": 12,
+      "depth": 18,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone09_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-field833-zone10",
+      "name": "官方 · 探索地图：格黑娜派对大礼堂（礼服）",
+      "official": true,
+      "width": 28,
+      "depth": 28,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "field_833_zone10_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hina_dress"
+      ],
+      "items": [
+        {
+          "base": "field_table",
+          "empty": "field_table",
+          "mount": "floor",
+          "x": -4.8067,
+          "z": 11.4967,
+          "height": 0.0,
+          "yaw": 180
+        }
+      ]
+    }
+  ]
+}

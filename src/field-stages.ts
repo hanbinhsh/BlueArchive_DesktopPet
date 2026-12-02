@@ -1,3 +1,5 @@
+import generatedData from './field-stages-generated.json';
+
 export interface FieldObstacle {
   id: string;
   minX: number;
@@ -182,6 +184,7 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
       },
     ],
   },
+  ...((generatedData as unknown as { stages: Record<string, FieldStageSpec> }).stages),
 };
 
 export function getFieldStage(id?: string): FieldStageSpec | undefined {
