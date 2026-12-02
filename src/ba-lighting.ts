@@ -231,6 +231,47 @@ export function isHaloObject(obj: THREE.Object3D | null): boolean {
   return false;
 }
 
+export type FieldLightingPreset = 'night' | 'dim' | 'evening' | 'day';
+
+export interface BaLightOverride {
+  azimuth: number;
+  elevation: number;
+  litTint: [number, number, number];
+  shadowTint: [number, number, number];
+  shadowColor: number;
+}
+
+export function resolveFieldLightingOverride(preset?: FieldLightingPreset): BaLightOverride | undefined {
+  if (preset === 'night') {
+    return {
+      azimuth: 12,
+      elevation: 68,
+      litTint: [0.64, 0.72, 0.94],
+      shadowTint: [0.44, 0.52, 0.78],
+      shadowColor: 0x162246,
+    };
+  }
+  if (preset === 'dim') {
+    return {
+      azimuth: 18,
+      elevation: 64,
+      litTint: [0.78, 0.83, 0.95],
+      shadowTint: [0.58, 0.64, 0.82],
+      shadowColor: 0x223055,
+    };
+  }
+  if (preset === 'evening') {
+    return {
+      azimuth: 64,
+      elevation: 30,
+      litTint: [1.08, 0.84, 0.68],
+      shadowTint: [0.70, 0.66, 0.88],
+      shadowColor: 0x4c386a,
+    };
+  }
+  return undefined;
+}
+
 export function isEligibleForBaToon(material: THREE.Material): material is THREE.MeshBasicMaterial {
   if (!(material instanceof THREE.MeshBasicMaterial)) return false;
   if (isHaloName(material.name)) return false;
@@ -248,6 +289,7 @@ export function isEligibleForBaToon(material: THREE.Material): material is THREE
     ud.BA_fieldOutline ||
     ud.BA_fieldBackdrop ||
     ud.BA_fieldEmissive ||
+    ud.BA_fieldLightmap ||
     ud.BA_additive ||
     ud.BA_maskedFx ||
     ud.BA_stencil?.mode === 'mask'

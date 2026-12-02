@@ -19,7 +19,7 @@ import { updateFxBillboard } from './fx-billboard';
 import { attachPoolWater } from './pool-water';
 import { PlanarMirror } from './mirror-surface';
 import { AudioPlayer } from './audio-player';
-import { attachBaToonLighting,createBaLightUniforms,isHaloObject,lightDirectionFromAngles,resolveCafeDaylight,type BaLightUniforms } from './ba-lighting';
+import { attachBaToonLighting,createBaLightUniforms,isHaloObject,lightDirectionFromAngles,resolveCafeDaylight,type BaLightOverride,type BaLightUniforms } from './ba-lighting';
 type Tracks = {node:number;keys:[number,boolean][]}[];
 const npcFrames=npcFraming as unknown as Record<string,Record<string,ClipFraming>>;
 const isCameraPath=(frame:ClipFraming):frame is CameraFrame[]=>Array.isArray(frame[0]);
@@ -349,17 +349,24 @@ export class SceneView {
   this.audio.begin(audioEvents,s,this.furniture?'furniture':id);
  }
  hold(){this.active.paused=true;this.audio.stop(false);}
- syncBaLight(s:Settings){
+ syncBaLight(s:Settings,lightOverride?:BaLightOverride){
   if(!this.roomCamera)return;
+  if(lightOverride){
+   this.baLight.uBaLightEnabled.value=1;
+   lightDirectionFromAngles(lightOverride.azimuth,lightOverride.elevation,this.baLight.uBaLightDir.value);
+   this.baLight.uBaLitTint.value.set(...lightOverride.litTint);
+   this.baLight.uBaShadowTint.value.set(...lightOverride.shadowTint);
+   return;
+  }
   const dl=resolveCafeDaylight(s);
   this.baLight.uBaLightEnabled.value=s.lighting?1:0;
   lightDirectionFromAngles(dl.azimuth,dl.elevation,this.baLight.uBaLightDir.value);
   this.baLight.uBaLitTint.value.set(...dl.litTint);
   this.baLight.uBaShadowTint.value.set(...dl.shadowTint);
  }
- update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean){
+ update(dt:number,s:Settings,cursor:{x:number;y:number},roaming:number,allowBlink:boolean,lightOverride?:BaLightOverride){
   this.outline?.apply(s.outline,s.outlineWidth,s.furnitureOutline,s.furnitureOutlineWidth,s.outlineStyle);
-  this.syncBaLight(s);
+  this.syncBaLight(s,lightOverride);
   const modelSize=s.viewportManual?Math.max(40,Math.round(s.size*s.modelScale/100)):s.size;
   const footPxPerSec=Math.max(20,this.walkStrideWorld*(modelSize/2)*this.camera.zoom);
   const roamRate=Math.max(0.22,Math.min(2.5,s.roamSpeed/footPxPerSec));

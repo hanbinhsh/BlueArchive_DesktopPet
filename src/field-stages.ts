@@ -56,6 +56,8 @@ export interface FieldStageSpec {
   framingBounds: { min: [number, number, number]; max: [number, number, number] };
   /** Optional unclipped framing bounds for tall/large outdoor landmarks (e.g. Millennium Tower) when auto-expand is enabled. */
   fullFramingBounds?: { min: [number, number, number]; max: [number, number, number] };
+  /** Baked scene time-of-day / ambient lighting preset so characters and interactive props match night/dim exploration stages. */
+  lightingPreset?: 'night' | 'dim' | 'evening' | 'day';
   /** Exploration-stage-specific idle bubble lines (replaces generic cafe chatter on Field maps). */
   idleLines?: string[];
   obstacles: FieldObstacle[];
@@ -73,6 +75,7 @@ export const FIELD_STAGES: Record<string, FieldStageSpec> = {
     spawn: { x: 0.72, z: -1.85, yaw: -Math.PI * 0.2 },
     walkBounds: { minX: -1.32, maxX: 1.32, minZ: -2.70, maxZ: 2.72 },
     framingBounds: { min: [-2.15, -0.25, -3.52], max: [1.65, 3.35, 3.05] },
+    lightingPreset: 'night',
     idleLines: [
       '呼……终于可以稍微喘口气了。',
       '明天的演出筹备，还差一点呢…',

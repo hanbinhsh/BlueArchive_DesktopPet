@@ -3,7 +3,7 @@ import {SceneView} from './scene-view';
 import {FrameClock} from './frame-clock';
 import {CafeVisitors} from './cafe-visitors';
 import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef} from './cafe-layout';
-import {isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight} from './ba-lighting';
+import {isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight,resolveFieldLightingOverride} from './ba-lighting';
 import {getFieldStage,type FieldInspectSpot} from './field-stages';
 import type {Settings,FurnitureCatalogItem} from './shared';
 
@@ -558,11 +558,12 @@ export class CafeScene {
     const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
     const isMirrorOnly=!!mesh.userData.BA_mirrorOnly||mats.some(m=>!!m.userData.BA_mirrorOnly);
     if(isMirrorOnly){mesh.userData.BA_mirrorOnly=true;mesh.userData.BA_auxiliary=true;mesh.visible=false;return;}
-    const skipCast=/room_01|floor|ground|carpet|_ao|BG|shining|Mirror_RT|^light\d*$|^bedside_lamp_glow$|^streetlamp_glow_|^plinth_skirt$|^harbor_water_surface$|^window_sky_backdrop$|_OL$/i.test(mesh.name)||mats.some(m=>!!m.userData.BA_fieldOutline||!!m.userData.BA_fieldBackdrop||!!m.userData.BA_mirrorSurface||!!m.userData.BA_fieldEmissive||!!m.userData.BA_additive);
+    const skipCast=/room_01|floor|ground|carpet|_ao|BG|shining|Mirror_RT|^light\d*$|^bedside_lamp_glow$|^streetlamp_glow_|^plinth_skirt$|^harbor_water_surface$|^window_sky_backdrop$|_OL$/i.test(mesh.name)||mats.some(m=>!!m.userData.BA_fieldOutline||!!m.userData.BA_fieldBackdrop||!!m.userData.BA_mirrorSurface||!!m.userData.BA_fieldEmissive||!!m.userData.BA_additive||!!m.userData.BA_stencil||!!m.userData.BA_clipStencil);
     if(!skipCast&&isShadowCasterMesh(mesh))mesh.castShadow=true;
    });
    p.object.add(source);
    p.object.updateWorldMatrix(true,true);
+   this.setupPortal(p);
    p.box.setFromObject(p.object);
    this.resize();
    return;
@@ -727,23 +728,32 @@ export class CafeScene {
   this.rendering=true;
   try{
   const shadowsOn=!!this.settings.shadows;
+  const stage=getFieldStage(this.layout.fieldStage);
+  const fieldLightOverride=resolveFieldLightingOverride(stage?.lightingPreset);
   const dl=resolveCafeDaylight(this.settings);
   this.renderer.shadowMap.enabled=shadowsOn;
   this.renderer.shadowMap.autoUpdate=false;
   this.sunLight.castShadow=shadowsOn;
-  lightDirectionFromAngles(dl.azimuth,dl.elevation,this.sunLight.position).multiplyScalar(24);
+  lightDirectionFromAngles(fieldLightOverride?.azimuth??dl.azimuth,fieldLightOverride?.elevation??dl.elevation,this.sunLight.position).multiplyScalar(24);
   this.shadowMat.opacity=dl.shadowOpacity;
-  this.shadowMat.color.setHex(dl.shadowColor);
+  this.shadowMat.color.setHex(fieldLightOverride?.shadowColor??dl.shadowColor);
   this.shadowGroup.visible=shadowsOn;
   const bgMat=(this.parts.get('@background')?.object.children[0] as T.Mesh|undefined)?.userData.bgMat as T.ShaderMaterial|undefined;
   if(bgMat?.uniforms.uTint){
    if(this.settings.lighting&&this.settings.cafeLightColor!==false)bgMat.uniforms.uTint.value.set(...dl.bgTint);
    else bgMat.uniforms.uTint.value.set(1,1,1);
   }
-  // Sync daylight & color tint for ALL parts including InstancedMesh room shells (@floor/@left/@right/@corner)
-  for(const p of this.parts.values())p.view?.syncBaLight(this.settings);
-  const views=[...this.parts.values()].map(p=>p.view).filter((v):v is SceneView=>!!v&&!!v.root.parent);
-  for(const v of views)v.update(dt,this.unitSettings(v.character.id),zero,0,false);
+  // Sync daylight & color tint for ALL parts; apply stage lightingPreset to interactive props so night/dim stages match!
+  const views:SceneView[]=[];
+  for(const [id,p] of this.parts.entries()){
+   if(!p.view)continue;
+   const lo=id==='@fieldStage'?undefined:fieldLightOverride;
+   p.view.syncBaLight(this.settings,lo);
+   if(p.view.root.parent){
+    p.view.update(dt,this.unitSettings(p.view.character.id),zero,0,false,lo);
+    views.push(p.view);
+   }
+  }
   if(dt>0)this.visitors.update(dt,zero);
   if(this.fieldMarker&&this.fieldMarker.visible){
    this.fieldMarkerAge+=dt;

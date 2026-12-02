@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '../src/cafe-layout';
 import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-presets';
-import {findFieldPath, getFieldStage, isWalkableOnFieldStage, resolveFieldCollision} from '../src/field-stages';
+import {FIELD_STAGES, findFieldPath, getFieldStage, isWalkableOnFieldStage, resolveFieldCollision} from '../src/field-stages';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
 import * as THREE from 'three';
-import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles, resolveCafeDaylight, sampleDaylightAtHour} from '../src/ba-lighting';
+import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles, resolveCafeDaylight, resolveFieldLightingOverride, sampleDaylightAtHour} from '../src/ba-lighting';
 import {bondRankFromPats, evaluateCafeComfort} from '../src/cafe-comfort';
 import {applyInviteToRoster, currentVisitSlot, rollVisitRoster} from '../src/cafe-visit';
 
@@ -446,4 +446,50 @@ test('centered empty furniture GLBs have zero stray prefab/animation XZ offset',
       }
     }
   }
+});
+
+test('all 26 exploration stages have valid walkable spawns, framing bounds, night lighting presets, and cafeAutoExpandView toggle', () => {
+  const stages = Object.values(FIELD_STAGES);
+  assert.equal(stages.length, 26, 'should include all 26 official exploration maps');
+  for (const st of stages) {
+    assert.ok(st.walkBounds.maxX > st.walkBounds.minX, `${st.id} walkBounds X`);
+    assert.ok(st.walkBounds.maxZ > st.walkBounds.minZ, `${st.id} walkBounds Z`);
+    assert.ok(
+      st.spawn.x >= st.walkBounds.minX && st.spawn.x <= st.walkBounds.maxX &&
+      st.spawn.z >= st.walkBounds.minZ && st.spawn.z <= st.walkBounds.maxZ,
+      `${st.id} spawn must be inside walkBounds`,
+    );
+    assert.ok(
+      st.framingBounds.max[0] > st.framingBounds.min[0] &&
+      st.framingBounds.max[1] > st.framingBounds.min[1] &&
+      st.framingBounds.max[2] > st.framingBounds.min[2],
+      `${st.id} framingBounds must be non-empty`,
+    );
+    for (const spot of st.inspectSpots) {
+      assert.ok(
+        spot.standX >= st.walkBounds.minX && spot.standX <= st.walkBounds.maxX &&
+        spot.standZ >= st.walkBounds.minZ && spot.standZ <= st.walkBounds.maxZ,
+        `${st.id} inspectSpot ${spot.id} stand must be inside walkBounds`,
+      );
+    }
+    for (const prop of st.propInteractions) {
+      assert.ok(
+        prop.stand.x >= st.walkBounds.minX && prop.stand.x <= st.walkBounds.maxX &&
+        prop.stand.z >= st.walkBounds.minZ && prop.stand.z <= st.walkBounds.maxZ,
+        `${st.id} prop ${prop.base} stand must be inside walkBounds`,
+      );
+    }
+  }
+  // Night harbor must keep Niko on concrete quay (never walking into the sea) and apply night ambient lighting
+  const nightHarbor = getFieldStage('field_ex2_zone03_stage')!;
+  assert.equal(nightHarbor.lightingPreset, 'night');
+  assert.ok(nightHarbor.walkBounds.maxX <= 3.0 && nightHarbor.walkBounds.maxZ <= 4.3);
+  assert.equal(isWalkableOnFieldStage(nightHarbor, 8.0, 6.0), false);
+  const nightLight = resolveFieldLightingOverride('night');
+  assert.ok(nightLight && nightLight.litTint[0] < 0.75 && nightLight.litTint[2] > nightLight.litTint[0]);
+  assert.equal(resolveFieldLightingOverride(undefined), undefined);
+
+  // cafeAutoExpandView defaults to true and cleanly toggles to false
+  assert.equal(normalizeSettings({}).cafeAutoExpandView, true);
+  assert.equal(normalizeSettings({cafeAutoExpandView: false}).cafeAutoExpandView, false);
 });

@@ -35,6 +35,7 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：真理部活动室（话筒）',
         'stageName': '真理部活动室（探索场景）',
         'defaultActor': 'seia',
+        'lightingPreset': 'dim',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'skipSubtrees': {'Prop_Field_843_Zone01_Mic'},
         'props': [
@@ -65,6 +66,7 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：千禧年地下安保通道',
         'stageName': '千禧年地下安保通道（探索场景）',
         'defaultActor': 'seia',
+        'lightingPreset': 'dim',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'cropBox': (-12.5, 12.5, -13.5, 13.5),
         'inspectHints': [
@@ -81,6 +83,7 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：千禧年监控控制室',
         'stageName': '千禧年监控控制室（探索场景）',
         'defaultActor': 'seia',
+        'lightingPreset': 'dim',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'inspectHints': [
             ('gate', '安保闸门', '多重认证闸门，看来通往核心区域。'),
@@ -96,6 +99,7 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：千禧年服务器机房',
         'stageName': '千禧年服务器机房（探索场景）',
         'defaultActor': 'seia',
+        'lightingPreset': 'dim',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_843_Zone04_bg'},
         'skipPrefix': ('Cloud',),
         'inspectHints': [
@@ -207,14 +211,17 @@ EXTRA_ZONES = [
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_843_Zone11_BG_01', 'Field_843_Zone08_06_01', 'Field_843_Zone08_06_02', 'Field_843_Zone08_09'},
         'skipPrefix': ('Cloud',),
         'autoFloorY': True,
-        'windowBackdrop': {
-            'textureName': 'field_843_zone08_06_out',
-            'x': -4.22,
-            'y0': 0.50,
-            'y1': 4.18,
-            'z0': -4.85,
-            'z1': 5.35,
-        },
+        'windowBackdrops': [
+            {
+                'textureName': 'field_843_zone08_06_out',
+                'axis': 'x',
+                'x': -4.22,
+                'y0': 0.50,
+                'y1': 4.18,
+                'z0': -4.85,
+                'z1': 5.35,
+            },
+        ],
         'inspectHints': [
             ('zone08_02', '高空观测台', '从这里可以俯瞰整个千禧年博览会园区。'),
         ],
@@ -228,10 +235,35 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：千禧年博览会主中庭（莉音机器人）',
         'stageName': '千禧年博览会主中庭（探索场景）',
         'defaultActor': 'seia',
-        'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone09_bg_01', 'Filed_843_Zone09_cover', 'Filed_843_Zone09_window_01_temp'},
+        'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone09_bg_01', 'Filed_843_Zone09_cover', 'Filed_843_Zone09_window_01_temp', 'Text_01', 'Text_02'},
         'skipSubtrees': {'Prop_Field_843_Zone07_VendingMachine'},
         'originOverride': (0.0, 0.0, 12.0),
         'cropBox': (-13.5, 13.5, -14.5, 14.5),
+        'windowBackdrops': [
+            {
+                'textureName': 'Field_843_Zone09_bg_01',
+                'axis': 'z',
+                'z': -13.52,
+                'x0': -5.95,
+                'x1': 6.12,
+                'y0': 0.07,
+                'y1': 5.27,
+            },
+        ],
+        # Portal-occlude the 2 recessed doorway corridors sticking behind the left atrium wall
+        # so they are ONLY visible when looking inward through the doorway openings!
+        'portalCorridors': {
+            'rules': [
+                {'mesh': 'Filed_843_Zone09_wall_01_02', 'maxX': -6.62, 'maxY': 2.25},
+                {'mesh': 'Filed_843_Zone09_wall_01_04', 'maxX': -8.82, 'minY': 2.15},
+            ],
+            'holes': [
+                {'x': -6.56, 'y0': 0.02, 'y1': 2.15, 'z0': -12.60, 'z1': -8.85},
+                {'x': -6.56, 'y0': 0.02, 'y1': 2.15, 'z0': -0.62, 'z1': 2.69},
+                {'x': -8.78, 'y0': 2.22, 'y1': 4.55, 'z0': -10.35, 'z1': -8.80},
+                {'x': -8.78, 'y0': 2.22, 'y1': 4.55, 'z0': 1.18, 'z1': 2.74},
+            ],
+        },
         'props': [
             {
                 'base': 'field_vending01',
@@ -275,6 +307,26 @@ EXTRA_ZONES = [
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'originOverride': (-2.0, 0.0, 10.0),
         'cropBox': (-13.5, 13.5, -14.0, 14.0),
+        'windowBackdrops': [
+            {
+                'textureName': 'field_843_zone08_06_out',
+                'axis': 'x',
+                'x': -11.45,
+                'y0': 3.55,
+                'y1': 7.75,
+                'z0': -11.25,
+                'z1': 12.15,
+            },
+            {
+                'textureName': 'field_843_zone08_06_out',
+                'axis': 'z',
+                'z': -11.95,
+                'x0': -11.35,
+                'x1': 10.35,
+                'y0': 3.55,
+                'y1': 7.75,
+            },
+        ],
         'props': [
             {
                 'base': 'field_riosbot',
@@ -305,7 +357,27 @@ EXTRA_ZONES = [
         'defaultActor': 'seia',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_843_Zone11_BG_01'},
         'skipSubtrees': {'Prop_Field_843_Zone11_GymBall', 'Prop_Field_843_Zone07_VendingMachine'},
-        'walkBoundsOverride': {'minX': -2.05, 'maxX': 3.10, 'minZ': -4.15, 'maxZ': 4.60},
+        'walkBoundsOverride': {'minX': -1.95, 'maxX': 2.95, 'minZ': -4.10, 'maxZ': 4.55},
+        'windowBackdrops': [
+            {
+                'textureName': 'field_843_zone08_06_out',
+                'axis': 'x',
+                'x': -4.18,
+                'y0': 0.25,
+                'y1': 4.45,
+                'z0': -5.35,
+                'z1': 5.20,
+            },
+            {
+                'textureName': 'field_843_zone08_06_out',
+                'axis': 'z',
+                'z': -5.58,
+                'x0': -4.10,
+                'x1': 3.65,
+                'y0': 0.25,
+                'y1': 4.45,
+            },
+        ],
         'extraObstacles': [
             {'id': 'gym_benchpress', 'minX': -1.15, 'maxX': 0.25, 'minZ': -4.85, 'maxZ': 1.48},
             {'id': 'gym_vending', 'minX': 1.90, 'maxX': 3.15, 'minZ': -4.55, 'maxZ': -3.55},
@@ -352,6 +424,7 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：特别调查据点（室内）',
         'stageName': '特别调查据点（探索场景）',
         'defaultActor': 'np0283',
+        'lightingPreset': 'dim',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'inspectHints': [
             ('cabinet', '调查档案柜', '整整齐齐收录着行动记录和联络资料。'),
@@ -367,16 +440,24 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：港湾渔港码头 · 白天（长椅 & 小猫）',
         'stageName': '港湾渔港码头 · 白天（探索场景）',
         'defaultActor': 'np0283',
-        'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
+        'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06', 'field_ex2_zone02_floor02'},
         'skipSubtrees': {'Prop_Field_Ex2_Zone02_bench_All'},
         'originOverride': (0.0, 0.0, -1.0),
-        'cropBox': (-12.5, 12.5, -10.5, 10.5),
+        'cropBox': (-12.5, 19.5, -10.5, 13.8),
+        'strictCropProps': True,
+        'walkBoundsOverride': {'minX': -11.2, 'maxX': 2.85, 'minZ': -9.2, 'maxZ': 4.10},
+        'extraObstacles': [
+            {'id': 'harbor_streetlamp', 'minX': -2.25, 'maxX': -1.45, 'minZ': 0.15, 'maxZ': 0.85},
+            {'id': 'harbor_bench', 'minX': -1.35, 'maxX': -0.15, 'minZ': 0.10, 'maxZ': 0.90},
+        ],
         'harborWater': {
             'y': -2.89,
-            'x0': -12.5, 'x1': 12.5,
-            'z0': -10.5, 'z1': 10.5,
-            'color': [0.08, 0.56, 0.90, 0.80],
-            'foamColor': [0.55, 0.84, 0.98],
+            'skirtBottom': -3.95,
+            'x0': -12.5, 'x1': 19.5,
+            'z0': -10.5, 'z1': 13.8,
+            'color': [0.09, 0.50, 0.84, 1.0],
+            'foamColor': [0.58, 0.86, 0.99],
+            'skirtColor': [0.05, 0.30, 0.56, 1.0],
         },
         'props': [
             {
@@ -418,17 +499,26 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：港湾渔港码头 · 夜晚（长椅 & 小猫）',
         'stageName': '港湾渔港码头 · 夜晚（探索场景）',
         'defaultActor': 'np0283',
-        'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
+        'lightingPreset': 'night',
+        'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06', 'field_ex2_zone02_floor02'},
         'skipPrefix': ('fog_',),
         'skipSubtrees': {'Prop_Field_Ex2_Zone02_bench_All'},
         'originOverride': (0.0, 0.0, -1.0),
-        'cropBox': (-12.5, 12.5, -10.5, 10.5),
+        'cropBox': (-12.5, 19.5, -10.5, 13.8),
+        'strictCropProps': True,
+        'walkBoundsOverride': {'minX': -11.2, 'maxX': 2.85, 'minZ': -9.2, 'maxZ': 4.10},
+        'extraObstacles': [
+            {'id': 'harbor_streetlamp', 'minX': -2.25, 'maxX': -1.45, 'minZ': 0.15, 'maxZ': 0.85},
+            {'id': 'harbor_bench', 'minX': -1.35, 'maxX': -0.15, 'minZ': 0.10, 'maxZ': 0.90},
+        ],
         'harborWater': {
             'y': -2.89,
-            'x0': -12.5, 'x1': 12.5,
-            'z0': -10.5, 'z1': 10.5,
-            'color': [0.05, 0.19, 0.42, 0.84],
+            'skirtBottom': -3.95,
+            'x0': -12.5, 'x1': 19.5,
+            'z0': -10.5, 'z1': 13.8,
+            'color': [0.05, 0.16, 0.36, 1.0],
             'foamColor': [0.22, 0.44, 0.72],
+            'skirtColor': [0.03, 0.09, 0.22, 1.0],
         },
         'lampGlows': [
             {'pos': (-2.70, 3.04, 0.48), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
@@ -475,6 +565,7 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：港湾物流仓库',
         'stageName': '港湾物流仓库（探索场景）',
         'defaultActor': 'np0283',
+        'lightingPreset': 'night',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_ex2_zone04_skybox'},
         'originOverride': (1.0, 0.0, 22.0),
         'cropBox': (-12.5, 12.5, -13.5, 13.5),
@@ -492,6 +583,7 @@ EXTRA_ZONES = [
         'name': '官方 · 探索地图：特别调查据点 · 夜间',
         'stageName': '特别调查据点 · 夜间（探索场景）',
         'defaultActor': 'np0283',
+        'lightingPreset': 'night',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'Field_843_Zone10_wall_06'},
         'inspectHints': [
             ('cabinet', '夜间档案柜', '夜深了，再整理完最后一份简报就休息吧。'),
@@ -936,9 +1028,27 @@ def main():
 
             src_b = flt_map.get('_SrcBlend', 1.0)
             dst_b = flt_map.get('_DstBlend', 0.0)
+            zwrite_off = (flt_map.get('_ZWrite_Mode', 1.0) == 0.0) or (flt_map.get('_ZWrite', 1.0) == 0.0)
+            is_fx_mat = nl.startswith('fx_mat_') or nl.startswith('fx_')
             is_cutout = bool(flt_map.get('_AlphaClip', 0.0) or flt_map.get('_AlphaClipEnable', 0.0) or '_ENV_CUTOUT_MODE' in kw or '_ALPHATEST_ON' in kw)
-            is_blend = bool((src_b == 5.0 and dst_b in (1.0, 10.0)) or '_ENV_ALPHA_MODE' in kw or 'alpha' in nl or '_ao' in nl or 'shining' in nl or 'glass' in nl or 'water' in nl)
-            is_add = bool((src_b in (1.0, 5.0) and dst_b == 1.0) or 'shining' in nl or ('light' in nl and is_blend))
+            is_blend = bool(
+                (src_b == 5.0 and dst_b in (1.0, 10.0))
+                or zwrite_off
+                or is_fx_mat
+                or base_col[3] < 0.92
+                or '_ENV_ALPHA_MODE' in kw
+                or 'alpha' in nl
+                or '_ao' in nl
+                or 'shining' in nl
+                or 'glass' in nl
+                or 'water' in nl
+            )
+            is_add = bool(
+                (src_b in (1.0, 5.0) and dst_b == 1.0)
+                or (is_fx_mat and (zwrite_off or base_col[3] < 0.5))
+                or 'shining' in nl
+                or ('light' in nl and is_blend)
+            )
 
             if mat_is_ol:
                 oc = col_map.get('_OutlineTint', col_map.get('_Color', [0.22, 0.20, 0.22, 1.0]))
@@ -948,12 +1058,14 @@ def main():
             elif is_add:
                 alpha_mode = 'BLEND'
                 double_sided = True
-                base_col[3] = 0.26 if base_col[3] < 0.05 else min(0.45, base_col[3])
+                base_col[3] = 0.22 if base_col[3] < 0.05 else min(0.45, base_col[3])
                 extras['BA_additive'] = True
                 extras['BA_depthWrite'] = False
                 extras['BA_fieldEmissive'] = True
-            elif is_hdr or 'light' in nl or 'glow' in nl or 'emiss' in nl or '_emi' in nl or 'display' in nl or 'hologram' in nl:
-                if '_emi' in nl and '_EmissionTex' in tex_map:
+            elif is_hdr or 'light' in nl or 'glow' in nl or 'emiss' in nl or nl.endswith('_emi') or nl.endswith('_emi+') or 'display' in nl or 'hologram' in nl:
+                # Only use _EmissionTex on dedicated night-bulb submeshes (_emi / _emi+) or when _MainTex is absent;
+                # NEVER overwrite _MainTex on structural atlases like field_843_zone02_atlas_emission_blue!
+                if (tex_idx is None or nl.endswith('_emi') or nl.endswith('_emi+')) and '_EmissionTex' in tex_map:
                     try:
                         eobj = deref_pptr(mo.assets_file, tex_map['_EmissionTex'])
                         if eobj is not None:
@@ -1015,6 +1127,23 @@ def main():
         overall_min = np.array([1e9, 1e9, 1e9])
         overall_max = np.array([-1e9, -1e9, -1e9])
         inspect_candidates = []
+        portal_cfg = zcfg.get('portalCorridors')
+        portal_rules = {r['mesh']: r for r in portal_cfg['rules']} if portal_cfg else {}
+        portal_mat_cache = {}
+        portal_interior_prims = []
+
+        def get_portal_material(base_midx):
+            if base_midx in portal_mat_cache:
+                return portal_mat_cache[base_midx]
+            mcopy = copy.deepcopy(materials[base_midx])
+            mcopy['name'] = mcopy['name'] + '__portal'
+            ex = dict(mcopy.get('extras', {}))
+            ex['BA_clipStencil'] = 7
+            mcopy['extras'] = ex
+            pidx = len(materials)
+            materials.append(mcopy)
+            portal_mat_cache[base_midx] = pidx
+            return pidx
 
         for o in sf.objects.values():
             if o.type.name != 'GameObject':
@@ -1060,9 +1189,33 @@ def main():
             lm_st = getattr(mr, 'm_LightmapTilingOffset', None)
             use_lm = (lm_idx in lm_tex_indices and uv1 is not None and lm_st is not None and not is_outline_name(go.m_Name))
 
+            # Pre-compute whole-GameObject XZ bounds so strictCropProps never splits multi-submesh props
+            if crop_box and strict_crop_props:
+                cx0, cx1, cz0, cz1 = crop_box
+                whole_min = np.array([1e9, 1e9, 1e9])
+                whole_max = np.array([-1e9, -1e9, -1e9])
+                for mat_slot, sm_i in enumerate(sub_indices):
+                    if sm_i >= len(submeshes) or mat_slot >= len(mr.m_Materials):
+                        continue
+                    raw_idx = submeshes[sm_i]
+                    if len(raw_idx) < 3:
+                        continue
+                    u = np.unique(raw_idx)
+                    pw = (np.hstack([pos[u].astype(np.float64), np.ones((len(u), 1))]) @ wm.T)[:, :3]
+                    pg = np.column_stack([pw[:, 0] - OX, pw[:, 1] - OY, OZ - pw[:, 2]])
+                    whole_min = np.minimum(whole_min, pg.min(axis=0))
+                    whole_max = np.maximum(whole_max, pg.max(axis=0))
+                if whole_min[0] < 1e8:
+                    is_giant_obj = (whole_max[0] - whole_min[0]) > 26 or (whole_max[2] - whole_min[2]) > 26
+                    if not is_giant_obj:
+                        if (whole_min[0] < cx0 - 0.35 or whole_max[0] > cx1 + 0.35 or
+                            whole_min[2] < cz0 - 0.35 or whole_max[2] > cz1 + 0.35):
+                            continue
+
             prims = []
             obj_min = np.array([1e9, 1e9, 1e9])
             obj_max = np.array([-1e9, -1e9, -1e9])
+            prule = portal_rules.get(go.m_Name)
             for mat_slot, sm_i in enumerate(sub_indices):
                 if sm_i >= len(submeshes) or mat_slot >= len(mr.m_Materials):
                     continue
@@ -1098,12 +1251,6 @@ def main():
                             p_g[:, 2].min() < cz0 - 0.35 or p_g[:, 2].max() > cz1 + 0.35):
                             continue
 
-                obj_min = np.minimum(obj_min, p_g.min(axis=0))
-                obj_max = np.maximum(obj_max, p_g.max(axis=0))
-                if not is_outline_name(go.m_Name) and 'bg' not in go.m_Name.lower() and 'sky' not in go.m_Name.lower():
-                    overall_min = np.minimum(overall_min, p_g.min(axis=0))
-                    overall_max = np.maximum(overall_max, p_g.max(axis=0))
-
                 if nrm is not None:
                     n_u = nrm[uniq].astype(np.float64)
                     nm3 = np.linalg.inv(wm[:3, :3]).T if not is_batched else np.eye(3)
@@ -1121,29 +1268,64 @@ def main():
                 tris = inv.astype(np.uint32).reshape(-1, 3)
                 if det > 0:
                     tris = tris[:, [0, 2, 1]]
-                idx_flat = tris.reshape(-1)
-                total_tris += len(tris)
 
-                attrs = {'POSITION': add_accessor(p_g, 5126, 'VEC3', 34962, include_minmax=True)}
-                if n_g is not None:
-                    attrs['NORMAL'] = add_accessor(n_g, 5126, 'VEC3', 34962)
+                t0_all = None
                 if uv0 is not None:
-                    t0 = uv0[uniq].astype(np.float32).copy()
-                    t0[:, 1] = 1.0 - t0[:, 1]
-                    attrs['TEXCOORD_0'] = add_accessor(t0, 5126, 'VEC2', 34962)
+                    t0_all = uv0[uniq].astype(np.float32).copy()
+                    t0_all[:, 1] = 1.0 - t0_all[:, 1]
+                t1_all = None
                 if use_lm:
-                    t1 = uv1[uniq].astype(np.float32).copy()
+                    t1_all = uv1[uniq].astype(np.float32).copy()
                     if not is_batched:
-                        t1[:, 0] = t1[:, 0] * lm_st.x + lm_st.z
-                        t1[:, 1] = t1[:, 1] * lm_st.y + lm_st.w
-                    t1[:, 1] = 1.0 - t1[:, 1]
-                    attrs['TEXCOORD_1'] = add_accessor(t1, 5126, 'VEC2', 34962)
+                        t1_all[:, 0] = t1_all[:, 0] * lm_st.x + lm_st.z
+                        t1_all[:, 1] = t1_all[:, 1] * lm_st.y + lm_st.w
+                    t1_all[:, 1] = 1.0 - t1_all[:, 1]
 
-                if len(uniq) < 65535:
-                    idx_acc = add_accessor(idx_flat.astype(np.uint16), 5123, 'SCALAR', 34963)
+                def emit_prim(sub_tris, mat_idx_use, update_bounds=True):
+                    nonlocal obj_min, obj_max, overall_min, overall_max, total_tris
+                    if len(sub_tris) == 0:
+                        return None
+                    sub_u, sub_inv = np.unique(sub_tris.reshape(-1), return_inverse=True)
+                    sp_g = p_g[sub_u]
+                    if update_bounds:
+                        obj_min = np.minimum(obj_min, sp_g.min(axis=0))
+                        obj_max = np.maximum(obj_max, sp_g.max(axis=0))
+                        if not is_outline_name(go.m_Name) and 'bg' not in go.m_Name.lower() and 'sky' not in go.m_Name.lower():
+                            overall_min = np.minimum(overall_min, sp_g.min(axis=0))
+                            overall_max = np.maximum(overall_max, sp_g.max(axis=0))
+                    total_tris += len(sub_tris)
+                    attrs = {'POSITION': add_accessor(sp_g, 5126, 'VEC3', 34962, include_minmax=True)}
+                    if n_g is not None:
+                        attrs['NORMAL'] = add_accessor(n_g[sub_u], 5126, 'VEC3', 34962)
+                    if t0_all is not None:
+                        attrs['TEXCOORD_0'] = add_accessor(t0_all[sub_u], 5126, 'VEC2', 34962)
+                    if t1_all is not None:
+                        attrs['TEXCOORD_1'] = add_accessor(t1_all[sub_u], 5126, 'VEC2', 34962)
+                    idx_f = sub_inv.astype(np.uint16 if len(sub_u) < 65535 else np.uint32)
+                    idx_a = add_accessor(idx_f, 5123 if len(sub_u) < 65535 else 5125, 'SCALAR', 34963)
+                    return {'attributes': attrs, 'indices': idx_a, 'material': mat_idx_use}
+
+                if prule is not None:
+                    tp = p_g[tris]
+                    tcx = tp[:, :, 0].mean(axis=1)
+                    tcy = tp[:, :, 1].mean(axis=1)
+                    mask_portal = tcx < prule['maxX']
+                    if 'maxY' in prule:
+                        mask_portal &= (tcy <= prule['maxY'])
+                    if 'minY' in prule:
+                        mask_portal &= (tcy >= prule['minY'])
+                    solid_tris = tris[~mask_portal]
+                    port_tris = tris[mask_portal]
+                    pr_s = emit_prim(solid_tris, midx, update_bounds=True)
+                    if pr_s is not None:
+                        prims.append(pr_s)
+                    pr_p = emit_prim(port_tris, get_portal_material(midx), update_bounds=False)
+                    if pr_p is not None:
+                        portal_interior_prims.append(pr_p)
                 else:
-                    idx_acc = add_accessor(idx_flat.astype(np.uint32), 5125, 'SCALAR', 34963)
-                prims.append({'attributes': attrs, 'indices': idx_acc, 'material': midx})
+                    pr_s = emit_prim(tris, midx, update_bounds=True)
+                    if pr_s is not None:
+                        prims.append(pr_s)
 
             if prims:
                 mesh_idx = len(meshes)
@@ -1155,41 +1337,99 @@ def main():
                 if not is_outline_name(go.m_Name):
                     inspect_candidates.append((go.m_Name, (obj_min + obj_max) / 2.0))
 
-        # Optional window exterior backdrop clipped neatly to exact window frame (e.g. Field_843_Zone08 classroom sky)
-        wbg = zcfg.get('windowBackdrop')
-        if wbg:
-            # Find the official exterior texture from the scene's _out material
-            w_tex_idx = None
-            for o in sf.objects.values():
-                if o.type.name == 'MeshRenderer':
-                    mr = o.read()
-                    for mp in mr.m_Materials:
-                        if mp.path_id:
-                            try:
-                                mo = mp.deref()
-                                tt = mo.read_typetree()
-                                if tt.get('m_Name', '') == wbg['textureName']:
-                                    sp = tt.get('m_SavedProperties', {})
-                                    for k, v in sp.get('m_TexEnvs', []):
-                                        if k == '_MainTex' and v['m_Texture']['m_PathID']:
-                                            tobj = deref_pptr(mo.assets_file, v['m_Texture'])
-                                            if tobj is not None:
-                                                w_tex_idx = add_texture_from_unity(tobj.read())
-                            except Exception:
-                                pass
-            if w_tex_idx is not None:
-                wx = wbg['x']
-                wy0, wy1 = wbg['y0'], wbg['y1']
-                wz0, wz1 = wbg['z0'], wbg['z1']
-                verts = np.array([
-                    [wx, wy0, wz0], [wx, wy0, wz1], [wx, wy1, wz1], [wx, wy1, wz0],
+        # Emit recessed portal corridors & doorway mask quads (e.g. Field_843_Zone09 2 protruding grey corridors)
+        if portal_cfg and portal_interior_prims:
+            pm_idx = len(meshes)
+            meshes.append({'name': 'corridor_portal_interior', 'primitives': portal_interior_prims})
+            pn_idx = len(nodes)
+            nodes.append({'name': 'corridor_portal_interior', 'mesh': pm_idx})
+            root_children.append(pn_idx)
+
+            hole_mat_idx = len(materials)
+            materials.append({
+                'name': f'{zcfg["zone"]}_corridor_portal_mask',
+                'pbrMetallicRoughness': {'baseColorFactor': [1.0, 1.0, 1.0, 1.0], 'metallicFactor': 0.0, 'roughnessFactor': 1.0},
+                'extensions': {'KHR_materials_unlit': {}},
+                'alphaMode': 'OPAQUE',
+                'doubleSided': False,
+                'extras': {'BA_stencil': {'mode': 'mask', 'ref': 7, 'order': 1}},
+            })
+            for hi, hole in enumerate(portal_cfg.get('holes', [])):
+                hx = float(hole['x'])
+                hy0, hy1 = float(hole['y0']), float(hole['y1'])
+                hz0, hz1 = float(hole['z0']), float(hole['z1'])
+                # +X facing doorway quad so front-face culling passes when viewed from camera (+X, +Y, +Z)
+                hverts = np.array([
+                    [hx, hy0, hz1], [hx, hy0, hz0], [hx, hy1, hz0], [hx, hy1, hz1],
                 ], dtype=np.float32)
-                norms = np.array([[1, 0, 0]] * 4, dtype=np.float32)
+                hnorms = np.array([[1, 0, 0]] * 4, dtype=np.float32)
+                hidxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
+                hm_idx = len(meshes)
+                meshes.append({
+                    'name': f'corridor_portal_hole_{hi}',
+                    'primitives': [{
+                        'attributes': {
+                            'POSITION': add_accessor(hverts, 5126, 'VEC3', 34962, include_minmax=True),
+                            'NORMAL': add_accessor(hnorms, 5126, 'VEC3', 34962),
+                        },
+                        'indices': add_accessor(hidxs, 5123, 'SCALAR', 34963),
+                        'material': hole_mat_idx,
+                    }],
+                })
+                hn_idx = len(nodes)
+                nodes.append({'name': f'corridor_portal_hole_{hi}', 'mesh': hm_idx})
+                root_children.append(hn_idx)
+
+        # Optional exterior window backdrops clipped strictly to exact window frames (multi-wall & cross-CAB lookup)
+        wbgs = zcfg.get('windowBackdrops') or ([zcfg['windowBackdrop']] if zcfg.get('windowBackdrop') else [])
+        for wi, wbg in enumerate(wbgs):
+            w_tex_idx = None
+            target_mat_name = wbg['textureName']
+            search_files = [sf] + [f for fn, f in bf.files.items() if fn != zcfg['cab'] and hasattr(f, 'objects')]
+            for cand_sf in search_files:
+                for o in cand_sf.objects.values():
+                    if o.type.name == 'MeshRenderer':
+                        mr = o.read()
+                        for mp in mr.m_Materials:
+                            if mp.path_id:
+                                try:
+                                    mo = mp.deref()
+                                    tt = mo.read_typetree()
+                                    if tt.get('m_Name', '') == target_mat_name:
+                                        sp = tt.get('m_SavedProperties', {})
+                                        for k, v in sp.get('m_TexEnvs', []):
+                                            if k == '_MainTex' and v['m_Texture']['m_PathID']:
+                                                tobj = deref_pptr(mo.assets_file, v['m_Texture'])
+                                                if tobj is not None:
+                                                    w_tex_idx = add_texture_from_unity(tobj.read())
+                                except Exception:
+                                    pass
+                        if w_tex_idx is not None:
+                            break
+                if w_tex_idx is not None:
+                    break
+            if w_tex_idx is not None:
+                axis = wbg.get('axis', 'x')
+                wy0, wy1 = float(wbg['y0']), float(wbg['y1'])
+                if axis == 'z':
+                    wz = float(wbg['z'])
+                    wx0, wx1 = float(wbg['x0']), float(wbg['x1'])
+                    verts = np.array([
+                        [wx0, wy0, wz], [wx1, wy0, wz], [wx1, wy1, wz], [wx0, wy1, wz],
+                    ], dtype=np.float32)
+                    norms = np.array([[0, 0, 1]] * 4, dtype=np.float32)
+                else:
+                    wx = float(wbg['x'])
+                    wz0, wz1 = float(wbg['z0']), float(wbg['z1'])
+                    verts = np.array([
+                        [wx, wy0, wz0], [wx, wy0, wz1], [wx, wy1, wz1], [wx, wy1, wz0],
+                    ], dtype=np.float32)
+                    norms = np.array([[1, 0, 0]] * 4, dtype=np.float32)
                 uvs = np.array([[0.05, 0.85], [0.95, 0.85], [0.95, 0.12], [0.05, 0.12]], dtype=np.float32)
                 idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
                 wmat_idx = len(materials)
                 materials.append({
-                    'name': f'{zcfg["zone"]}_window_sky',
+                    'name': f'{zcfg["zone"]}_window_sky_{wi}',
                     'pbrMetallicRoughness': {
                         'baseColorFactor': [1.0, 1.0, 1.0, 1.0],
                         'baseColorTexture': {'index': w_tex_idx},
@@ -1215,13 +1455,12 @@ def main():
                     }],
                 })
                 wn_idx = len(nodes)
-                nodes.append({'name': 'window_sky_backdrop', 'mesh': wm_idx})
+                nodes.append({'name': f'window_sky_backdrop_{wi}', 'mesh': wm_idx})
                 root_children.append(wn_idx)
 
-        # Optional translucent harbor ocean surface at exact official waterline (Field_Ex2_Zone02/Zone03)
+        # Optional harbor ocean block at exact official waterline (Field_Ex2_Zone02/Zone03)
         hw = zcfg.get('harborWater')
         if hw:
-            # Generate subtle procedural wave-ripple ocean texture matching official _SeaColor & _FoamColor
             res = 256
             yy, xx = np.mgrid[0:res, 0:res]
             u = xx / res * math.tau
@@ -1231,7 +1470,8 @@ def main():
             sc = np.array(hw['color'][:3], dtype=np.float32)
             fc = np.array(hw['foamColor'], dtype=np.float32)
             rgb = np.clip(sc[None, None, :] * (0.88 + 0.22 * wave[:, :, None]) + (fc - sc)[None, None, :] * sparkle[:, :, None] * 0.65, 0.0, 1.0)
-            alpha = np.full((res, res, 1), hw['color'][3], dtype=np.float32)
+            alpha_val = float(hw['color'][3])
+            alpha = np.full((res, res, 1), alpha_val, dtype=np.float32)
             rgba = np.clip(np.concatenate([rgb, alpha], axis=2) * 255.0, 0, 255).astype(np.uint8)
             bio = io.BytesIO()
             Image.fromarray(rgba, 'RGBA').save(bio, format='PNG', optimize=True)
@@ -1241,14 +1481,15 @@ def main():
             wtex = len(textures)
             textures.append({'sampler': 0, 'source': wimg, 'name': f'{zcfg["zone"]}_harbor_water'})
 
-            wy = hw['y']
-            x0, x1, z0, z1 = hw['x0'], hw['x1'], hw['z0'], hw['z1']
+            wy = float(hw['y'])
+            x0, x1, z0, z1 = float(hw['x0']), float(hw['x1']), float(hw['z0']), float(hw['z1'])
             verts = np.array([
                 [x0, wy, z0], [x0, wy, z1], [x1, wy, z1], [x1, wy, z0],
             ], dtype=np.float32)
             norms = np.array([[0, 1, 0]] * 4, dtype=np.float32)
-            uvs = np.array([[0, 0], [0, 6], [6, 6], [6, 0]], dtype=np.float32)
+            uvs = np.array([[0, 0], [0, 7], [7, 7], [7, 0]], dtype=np.float32)
             idxs = np.array([0, 1, 2, 0, 2, 3], dtype=np.uint16)
+            is_opaque_water = alpha_val >= 0.99
             wmat_idx = len(materials)
             materials.append({
                 'name': f'{zcfg["zone"]}_harbor_water',
@@ -1259,9 +1500,9 @@ def main():
                     'roughnessFactor': 1.0,
                 },
                 'extensions': {'KHR_materials_unlit': {}},
-                'alphaMode': 'BLEND',
+                'alphaMode': 'OPAQUE' if is_opaque_water else 'BLEND',
                 'doubleSided': True,
-                'extras': {'BA_depthWrite': False, 'BA_fieldEmissive': True},
+                'extras': {'BA_fieldEmissive': True} if is_opaque_water else {'BA_depthWrite': False, 'BA_fieldEmissive': True},
             })
             wm_idx = len(meshes)
             meshes.append({
@@ -1279,6 +1520,56 @@ def main():
             wn_idx = len(nodes)
             nodes.append({'name': 'harbor_water_surface', 'mesh': wm_idx})
             root_children.append(wn_idx)
+            overall_min = np.minimum(overall_min, np.array([x0, wy, z0]))
+            overall_max = np.maximum(overall_max, np.array([x1, wy, z1]))
+
+            # Matching deep-water side skirt so the harbor reads as a clean 3D diorama ocean block (no seabed peeking!)
+            if 'skirtBottom' in hw:
+                sy0 = float(hw['skirtBottom'])
+                sverts = np.array([
+                    [x0, sy0, z1], [x1, sy0, z1], [x1, wy, z1], [x0, wy, z1],
+                    [x1, sy0, z0], [x0, sy0, z0], [x0, wy, z0], [x1, wy, z0],
+                    [x1, sy0, z1], [x1, sy0, z0], [x1, wy, z0], [x1, wy, z1],
+                    [x0, sy0, z0], [x0, sy0, z1], [x0, wy, z1], [x0, wy, z0],
+                ], dtype=np.float32)
+                snorms = np.array([
+                    *([[0, 0, 1]] * 4), *([[0, 0, -1]] * 4), *([[1, 0, 0]] * 4), *([[-1, 0, 0]] * 4),
+                ], dtype=np.float32)
+                sidxs = np.array([
+                    0, 1, 2, 0, 2, 3,
+                    4, 5, 6, 4, 6, 7,
+                    8, 9, 10, 8, 10, 11,
+                    12, 13, 14, 12, 14, 15,
+                ], dtype=np.uint16)
+                smat_idx = len(materials)
+                materials.append({
+                    'name': f'{zcfg["zone"]}_harbor_water_skirt',
+                    'pbrMetallicRoughness': {
+                        'baseColorFactor': hw.get('skirtColor', [0.04, 0.22, 0.45, 1.0]),
+                        'metallicFactor': 0.0,
+                        'roughnessFactor': 1.0,
+                    },
+                    'extensions': {'KHR_materials_unlit': {}},
+                    'alphaMode': 'OPAQUE',
+                    'doubleSided': False,
+                    'extras': {'BA_fieldOutline': True},
+                })
+                sm_idx = len(meshes)
+                meshes.append({
+                    'name': 'plinth_skirt',
+                    'primitives': [{
+                        'attributes': {
+                            'POSITION': add_accessor(sverts, 5126, 'VEC3', 34962, include_minmax=True),
+                            'NORMAL': add_accessor(snorms, 5126, 'VEC3', 34962),
+                        },
+                        'indices': add_accessor(sidxs, 5123, 'SCALAR', 34963),
+                        'material': smat_idx,
+                    }],
+                })
+                sn_idx = len(nodes)
+                nodes.append({'name': 'plinth_skirt', 'mesh': sm_idx})
+                root_children.append(sn_idx)
+                overall_min = np.minimum(overall_min, np.array([x0, sy0, z0]))
 
         # Optional night streetlamp Bloom halos & soft ground light pools (Field_Ex2_Zone03)
         for gi, lg in enumerate(zcfg.get('lampGlows', [])):
@@ -1496,16 +1787,11 @@ def main():
             })
 
         sp_x, sp_z = nearest_walkable_py(walk_bounds, obstacles, 0.0, 0.0)
-        if crop_box:
-            fb_min = [round(max(crop_box[0], float(overall_min[0])) - 0.1, 2), round(max(-0.4, float(overall_min[1]) - 0.05), 2), round(max(crop_box[2], float(overall_min[2])) - 0.1, 2)]
-            fb_max = [round(min(crop_box[1], float(overall_max[0])) + 0.1, 2), round(min(7.5, float(overall_max[1]) + 0.15), 2), round(min(crop_box[3], float(overall_max[2])) + 0.1, 2)]
-            full_fb_min = [round(max(crop_box[0], float(overall_min[0])) - 0.1, 2), round(max(-3.6, float(overall_min[1]) - 0.05), 2), round(max(crop_box[2], float(overall_min[2])) - 0.1, 2)]
-            full_fb_max = [round(min(crop_box[1], float(overall_max[0])) + 0.1, 2), round(float(overall_max[1]) + 0.35, 2), round(min(crop_box[3], float(overall_max[2])) + 0.1, 2)]
-        else:
-            fb_min = [round(float(overall_min[0]) - 0.1, 2), round(max(-0.4, float(overall_min[1]) - 0.05), 2), round(float(overall_min[2]) - 0.1, 2)]
-            fb_max = [round(float(overall_max[0]) + 0.1, 2), round(min(7.5, float(overall_max[1]) + 0.15), 2), round(float(overall_max[2]) + 0.1, 2)]
-            full_fb_min = [fb_min[0], round(max(-3.6, float(overall_min[1]) - 0.05), 2), fb_min[2]]
-            full_fb_max = [fb_max[0], round(float(overall_max[1]) + 0.35, 2), fb_max[2]]
+        # ALWAYS derive framingBounds from ACTUAL exported mesh bounds so NO floor corner or boat ever clips!
+        fb_min = [round(float(overall_min[0]) - 0.15, 2), round(max(-4.2 if 'harborWater' in zcfg else -0.45, float(overall_min[1]) - 0.08), 2), round(float(overall_min[2]) - 0.15, 2)]
+        fb_max = [round(float(overall_max[0]) + 0.15, 2), round(min(7.8, float(overall_max[1]) + 0.18), 2), round(float(overall_max[2]) + 0.15, 2)]
+        full_fb_min = [fb_min[0], round(max(-4.2, float(overall_min[1]) - 0.10), 2), fb_min[2]]
+        full_fb_max = [fb_max[0], round(float(overall_max[1]) + 0.35, 2), fb_max[2]]
 
         stage_entry = {
             'id': zcfg['stageId'],
@@ -1519,6 +1805,8 @@ def main():
             'propInteractions': prop_interactions,
             'inspectSpots': inspect_spots,
         }
+        if 'lightingPreset' in zcfg:
+            stage_entry['lightingPreset'] = zcfg['lightingPreset']
         if full_fb_max[1] > fb_max[1] + 0.5 or full_fb_min[1] < fb_min[1] - 0.5:
             stage_entry['fullFramingBounds'] = {'min': full_fb_min, 'max': full_fb_max}
         generated_stages[zcfg['stageId']] = stage_entry

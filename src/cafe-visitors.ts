@@ -2,7 +2,7 @@ import * as T from 'three';
 import { SceneView } from './scene-view';
 import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layout';
 import { bondRankFromPats } from './cafe-comfort';
-import { createContactShadowMesh, isShadowCasterMesh, resolveCafeDaylight } from './ba-lighting';
+import { createContactShadowMesh, isShadowCasterMesh, resolveCafeDaylight, resolveFieldLightingOverride } from './ba-lighting';
 import { drawSpeechBubbleTexture, getCafeEmoteTexture, type CafeEmoteKind } from './cafe-emotes';
 import {
   findFieldPath,
@@ -136,6 +136,7 @@ export class CafeVisitors {
   private disposed = false;
   private fieldKeys = { up: false, down: false, left: false, right: false };
   private fieldPoseCursor = new Map<string, number>();
+  private lastFieldStageId = '';
 
   constructor(private host: VisitorHost) {}
 
@@ -182,6 +183,24 @@ export class CafeVisitors {
 
   sync(layout: CafeLayout) {
     this.layout = layout;
+    const nextStageId = layout.fieldStage || '';
+    const stageChanged = nextStageId !== this.lastFieldStageId;
+    this.lastFieldStageId = nextStageId;
+    if (stageChanged) {
+      for (const [itemId] of [...this.groups]) this.forceReleaseGroup(itemId);
+      for (const v of this.visitors.values()) {
+        v.placed = false;
+        v.state = 'idle';
+        v.path = [];
+        v.worldPath = [];
+        v.targetItemId = undefined;
+        v.pendingSpot = undefined;
+        v.walkBlend = 0;
+        v.timer = 1.5 + Math.random() * 2.5;
+        this.clearBubble(v);
+        if (v.view) v.view.play('idle', this.visitorSettings(v.actor), true);
+      }
+    }
     const wanted = new Set(this.desiredActors(layout));
     for (const [actor, v] of [...this.visitors]) {
       if (!wanted.has(actor)) this.removeVisitor(actor, v);
@@ -275,12 +294,22 @@ export class CafeVisitors {
     if (this.host.isRoomReady && !this.host.isRoomReady()) return;
     const stage = this.activeFieldStage();
     if (stage) {
+      let extraIdx = 0;
       for (const v of this.visitors.values()) {
         if (!v.placed) {
-          const pt = v.actor === stage.defaultActor ? stage.spawn : nearestWalkablePoint(stage, v.x, v.z);
+          let pt: { x: number; z: number };
+          if (v.actor === stage.defaultActor) {
+            pt = stage.spawn;
+            v.yaw = stage.spawn.yaw;
+          } else {
+            const angle = extraIdx * 2.1 + 0.5;
+            extraIdx++;
+            pt = nearestWalkablePoint(stage, stage.spawn.x + Math.cos(angle) * 1.1, stage.spawn.z + Math.sin(angle) * 0.8);
+          }
           v.x = pt.x; v.z = pt.z;
           [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
           v.object.position.set(v.x, 0, v.z);
+          v.object.rotation.y = v.yaw;
           v.placed = true;
           if (v.state !== 'interact') v.object.visible = true;
         } else if (v.state !== 'interact' && !isWalkableOnFieldStage(stage, v.x, v.z, 0.16)) {
@@ -1550,13 +1579,22 @@ export class CafeVisitors {
         }
       }
 
+      if (stage && v.placed && v.state !== 'interact' && !isWalkableOnFieldStage(stage, v.x, v.z, 0.06)) {
+        const pt = nearestWalkablePoint(stage, v.x, v.z, 0.16);
+        v.x = pt.x;
+        v.z = pt.z;
+        [v.gx, v.gz] = this.worldToGrid(v.x, v.z);
+        v.object.position.set(v.x, 0, v.z);
+        v.worldPath = [];
+      }
       if (v.shadow) {
         v.shadow.visible = !!this.host.settings.shadows;
         const sm = v.shadow.material as T.MeshBasicMaterial;
         sm.opacity = Math.min(1, 0.85 * ((this.host.settings.shadowOpacity ?? 24) / 24));
       }
       if (v.object.visible) {
-        v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group' || v.state === 'greet');
+        const fieldLightOverride = resolveFieldLightingOverride(stage?.lightingPreset);
+        v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group' || v.state === 'greet', fieldLightOverride);
       }
     }
   }

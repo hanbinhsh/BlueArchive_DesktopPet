@@ -182,11 +182,11 @@ ZONES = [
         'stageName': '格黑娜中庭花园（探索场景）',
         'defaultActor': 'hina',
         'skipNames': {'Fade', 'Fade_1', 'Plane'},
-        # Crop Zone08 outdoor plaza so crater pit (z=[4.5,12.3]) fits fully inside the slab,
-        # strictly exclude protruding trees/bushes/tents, and wrap perimeter with a plinth skirt
-        'cropBox': (-10.0, 10.0, -10.6, 12.6),
+        # Crop Zone08 outdoor plaza cleanly to include both purple Gehenna tents, intact trees (full trunk+canopy),
+        # and crater pit (z=[4.5,12.3]), wrapping perimeter with a plinth skirt so pit is only visible from above
+        'cropBox': (-10.2, 11.2, -13.8, 12.6),
         'strictCropProps': True,
-        'plinthSkirt': (-10.0, 10.0, -10.6, 12.6, -2.85, 0.0),
+        'plinthSkirt': (-10.2, 11.2, -13.8, 12.6, -2.85, 0.0),
         'inspectHints': [
             ('tree', '中庭树木', '外面的微风吹过来很舒服。'),
             ('flower', '花坛', '中庭的花开得正好。'),
@@ -214,6 +214,7 @@ ZONES = [
         'name': '官方 · 探索地图：格黑娜派对大礼堂（礼服）',
         'stageName': '格黑娜派对大礼堂（探索场景）',
         'defaultActor': 'hina_dress',
+        'lightingPreset': 'dim',
         'skipNames': {'Fade', 'Fade_1', 'Plane', 'field_833_zone01_BG_01', 'field_833_zone01_BG_02', 'field_833_zone01_BG_03', 'field_833_zone01_BG_04'},
         # Replace first interactive banquet table (interplay 83399010 at u=(4.426, 0, -1.438)) with live interactive GLB
         'skipSubtrees': {'field_833_common_table_04'},
@@ -675,9 +676,28 @@ def main():
 
             src_b = flt_map.get('_SrcBlend', 1.0)
             dst_b = flt_map.get('_DstBlend', 0.0)
+            zwrite_off = (flt_map.get('_ZWrite_Mode', 1.0) == 0.0) or (flt_map.get('_ZWrite', 1.0) == 0.0)
+            is_fx_mat = nl.startswith('fx_mat_') or nl.startswith('fx_')
             is_cutout = bool(flt_map.get('_AlphaClip', 0.0) or flt_map.get('_AlphaClipEnable', 0.0) or '_ENV_CUTOUT_MODE' in kw or '_ALPHATEST_ON' in kw)
-            is_blend = bool((src_b == 5.0 and dst_b in (1.0, 10.0)) or '_ENV_ALPHA_MODE' in kw or 'alpha' in nl or '_ao' in nl or 'shining' in nl or 'window_01_light' in obj_name.lower())
-            is_add = bool((src_b in (1.0, 5.0) and dst_b == 1.0) or 'shining' in nl or 'window_01_light' in obj_name.lower() or ('light' in nl and is_blend))
+            is_blend = bool(
+                (src_b == 5.0 and dst_b in (1.0, 10.0))
+                or zwrite_off
+                or is_fx_mat
+                or base_col[3] < 0.92
+                or '_ENV_ALPHA_MODE' in kw
+                or 'alpha' in nl
+                or '_ao' in nl
+                or 'shining' in nl
+                or 'window_01_light' in obj_name.lower()
+            )
+            is_add = bool(
+                (src_b in (1.0, 5.0) and dst_b == 1.0)
+                or (is_fx_mat and (zwrite_off or base_col[3] < 0.5))
+                or ('alpha' in nl and is_hdr)
+                or 'shining' in nl
+                or 'window_01_light' in obj_name.lower()
+                or ('light' in nl and is_blend)
+            )
 
             if mat_is_ol:
                 oc = col_map.get('_OutlineTint', col_map.get('_Color', [0.22, 0.20, 0.22, 1.0]))
@@ -686,11 +706,42 @@ def main():
                 extras['BA_fieldOutline'] = True
             elif is_add:
                 alpha_mode = 'BLEND'
-                double_sided = True
-                if base_col[3] < 0.05:
-                    base_col[3] = 0.26
+                if max(c[0], c[1], c[2]) > 1.0:
+                    m_c = max(c[0], c[1], c[2])
+                    base_col = [min(1.0, c[0] / m_c), min(1.0, c[1] / m_c), min(1.0, c[2] / m_c), base_col[3]]
+                # Keep volumetric light cones single-sided when Unity _Cull==2 so cones don't double-stack opaquely
+                if is_fx_mat and tex_idx is None:
+                    # Synthesize a soft vertical fade gradient texture for untextured VFX light cones (e.g. Zone06 light1)
+                    grad_key = ('__synth_light_beam__',)
+                    if grad_key in tex_cache:
+                        tex_idx = tex_cache[grad_key]
+                    else:
+                        gh, gw = 64, 64
+                        yy = np.linspace(0.0, 1.0, gh, dtype=np.float32)[:, None]
+                        xx = np.linspace(-1.0, 1.0, gw, dtype=np.float32)[None, :]
+                        edge = np.clip(1.0 - xx * xx, 0.0, 1.0) ** 1.3
+                        fade = np.clip(1.0 - yy, 0.0, 1.0) ** 1.8 * np.clip(yy * 5.0, 0.0, 1.0)
+                        rgba = np.full((gh, gw, 4), 255, dtype=np.uint8)
+                        rgba[:, :, 3] = np.clip(fade * edge * 255.0, 0, 255).astype(np.uint8)
+                        bio = io.BytesIO()
+                        Image.fromarray(rgba, 'RGBA').save(bio, format='PNG', optimize=True)
+                        gbv = add_bytes(bio.getvalue())
+                        gimg = len(images)
+                        images.append({'bufferView': gbv, 'mimeType': 'image/png', 'name': 'synth_light_beam'})
+                        tex_idx = len(textures)
+                        textures.append({'sampler': 0, 'source': gimg, 'name': 'synth_light_beam'})
+                        tex_cache[grad_key] = tex_idx
+                    double_sided = False
+                    base_col[3] = 0.22
+                elif 'alpha' in nl and is_hdr:
+                    double_sided = False
+                    base_col[3] = min(0.20, max(0.08, base_col[3]))
                 else:
-                    base_col[3] = min(0.45, base_col[3])
+                    double_sided = True
+                    if base_col[3] < 0.05:
+                        base_col[3] = 0.22
+                    else:
+                        base_col[3] = min(0.45, base_col[3])
                 extras['BA_additive'] = True
                 extras['BA_depthWrite'] = False
                 extras['BA_fieldEmissive'] = True
@@ -796,6 +847,30 @@ def main():
             lm_idx = getattr(mr, 'm_LightmapIndex', 65535)
             lm_st = getattr(mr, 'm_LightmapTilingOffset', None)
             use_lm = (lm_idx in lm_tex_indices and uv1 is not None and lm_st is not None and not is_outline_name(go.m_Name))
+
+            # Pre-compute whole-GameObject XZ bounds across ALL submeshes so strictCropProps never splits
+            # a multi-material prop (e.g. tree trunk + canopy) into half-dropped fragments!
+            if crop_box and strict_crop_props:
+                cx0, cx1, cz0, cz1 = crop_box
+                whole_min = np.array([1e9, 1e9, 1e9])
+                whole_max = np.array([-1e9, -1e9, -1e9])
+                for mat_slot, sm_i in enumerate(sub_indices):
+                    if sm_i >= len(submeshes) or mat_slot >= len(mr.m_Materials):
+                        continue
+                    raw_idx = submeshes[sm_i]
+                    if len(raw_idx) < 3:
+                        continue
+                    u = np.unique(raw_idx)
+                    pw = (np.hstack([pos[u].astype(np.float64), np.ones((len(u), 1))]) @ wm.T)[:, :3]
+                    pg = np.column_stack([pw[:, 0] - OX, pw[:, 1] - OY, OZ - pw[:, 2]])
+                    whole_min = np.minimum(whole_min, pg.min(axis=0))
+                    whole_max = np.maximum(whole_max, pg.max(axis=0))
+                if whole_min[0] < 1e8:
+                    is_giant_obj = (whole_max[0] - whole_min[0]) > 18 or (whole_max[2] - whole_min[2]) > 18
+                    if not is_giant_obj:
+                        if (whole_min[0] < cx0 - 0.25 or whole_max[0] > cx1 + 0.25 or
+                            whole_min[2] < cz0 - 0.25 or whole_max[2] > cz1 + 0.25):
+                            continue
 
             prims = []
             obj_min = np.array([1e9, 1e9, 1e9])
@@ -1110,7 +1185,7 @@ def main():
         fb_min = [round(float(overall_min[0]) - 0.1, 2), round(max(-0.4, float(overall_min[1]) - 0.05), 2), round(float(overall_min[2]) - 0.1, 2)]
         fb_max = [round(float(overall_max[0]) + 0.1, 2), round(min(6.5, float(overall_max[1]) + 0.15), 2), round(float(overall_max[2]) + 0.1, 2)]
 
-        generated_stages[zcfg['stageId']] = {
+        stage_entry = {
             'id': zcfg['stageId'],
             'name': zcfg['stageName'],
             'model': f'{zcfg["stageId"]}.glb',
@@ -1122,6 +1197,9 @@ def main():
             'propInteractions': prop_interactions,
             'inspectSpots': inspect_spots,
         }
+        if 'lightingPreset' in zcfg:
+            stage_entry['lightingPreset'] = zcfg['lightingPreset']
+        generated_stages[zcfg['stageId']] = stage_entry
 
         w_cells = max(6, min(28, int(round((fb_max[0] - fb_min[0]) / 0.6))))
         d_cells = max(6, min(28, int(round((fb_max[2] - fb_min[2]) / 0.6))))
