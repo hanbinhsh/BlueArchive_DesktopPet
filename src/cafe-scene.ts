@@ -2,8 +2,8 @@ import * as T from 'three';
 import {SceneView} from './scene-view';
 import {FrameClock} from './frame-clock';
 import {CafeVisitors} from './cafe-visitors';
-import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef} from './cafe-layout';
-import {isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight,resolveFieldLightingOverride} from './ba-lighting';
+import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef,type MultiCastMember} from './cafe-layout';
+import {createContactShadowMesh,isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight,resolveFieldLightingOverride} from './ba-lighting';
 import {getFieldStage,type FieldInspectSpot} from './field-stages';
 import type {Settings,FurnitureCatalogItem} from './shared';
 
@@ -105,6 +105,11 @@ export class CafeScene {
  private shadowGroup=new T.Group();
  private shadowMat:T.ShadowMaterial;
  private shadowKey='';
+ private multiGroup=new T.Group();
+ private multiCast:Array<{member:MultiCastMember;object:T.Group;view?:SceneView;shadow?:T.Mesh;bip?:T.Object3D;phase:'start'|'end'}>=[];
+ private multiKey='';
+ private multiGen=0;
+ private multiFramed=false;
  lastAutoExpand?:boolean;
  lastShowRawStage?:boolean;
  frames=0;
@@ -195,6 +200,7 @@ export class CafeScene {
   });
   this.scene.add(this.visitors.group);
   this.scene.add(this.visitors.overlayGroup);
+  this.scene.add(this.multiGroup);
   this.resizeObserver=new ResizeObserver(()=>this.resize());this.resizeObserver.observe(canvas);
   window.addEventListener('resize',this.onWindowResize);
   this.frame=requestAnimationFrame(this.draw);
@@ -250,6 +256,7 @@ export class CafeScene {
   return blocked;
  }
  private specs(layout:CafeLayout){
+  if(layout.multiCast?.length)return [];
   const specs:Spec[]=[];
   if(layout.fieldStage){
    const stageSpec=getFieldStage(layout.fieldStage);
@@ -310,24 +317,112 @@ export class CafeScene {
    }
    if(s.item)this.place(p,s.item);
   }
-  const gridKey=[layout.width,layout.depth,layout.open,layout.snap].join(':');
-  if(this.gridKey!==gridKey){
-   this.gridKey=gridKey;this.clearGrid();
-   if(this.editor&&layout.snap){
-    const x=layout.width/2,z=layout.depth/2,points:number[]=[];
-    for(let i=Math.ceil(-x);i<=x;i++)points.push(i,0,-z,i,0,z);
-    for(let i=Math.ceil(-z);i<=z;i++)points.push(-x,0,i,x,0,i);
-    const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(points,3));
-    this.grid=new T.LineSegments(geometry,new T.LineBasicMaterial({color:0x76a2b8,transparent:true,opacity:.65}));
-    this.grid.scale.setScalar(cell);this.grid.position.y=.012;this.scene.add(this.grid);
-   }
+  if(layout.multiCast?.length){
+   this.gridKey='';this.clearGrid();
+   this.visitors.sync({...layout,mode:'fixed',visitors:[]});
+   void this.syncMultiCast(layout.multiCast);
    this.resize();
+  }else{
+   this.clearMultiCast();
+   const gridKey=[layout.width,layout.depth,layout.open,layout.snap].join(':');
+   if(this.gridKey!==gridKey){
+    this.gridKey=gridKey;this.clearGrid();
+    if(this.editor&&layout.snap){
+     const x=layout.width/2,z=layout.depth/2,points:number[]=[];
+     for(let i=Math.ceil(-x);i<=x;i++)points.push(i,0,-z,i,0,z);
+     for(let i=Math.ceil(-z);i<=z;i++)points.push(-x,0,i,x,0,i);
+     const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(points,3));
+     this.grid=new T.LineSegments(geometry,new T.LineBasicMaterial({color:0x76a2b8,transparent:true,opacity:.65}));
+     this.grid.scale.setScalar(cell);this.grid.position.y=.012;this.scene.add(this.grid);
+    }
+    this.resize();
+   }
+   if(syncVisitors)this.visitors.sync(layout);
+   this.visitors.onRoomUpdated();
   }
-  if(syncVisitors)this.visitors.sync(layout);
-  this.visitors.onRoomUpdated();
   this.updateShadowReceivers(layout);
   this.updateBackgroundPose();
   this.pump();this.highlight(this.selected);
+ }
+ private clearMultiCast(){
+  if(!this.multiCast.length&&!this.multiKey)return;
+  this.multiGen++;
+  this.multiKey='';
+  this.multiFramed=false;
+  for(const mc of this.multiCast){
+   mc.view?.audio.stop();
+   mc.view?.dispose();
+   if(mc.shadow){mc.shadow.geometry.dispose();(mc.shadow.material as T.Material).dispose();}
+   mc.object.removeFromParent();
+  }
+  this.multiCast=[];
+ }
+ private async syncMultiCast(cast:MultiCastMember[]){
+  const key=JSON.stringify(cast);
+  if(key===this.multiKey&&this.multiCast.length)return;
+  this.clearMultiCast();
+  this.multiKey=key;
+  const gen=++this.multiGen;
+  const entries=cast.map(member=>{
+   const object=new T.Group();
+   object.position.set(member.x,0,member.z??0);
+   object.rotation.y=(member.yaw??0)*Math.PI/180;
+   const shadow=createContactShadowMesh(0.28,0.85);
+   if(shadow){shadow.visible=!!this.settings.shadows;object.add(shadow);}
+   this.multiGroup.add(object);
+   return {member,object,shadow,bip:undefined as T.Object3D|undefined,phase:'start' as 'start'|'end',view:undefined as SceneView|undefined};
+  });
+  this.multiCast=entries;
+  this.busy++;
+  try{
+   const loaded=await Promise.all(entries.map(async entry=>{
+    const payload=await this.api.cafeAsset({character:entry.member.actor});
+    const view=await SceneView.create(
+     payload,
+     this.unitSettings(entry.member.actor),
+     this.audio?(clip=>this.audio!(entry.member.actor,clip)):undefined,
+     this.camera,
+    );
+    return {entry,payload,view};
+   }));
+   if(this.disposed||this.multiGen!==gen){
+    for(const item of loaded)item.view.dispose();
+    return;
+   }
+   for(const {entry,payload,view} of loaded){
+    view.root.removeFromParent();
+    view.root.position.set(0,0,0);
+    view.root.rotation.set(0,payload.character.yaw||0,0);
+    view.root.scale.setScalar(1);
+    view.root.traverse(o=>{
+     const mesh=o as T.Mesh;
+     if(mesh.isMesh&&isShadowCasterMesh(mesh))mesh.castShadow=true;
+    });
+    entry.object.add(view.root);
+    entry.view=view;
+    entry.bip=view.root.getObjectByName('Bip001')||undefined;
+   }
+   this.replayMultiCast();
+   // Step 1 tiny animation tick so animated poses & instruments settle before framing!
+   for(const mc of this.multiCast){mc.view?.update(0.016,this.unitSettings(mc.member.actor),zero,0,false);}
+   this.multiGroup.updateWorldMatrix(true,true);
+   this.multiFramed=true;
+   this.resize();
+   this.change();
+  }catch{
+   // Leave partial/empty state gracefully if an actor asset failed
+  }finally{
+   this.busy--;
+  }
+ }
+ replayMultiCast(){
+  for(const mc of this.multiCast){
+   if(!mc.view)continue;
+   mc.phase='start';
+   const action=mc.view.actions.has(mc.member.action)?mc.member.action:'idle';
+   const hasEnd=Boolean(mc.member.endAction&&mc.view.actions.has(mc.member.endAction));
+   mc.view.play(action,this.unitSettings(mc.member.actor),!hasEnd,1);
+  }
  }
  private clearShadowReceivers(){
   for(const child of [...this.shadowGroup.children]){
@@ -336,6 +431,28 @@ export class CafeScene {
   }
  }
  private updateShadowReceivers(layout:CafeLayout){
+  if(layout.multiCast?.length){
+   const xs=layout.multiCast.map(m=>m.x);
+   const zs=layout.multiCast.map(m=>m.z??0);
+   const minX=Math.min(...xs)-1.2,maxX=Math.max(...xs)+1.2;
+   const minZ=Math.min(...zs)-1.2,maxZ=Math.max(...zs)+1.2;
+   const key=`multi:${minX.toFixed(2)}:${maxX.toFixed(2)}:${minZ.toFixed(2)}:${maxZ.toFixed(2)}`;
+   if(this.shadowKey===key)return;
+   this.shadowKey=key;
+   this.clearShadowReceivers();
+   const W=Math.max(2.4,maxX-minX),D=Math.max(2.4,maxZ-minZ);
+   const floor=new T.Mesh(new T.PlaneGeometry(W,D),this.shadowMat);
+   floor.rotation.x=-Math.PI/2;
+   floor.position.set((minX+maxX)/2,.002,(minZ+maxZ)/2);
+   floor.receiveShadow=true;
+   floor.renderOrder=2;
+   floor.userData.BA_auxiliary=true;
+   this.shadowGroup.add(floor);
+   const half=Math.max(W,D)*.7+2;
+   Object.assign(this.sunLight.shadow.camera,{left:-half,right:half,top:half,bottom:-half});
+   this.sunLight.shadow.camera.updateProjectionMatrix();
+   return;
+  }
   const stage=getFieldStage(layout.fieldStage);
   if(stage){
    const key=`field:${stage.id}`;
@@ -695,11 +812,50 @@ export class CafeScene {
   if(!this.layout||this.disposed)return;const {clientWidth:w,clientHeight:h}=this.canvas;if(!w||!h)return;
   const sizeChanged=this.size.x!==w||this.size.y!==h;
   if(sizeChanged){this.size.set(w,h);this.renderer.setSize(w,h,false);}
-  const stage=getFieldStage(this.layout.fieldStage);
   const autoExpand=this.settings.cafeAutoExpandView!==false;
   const showRaw=!!this.settings.cafeShowRawStage;
   this.lastAutoExpand=autoExpand;
   this.lastShowRawStage=showRaw;
+  const multi=this.layout.multiCast;
+  if(multi?.length){
+   const xs=multi.map(m=>m.x),zs=multi.map(m=>m.z??0);
+   let minX=Math.min(...xs)-.62,maxX=Math.max(...xs)+.62;
+   let minY=-.08,maxY=1.46;
+   let minZ=Math.min(...zs)-.55,maxZ=Math.max(...zs)+.55;
+   if(this.multiFramed&&this.multiCast.some(m=>!!m.view)){
+    const mb=new T.Box3();
+    const wp=new T.Vector3();
+    for(const mc of this.multiCast){
+     if(mc.bip){
+      mc.bip.getWorldPosition(wp);
+      if(Number.isFinite(wp.x)&&Math.abs(wp.x)<8){
+       mb.expandByPoint(new T.Vector3(wp.x-.68,0,wp.z-.55));
+       mb.expandByPoint(new T.Vector3(wp.x+.68,1.48,wp.z+.55));
+      }
+     }
+    }
+    if(!mb.isEmpty()){
+     minX=Math.min(minX,mb.min.x);maxX=Math.max(maxX,mb.max.x);
+     minZ=Math.min(minZ,mb.min.z);maxZ=Math.max(maxZ,mb.max.z);
+    }
+   }
+   const focus=new T.Vector3((minX+maxX)/2,.66,(minZ+maxZ)/2);
+   const spanDiag=Math.hypot(maxX-minX,maxY-minY,maxZ-minZ);
+   const az=-this.viewAngles.yaw,el=0.22-this.viewAngles.pitch,r=Math.max(12,spanDiag*1.6);
+   const rot=new T.Quaternion().setFromEuler(new T.Euler(-el,az,0,'YXZ'));
+   this.camera.up.set(0,1,0).applyQuaternion(rot);
+   this.camera.position.copy(focus).add(new T.Vector3(0,0,r).applyQuaternion(rot));this.camera.lookAt(focus);
+   if(this.viewAngles.roll)this.camera.rotateZ(-this.viewAngles.roll);
+   this.camera.updateMatrixWorld();
+   const extent=new T.Box3();
+   for(const x of [minX,maxX])for(const y of [minY,maxY])for(const z of [minZ,maxZ])extent.expandByPoint(new T.Vector3(x,y,z).applyMatrix4(this.camera.matrixWorldInverse));
+   const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w);
+   Object.assign(this.camera,{left:-v*w/h,right:v*w/h,top:v,bottom:-v,far:Math.max(180,r*3)});this.camera.updateProjectionMatrix();
+   this.updateShadowReceivers(this.layout);
+   if(sizeChanged&&this.running){this.renderFrame(0);this.clock.reset();}
+   return;
+  }
+  const stage=getFieldStage(this.layout.fieldStage);
   const fb=stage
    ?(showRaw&&stage.rawFramingBounds
      ?stage.rawFramingBounds
@@ -776,6 +932,28 @@ export class CafeScene {
     p.view.update(dt,this.unitSettings(p.view.character.id),zero,0,false,lo);
     views.push(p.view);
    }
+  }
+  const mcTmp=new T.Vector3();
+  for(const mc of this.multiCast){
+   if(!mc.view)continue;
+   mc.view.syncBaLight(this.settings);
+   mc.view.update(dt,this.unitSettings(mc.member.actor),zero,0,false);
+   if(mc.phase==='start'&&mc.member.endAction&&mc.view.finished&&mc.view.actions.has(mc.member.endAction)){
+    mc.phase='end';
+    mc.view.play(mc.member.endAction,this.unitSettings(mc.member.actor),true);
+   }
+   if(mc.shadow){
+    mc.shadow.visible=shadowsOn;
+    (mc.shadow.material as T.MeshBasicMaterial).opacity=Math.min(1,0.85*((this.settings.shadowOpacity??24)/24));
+    if(mc.bip){
+     mc.bip.getWorldPosition(mcTmp);
+     mc.object.worldToLocal(mcTmp);
+     if(Number.isFinite(mcTmp.x)&&Number.isFinite(mcTmp.z)){
+      mc.shadow.position.set(mcTmp.x,0.004,mcTmp.z);
+     }
+    }
+   }
+   views.push(mc.view);
   }
   if(dt>0)this.visitors.update(dt,zero);
   if(this.fieldMarker&&this.fieldMarker.visible){
@@ -941,7 +1119,7 @@ export class CafeScene {
    this.rendering=false;
   }
  }
- pause(paused:boolean){this.running=!paused;this.last=0;this.clock.reset();if(paused){for(const p of this.parts.values())p.view?.audio.stop();this.visitors.pause();}}
+ pause(paused:boolean){this.running=!paused;this.last=0;this.clock.reset();if(paused){for(const p of this.parts.values())p.view?.audio.stop();for(const mc of this.multiCast)mc.view?.audio.stop();this.visitors.pause();}}
  private point(x:number,y:number){const r=this.canvas.getBoundingClientRect();this.ray.setFromCamera(new T.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),this.camera);}
  plane(x:number,y:number,i:CafeItem){this.point(x,y);const normal=i.mount==='left'?new T.Vector3(1,0,0):i.mount==='right'?new T.Vector3(0,0,1):new T.Vector3(0,1,0);
   const offset=i.mount==='left'?this.layout.width*cell/2-i.x*cell:i.mount==='right'?this.layout.depth*cell/2-i.z*cell:-i.height;
@@ -957,6 +1135,20 @@ export class CafeScene {
   }
   const vis=this.visitors.pick(this.ray);
   if(vis&&vis.distance<nearest){id='@visitor:'+vis.actor;nearest=vis.distance;}
+  if(this.multiCast.length){
+   const hitPt=new T.Vector3(),box=new T.Box3();
+   for(let idx=0;idx<this.multiCast.length;idx++){
+    const mc=this.multiCast[idx];
+    if(!mc.view)continue;
+    let d=mc.view.roomHit(this.ray);
+    if(!Number.isFinite(d)){
+     box.min.set(mc.member.x-.42,0,(mc.member.z??0)-.42);
+     box.max.set(mc.member.x+.42,1.35,(mc.member.z??0)+.42);
+     d=this.ray.ray.intersectBox(box,hitPt)?hitPt.distanceTo(this.ray.ray.origin):Infinity;
+    }
+    if(d<nearest){id='@multi:'+idx;nearest=d;}
+   }
+  }
   return id;
  }
  isFieldStage(){return !!getFieldStage(this.layout?.fieldStage);}
@@ -1034,6 +1226,7 @@ export class CafeScene {
   return false;
  }
  replay(id:string){
+  if(id.startsWith('@multi:')){this.replayMultiCast();return;}
   if(id.startsWith('@visitor:')){void this.visitors.pat(id.slice('@visitor:'.length));return;}
   if(id.startsWith('@'))return;
   if(this.overrides.has(id)){void this.visitors.patFurniture(id);return;}
@@ -1082,13 +1275,13 @@ export class CafeScene {
    }
   }return list;
  }
- diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,activeGroups:this.visitors.groupDiagnostics(),visitors:this.visitors.diagnostics(),units:[...this.parts].map(([id,p])=>({id,warning:p.warning,children:p.object.children.length,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
+ diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,activeGroups:this.visitors.groupDiagnostics(),visitors:this.visitors.diagnostics(),multiCastCount:this.multiCast.length,multiCastLoaded:this.multiCast.filter(m=>!!m.view).length,units:[...this.parts].map(([id,p])=>({id,warning:p.warning,children:p.object.children.length,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
  private remove(id:string,p:Part){
   this.parts.delete(id);p.object.removeFromParent();
   this.clearPartContent(p);
  }
  dispose(){
-  this.disposed=true;cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();window.removeEventListener('resize',this.onWindowResize);this.queue=[];this.visitors.dispose();
+  this.disposed=true;cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();window.removeEventListener('resize',this.onWindowResize);this.queue=[];this.visitors.dispose();this.clearMultiCast();
   if(this.fieldMarker){this.fieldMarker.removeFromParent();this.fieldMarker.geometry.dispose();(this.fieldMarker.material as T.Material).dispose();this.fieldMarker=undefined;}
   for(const [id,p] of this.parts)this.remove(id,p);
   this.clearGrid();this.clearOob();this.clearShadowReceivers();this.selection.dispose();this.target?.dispose();

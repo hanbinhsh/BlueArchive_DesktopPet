@@ -1302,10 +1302,63 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
 
             if clip_lobby_front_z is not None:
                 if go.m_Name == 'Carrier_Lobby_wall_01':
-                    # Exact Sutherland-Hodgman Z-clip removes the foreground cutaway wall & hanging corner tabs cleanly!
-                    p_g, n_g, u_g, tris = clip_triangles_z(p_g, n_g, u_g, tris, -100.0, float(clip_lobby_front_z))
+                    # Exact Sutherland-Hodgman Z-clip removes the foreground cutaway wall cleanly
+                    # and appends a UV-matched end-cap on the cut left 2F wall cross-section!
+                    z_cut = float(clip_lobby_front_z)
+                    wall_cap_uv = np.array([0.5, 0.5], dtype=np.float32)
+                    if u_g is not None:
+                        tri_pts = p_g[tris]
+                        wm = (tri_pts[:, :, 0].max(axis=1) < -5.85) & (tri_pts[:, :, 1].max(axis=1) > 2.5)
+                        if wm.any():
+                            wall_cap_uv = u_g[tris[wm]].reshape(-1, 2).mean(axis=0)
+                    p_g, n_g, u_g, tris = clip_triangles_z(p_g, n_g, u_g, tris, -100.0, z_cut)
                     if p_g is None or len(tris) == 0:
                         continue
+                    # Seal cut left 2F wall cross-section at Z = z_cut (facing +Z, CCW from +Z)
+                    cap_p = np.array([
+                        [-6.46, 2.10, z_cut], [-5.96, 2.10, z_cut], [-5.96, 5.67, z_cut], [-6.46, 5.67, z_cut],
+                    ], dtype=np.float32)
+                    cap_n = np.array([[0.0, 0.0, 1.0]] * 4, dtype=np.float32)
+                    cap_u = np.array([wall_cap_uv] * 4, dtype=np.float32)
+                    bvi = len(p_g)
+                    cap_t = np.array([[bvi + 0, bvi + 1, bvi + 2], [bvi + 0, bvi + 2, bvi + 3]], dtype=np.uint32)
+                    p_g = np.vstack([p_g, cap_p])
+                    if n_g is not None:
+                        n_g = np.vstack([n_g, cap_n])
+                    if u_g is not None:
+                        u_g = np.vstack([u_g, cap_u])
+                    tris = np.vstack([tris, cap_t])
+                elif go.m_Name == 'Carrier_Lobby_floor_01':
+                    # Clip floor flush with wall cut (Z <= z_cut) and cap both 1F and 2F front floor edges!
+                    z_cut = float(clip_lobby_front_z)
+                    skirt_uv = np.array([0.5, 0.5], dtype=np.float32)
+                    if u_g is not None:
+                        tri_pts = p_g[tris]
+                        sm = (tri_pts[:, :, 0].min(axis=1) > 7.5) & (tri_pts[:, :, 1].min(axis=1) < -0.2)
+                        if sm.any():
+                            skirt_uv = u_g[tris[sm]].reshape(-1, 2).mean(axis=0)
+                    p_g, n_g, u_g, tris = clip_triangles_z(p_g, n_g, u_g, tris, -100.0, z_cut)
+                    if p_g is None or len(tris) == 0:
+                        continue
+                    # Cap 1F front skirt (X=[2.46, 8.34], matching the floor edge right of the stairs, Y=[-0.81, 0.00])
+                    # and 2F front skirt (X=[-6.46, -1.96], Y=[1.82, 2.15])
+                    cap_p = np.array([
+                        [2.46, -0.81, z_cut], [8.34, -0.81, z_cut], [8.34, 0.00, z_cut], [2.46, 0.00, z_cut],
+                        [-6.46, 1.82, z_cut], [-1.96, 1.82, z_cut], [-1.96, 2.15, z_cut], [-6.46, 2.15, z_cut],
+                    ], dtype=np.float32)
+                    cap_n = np.array([[0.0, 0.0, 1.0]] * 8, dtype=np.float32)
+                    cap_u = np.array([skirt_uv] * 8, dtype=np.float32)
+                    bvi = len(p_g)
+                    cap_t = np.array([
+                        [bvi + 0, bvi + 1, bvi + 2], [bvi + 0, bvi + 2, bvi + 3],
+                        [bvi + 4, bvi + 5, bvi + 6], [bvi + 4, bvi + 6, bvi + 7],
+                    ], dtype=np.uint32)
+                    p_g = np.vstack([p_g, cap_p])
+                    if n_g is not None:
+                        n_g = np.vstack([n_g, cap_n])
+                    if u_g is not None:
+                        u_g = np.vstack([u_g, cap_u])
+                    tris = np.vstack([tris, cap_t])
                 elif go.m_Name == 'Carrier_Lobby_doorstair_01':
                     # Hide only the 2F doorway panel mounted on the removed front wall (Z > 6.45);
                     # preserve the entire interior 1F->2F staircase (Z in [4.82, 6.36])!
@@ -1459,6 +1512,52 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
             })
             root_children.append(ni)
             total_tris += 2
+
+        # Solid dark-wood under-floor slab sealing hairline tile seams so desktop background never bleeds through!
+        if not raw_mode:
+            sx0, sx1 = -2.50, 2.50
+            sz0, sz1 = -9.60, 7.65
+            sy_top, sy_bot = -0.004, -0.14
+            bv = np.array([
+                # Top backing face (+Y)
+                [sx0, sy_top, sz0], [sx0, sy_top, sz1], [sx1, sy_top, sz1], [sx1, sy_top, sz0],
+                # Front skirt (+Z)
+                [sx0, sy_bot, sz1], [sx1, sy_bot, sz1], [sx1, sy_top, sz1], [sx0, sy_top, sz1],
+                # Back skirt (-Z)
+                [sx1, sy_bot, sz0], [sx0, sy_bot, sz0], [sx0, sy_top, sz0], [sx1, sy_top, sz0],
+                # Right skirt (+X)
+                [sx1, sy_bot, sz1], [sx1, sy_bot, sz0], [sx1, sy_top, sz0], [sx1, sy_top, sz1],
+                # Left skirt (-X)
+                [sx0, sy_bot, sz0], [sx0, sy_bot, sz1], [sx0, sy_top, sz1], [sx0, sy_top, sz0],
+            ], dtype=np.float32)
+            bn = np.array(
+                [[0, 1, 0]] * 4 + [[0, 0, 1]] * 4 + [[0, 0, -1]] * 4 + [[1, 0, 0]] * 4 + [[-1, 0, 0]] * 4,
+                dtype=np.float32,
+            )
+            bt = np.array([
+                [0, 1, 2], [0, 2, 3],
+                [4, 5, 6], [4, 6, 7],
+                [8, 9, 10], [8, 10, 11],
+                [12, 13, 14], [12, 14, 15],
+                [16, 17, 18], [16, 18, 19],
+            ], dtype=np.uint16)
+            append_simple_mesh(
+                'mansion_floor_backing',
+                bv,
+                bt,
+                {
+                    'name': 'mansion_floor_backing_mat',
+                    'pbrMetallicRoughness': {
+                        'baseColorFactor': [0.16, 0.11, 0.14, 1.0],
+                        'metallicFactor': 0.0,
+                        'roughnessFactor': 1.0,
+                    },
+                    'extensions': {'KHR_materials_unlit': {}},
+                    'alphaMode': 'OPAQUE',
+                    'doubleSided': True,
+                },
+                nrms=bn,
+            )
 
     # 2. Defense Beach: animated tropical ocean water plane under the floating swim ring
     if cfg.get('beachWaterPlane'):

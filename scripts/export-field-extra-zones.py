@@ -545,6 +545,33 @@ EXTRA_ZONES = [
             {'pos': (-0.98, 3.04, 0.48), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
             {'pos': (-1.84, 0.04, 0.48), 'radius': 2.20, 'color': (0.55, 0.78, 1.0), 'alpha': 0.24, 'flat': True},
         ],
+        'rawLampGlows': [
+            # Remaining 4 harbor streetlamps (8 bulbs + 4 ground light pools) from official Field_Ex2_Zone03
+            {'pos': (-13.37, 3.04, 0.46), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-15.41, 3.04, 0.46), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-14.39, 0.04, 0.46), 'radius': 2.20, 'color': (0.55, 0.78, 1.0), 'alpha': 0.24, 'flat': True},
+            {'pos': (-25.38, 3.04, 0.46), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-27.42, 3.04, 0.46), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-26.40, 0.04, 0.46), 'radius': 2.20, 'color': (0.55, 0.78, 1.0), 'alpha': 0.24, 'flat': True},
+            {'pos': (-36.79, 3.04, 0.47), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-38.83, 3.04, 0.47), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-37.81, 0.04, 0.47), 'radius': 2.20, 'color': (0.55, 0.78, 1.0), 'alpha': 0.24, 'flat': True},
+            {'pos': (-24.52, 3.04, -17.51), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-24.48, 3.04, -19.55), 'radius': 1.25, 'color': (0.72, 0.88, 1.0), 'alpha': 0.58},
+            {'pos': (-24.50, 0.04, -18.53), 'radius': 2.20, 'color': (0.55, 0.78, 1.0), 'alpha': 0.24, 'flat': True},
+            # 2 Tall harbor floodlight towers (prop_standlight_01_night_glow_03/04)
+            {'pos': (-42.75, 5.10, -22.12), 'radius': 2.15, 'color': (0.76, 0.90, 1.0), 'alpha': 0.65},
+            {'pos': (-42.75, 0.05, -22.12), 'radius': 3.40, 'color': (0.55, 0.78, 1.0), 'alpha': 0.22, 'flat': True},
+            {'pos': (-26.94, 5.04, -12.14), 'radius': 2.15, 'color': (0.76, 0.90, 1.0), 'alpha': 0.65},
+            {'pos': (-26.94, 0.05, -12.14), 'radius': 3.40, 'color': (0.55, 0.78, 1.0), 'alpha': 0.22, 'flat': True},
+            # 4 Warehouse exterior night lamps (building_01_night_light_05..08)
+            {'pos': (-28.01, 3.01, -8.39), 'radius': 1.35, 'color': (1.0, 0.90, 0.68), 'alpha': 0.55},
+            {'pos': (-27.92, 3.09, -1.77), 'radius': 1.35, 'color': (1.0, 0.90, 0.68), 'alpha': 0.55},
+            {'pos': (-31.87, 3.50, -24.94), 'radius': 1.35, 'color': (1.0, 0.90, 0.68), 'alpha': 0.55},
+            {'pos': (-39.07, 3.38, -25.02), 'radius': 1.35, 'color': (1.0, 0.90, 0.68), 'alpha': 0.55},
+            # Harbor Lighthouse warm golden beacon (field_ex2_zone02_lighthouse_night_light_04/05)
+            {'pos': (-15.45, 7.82, 18.76), 'radius': 2.60, 'color': (1.0, 0.92, 0.66), 'alpha': 0.78},
+        ],
         'props': [
             {
                 'base': 'field_bench',
@@ -918,6 +945,8 @@ def main():
                 hw_raw['skirtBottom'] = -6.2
                 hw_raw['uvTiles'] = 18
                 zcfg['harborWater'] = hw_raw
+            if zcfg.get('rawLampGlows'):
+                zcfg['lampGlows'] = list(zcfg.get('lampGlows', [])) + list(zcfg['rawLampGlows'])
             zcfg['skipNames'] = sn
         bf = next(bf for k, bf in env.files.items() if zcfg['bundleKey'] in k)
         sf = bf.files[zcfg['cab']]

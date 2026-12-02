@@ -12,6 +12,7 @@ import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh,
 import {bondRankFromPats, evaluateCafeComfort} from '../src/cafe-comfort';
 import {applyInviteToRoster, currentVisitSlot, rollVisitRoster} from '../src/cafe-visit';
 import {CafeVisitors} from '../src/cafe-visitors';
+import {buildMultiActionLayout, MULTI_ACTION_PRESETS} from '../src/multi-actions';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
   return {
@@ -562,6 +563,7 @@ test('CafeVisitors clears exclamation bubble when visitor enters furniture inter
     walkBlend: 0,
     hearts: [],
   };
+  (mgr as unknown as {layout: CafeLayout}).layout = {...newCafe('气泡渐隐测试'), mode: 'visit', visitors: ['hina']};
   (mgr as unknown as {visitors: Map<string, unknown>}).visitors.set('hina', visitor);
   (mgr as unknown as {groups: Map<string, unknown>}).groups.set('item-1', {
     itemId: 'item-1',
@@ -575,6 +577,18 @@ test('CafeVisitors clears exclamation bubble when visitor enters furniture inter
   mgr.onPartSwapped('item-1');
   assert.equal(visitor.state, 'interact');
   assert.equal(obj.visible, false);
+  // Pre-interaction exclamation bubble fades out smoothly over ~0.22s instead of snapping away in 1 frame
+  assert.equal((visitor as {bubbleFadingOut?: boolean}).bubbleFadingOut, true);
+  assert.ok(visitor.bubble, 'bubble should remain mounted during 0.22s fade-out');
+  assert.ok(visitor.bubbleTimer > 0 && visitor.bubbleTimer <= 0.22);
+
+  // Mid-fade: opacity smoothly drops below 1
+  mgr.update(0.11, {x: 0, y: 0});
+  assert.ok(visitor.bubble, 'bubble should still be fading midway');
+  assert.ok((sprite.material as THREE.SpriteMaterial).opacity < 0.65 && (sprite.material as THREE.SpriteMaterial).opacity > 0.1);
+
+  // After fade completes: sprite is cleanly removed and disposed
+  mgr.update(0.15, {x: 0, y: 0});
   assert.equal(visitor.bubble, undefined);
   assert.equal(mgr.overlayGroup.children.length, 0);
 
@@ -652,4 +666,161 @@ test('Carrier Lobby supports 1F/2F multi-floor zones with all 9 official charact
   assert.ok(techHall.framingBounds.max[2] >= 17.5, 'Tech Hall cropped should retain bottom 2 tiles & turnstiles');
   const harborNight = getFieldStage('field_ex2_zone03_stage')!;
   assert.ok(harborNight.rawFramingBounds && harborNight.rawFramingBounds.min[0] > -60, 'Harbor Pier raw should exclude 185m empty seabed');
+});
+
+function readGlbJson(filePath: string): {nodes?: Array<{name?: string; extras?: Record<string, unknown>}>; meshes?: Array<{name?: string}>} {
+  const buf = fs.readFileSync(filePath);
+  const chunkLen = buf.readUInt32LE(12);
+  return JSON.parse(buf.subarray(20, 20 + chunkLen).toString('utf8'));
+}
+
+test('Field-Cafe interactions include official particle FX, SFX audio clips, sealed floors/cut caps, and Harbor Night raw lights', () => {
+  const root = path.resolve(__dirname, '..');
+
+  // Items 1 & 3: Official Control-Track particle emitters attached to Seia & Niko Field-Cafe GLBs
+  for (const [rel, minParticles] of [
+    ['characters/seia/field_cabinet_ing.glb', 20],
+    ['characters/seia/field_mic_start.glb', 2],
+    ['characters/seia/field_mic_ing.glb', 8],
+    ['characters/seia/field_mic_end.glb', 15],
+    ['characters/seia/field_gymball_end.glb', 15],
+    ['characters/seia/field_vending01_ing.glb', 15],
+    ['characters/seia/field_vending02_ing.glb', 30],
+    ['characters/seia/field_riosbot_end.glb', 15],
+    ['characters/np0283/field_bench_ing.glb', 8],
+  ] as const) {
+    const gltf = readGlbJson(path.join(root, rel));
+    const fxNodes = (gltf.nodes || []).filter(n => n.extras && Object.prototype.hasOwnProperty.call(n.extras, 'BA_cafeParticle'));
+    assert.ok(fxNodes.length >= minParticles, `${rel} expected >=${minParticles} BA_cafeParticle nodes, got ${fxNodes.length}`);
+  }
+
+  // Items 1 & 3: Official Field-Cafe SFX audio schedules wired and backed by real .ogg files
+  for (const [charId, furnId] of [
+    ['seia', 'field_cabinet_start'],
+    ['seia', 'field_riosbot_start'],
+    ['seia', 'field_riosbot_ing'],
+    ['seia', 'field_riosbot_end'],
+    ['hina_pajamas', 'bedroom_bed_day00_ing'],
+    ['hina_pajamas', 'bedroom_windowsofa_start'],
+    ['hina', 'field_bookshelf_start'],
+    ['hina', 'field_cat_ing'],
+    ['hina', 'field_piano_ing'],
+    ['hina_dress', 'field_table_start'],
+  ] as const) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(root, 'characters', charId, 'character.json'), 'utf8')) as {
+      furniture?: Array<{id: string; audio?: Array<{clip: string}>}>;
+    };
+    const furn = manifest.furniture?.find(f => f.id === furnId);
+    assert.ok(furn && furn.audio && furn.audio.length > 0, `${charId}:${furnId} should have official audio schedule`);
+    for (const ev of furn.audio!) {
+      assert.ok(fs.existsSync(path.join(root, 'audio', ev.clip)), `missing audio file audio/${ev.clip}`);
+    }
+  }
+
+  // Item 2: Carrier Lobby cuts foreground wall & floor cleanly at Z <= 6.38 with sealed cross-section caps
+  const lobbyBuf = fs.readFileSync(path.join(root, 'furniture/models/carrier_lobby_stage.glb'));
+  const lobbyChunk = lobbyBuf.readUInt32LE(12);
+  const lobbyGltf = JSON.parse(lobbyBuf.subarray(20, 20 + lobbyChunk).toString('utf8')) as {
+    nodes?: Array<{name?: string; mesh?: number}>;
+    meshes?: Array<{primitives: Array<{attributes: {POSITION: number}}>}>;
+    accessors?: Array<{max?: number[]; count?: number}>;
+  };
+  const lobbyFloorNode = (lobbyGltf.nodes || []).find(n => n.name === 'Carrier_Lobby_floor_01');
+  assert.ok(lobbyFloorNode && lobbyFloorNode.mesh !== undefined, 'Carrier Lobby must contain Carrier_Lobby_floor_01');
+  const floorPosAcc = lobbyGltf.accessors![lobbyGltf.meshes![lobbyFloorNode!.mesh!].primitives[0].attributes.POSITION];
+  assert.ok(floorPosAcc.max && floorPosAcc.max[2] <= 6.40, `Carrier Lobby floor max Z should be clipped <=6.40, got ${floorPosAcc.max?.[2]}`);
+
+  // Item 4: Old Mansion under-floor backing slab seals hairline seams
+  const mansionGltf = readGlbJson(path.join(root, 'furniture/models/minigame_shooting_mansion_stage.glb'));
+  assert.ok((mansionGltf.nodes || []).some(n => n.name === 'mansion_floor_backing'), 'Old Mansion must include solid under-floor backing');
+
+  // Item 9: Harbor Pier Night raw includes all streetlamps, floodlight towers, warehouse lamps, and lighthouse beacon
+  const harborRaw = readGlbJson(path.join(root, 'furniture/models/field_ex2_zone03_stage_raw.glb'));
+  const glowNodes = (harborRaw.nodes || []).filter(n => (n.name || '').startsWith('streetlamp_glow_'));
+  assert.ok(glowNodes.length >= 20, `Harbor Pier Night raw expected >=20 night lamp glow meshes, got ${glowNodes.length}`);
+});
+
+test('Multi-action layout validation and official presets resolve to installed characters and actions', () => {
+  const root = path.resolve(__dirname, '..');
+  const sample = buildMultiActionLayout('双子女仆', [
+    {actor: 'momoi_maid', action: 'original_victory_start_interaction', endAction: 'original_victory_end_interaction'},
+    {actor: 'midori_maid', action: 'original_victory_start_interaction', endAction: 'original_victory_end_interaction'},
+  ], 1.0);
+  assert.equal(validateCafe(sample).multiCast?.length, 2);
+  assert.equal(sample.multiCast![0].x, -0.5);
+  assert.equal(sample.multiCast![1].x, 0.5);
+
+  assert.throws(() => validateCafe({...sample, multiCast: []}), /多人动作阵容无效/);
+  assert.throws(() => validateCafe({...sample, multiCast: [{actor: '../bad', action: 'idle', x: 0}]}), /多人动作角色参数无效/);
+
+  assert.ok(MULTI_ACTION_PRESETS.length >= 15);
+  for (const preset of MULTI_ACTION_PRESETS) {
+    for (const m of preset.members) {
+      const charPath = path.join(root, 'characters', m.actor, 'character.json');
+      assert.ok(fs.existsSync(charPath), `preset ${preset.id} references missing character ${m.actor}`);
+      const c = JSON.parse(fs.readFileSync(charPath, 'utf8')) as {actions: Array<{id: string}>};
+      const ids = new Set(c.actions.map(a => a.id));
+      assert.ok(ids.has(m.action), `preset ${preset.id} missing action ${m.actor}:${m.action}`);
+      if (m.endAction) assert.ok(ids.has(m.endAction), `preset ${preset.id} missing endAction ${m.actor}:${m.endAction}`);
+    }
+  }
+});
+
+test('CafeVisitors separates overlapping characters and throttles simultaneous text bubbles', () => {
+  const mgr = new CafeVisitors({
+    api: {cafeAsset: async () => { throw new Error('unused'); }, cafePat: async () => 0},
+    camera: new THREE.OrthographicCamera(-4, 4, 4, -4, 0.1, 100),
+    settings: normalizeSettings({}),
+    catalog: new Map(),
+    editor: false,
+    blockedCells: () => new Set(),
+    isRoomReady: () => true,
+    itemWorldCenter: () => undefined,
+    overrideFurniture: () => {},
+    clearFurnitureOverride: () => {},
+  });
+  const layout = {...newCafe('分离测试'), mode: 'visit' as const, visitors: ['hina', 'seia']};
+  (mgr as unknown as {layout: CafeLayout}).layout = layout;
+  const makeVis = (actor: string, x: number, z: number) => ({
+    actor,
+    name: actor,
+    object: new THREE.Group(),
+    x,
+    y: 0,
+    z,
+    gx: 5,
+    gz: 4,
+    yaw: 0,
+    state: 'idle',
+    timer: 10,
+    path: [],
+    worldPath: [],
+    placed: true,
+    loading: false,
+    bubbleTimer: 0,
+    bubbleAge: 0,
+    bubbleDuration: 0,
+    bubbleCooldown: 20,
+    greetCooldown: 20,
+    walkBlend: 0,
+    hearts: [],
+  });
+  const a = makeVis('hina', 0, 0);
+  const b = makeVis('seia', 0.05, 0);
+  const visitorsMap = (mgr as unknown as {visitors: Map<string, ReturnType<typeof makeVis>>}).visitors;
+  visitorsMap.set('hina', a);
+  visitorsMap.set('seia', b);
+
+  // Tick 10 frames (~0.5s): overlapping visitors must smoothly push apart to >= 0.44m personal space
+  for (let i = 0; i < 10; i++) mgr.update(0.05, {x: 0, y: 0});
+  const sep = Math.hypot(b.x - a.x, b.z - a.z);
+  assert.ok(sep >= 0.44, `expected visitors to separate to >=0.44m, got ${sep.toFixed(3)}m`);
+
+  // Global text bubble throttle: once one text bubble is active, cooldown blocks immediate concurrent text spam
+  const fakeSprite = new THREE.Sprite(new THREE.SpriteMaterial({transparent: true}));
+  (a as unknown as {bubble?: THREE.Sprite; bubbleKind?: string; bubbleTimer: number; bubbleFadingOut?: boolean}).bubble = fakeSprite;
+  (a as unknown as {bubbleKind?: string}).bubbleKind = 'text';
+  (a as unknown as {bubbleTimer: number}).bubbleTimer = 3.0;
+  (a as unknown as {bubbleFadingOut?: boolean}).bubbleFadingOut = false;
+  assert.equal((mgr as unknown as {hasActiveTextBubble: () => boolean}).hasActiveTextBubble(), true);
 });

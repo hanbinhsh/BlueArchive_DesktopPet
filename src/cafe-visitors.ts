@@ -66,6 +66,7 @@ interface Visitor {
   bubbleTimer: number;
   bubbleCooldown: number;
   bubbleKind?: string;
+  bubbleFadingOut?: boolean;
   greetCooldown: number;
   hearts: Array<{ sprite: T.Sprite; age: number; vx: number; vy: number }>;
   loading: boolean;
@@ -138,6 +139,7 @@ export class CafeVisitors {
   private disposed = false;
   private fieldKeys = { up: false, down: false, left: false, right: false };
   private fieldPoseCursor = new Map<string, number>();
+  private globalTextBubbleCooldown = 0;
   private lastFieldStageId = '';
 
   constructor(private host: VisitorHost) {}
@@ -287,8 +289,8 @@ export class CafeVisitors {
         bubbleAge: 0,
         bubbleDuration: 0,
         bubbleTimer: 0,
-        bubbleCooldown: 3.5 + Math.random() * 6,
-        greetCooldown: 4 + Math.random() * 6,
+        bubbleCooldown: 5.5 + Math.random() * 10,
+        greetCooldown: 5 + Math.random() * 7,
         hearts: [],
         loading: true,
         placed: ready,
@@ -383,7 +385,7 @@ export class CafeVisitors {
         mv.path = [];
         mv.worldPath = [];
         mv.object.visible = false;
-        this.clearBubble(mv);
+        this.fadeOutBubble(mv, 0.22);
       }
     } else if (grp.phase === 'swapping-out') {
       this.finishSwapOut(grp);
@@ -850,9 +852,24 @@ export class CafeVisitors {
     v.bubbleOwnedTex = false;
     v.bubbleBaseScale = undefined;
     v.bubbleKind = undefined;
+    v.bubbleFadingOut = false;
     v.bubbleTimer = 0;
     v.bubbleAge = 0;
     v.bubbleDuration = 0;
+  }
+
+  private fadeOutBubble(v: Visitor, fadeSec = 0.22) {
+    if (!v.bubble) return;
+    v.bubbleFadingOut = true;
+    v.bubbleTimer = Math.min(Math.max(0.01, v.bubbleTimer), fadeSec);
+    v.bubbleDuration = Math.max(v.bubbleDuration, fadeSec);
+  }
+
+  private hasActiveTextBubble(): boolean {
+    for (const v of this.visitors.values()) {
+      if (v.bubble && v.bubbleKind === 'text' && !v.bubbleFadingOut) return true;
+    }
+    return false;
   }
 
   private showEmote(v: Visitor, kind: CafeEmoteKind, duration = 2.8) {
@@ -871,6 +888,7 @@ export class CafeVisitors {
     v.bubbleTex = tex;
     v.bubbleOwnedTex = false;
     v.bubbleBaseScale = [baseW, baseH];
+    v.bubbleFadingOut = false;
     v.bubbleAge = 0;
     v.bubbleDuration = duration;
     v.bubbleTimer = duration;
@@ -896,10 +914,12 @@ export class CafeVisitors {
     v.bubbleTex = tex;
     v.bubbleOwnedTex = true;
     v.bubbleBaseScale = [baseW, baseH];
+    v.bubbleFadingOut = false;
     v.bubbleAge = 0;
     v.bubbleDuration = duration;
     v.bubbleTimer = duration;
     v.bubbleKind = 'text';
+    this.globalTextBubbleCooldown = Math.max(this.globalTextBubbleCooldown, 8.5 + Math.random() * 5.5);
   }
 
   welcomeVisitor(actor: string) {
@@ -1148,8 +1168,14 @@ export class CafeVisitors {
       const clip = v.view.actions.has(spot.action) ? spot.action : (v.view.actions.has('interact') ? 'interact' : 'idle');
       v.view.play(clip, this.visitorSettings(v.actor), false, 1);
     }
-    const line = spot.lines[Math.floor(Math.random() * spot.lines.length)];
-    this.showBubble(v, line, 3.6, 'blue');
+    const isPlayerManual = this.isFieldManual() && v === this.controlledVisitor();
+    if (spot.lines.length && (isPlayerManual || (!this.hasActiveTextBubble() && this.globalTextBubbleCooldown <= 0 && Math.random() < 0.45))) {
+      const line = spot.lines[Math.floor(Math.random() * spot.lines.length)];
+      this.showBubble(v, line, 3.6, 'blue');
+    } else {
+      const emotes: CafeEmoteKind[] = ['sparkle', 'dots', 'note', 'question'];
+      this.showEmote(v, emotes[Math.floor(Math.random() * emotes.length)], 2.5);
+    }
   }
 
   /** Field Exploration Manual Control (E / Space): interact with nearest prop or inspect spot, or exit current prop. */
@@ -1269,13 +1295,14 @@ export class CafeVisitors {
       const spot = pool[Math.floor(Math.random() * pool.length)];
       return this.fieldInteractSpot(spot, v);
     }
-    // 3) Stroll to a random walkable point on the actor's floor zone
+    // 3) Stroll to a random walkable point on the actor's floor zone (avoiding spots occupied by other students)
     const b = zStage.walkBounds;
-    for (let attempt = 0; attempt < 12; attempt++) {
+    for (let attempt = 0; attempt < 16; attempt++) {
       const rx = b.minX + Math.random() * (b.maxX - b.minX);
       const rz = b.minZ + Math.random() * (b.maxZ - b.minZ);
       if (!isWalkableOnFieldStage(zStage, rx, rz)) continue;
       if (Math.hypot(rx - v.x, rz - v.z) < 0.55) continue;
+      if (attempt < 12 && this.isSpotOccupiedByOther(v, rx, rz, 0.56)) continue;
       const wpath = findFieldPath(zStage, v.x, v.z, rx, rz);
       if (wpath.length) {
         v.worldPath = wpath;
@@ -1287,6 +1314,97 @@ export class CafeVisitors {
       }
     }
     return false;
+  }
+
+  private isSpotOccupiedByOther(v: Visitor, wx: number, wz: number, minGap = 0.52): boolean {
+    for (const other of this.visitors.values()) {
+      if (other === v || !other.placed || !other.object.visible || other.state === 'interact') continue;
+      if (Math.abs(other.y - v.y) > 0.5) continue;
+      if (Math.hypot(other.x - wx, other.z - wz) < minGap) return true;
+      if (other.worldPath.length) {
+        const last = other.worldPath[other.worldPath.length - 1];
+        if (Math.hypot(last[0] - wx, last[1] - wz) < minGap) return true;
+      } else if (other.path.length) {
+        const last = other.path[other.path.length - 1];
+        const [lx, lz] = this.gridToWorld(last[0], last[1]);
+        if (Math.hypot(lx - wx, lz - wz) < minGap) return true;
+      }
+    }
+    return false;
+  }
+
+  private clampVisitorPos(v: Visitor, nx: number, nz: number, stage: FieldStageSpec | undefined, blocked: Set<string>): [number, number] {
+    if (stage) {
+      const zStage = resolveFieldZoneForActor(stage, v.actor).stage;
+      const resolved = resolveFieldCollision(zStage, v.x, v.z, nx, nz);
+      return [resolved.x, resolved.z];
+    }
+    if (!this.layout) return [v.x, v.z];
+    const halfW = (this.layout.width * cell) / 2 - 0.22;
+    const halfD = (this.layout.depth * cell) / 2 - 0.22;
+    const cx = Math.max(-halfW, Math.min(halfW, nx));
+    const cz = Math.max(-halfD, Math.min(halfD, nz));
+    const [gx, gz] = this.worldToGrid(cx, cz);
+    if (!blocked.has(cellKey(gx, gz))) return [cx, cz];
+    // Try sliding along X or Z independently so students glide around furniture cleanly
+    const [gxOnly, gzCur] = this.worldToGrid(cx, v.z);
+    if (!blocked.has(cellKey(gxOnly, gzCur))) return [cx, v.z];
+    const [gxCur, gzOnly] = this.worldToGrid(v.x, cz);
+    if (!blocked.has(cellKey(gxCur, gzOnly))) return [v.x, cz];
+    return [v.x, v.z];
+  }
+
+  private resolveVisitorSeparation(
+    visitorList: Visitor[],
+    stage: FieldStageSpec | undefined,
+    blocked: Set<string>,
+    controlled: Visitor | undefined,
+    dt: number,
+  ) {
+    const n = visitorList.length;
+    if (n < 2) return;
+    const maxStep = Math.max(0.06, 2.2 * dt);
+    for (let i = 0; i < n; i++) {
+      const a = visitorList[i];
+      if (!a.placed || !a.object.visible || a.state === 'interact') continue;
+      for (let j = i + 1; j < n; j++) {
+        const b = visitorList[j];
+        if (!b.placed || !b.object.visible || b.state === 'interact') continue;
+        if (Math.abs(a.y - b.y) > 0.5) continue;
+        const sameGroup = !!a.targetItemId && a.targetItemId === b.targetItemId;
+        const minDist = sameGroup ? 0.36 : 0.48;
+        let dx = b.x - a.x;
+        let dz = b.z - a.z;
+        let dist = Math.hypot(dx, dz);
+        if (dist >= minDist) continue;
+        if (dist < 1e-4) {
+          const angle = i * 2.39996 + j * 1.13;
+          dx = Math.cos(angle);
+          dz = Math.sin(angle);
+          dist = 1;
+        }
+        const nx = dx / dist;
+        const nz = dz / dist;
+        const overlap = minDist - dist;
+        const totalPush = Math.min(overlap * 0.85, maxStep);
+        const aFixed = a === controlled || a.state === 'pat' || a.state === 'inspect';
+        const bFixed = b === controlled || b.state === 'pat' || b.state === 'inspect';
+        let wa = 0.5, wb = 0.5;
+        if (aFixed && !bFixed) { wa = 0.15; wb = 0.85; }
+        else if (bFixed && !aFixed) { wa = 0.85; wb = 0.15; }
+        else if (a.state === 'walk' && b.state !== 'walk') { wa = 0.65; wb = 0.35; }
+        else if (b.state === 'walk' && a.state !== 'walk') { wa = 0.35; wb = 0.65; }
+
+        const [ax, az] = this.clampVisitorPos(a, a.x - nx * totalPush * wa, a.z - nz * totalPush * wa, stage, blocked);
+        const [bx, bz] = this.clampVisitorPos(b, b.x + nx * totalPush * wb, b.z + nz * totalPush * wb, stage, blocked);
+        a.x = ax; a.z = az;
+        [a.gx, a.gz] = this.worldToGrid(a.x, a.z);
+        a.object.position.set(a.x, a.y, a.z);
+        b.x = bx; b.z = bz;
+        [b.gx, b.gz] = this.worldToGrid(b.x, b.z);
+        b.object.position.set(b.x, b.y, b.z);
+      }
+    }
   }
 
   pick(ray: T.Raycaster): { actor: string; distance: number } | undefined {
@@ -1351,26 +1469,39 @@ export class CafeVisitors {
 
     const daylight = resolveCafeDaylight(this.host.settings);
     const visitorList = [...this.visitors.values()];
+    if (this.globalTextBubbleCooldown > 0) {
+      this.globalTextBubbleCooldown = Math.max(0, this.globalTextBubbleCooldown - dt);
+    }
 
     for (const v of visitorList) {
-      // Update bubbles with elastic pop-in, subtle float, and clean fade-out
-      if (v.bubble && (!v.object.visible || v.state === 'interact') && v.bubbleKind?.startsWith('emote:')) {
-        this.clearBubble(v);
+      // Update bubbles with elastic pop-in, subtle float, and clean fade-out (never snapping away in 1 frame)
+      if (v.bubble && (!v.object.visible || v.state === 'interact') && v.bubbleKind?.startsWith('emote:') && !v.bubbleFadingOut) {
+        this.fadeOutBubble(v, 0.22);
       }
       if (v.bubble && v.bubbleTimer > 0) {
         v.bubbleAge += dt;
         v.bubbleTimer -= dt;
         const baseY = v.y + (v.bubbleKind === 'text' ? 1.55 : 1.48);
-        const bob = Math.sin(v.bubbleAge * 4.2) * 0.025;
-        v.bubble.position.set(v.x, baseY + bob, v.z);
-        if (v.bubbleBaseScale) {
-          const tIn = Math.min(1, v.bubbleAge / 0.22);
-          // Slight overshoot bounce (0.25 -> 1.12 -> 1.0)
-          const pop = tIn < 0.7 ? 0.25 + (tIn / 0.7) * 0.87 : 1.12 - ((tIn - 0.7) / 0.3) * 0.12;
-          v.bubble.scale.set(v.bubbleBaseScale[0] * pop, v.bubbleBaseScale[1] * pop, 1);
+        if (v.bubbleFadingOut) {
+          const alpha = Math.max(0, Math.min(1, v.bubbleTimer / 0.22));
+          v.bubble.position.set(v.x, baseY + (1 - alpha) * 0.08, v.z);
+          if (v.bubbleBaseScale) {
+            const shrink = 0.84 + 0.16 * alpha;
+            v.bubble.scale.set(v.bubbleBaseScale[0] * shrink, v.bubbleBaseScale[1] * shrink, 1);
+          }
+          (v.bubble.material as T.SpriteMaterial).opacity = alpha;
+        } else {
+          const bob = Math.sin(v.bubbleAge * 4.2) * 0.025;
+          v.bubble.position.set(v.x, baseY + bob, v.z);
+          if (v.bubbleBaseScale) {
+            const tIn = Math.min(1, v.bubbleAge / 0.22);
+            // Slight overshoot bounce (0.25 -> 1.12 -> 1.0)
+            const pop = tIn < 0.7 ? 0.25 + (tIn / 0.7) * 0.87 : 1.12 - ((tIn - 0.7) / 0.3) * 0.12;
+            v.bubble.scale.set(v.bubbleBaseScale[0] * pop, v.bubbleBaseScale[1] * pop, 1);
+          }
+          const fadeOut = v.bubbleTimer < 0.25 ? Math.max(0, v.bubbleTimer / 0.25) : 1;
+          (v.bubble.material as T.SpriteMaterial).opacity = fadeOut;
         }
-        const fadeOut = v.bubbleTimer < 0.25 ? Math.max(0, v.bubbleTimer / 0.25) : 1;
-        (v.bubble.material as T.SpriteMaterial).opacity = fadeOut;
         if (v.bubbleTimer <= 0) this.clearBubble(v);
       }
       // Update heart particles
@@ -1481,32 +1612,34 @@ export class CafeVisitors {
         }
       }
 
-      // Periodic overhead emoticon bubbles (suppressed for manually-controlled character so player bubbles stay crisp)
+      // Periodic overhead emoticon bubbles (suppressed for manually-controlled character; crowd-scaled & globally throttled so multi-student scenes stay calm like official BA)
       if (!isPlayer && (v.state === 'idle' || v.state === 'walk')) {
         v.bubbleCooldown -= dt;
         if (v.bubbleCooldown <= 0 && !v.bubble) {
-          v.bubbleCooldown = 7 + Math.random() * 10;
-          if (Math.random() < 0.72) {
+          const crowdScale = Math.max(1, Math.sqrt(Math.max(1, visitorList.length) / 1.5));
+          v.bubbleCooldown = (11 + Math.random() * 13) * crowdScale;
+          if (Math.random() < 0.58) {
+            const canText = !this.hasActiveTextBubble() && this.globalTextBubbleCooldown <= 0;
             if (stage) {
               // Exploration maps use stage-specific lines & calm exploration emotes — never cafe lines!
               const fieldLines = stage.idleLines?.length
                 ? stage.idleLines
                 : stage.inspectSpots.flatMap(s => s.lines);
-              if (fieldLines.length && Math.random() < 0.42) {
+              if (fieldLines.length && canText && Math.random() < 0.24) {
                 this.showBubble(v, fieldLines[Math.floor(Math.random() * fieldLines.length)], 3.6, 'blue');
               } else {
                 const fPool: CafeEmoteKind[] = stage.id === 'field_833_zone01_stage'
                   ? ['sleep', 'dots', 'note', 'sparkle']
                   : ['dots', 'note', 'sparkle', 'question'];
-                this.showEmote(v, fPool[Math.floor(Math.random() * fPool.length)], 2.8);
+                this.showEmote(v, fPool[Math.floor(Math.random() * fPool.length)], 2.6);
               }
-            } else if (Math.random() < 0.76) {
+            } else if (!canText || Math.random() < 0.80) {
               const pool: CafeEmoteKind[] = daylight.period === 'night'
                 ? ['sleep', 'sleep', 'note', 'dots', 'sparkle', 'happy']
                 : daylight.period === 'evening'
                   ? ['note', 'sparkle', 'happy', 'dots', 'question']
                   : ['note', 'sparkle', 'happy', 'dots', 'question', 'note'];
-              this.showEmote(v, pool[Math.floor(Math.random() * pool.length)], 2.8);
+              this.showEmote(v, pool[Math.floor(Math.random() * pool.length)], 2.6);
             } else {
               this.showBubble(v, IDLE_LINES[Math.floor(Math.random() * IDLE_LINES.length)], 3.4, 'blue');
             }
@@ -1650,7 +1783,12 @@ export class CafeVisitors {
               if (!planned) {
                 const reachable = this.reachableFrom([v.gx, v.gz], blocked).filter(([cx, cz]) => cx !== v.gx || cz !== v.gz);
                 if (reachable.length) {
-                  const dest = reachable[Math.floor(Math.random() * reachable.length)];
+                  const freeCells = reachable.filter(([cx, cz]) => {
+                    const [wx, wz] = this.gridToWorld(cx, cz);
+                    return !this.isSpotOccupiedByOther(v, wx, wz, 0.52);
+                  });
+                  const pool = freeCells.length ? freeCells : reachable;
+                  const dest = pool[Math.floor(Math.random() * pool.length)];
                   const path = this.findPath([v.gx, v.gz], dest, blocked);
                   if (path.length) {
                     v.path = path;
@@ -1692,6 +1830,7 @@ export class CafeVisitors {
         v.view.update(dt, viewSettings, zero, 0, v.state === 'idle' || v.state === 'wait-group' || v.state === 'greet', fieldLightOverride);
       }
     }
+    this.resolveVisitorSeparation(visitorList, stage, blocked, controlled, dt);
   }
 
   pause() {

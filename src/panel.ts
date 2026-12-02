@@ -1,5 +1,6 @@
 import {openSavedLayout,renderCafeEditor,setupCafeEditor} from './cafe-editor';
 import {setupCustomSelects} from './custom-select';
+import {renderMultiActions,setupMultiActions} from './multi-actions';
 import {renderSavedCafes,setupSavedCafes} from './saved-cafes';
 import {CafeHoverPreview} from './cafe-preview';
 import {setupViewSettings,renderViewSettings} from './view-settings';
@@ -58,7 +59,7 @@ function render(value: PanelState) {
   el<HTMLButtonElement>('testRandom').disabled = !state.ready;
   el<HTMLButtonElement>('testWalk').disabled = !state.ready || !state.character?.actions?.some(a=>a.id==='walk');
   el<HTMLSelectElement>('actionSort').value=state.settings.actionSort;
-  renderCafeEditor(state); renderSavedCafes(state); renderRoster(); renderActions(); renderFurniture(); renderCharacterDetails(state); renderFurnitureOverview(state); renderSettings(state);renderViewSettings(state);
+  renderCafeEditor(state); renderSavedCafes(state); renderMultiActions(state); renderRoster(); renderActions(); renderFurniture(); renderCharacterDetails(state); renderFurnitureOverview(state); renderSettings(state);renderViewSettings(state);
   // State replies and broadcasts can both render after one command. Preserve
   // the current viewport on each update, including favorite reordering.
   if (aside.scrollTop !== scrollTop) aside.scrollTop = scrollTop;
@@ -280,6 +281,7 @@ setupViewSettings(command);
 setupFurnitureOverview(command, hoverPreview);
 setupCharacterDetails(api);
 setupCafeEditor(command, hoverPreview);
+setupMultiActions(command, hoverPreview);
 setupSavedCafes(command, openSavedLayout);
 setupCustomSelects();
 api.onState(render);

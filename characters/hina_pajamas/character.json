@@ -124,7 +124,14 @@
       ],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 4.233,
+          "clip": "SFX_Field_Bed_01.ogg",
+          "volume": 0.25
+        }
+      ]
     },
     {
       "id": "bedroom_bed_day01_ing",
@@ -135,7 +142,14 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 0.033,
+          "clip": "SFX_Field_Bed_03.ogg",
+          "volume": 0.25
+        }
+      ]
     },
     {
       "id": "bedroom_bed_day02_ing",
@@ -146,7 +160,14 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 2.0,
+          "clip": "SFX_Field_Bed_02.ogg",
+          "volume": 0.25
+        }
+      ]
     },
     {
       "id": "bedroom_bed_day03_ing",
@@ -157,7 +178,14 @@
       "mouthEvents": [],
       "yaw": 3.9269908169872414,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_bed"
+      "sceneId": "bedroom_bed",
+      "audio": [
+        {
+          "time": 0.033,
+          "clip": "SFX_Field_Bed_04.ogg",
+          "volume": 0.25
+        }
+      ]
     },
     {
       "id": "bedroom_windowsofa_start",
@@ -168,7 +196,14 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa"
+      "sceneId": "bedroom_windowsofa",
+      "audio": [
+        {
+          "time": 2.233,
+          "clip": "SFX_Field_Windowsofa_Clothes_01.ogg",
+          "volume": 0.25
+        }
+      ]
     },
     {
       "id": "bedroom_windowsofa_ing",
@@ -190,7 +225,14 @@
       "mouthEvents": [],
       "yaw": 2.356194490192345,
       "note": "原版卧室场景，人物与家具按同一时间轴播放。",
-      "sceneId": "bedroom_windowsofa"
+      "sceneId": "bedroom_windowsofa",
+      "audio": [
+        {
+          "time": 2.3,
+          "clip": "SFX_Field_WindowSofa_Clothes_02.ogg",
+          "volume": 0.25
+        }
+      ]
     }
   ],
   "audio": {

@@ -20,7 +20,7 @@ const current=()=>draft.items.find(i=>i.id===selected);
 const base=(id:string)=>state.furnitureCatalog.find(i=>i.id===id);
 const saved=()=>state.cafes?.layouts||[];
 const dirty=()=>!!draft&&JSON.stringify(draft)!==baseline;
-let seenLayouts='', seenVisitors='', libraryKey='', livePreview=false, liveTimer:number|undefined, viewTimer:number|undefined, lastViewKey='';
+let seenLayouts='', seenVisitors='', libraryKey='', livePreview=false, liveTimer:number|undefined, viewTimer:number|undefined, lastViewKey='', draftWasSaved=false;
 const pendingSettings:{patch:Partial<PanelState['settings']>;until:number}={patch:{},until:0};
 function markPendingSetting<K extends keyof PanelState['settings']>(key:K,val:PanelState['settings'][K]){
  pendingSettings.patch[key]=val;
@@ -59,7 +59,7 @@ function stopLive(){
  void command('cafe-preview',null);
 }
 function start(layout:CafeLayout){
- draft=structuredClone(layout);baseline=JSON.stringify(draft);selected='';past=[];future=[];seenLayouts='';draw();
+ draft=structuredClone(layout);baseline=JSON.stringify(draft);draftWasSaved=saved().some(l=>l.id===draft.id);selected='';past=[];future=[];seenLayouts='';draw();
 }
 function savePoint(before:CafeLayout){past.push(before);if(past.length>80)past.shift();future=[];}
 function edit(fn:()=>void){
@@ -494,7 +494,7 @@ function activate(){
 export function openSavedLayout(layout?:CafeLayout){
  if(!canSwitch())return;
  const target=layout||newCafe('咖啡馆 '+(saved().length+1));
- draft=structuredClone(target);baseline=JSON.stringify(draft);selected='';past=[];future=[];seenLayouts='';
+ draft=structuredClone(target);baseline=JSON.stringify(draft);draftWasSaved=saved().some(l=>l.id===draft.id);selected='';past=[];future=[];seenLayouts='';
  const navBtn=document.querySelector<HTMLButtonElement>('nav [data-page="cafe"]');
  if(navBtn&&!navBtn.hasAttribute('aria-current'))navBtn.click();
  else if(scene)draw();
@@ -503,9 +503,9 @@ export function renderCafeEditor(value:PanelState){
  const mergedSettings=mergePendingSettings(value.settings);
  state=mergedSettings===value.settings?value:{...value,settings:mergedSettings};
  ensurePresets();
- if(draft&&!dirty()&&!saved().some(l=>l.id===draft.id)&&saved().length){
+ if(draft&&draftWasSaved&&!dirty()&&!saved().some(l=>l.id===draft.id)&&saved().length){
   const fallback=saved().find(l=>l.id===state.cafes?.active)||saved()[0];
-  if(fallback){draft=structuredClone(fallback);baseline=JSON.stringify(draft);selected='';past=[];future=[];seenLayouts='';}
+  if(fallback){draft=structuredClone(fallback);baseline=JSON.stringify(draft);draftWasSaved=true;selected='';past=[];future=[];seenLayouts='';}
  }
  if(page().hidden)return;
  if(!scene){activate();return;}scene.settings=state.settings;syncStoredView();updateList();renderComfort();renderVisitors();renderLighting();
@@ -513,7 +513,7 @@ export function renderCafeEditor(value:PanelState){
 async function save(){
  const snapshot=structuredClone(draft);
  if(!await command('cafe-save',snapshot))return false;
- if(draft.id===snapshot.id){baseline=JSON.stringify(snapshot);status();updateList();}return true;
+ if(draft.id===snapshot.id){baseline=JSON.stringify(snapshot);draftWasSaved=true;status();updateList();}return true;
 }
 function canSwitch(){return !dirty()||confirm('当前布局尚未保存，放弃这些修改？');}
 export function setupCafeEditor(send:typeof command,preview?:CafeHoverPreview){

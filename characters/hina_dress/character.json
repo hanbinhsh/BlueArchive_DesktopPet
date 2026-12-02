@@ -571,7 +571,14 @@
       "duration": 4.6667,
       "mouthEvents": [],
       "yaw": 1.570796,
-      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。"
+      "note": "原版探索互动场景，人物与家具按同一时间轴同步播放。",
+      "audio": [
+        {
+          "time": 1.1,
+          "clip": "SFX_Field_Table_Clothes.ogg",
+          "volume": 0.25
+        }
+      ]
     },
     {
       "id": "field_table_ing",

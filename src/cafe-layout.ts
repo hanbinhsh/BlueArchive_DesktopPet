@@ -4,6 +4,14 @@ export interface CafeItem {
   id: string; base: string; empty: string; actor: string; interaction: string;
   x: number; z: number; height: number; yaw: number; mount: 'floor' | 'left' | 'right';
 }
+export interface MultiCastMember {
+  actor: string;
+  action: string;
+  endAction?: string;
+  x: number;
+  z?: number;
+  yaw?: number;
+}
 export interface CafeLayout {
   id: string; name: string; width: number; depth: number; open: boolean; openFloor: boolean;
   floor: string; wall: string; background: string; snap: boolean; items: CafeItem[];
@@ -12,6 +20,7 @@ export interface CafeLayout {
   bgFeather?: number; bgBlur?: number;
   fieldStage?: string;
   fieldControl?: 'auto' | 'manual';
+  multiCast?: MultiCastMember[];
 }
 export interface CafeVisitState {
   slotKey: string;
@@ -54,6 +63,15 @@ export function validateCafe(layout:CafeLayout):CafeLayout {
   if (layout.bgBlur !== undefined && !bounded(layout.bgBlur, 0, 100)) throw Error('背景模糊参数无效');
   if (layout.fieldStage !== undefined && !identifier(layout.fieldStage, true)) throw Error('探索场景标识无效');
   if (layout.fieldControl !== undefined && layout.fieldControl !== 'auto' && layout.fieldControl !== 'manual') throw Error('探索操控模式无效');
+  if (layout.multiCast !== undefined) {
+    if (!Array.isArray(layout.multiCast) || layout.multiCast.length < 1 || layout.multiCast.length > 8) throw Error('多人动作阵容无效');
+    for (const m of layout.multiCast) {
+      if (!m || !identifier(m.actor) || !identifier(m.action) || !identifier(m.endAction ?? '', true) ||
+        !bounded(m.x, -20, 20) || (m.z !== undefined && !bounded(m.z, -20, 20)) || (m.yaw !== undefined && !bounded(m.yaw, -360, 360))) {
+        throw Error('多人动作角色参数无效');
+      }
+    }
+  }
   const ids=new Set<string>();
   for(const i of layout.items){
     if(!i || !identifier(i.id) || ids.has(i.id) || !identifier(i.base) || ![i.empty,i.actor,i.interaction].every(id=>identifier(id,true)) ||
