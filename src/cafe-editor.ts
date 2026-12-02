@@ -460,8 +460,21 @@ function activate(){
  }
  if(!draft)start(saved().find(l=>l.id===state.cafes?.active)||saved()[0]||newCafe());else draw();
 }
+export function openSavedLayout(layout?:CafeLayout){
+ if(!canSwitch())return;
+ const target=layout||newCafe('咖啡馆 '+(saved().length+1));
+ draft=structuredClone(target);baseline=JSON.stringify(draft);selected='';past=[];future=[];seenLayouts='';
+ const navBtn=document.querySelector<HTMLButtonElement>('nav [data-page="cafe"]');
+ if(navBtn&&!navBtn.hasAttribute('aria-current'))navBtn.click();
+ else if(scene)draw();
+}
 export function renderCafeEditor(value:PanelState){
- state=value;ensurePresets();if(page().hidden)return;
+ state=value;ensurePresets();
+ if(draft&&!dirty()&&!saved().some(l=>l.id===draft.id)&&saved().length){
+  const fallback=saved().find(l=>l.id===state.cafes?.active)||saved()[0];
+  if(fallback){draft=structuredClone(fallback);baseline=JSON.stringify(draft);selected='';past=[];future=[];seenLayouts='';}
+ }
+ if(page().hidden)return;
  if(!scene){activate();return;}scene.settings=value.settings;syncStoredView();updateList();renderComfort();renderVisitors();renderLighting();
 }
 async function save(){

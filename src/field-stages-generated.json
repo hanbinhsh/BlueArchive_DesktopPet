@@ -2362,7 +2362,7 @@
   "presets": [
     {
       "id": "official-field833-zone02",
-      "name": "官方 · 探索地图：格黑娜正门大厅",
+      "name": "探索地图：格黑娜正门大厅",
       "official": true,
       "width": 20,
       "depth": 28,
@@ -2379,7 +2379,7 @@
     },
     {
       "id": "official-field833-zone03",
-      "name": "官方 · 探索地图：风纪委员会资料室",
+      "name": "探索地图：风纪委员会资料室",
       "official": true,
       "width": 16,
       "depth": 23,
@@ -2406,7 +2406,7 @@
     },
     {
       "id": "official-field833-zone04",
-      "name": "官方 · 探索地图：格黑娜拘留室",
+      "name": "探索地图：格黑娜拘留室",
       "official": true,
       "width": 16,
       "depth": 22,
@@ -2423,7 +2423,7 @@
     },
     {
       "id": "official-field833-zone05",
-      "name": "官方 · 探索地图：旧校舍音乐教室（钢琴）",
+      "name": "探索地图：旧校舍音乐教室（钢琴）",
       "official": true,
       "width": 17,
       "depth": 19,
@@ -2450,7 +2450,7 @@
     },
     {
       "id": "official-field833-zone06",
-      "name": "官方 · 探索地图：格黑娜给食部厨房",
+      "name": "探索地图：格黑娜给食部厨房",
       "official": true,
       "width": 21,
       "depth": 21,
@@ -2477,7 +2477,7 @@
     },
     {
       "id": "official-field833-zone07",
-      "name": "官方 · 探索地图：格黑娜医务室",
+      "name": "探索地图：格黑娜医务室",
       "official": true,
       "width": 13,
       "depth": 22,
@@ -2494,7 +2494,7 @@
     },
     {
       "id": "official-field833-zone08",
-      "name": "官方 · 探索地图：格黑娜中庭花园",
+      "name": "探索地图：格黑娜中庭花园",
       "official": true,
       "width": 28,
       "depth": 28,
@@ -2511,7 +2511,7 @@
     },
     {
       "id": "official-field833-zone09",
-      "name": "官方 · 探索地图：格黑娜教室",
+      "name": "探索地图：格黑娜教室",
       "official": true,
       "width": 12,
       "depth": 18,
@@ -2528,7 +2528,7 @@
     },
     {
       "id": "official-field833-zone10",
-      "name": "官方 · 探索地图：格黑娜派对大礼堂（礼服）",
+      "name": "探索地图：格黑娜派对大礼堂（礼服）",
       "official": true,
       "width": 28,
       "depth": 28,

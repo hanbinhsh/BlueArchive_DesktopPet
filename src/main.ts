@@ -5,6 +5,7 @@ import {PopupMenu} from './popup-menu';
 import {characterGroup} from './library';
 import {buildFurnitureCatalog,characterMeta,isRecruitableCharacter,type EmptyFurnitureRecord} from './catalog';
 import { app, BrowserWindow, ipcMain, Menu, Tray, nativeImage, screen, powerMonitor, dialog, net, protocol, type MenuItemConstructorOptions } from 'electron';
+import { randomUUID } from 'node:crypto';
 import { readFileSync, writeFileSync, renameSync, mkdirSync, readdirSync, appendFileSync,copyFileSync,existsSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -665,7 +666,47 @@ else {
       else if(command==='cafe-view'&&value&&typeof value==='object'){const v=value as Partial<CafeView>;setCafeView(Number(v.yaw??0),Number(v.pitch??0),Number(v.roll??0));}
       else if(command==='cafe-delete'&&typeof value==='string'){
        if(value===cafes.active)cafeMode('');
-       const next={...cafes,layouts:cafes.layouts.filter(v=>v.id!==value)};writeCafes(next);cafes=next;
+       const nextStates={...(cafes.visitStates||{})};delete nextStates[value];
+       const next={...cafes,layouts:cafes.layouts.filter(v=>v.id!==value),visitStates:nextStates};writeCafes(next);cafes=next;
+      }
+      else if(command==='cafe-delete-many'&&Array.isArray(value)){
+       const drop=new Set(value.filter((v):v is string=>typeof v==='string'&&v.length>0));
+       if(drop.size){
+        if(cafes.active&&drop.has(cafes.active))cafeMode('');
+        const nextStates={...(cafes.visitStates||{})};
+        for(const id of drop)delete nextStates[id];
+        const next={...cafes,layouts:cafes.layouts.filter(v=>!drop.has(v.id)),visitStates:nextStates};
+        writeCafes(next);cafes=next;
+       }
+      }
+      else if(command==='cafe-duplicate-many'&&Array.isArray(value)){
+       const pick=new Set(value.filter((v):v is string=>typeof v==='string'&&v.length>0));
+       const copies:CafeLayout[]=[];
+       for(const layout of cafes.layouts){
+        if(!pick.has(layout.id))continue;
+        const cloned=structuredClone(layout);
+        cloned.id=randomUUID();
+        cloned.name=cloned.name.slice(0,75)+' 副本';
+        copies.push(validateCafe(cloned));
+       }
+       if(copies.length){
+        const next={...cafes,layouts:[...cafes.layouts,...copies]};
+        writeCafes(next);cafes=next;
+       }
+      }
+      else if(command==='cafe-mode-many'&&value&&typeof value==='object'){
+       const v=value as {ids?:unknown;mode?:unknown};
+       const nextMode=v.mode==='visit'?'visit':v.mode==='fixed'?'fixed':'';
+       const pick=new Set(Array.isArray(v.ids)?v.ids.filter((id):id is string=>typeof id==='string'&&id.length>0):[]);
+       if(nextMode&&pick.size){
+        const layouts=cafes.layouts.map(l=>pick.has(l.id)?validateCafe({...l,mode:nextMode}):l);
+        const next={...cafes,layouts};
+        writeCafes(next);cafes=next;
+        if(cafes.active&&pick.has(cafes.active)&&windowAlive()){
+         const updated=layouts.find(l=>l.id===cafes.active);
+         if(updated)win.webContents.send('pet:cafe-layout',updated);
+        }
+       }
       }
       else if(inCafeMode()&&['action','furniture','preview','test-walk','test-random','range-open'].includes(command))throw Error('请先返回角色桌宠');
       else if (command === 'select' && typeof value === 'string') switchCostume(value);

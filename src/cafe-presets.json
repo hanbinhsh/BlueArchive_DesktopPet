@@ -1,7 +1,7 @@
 [
   {
     "id": "official-01",
-    "name": "官方 · 咖啡厅系列",
+    "name": "咖啡厅系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -472,7 +472,7 @@
   },
   {
     "id": "official-02",
-    "name": "官方 · 舒适生活系列",
+    "name": "舒适生活系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -907,7 +907,7 @@
   },
   {
     "id": "official-03",
-    "name": "官方 · 情人节系列",
+    "name": "情人节系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -1504,7 +1504,7 @@
   },
   {
     "id": "official-04",
-    "name": "官方 · 夏日野餐系列",
+    "name": "夏日野餐系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -2038,7 +2038,7 @@
   },
   {
     "id": "official-05",
-    "name": "官方 · 万圣节系列",
+    "name": "万圣节系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -2680,7 +2680,7 @@
   },
   {
     "id": "official-06",
-    "name": "官方 · 温泉系列",
+    "name": "温泉系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -3304,7 +3304,7 @@
   },
   {
     "id": "official-07",
-    "name": "官方 · 新年和风系列",
+    "name": "新年和风系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -3928,7 +3928,7 @@
   },
   {
     "id": "official-08",
-    "name": "官方 · 军事露营系列",
+    "name": "军事露营系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -4426,7 +4426,7 @@
   },
   {
     "id": "official-09",
-    "name": "官方 · 海滨休憩系列",
+    "name": "海滨休憩系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -4969,7 +4969,7 @@
   },
   {
     "id": "official-10",
-    "name": "官方 · 大运动会系列",
+    "name": "大运动会系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -5503,7 +5503,7 @@
   },
   {
     "id": "official-11",
-    "name": "官方 · 阿拜多斯讲堂系列",
+    "name": "阿拜多斯讲堂系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -6172,7 +6172,7 @@
   },
   {
     "id": "official-12",
-    "name": "官方 · 游戏开发部系列",
+    "name": "游戏开发部系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -7120,7 +7120,7 @@
   },
   {
     "id": "official-13",
-    "name": "官方 · 阳光合奏曲系列",
+    "name": "阳光合奏曲系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -7690,7 +7690,7 @@
   },
   {
     "id": "official-14",
-    "name": "官方 · 购物中心系列",
+    "name": "购物中心系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -8332,7 +8332,7 @@
   },
   {
     "id": "official-15",
-    "name": "官方 · 万魔殿系列",
+    "name": "万魔殿系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -8884,7 +8884,7 @@
   },
   {
     "id": "official-16",
-    "name": "官方 · 崔尼蒂原木系列",
+    "name": "崔尼蒂原木系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -9481,7 +9481,7 @@
   },
   {
     "id": "official-17",
-    "name": "官方 · 海边度假系列",
+    "name": "海边度假系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -9772,7 +9772,7 @@
   },
   {
     "id": "official-18",
-    "name": "官方 · 百鬼夜行系列",
+    "name": "百鬼夜行系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -10378,7 +10378,7 @@
   },
   {
     "id": "official-19",
-    "name": "官方 · 千禧年休息室系列",
+    "name": "千禧年休息室系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -10948,7 +10948,7 @@
   },
   {
     "id": "official-20",
-    "name": "官方 · 海兰德系列",
+    "name": "海兰德系列",
     "official": true,
     "width": 20,
     "depth": 20,
@@ -11392,7 +11392,7 @@
   },
   {
     "id": "official-field833-zone01",
-    "name": "官方 · 探索地图：日奈的卧室（睡衣）",
+    "name": "探索地图：日奈的卧室（睡衣）",
     "official": true,
     "width": 6,
     "depth": 10,
@@ -11428,7 +11428,7 @@
   },
   {
     "id": "official-field833-zone02",
-    "name": "官方 · 探索地图：格黑娜正门大厅",
+    "name": "探索地图：格黑娜正门大厅",
     "official": true,
     "width": 20,
     "depth": 28,
@@ -11445,7 +11445,7 @@
   },
   {
     "id": "official-field833-zone03",
-    "name": "官方 · 探索地图：风纪委员会资料室",
+    "name": "探索地图：风纪委员会资料室",
     "official": true,
     "width": 16,
     "depth": 23,
@@ -11472,7 +11472,7 @@
   },
   {
     "id": "official-field833-zone04",
-    "name": "官方 · 探索地图：格黑娜拘留室",
+    "name": "探索地图：格黑娜拘留室",
     "official": true,
     "width": 16,
     "depth": 22,
@@ -11489,7 +11489,7 @@
   },
   {
     "id": "official-field833-zone05",
-    "name": "官方 · 探索地图：旧校舍音乐教室（钢琴）",
+    "name": "探索地图：旧校舍音乐教室（钢琴）",
     "official": true,
     "width": 17,
     "depth": 19,
@@ -11516,7 +11516,7 @@
   },
   {
     "id": "official-field833-zone06",
-    "name": "官方 · 探索地图：格黑娜给食部厨房",
+    "name": "探索地图：格黑娜给食部厨房",
     "official": true,
     "width": 21,
     "depth": 21,
@@ -11543,7 +11543,7 @@
   },
   {
     "id": "official-field833-zone07",
-    "name": "官方 · 探索地图：格黑娜医务室",
+    "name": "探索地图：格黑娜医务室",
     "official": true,
     "width": 13,
     "depth": 22,
@@ -11560,7 +11560,7 @@
   },
   {
     "id": "official-field833-zone08",
-    "name": "官方 · 探索地图：格黑娜中庭花园",
+    "name": "探索地图：格黑娜中庭花园",
     "official": true,
     "width": 28,
     "depth": 28,
@@ -11577,7 +11577,7 @@
   },
   {
     "id": "official-field833-zone09",
-    "name": "官方 · 探索地图：格黑娜教室",
+    "name": "探索地图：格黑娜教室",
     "official": true,
     "width": 12,
     "depth": 18,
@@ -11594,7 +11594,7 @@
   },
   {
     "id": "official-field833-zone10",
-    "name": "官方 · 探索地图：格黑娜派对大礼堂（礼服）",
+    "name": "探索地图：格黑娜派对大礼堂（礼服）",
     "official": true,
     "width": 28,
     "depth": 28,
@@ -11621,7 +11621,7 @@
   },
   {
     "id": "official-field843-zone01",
-    "name": "官方 · 探索地图：真理部活动室（话筒）",
+    "name": "探索地图：真理部活动室（话筒）",
     "official": true,
     "width": 12,
     "depth": 18,
@@ -11648,7 +11648,7 @@
   },
   {
     "id": "official-field843-zone02",
-    "name": "官方 · 探索地图：千禧年地下安保通道",
+    "name": "探索地图：千禧年地下安保通道",
     "official": true,
     "width": 32,
     "depth": 32,
@@ -11665,7 +11665,7 @@
   },
   {
     "id": "official-field843-zone03",
-    "name": "官方 · 探索地图：千禧年监控控制室",
+    "name": "探索地图：千禧年监控控制室",
     "official": true,
     "width": 15,
     "depth": 20,
@@ -11682,7 +11682,7 @@
   },
   {
     "id": "official-field843-zone04",
-    "name": "官方 · 探索地图：千禧年服务器机房",
+    "name": "探索地图：千禧年服务器机房",
     "official": true,
     "width": 18,
     "depth": 22,
@@ -11699,7 +11699,7 @@
   },
   {
     "id": "official-field843-zone05",
-    "name": "官方 · 探索地图：游戏开发部活动室（档案柜）",
+    "name": "探索地图：游戏开发部活动室（档案柜）",
     "official": true,
     "width": 13,
     "depth": 16,
@@ -11726,7 +11726,7 @@
   },
   {
     "id": "official-field843-zone06",
-    "name": "官方 · 探索地图：千禧年博览会科技展厅",
+    "name": "探索地图：千禧年博览会科技展厅",
     "official": true,
     "width": 32,
     "depth": 32,
@@ -11743,7 +11743,7 @@
   },
   {
     "id": "official-field843-zone07",
-    "name": "官方 · 探索地图：千禧年中央广场（贩卖机）",
+    "name": "探索地图：千禧年中央广场（贩卖机）",
     "official": true,
     "width": 32,
     "depth": 32,
@@ -11779,7 +11779,7 @@
   },
   {
     "id": "official-field843-zone08",
-    "name": "官方 · 探索地图：千禧年阶梯教室",
+    "name": "探索地图：千禧年阶梯教室",
     "official": true,
     "width": 15,
     "depth": 21,
@@ -11796,7 +11796,7 @@
   },
   {
     "id": "official-field843-zone09",
-    "name": "官方 · 探索地图：千禧年博览会主中庭（莉音机器人）",
+    "name": "探索地图：千禧年博览会主中庭（莉音机器人）",
     "official": true,
     "width": 26,
     "depth": 32,
@@ -11832,7 +11832,7 @@
   },
   {
     "id": "official-field843-zone10",
-    "name": "官方 · 探索地图：千禧年工程部机库（莉音机器人）",
+    "name": "探索地图：千禧年工程部机库（莉音机器人）",
     "official": true,
     "width": 32,
     "depth": 32,
@@ -11859,7 +11859,7 @@
   },
   {
     "id": "official-field843-zone11",
-    "name": "官方 · 探索地图：千禧年训练健身房（瑜伽球）",
+    "name": "探索地图：千禧年训练健身房（瑜伽球）",
     "official": true,
     "width": 16,
     "depth": 20,
@@ -11895,7 +11895,7 @@
   },
   {
     "id": "official-fieldex2-zone01",
-    "name": "官方 · 探索地图：特别调查据点（室内）",
+    "name": "探索地图：特别调查据点（室内）",
     "official": true,
     "width": 13,
     "depth": 14,
@@ -11912,7 +11912,7 @@
   },
   {
     "id": "official-fieldex2-zone02",
-    "name": "官方 · 探索地图：港湾渔港码头 · 白天（长椅 & 小猫）",
+    "name": "探索地图：港湾渔港码头 · 白天（长椅 & 小猫）",
     "official": true,
     "width": 32,
     "depth": 32,
@@ -11948,7 +11948,7 @@
   },
   {
     "id": "official-fieldex2-zone03",
-    "name": "官方 · 探索地图：港湾渔港码头 · 夜晚（长椅 & 小猫）",
+    "name": "探索地图：港湾渔港码头 · 夜晚（长椅 & 小猫）",
     "official": true,
     "width": 32,
     "depth": 32,
@@ -11984,7 +11984,7 @@
   },
   {
     "id": "official-fieldex2-zone04",
-    "name": "官方 · 探索地图：港湾物流仓库",
+    "name": "探索地图：港湾物流仓库",
     "official": true,
     "width": 32,
     "depth": 32,
@@ -12001,7 +12001,7 @@
   },
   {
     "id": "official-fieldex2-zone05",
-    "name": "官方 · 探索地图：特别调查据点 · 夜间",
+    "name": "探索地图：特别调查据点 · 夜间",
     "official": true,
     "width": 13,
     "depth": 14,

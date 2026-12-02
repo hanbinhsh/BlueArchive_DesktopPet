@@ -492,4 +492,27 @@ test('all 26 exploration stages have valid walkable spawns, framing bounds, nigh
   // cafeAutoExpandView defaults to true and cleanly toggles to false
   assert.equal(normalizeSettings({}).cafeAutoExpandView, true);
   assert.equal(normalizeSettings({cafeAutoExpandView: false}).cafeAutoExpandView, false);
+
+  // All preset names omit the verbose '官方' prefix
+  for (const p of cafePresets) {
+    assert.ok(!p.name.includes('官方'), `preset ${p.id} name should not contain 官方: ${p.name}`);
+  }
+
+  // Standalone spotlight & showwindow furniture FX beams use translucent additive gradient textures
+  const root = path.resolve(__dirname, '..');
+  for (const [rel, matName] of [
+    ['furniture/models/f14118.glb', 'FX_MAT_Stretch_Line_01'],
+    ['furniture/models/f14303.glb', 'FX_MAT_Stretch_Line_02'],
+  ] as const) {
+    const buf = fs.readFileSync(path.join(root, rel));
+    const jsonLen = buf.readUInt32LE(12);
+    const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+    const mat = (gltf.materials || []).find((m: {name?: string}) => m.name === matName);
+    assert.ok(mat, `${rel} should have ${matName}`);
+    assert.equal(mat.alphaMode, 'BLEND');
+    assert.equal(mat.extras?.BA_additive, true);
+    assert.equal(mat.extras?.BA_depthWrite, false);
+    assert.ok(mat.pbrMetallicRoughness?.baseColorTexture !== undefined, `${rel} ${matName} must have gradient texture`);
+    assert.ok(mat.pbrMetallicRoughness.baseColorFactor[3] > 0.05 && mat.pbrMetallicRoughness.baseColorFactor[3] < 0.5);
+  }
 });

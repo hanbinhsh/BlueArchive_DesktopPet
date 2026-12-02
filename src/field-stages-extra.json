@@ -3551,7 +3551,7 @@
   "presets": [
     {
       "id": "official-field843-zone01",
-      "name": "官方 · 探索地图：真理部活动室（话筒）",
+      "name": "探索地图：真理部活动室（话筒）",
       "official": true,
       "width": 12,
       "depth": 18,
@@ -3578,7 +3578,7 @@
     },
     {
       "id": "official-field843-zone02",
-      "name": "官方 · 探索地图：千禧年地下安保通道",
+      "name": "探索地图：千禧年地下安保通道",
       "official": true,
       "width": 32,
       "depth": 32,
@@ -3595,7 +3595,7 @@
     },
     {
       "id": "official-field843-zone03",
-      "name": "官方 · 探索地图：千禧年监控控制室",
+      "name": "探索地图：千禧年监控控制室",
       "official": true,
       "width": 15,
       "depth": 20,
@@ -3612,7 +3612,7 @@
     },
     {
       "id": "official-field843-zone04",
-      "name": "官方 · 探索地图：千禧年服务器机房",
+      "name": "探索地图：千禧年服务器机房",
       "official": true,
       "width": 18,
       "depth": 22,
@@ -3629,7 +3629,7 @@
     },
     {
       "id": "official-field843-zone05",
-      "name": "官方 · 探索地图：游戏开发部活动室（档案柜）",
+      "name": "探索地图：游戏开发部活动室（档案柜）",
       "official": true,
       "width": 13,
       "depth": 16,
@@ -3656,7 +3656,7 @@
     },
     {
       "id": "official-field843-zone06",
-      "name": "官方 · 探索地图：千禧年博览会科技展厅",
+      "name": "探索地图：千禧年博览会科技展厅",
       "official": true,
       "width": 32,
       "depth": 32,
@@ -3673,7 +3673,7 @@
     },
     {
       "id": "official-field843-zone07",
-      "name": "官方 · 探索地图：千禧年中央广场（贩卖机）",
+      "name": "探索地图：千禧年中央广场（贩卖机）",
       "official": true,
       "width": 32,
       "depth": 32,
@@ -3709,7 +3709,7 @@
     },
     {
       "id": "official-field843-zone08",
-      "name": "官方 · 探索地图：千禧年阶梯教室",
+      "name": "探索地图：千禧年阶梯教室",
       "official": true,
       "width": 15,
       "depth": 21,
@@ -3726,7 +3726,7 @@
     },
     {
       "id": "official-field843-zone09",
-      "name": "官方 · 探索地图：千禧年博览会主中庭（莉音机器人）",
+      "name": "探索地图：千禧年博览会主中庭（莉音机器人）",
       "official": true,
       "width": 26,
       "depth": 32,
@@ -3762,7 +3762,7 @@
     },
     {
       "id": "official-field843-zone10",
-      "name": "官方 · 探索地图：千禧年工程部机库（莉音机器人）",
+      "name": "探索地图：千禧年工程部机库（莉音机器人）",
       "official": true,
       "width": 32,
       "depth": 32,
@@ -3789,7 +3789,7 @@
     },
     {
       "id": "official-field843-zone11",
-      "name": "官方 · 探索地图：千禧年训练健身房（瑜伽球）",
+      "name": "探索地图：千禧年训练健身房（瑜伽球）",
       "official": true,
       "width": 16,
       "depth": 20,
@@ -3825,7 +3825,7 @@
     },
     {
       "id": "official-fieldex2-zone01",
-      "name": "官方 · 探索地图：特别调查据点（室内）",
+      "name": "探索地图：特别调查据点（室内）",
       "official": true,
       "width": 13,
       "depth": 14,
@@ -3842,7 +3842,7 @@
     },
     {
       "id": "official-fieldex2-zone02",
-      "name": "官方 · 探索地图：港湾渔港码头 · 白天（长椅 & 小猫）",
+      "name": "探索地图：港湾渔港码头 · 白天（长椅 & 小猫）",
       "official": true,
       "width": 32,
       "depth": 32,
@@ -3878,7 +3878,7 @@
     },
     {
       "id": "official-fieldex2-zone03",
-      "name": "官方 · 探索地图：港湾渔港码头 · 夜晚（长椅 & 小猫）",
+      "name": "探索地图：港湾渔港码头 · 夜晚（长椅 & 小猫）",
       "official": true,
       "width": 32,
       "depth": 32,
@@ -3914,7 +3914,7 @@
     },
     {
       "id": "official-fieldex2-zone04",
-      "name": "官方 · 探索地图：港湾物流仓库",
+      "name": "探索地图：港湾物流仓库",
       "official": true,
       "width": 32,
       "depth": 32,
@@ -3931,7 +3931,7 @@
     },
     {
       "id": "official-fieldex2-zone05",
-      "name": "官方 · 探索地图：特别调查据点 · 夜间",
+      "name": "探索地图：特别调查据点 · 夜间",
       "official": true,
       "width": 13,
       "depth": 14,
