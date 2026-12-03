@@ -1,12 +1,13 @@
 {
   "id": "npc_field_field_npc_cat3",
-  "name": "NPC Field NPC Cat3",
+  "name": "街头猫咪 · 灰猫",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "NPC_Field_NPC_Cat3",
-    "field_field_npc_cat3"
+    "field_field_npc_cat3",
+    "NPC Field NPC Cat3"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",

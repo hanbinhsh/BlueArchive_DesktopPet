@@ -24,7 +24,7 @@ type Tracks = {node:number;keys:[number,boolean][]}[];
 const npcFrames=npcFraming as unknown as Record<string,Record<string,ClipFraming>>;
 const isCameraPath=(frame:ClipFraming):frame is CameraFrame[]=>Array.isArray(frame[0]);
 export class SceneView {
- readonly scene=new THREE.Scene();readonly camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,100);readonly root=new THREE.Group();
+ readonly scene=new THREE.Scene();readonly camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,120);readonly root=new THREE.Group();
  readonly actions=new Map<string,THREE.AnimationAction>();
  readonly audio:AudioPlayer;
  mixer!:THREE.AnimationMixer;active!:THREE.AnimationAction;idle!:THREE.AnimationAction;eye!:EyeFollower;props!:PropTransitions;
@@ -67,7 +67,7 @@ export class SceneView {
   const bytes=new Uint8Array(model),length=new DataView(model).getUint32(12,true),json=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+length)));
   if([...(json.images||[]),...(json.buffers||[])].some(i=>i.uri))throw Error('角色资源必须内嵌贴图');
   const gltf=await new GLTFLoader().parseAsync(model,'');this.root.add(gltf.scene);this.scene.add(this.root);
-  this.scene.matrixWorldAutoUpdate=false;this.camera.position.set(0,1,8);this.camera.lookAt(0,1,0);
+  this.scene.matrixWorldAutoUpdate=false;this.camera.position.set(0,1,24);this.camera.lookAt(0,1,0);
   let particleTransforms:ParticleTransforms|undefined;
   const pendingParticles:{mesh:THREE.Mesh;material:THREE.MeshBasicMaterial}[]=[];
   const inactiveParticleMats=new Set<THREE.Material>();

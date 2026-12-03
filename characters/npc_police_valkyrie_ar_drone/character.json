@@ -1,12 +1,13 @@
 {
   "id": "npc_police_valkyrie_ar_drone",
-  "name": "Police Valkyrie AR Drone",
+  "name": "瓦尔基里警员 · 无人机",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "Police_Valkyrie_AR_Drone",
-    "police_valkyrie_ar_drone"
+    "police_valkyrie_ar_drone",
+    "Police Valkyrie AR Drone"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",

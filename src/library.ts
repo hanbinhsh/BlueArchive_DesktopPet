@@ -19,9 +19,12 @@ const modelFamilies: [RegExp, string][] = [
  [/^UnnamedGuardian /i, 'UnnamedGuardian'], [/^Trident Odysseia /, 'Trident Odysseia'],
  [/^AMAS Millenium /i, 'AMAS Millenium'], [/^Terror Nun Yustina /, 'Terror Nun Yustina'],
  [/^BGNPC SportsFesta /i, 'BGNPC SportsFesta'], [/^Droid Helmet(?=Boss\b| )/i, 'Droid Helmet'],
+ [/^Droid Yoheki /i, 'Droid Yoheki'], [/^HOD GuardTower /i, 'HOD GuardTower'],
+ [/^Attendant(?:Boss)? Highlander /i, 'Attendant Highlander'],
+ [/^SchoolGirl(?:Boss)?\d* Sukeban(?:Swim)? /i, 'SchoolGirl Sukeban'],
  [/^DroidThin Hippie /i, 'DroidThin Hippie'], [/^Cook GenbuStore /i, 'Cook GenbuStore'],
  [/^PrefectBrigade Wildhunt /i, 'PrefectBrigade Wildhunt'], [/^Soldier Helmet /i, 'Soldier Helmet'],
- [/^Soldier OnsenDev /i, 'Soldier OnsenDev'],
+ [/^Soldier OnsenDev /i, 'Soldier OnsenDev'], [/^Soldier RedWinterYoheki /i, 'Soldier RedWinterYoheki'],
 ];
 export function characterFamily(name:string):string|undefined {
  for (const [pattern, title] of modelFamilies) {

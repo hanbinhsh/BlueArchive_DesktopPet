@@ -1,12 +1,13 @@
 {
   "id": "npc_field_field_npc_np0143_ar_weapon",
-  "name": "NPC Field NPC NP0143 AR Weapon",
+  "name": "Soldier Helmet Aranchino AR",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "NPC_Field_NPC_NP0143_AR_Weapon",
-    "field_field_npc_np0143_ar_weapon"
+    "field_field_npc_np0143_ar_weapon",
+    "NPC Field NPC NP0143 AR Weapon"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",

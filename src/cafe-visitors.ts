@@ -140,6 +140,7 @@ export class CafeVisitors {
   private fieldKeys = { up: false, down: false, left: false, right: false };
   private fieldPoseCursor = new Map<string, number>();
   private globalTextBubbleCooldown = 0;
+  private globalVoiceCooldown = 0;
   private lastFieldStageId = '';
 
   constructor(private host: VisitorHost) {}
@@ -193,6 +194,8 @@ export class CafeVisitors {
     const stageChanged = nextStageId !== this.lastFieldStageId;
     this.lastFieldStageId = nextStageId;
     if (stageChanged) {
+      this.globalTextBubbleCooldown = 3.0;
+      this.globalVoiceCooldown = 2.0;
       for (const [itemId] of [...this.groups]) this.forceReleaseGroup(itemId);
       for (const v of this.visitors.values()) {
         v.placed = false;
@@ -204,7 +207,8 @@ export class CafeVisitors {
         v.walkBlend = 0;
         v.timer = 1.5 + Math.random() * 2.5;
         this.clearBubble(v);
-        if (v.view) v.view.play('idle', this.visitorSettings(v.actor), true);
+        v.view?.audio.stop();
+        if (v.view) v.view.play('idle', this.visitorSettings(v.actor, undefined, false), true);
       }
     }
     const wanted = new Set(this.desiredActors(layout));
@@ -538,21 +542,43 @@ export class CafeVisitors {
     }
   }
 
-  private visitorSettings(actor: string, walkPlayback?: number): Settings {
+  private visitorSettings(actor: string, walkPlayback?: number, allowVoice = true): Settings {
     return {
       ...this.host.settings,
       character: actor,
       eyeFollow: false,
       soundEnabled: !this.host.editor && this.host.settings.soundEnabled,
+      ...(allowVoice ? {} : { voiceVolume: 0 }),
       ...(walkPlayback !== undefined ? { playbackSpeed: walkPlayback, speedOverrides: {} } : {}),
     };
+  }
+
+  private hasActiveVoice(): boolean {
+    for (const v of this.visitors.values()) {
+      if (v.view?.audio.diagnostics().voicePlaying) return true;
+    }
+    return false;
+  }
+
+  private stopOtherVoices(except?: Visitor) {
+    for (const v of this.visitors.values()) {
+      if (v !== except) v.view?.audio.stop();
+    }
+  }
+
+  private activeEmoteCount(): number {
+    let count = 0;
+    for (const v of this.visitors.values()) {
+      if (v.bubble && v.bubbleKind?.startsWith('emote:') && !v.bubbleFadingOut) count++;
+    }
+    return count;
   }
 
   private async loadVisitor(v: Visitor) {
     try {
       const payload = await this.host.api.cafeAsset({ character: v.actor });
       if (this.disposed || this.visitors.get(v.actor) !== v) return;
-      const settings = this.visitorSettings(v.actor);
+      const settings = this.visitorSettings(v.actor, undefined, false);
       const view = await SceneView.create(
         payload,
         settings,
@@ -896,6 +922,11 @@ export class CafeVisitors {
   }
 
   private showBubble(v: Visitor, text: string, duration = 3.6, accent: 'blue' | 'pink' | 'gold' = 'blue') {
+    for (const other of this.visitors.values()) {
+      if (other !== v && other.bubble && other.bubbleKind === 'text' && !other.bubbleFadingOut) {
+        this.fadeOutBubble(other, 0.15);
+      }
+    }
     this.clearBubble(v);
     const tex = drawSpeechBubbleTexture(text, accent);
     const mat = new T.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
@@ -955,7 +986,9 @@ export class CafeVisitors {
     v.yaw = Math.atan2(-dir.x, -dir.z);
     v.object.rotation.y = v.yaw;
     if (v.view) {
-      const s = this.visitorSettings(v.actor);
+      this.stopOtherVoices(v);
+      this.globalVoiceCooldown = Math.max(this.globalVoiceCooldown, 5.0);
+      const s = this.visitorSettings(v.actor, undefined, true);
       const clip = v.view.actions.has('interact') ? 'interact' : 'idle';
       v.view.play(clip, s, false, 1);
     }
@@ -1164,15 +1197,18 @@ export class CafeVisitors {
     v.timer = 3.2;
     v.yaw = spot.faceYaw;
     v.object.rotation.y = v.yaw;
-    if (v.view) {
-      const clip = v.view.actions.has(spot.action) ? spot.action : (v.view.actions.has('interact') ? 'interact' : 'idle');
-      v.view.play(clip, this.visitorSettings(v.actor), false, 1);
-    }
     const isPlayerManual = this.isFieldManual() && v === this.controlledVisitor();
+    const canSpeak = isPlayerManual || (!this.hasActiveVoice() && this.globalVoiceCooldown <= 0);
+    if (v.view) {
+      if (isPlayerManual) this.stopOtherVoices(v);
+      if (canSpeak) this.globalVoiceCooldown = Math.max(this.globalVoiceCooldown, isPlayerManual ? 5.5 : (7.5 + Math.random() * 5.0));
+      const clip = v.view.actions.has(spot.action) ? spot.action : (v.view.actions.has('interact') ? 'interact' : 'idle');
+      v.view.play(clip, this.visitorSettings(v.actor, undefined, canSpeak), false, 1);
+    }
     if (spot.lines.length && (isPlayerManual || (!this.hasActiveTextBubble() && this.globalTextBubbleCooldown <= 0 && Math.random() < 0.45))) {
       const line = spot.lines[Math.floor(Math.random() * spot.lines.length)];
       this.showBubble(v, line, 3.6, 'blue');
-    } else {
+    } else if (!this.hasActiveTextBubble() && this.activeEmoteCount() < 2) {
       const emotes: CafeEmoteKind[] = ['sparkle', 'dots', 'note', 'question'];
       this.showEmote(v, emotes[Math.floor(Math.random() * emotes.length)], 2.5);
     }
@@ -1472,6 +1508,9 @@ export class CafeVisitors {
     if (this.globalTextBubbleCooldown > 0) {
       this.globalTextBubbleCooldown = Math.max(0, this.globalTextBubbleCooldown - dt);
     }
+    if (this.globalVoiceCooldown > 0) {
+      this.globalVoiceCooldown = Math.max(0, this.globalVoiceCooldown - dt);
+    }
 
     for (const v of visitorList) {
       // Update bubbles with elastic pop-in, subtle float, and clean fade-out (never snapping away in 1 frame)
@@ -1577,7 +1616,7 @@ export class CafeVisitors {
       if (v.greetCooldown > 0) v.greetCooldown = Math.max(0, v.greetCooldown - dt);
 
       // Student-to-student greeting: two nearby idle/walking visitors pause, face each other, and exchange emotes!
-      if (!isPlayer && (v.state === 'idle' || v.state === 'walk') && !v.targetItemId && !v.pendingSpot && v.greetCooldown <= 0 && !v.bubble) {
+      if (!isPlayer && (v.state === 'idle' || v.state === 'walk') && !v.targetItemId && !v.pendingSpot && v.greetCooldown <= 0 && !v.bubble && !this.hasActiveTextBubble() && this.activeEmoteCount() < 1) {
         for (const other of visitorList) {
           if (other === v || other === controlled || !other.view || !other.placed || other.targetItemId || other.pendingSpot || other.greetCooldown > 0 || other.bubble) continue;
           if (other.state !== 'idle' && other.state !== 'walk') continue;
@@ -1627,19 +1666,21 @@ export class CafeVisitors {
                 : stage.inspectSpots.flatMap(s => s.lines);
               if (fieldLines.length && canText && Math.random() < 0.24) {
                 this.showBubble(v, fieldLines[Math.floor(Math.random() * fieldLines.length)], 3.6, 'blue');
-              } else {
+              } else if (!this.hasActiveTextBubble() && this.activeEmoteCount() < 2) {
                 const fPool: CafeEmoteKind[] = stage.id === 'field_833_zone01_stage'
                   ? ['sleep', 'dots', 'note', 'sparkle']
                   : ['dots', 'note', 'sparkle', 'question'];
                 this.showEmote(v, fPool[Math.floor(Math.random() * fPool.length)], 2.6);
               }
             } else if (!canText || Math.random() < 0.80) {
-              const pool: CafeEmoteKind[] = daylight.period === 'night'
-                ? ['sleep', 'sleep', 'note', 'dots', 'sparkle', 'happy']
-                : daylight.period === 'evening'
-                  ? ['note', 'sparkle', 'happy', 'dots', 'question']
-                  : ['note', 'sparkle', 'happy', 'dots', 'question', 'note'];
-              this.showEmote(v, pool[Math.floor(Math.random() * pool.length)], 2.6);
+              if (!this.hasActiveTextBubble() && this.activeEmoteCount() < 2) {
+                const pool: CafeEmoteKind[] = daylight.period === 'night'
+                  ? ['sleep', 'sleep', 'note', 'dots', 'sparkle', 'happy']
+                  : daylight.period === 'evening'
+                    ? ['note', 'sparkle', 'happy', 'dots', 'question']
+                    : ['note', 'sparkle', 'happy', 'dots', 'question', 'note'];
+                this.showEmote(v, pool[Math.floor(Math.random() * pool.length)], 2.6);
+              }
             } else {
               this.showBubble(v, IDLE_LINES[Math.floor(Math.random() * IDLE_LINES.length)], 3.4, 'blue');
             }

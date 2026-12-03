@@ -32,13 +32,6 @@
       "category": "常用"
     },
     {
-      "id": "native_boxcat_start_death",
-      "label": "BoxCat · 开始 · 倒下",
-      "clip": "BoxCat_Start_Death--7d6208ed570d9177",
-      "sourceName": "BoxCat_Start_Death",
-      "category": "战斗"
-    },
-    {
       "id": "native_boxcat_start_idle",
       "label": "BoxCat · 开始 · 待机",
       "clip": "BoxCat_Start_Idle--63536ba31908830d",

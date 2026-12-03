@@ -1,12 +1,13 @@
 {
   "id": "npc_field_np0138_nonweapon",
-  "name": "NPC NP0138 NonWeapon",
+  "name": "Attendant Highlander NonWeapon",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "NPC_NP0138_NonWeapon",
-    "field_np0138_nonweapon"
+    "field_np0138_nonweapon",
+    "NPC NP0138 NonWeapon"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",

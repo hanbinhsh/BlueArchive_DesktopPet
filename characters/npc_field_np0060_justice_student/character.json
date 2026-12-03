@@ -1,12 +1,13 @@
 {
   "id": "npc_field_np0060_justice_student",
-  "name": "NPC NP0060 Justice Student",
+  "name": "正义实现委员会部员 · 日常",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "NPC_NP0060_Justice_Student",
-    "field_np0060_justice_student"
+    "field_np0060_justice_student",
+    "NPC NP0060 Justice Student"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",

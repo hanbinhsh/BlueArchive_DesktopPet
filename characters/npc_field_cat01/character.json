@@ -1,12 +1,13 @@
 {
   "id": "npc_field_cat01",
-  "name": "NPC Cat01",
+  "name": "街头猫咪 · 黑猫",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "NPC_Cat01",
-    "field_cat01"
+    "field_cat01",
+    "NPC Cat01"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",

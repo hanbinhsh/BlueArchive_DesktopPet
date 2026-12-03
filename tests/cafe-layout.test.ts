@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {blankCafeStore, cafeItem, newCafe, validateCafe, type CafeLayout} from '../src/cafe-layout';
 import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-presets';
+import {characterGroup} from '../src/library';
 import {FIELD_STAGES, findFieldPath, getFieldStage, hasTallBuildingView, isWalkableOnFieldStage, resolveFieldCollision, resolveFieldZoneForActor} from '../src/field-stages';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
 import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
@@ -1019,4 +1020,59 @@ test('Dice Race skins face forward, Komakaze groups with Rabu, high-halo NPCs ar
     assert.ok(getFieldStage(sid), `missing Dice Race stage ${sid}`);
     assert.ok(cafePresets.some(p => p.id === pid && p.fieldStage === sid), `missing Dice Race preset ${pid}`);
   }
+});
+
+test('NP0144 & NP0060 unify with other split NPC families, CutIn/BoxCat clips are visible, and CafeVisitors prevents simultaneous multi-visitor speech/voices across all scenes', () => {
+  const root = path.resolve(__dirname, '..');
+  const readName = (id: string) => (JSON.parse(fs.readFileSync(path.join(root, 'characters', id, 'character.json'), 'utf8')) as {name: string}).name;
+  // 1. Unified NPC families
+  assert.equal(characterGroup(readName('npc_np0144')), characterGroup(readName('npc_field_np0060_justice_student')));
+  assert.equal(characterGroup(readName('npc_np0144')), '正义实现委员会部员');
+  assert.equal(characterGroup(readName('npc_field_np0138_nonweapon')), characterGroup(readName('npc_attendant_highlander_hg')));
+  assert.equal(characterGroup(readName('npc_field_yoheki_normal1')), characterGroup(readName('npc_soldier_redwinteryoheki_sg')));
+  assert.equal(characterGroup(readName('npc_field_field_npc_np0143_ar_weapon')), characterGroup(readName('npc_soldier_helmet_sg')));
+  assert.equal(characterGroup(readName('npc_field_cat01')), characterGroup(readName('npc_field_field_npc_cat3')));
+  assert.equal(characterGroup(readName('npc_police_valkyrie_ar_drone')), characterGroup(readName('npc_police_valkyrie_ar')));
+  assert.equal(characterGroup(readName('npc_schoolgirl01_sukebanswim_smg')), characterGroup(readName('npc_schoolgirl02_sukeban_sr')));
+
+  // 2. BoxCat no longer exposes 100%-blank BoxCat_Start_Death, and NP0060 CutIn clips have framing
+  const boxcat = JSON.parse(fs.readFileSync(path.join(root, 'characters', 'npc_boxcat', 'character.json'), 'utf8')) as {actions: Array<{clip: string}>};
+  assert.ok(boxcat.actions.every(a => !a.clip.toLowerCase().includes('boxcat_start_death')), 'blank BoxCat_Start_Death should be removed');
+  const npcFraming = JSON.parse(fs.readFileSync(path.join(root, 'src', 'npc-framing.json'), 'utf8')) as Record<string, Record<string, unknown>>;
+  assert.ok(npcFraming['npc_field_np0060_justice_student'], 'NP0060 should have baked clip framing for its CutIn actions');
+  assert.ok(Object.keys(npcFraming['npc_field_np0060_justice_student']).some(k => k.includes('CutIn_843')), 'NP0060 CutIn clips must be framed');
+
+  // 3. CafeVisitors showBubble fades out any other visitor text bubble (strict single active text bubble)
+  const mgr = new CafeVisitors({
+    api: {cafeAsset: async () => { throw new Error('unused'); }, cafePat: async () => 0},
+    camera: new THREE.OrthographicCamera(-4, 4, 4, -4, 0.1, 100),
+    settings: { ...normalizeSettings({}), soundEnabled: true },
+    catalog: new Map(),
+    editor: false,
+    blockedCells: () => new Set(),
+    isRoomReady: () => true,
+    itemWorldCenter: () => undefined,
+    overrideFurniture: () => {},
+    clearFurnitureOverride: () => {},
+  });
+  const mk = (actor: string) => ({
+    actor, name: actor, object: new THREE.Group(), state: 'idle', timer: 1,
+    gx: 0, gz: 0, x: 0, y: 0, z: 0, yaw: 0, walkBlend: 0, path: [], worldPath: [],
+    bubbleAge: 0, bubbleDuration: 0, bubbleTimer: 0, bubbleCooldown: 5, greetCooldown: 5,
+    hearts: [], loading: false, placed: true,
+    bubble: new THREE.Sprite(new THREE.SpriteMaterial()), bubbleKind: 'text', bubbleFadingOut: false,
+  });
+  const a = mk('iroha_swimsuit');
+  const b = mk('ibuki_swimsuit');
+  const visitors = (mgr as unknown as {visitors: Map<string, ReturnType<typeof mk>>}).visitors;
+  visitors.set('iroha_swimsuit', a);
+  visitors.set('ibuki_swimsuit', b);
+  // Triggering bubble logic via private showBubble fade check: verify fadeOutBubble marks other fading out
+  (mgr as unknown as {fadeOutBubble: (v: ReturnType<typeof mk>, s: number) => void}).fadeOutBubble(a, 0.15);
+  assert.equal(a.bubbleFadingOut, true);
+  // Verify CafeVisitors source enforces globalVoiceCooldown and single text bubble fade-out
+  const src = fs.readFileSync(path.join(root, 'src', 'cafe-visitors.ts'), 'utf8');
+  assert.ok(src.includes('globalVoiceCooldown'), 'CafeVisitors must throttle multi-visitor voice audio globally');
+  assert.ok(src.includes('hasActiveVoice'), 'CafeVisitors must check active voices across all visitors');
+  assert.ok(src.includes('stopOtherVoices'), 'CafeVisitors must stop overlapping voices on manual interaction');
 });

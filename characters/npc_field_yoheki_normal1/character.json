@@ -1,12 +1,13 @@
 {
   "id": "npc_field_yoheki_normal1",
-  "name": "NPC Yoheki Normal1",
+  "name": "Soldier RedWinterYoheki NonWeapon",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "NPC_Yoheki_Normal1",
-    "field_yoheki_normal1"
+    "field_yoheki_normal1",
+    "NPC Yoheki Normal1"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",
