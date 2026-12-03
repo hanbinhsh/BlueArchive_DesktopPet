@@ -1,6 +1,5 @@
-import {CafeScene} from './cafe-scene';
 import type {CafeHoverPreview} from './cafe-preview';
-import type {CafeLayout,CafePayload,CafeRef,MultiCastMember} from './cafe-layout';
+import type {CafeLayout,MultiCastMember} from './cafe-layout';
 import type {Character,PanelState} from './shared';
 type CharacterAction=NonNullable<Character['actions']>[number];
 
@@ -186,14 +185,14 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  {
   id:'arius-swimsuit-4',
   title:'阿里乌斯小队 · 泳装 4 人',
-  subtitle:'纱织 · 美咲 · 亚津子 · 日和 泳装同步胜利联动',
+  subtitle:'美咲 · 纱织 · 亚津子 · 日和 泳装同步胜利联动',
   category:'squad',
-  spacing:0.62,
+  spacing:0.75,
   members:[
-   {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-1},
-   {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1},
-   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1},
+   {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
+   {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
+   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.33},
+   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
   ],
  },
  {
@@ -241,42 +240,18 @@ const el=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById
 let state:PanelState|undefined;
 let send:(name:string,value?:unknown)=>Promise<boolean>=async()=>false;
 let hoverPreview:CafeHoverPreview|undefined;
-let scene:CafeScene|undefined;
-let activePresetId=MULTI_ACTION_PRESETS[0].id;
+let activePresetId='';
 let activeFilter:'all'|'official'|'furniture'|'custom'='all';
-let spacing=0.75;
-let currentLayout:CafeLayout|undefined;
-let activeMembers:Array<{actor:string;action:string;endAction?:string;slot?:number;dz?:number;yaw?:number}>=[];
+let customSpacing=0.75;
 let presetsKey='';
 let furnitureKey='';
 let customKey='';
 const actionCache=new Map<string,CharacterAction[]>();
 const actionLoading=new Set<string>();
-const assetCache=new Map<string,Promise<CafePayload>>();
 const customSlots:CustomSlot[]=[
  {actor:'midori_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
  {actor:'momoi_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
 ];
-
-function cachedCafeAsset(ref:CafeRef):Promise<CafePayload> {
- if('character' in ref){
-  const key=ref.character;
-  const hit=assetCache.get(key);
-  if(hit){
-   assetCache.delete(key);
-   assetCache.set(key,hit);
-   return hit;
-  }
-  const p=window.panel.cafeAsset(ref).catch(err=>{assetCache.delete(key);throw err;});
-  assetCache.set(key,p);
-  if(assetCache.size>14){
-   const oldest=assetCache.keys().next().value;
-   if(oldest!==undefined)assetCache.delete(oldest);
-  }
-  return p;
- }
- return window.panel.cafeAsset(ref);
-}
 
 export function buildMultiActionLayout(
  title:string,
@@ -319,67 +294,12 @@ function pageVisible():boolean {
  return !!page && !page.hidden;
 }
 
-function ensureScene():CafeScene|undefined {
- if(!state||!pageVisible())return undefined;
- if(!scene){
-  const canvas=el<HTMLCanvasElement>('multiCanvas');
-  scene=new CafeScene(
-   canvas,
-   {cafeAsset:cachedCafeAsset,cafePat:async()=>0},
-   state.settings,
-   state.furnitureCatalog,
-   false,
-   ()=>{},
-  );
-  wireCanvasDrag(canvas);
-  if(currentLayout)scene.setLayout(currentLayout);
- }
- return scene;
-}
-
-function wireCanvasDrag(canvas:HTMLCanvasElement){
- let drag:{id:number;x:number;y:number;moved:boolean;axis:'x'|'y'|'z';yaw:number;pitch:number;roll:number}|undefined;
- canvas.onpointerdown=e=>{
-  if(e.button!==0&&e.button!==2)return;
-  if(!scene)return;
-  const v=scene.getView();
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,axis:e.altKey?'z':e.ctrlKey?'x':'y',yaw:v.yaw,pitch:v.pitch,roll:v.roll};
-  canvas.setPointerCapture(e.pointerId);
- };
- canvas.onpointermove=e=>{
-  if(!drag||!scene)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(!drag.moved&&Math.hypot(dx,dy)>=4)drag.moved=true;
-  if(!drag.moved)return;
-  const yaw=drag.axis==='y'?drag.yaw+dx*.012:drag.yaw;
-  const pitch=drag.axis==='x'?drag.pitch+dy*.012:drag.pitch;
-  const roll=drag.axis==='z'?drag.roll+dx*.012:drag.roll;
-  scene.setView(yaw,pitch,roll);
- };
- const end=(click:boolean)=>{
-  if(!drag)return;
-  const last=drag;drag=undefined;
-  if(canvas.hasPointerCapture(last.id))canvas.releasePointerCapture(last.id);
-  if(click&&!last.moved)scene?.replayMultiCast();
- };
- canvas.onpointerup=()=>end(true);
- canvas.onpointercancel=()=>end(false);
- canvas.oncontextmenu=e=>e.preventDefault();
-}
-
-function selectPreset(preset:MultiActionPreset,showOnDesktop=false){
+function playPresetOnDesktop(preset:MultiActionPreset){
  activePresetId=preset.id;
- spacing=preset.spacing;
- activeMembers=preset.members.map(m=>({...m}));
- el<HTMLInputElement>('multiSpacing').value=String(spacing);
- el('multiSpacingVal').textContent=spacing.toFixed(2)+'m';
- currentLayout=buildMultiActionLayout(preset.title,activeMembers,spacing);
- el('multiStageTitle').textContent=preset.title;
- el('multiStageMeta').textContent=`${preset.subtitle} · ${preset.members.length} 位角色同步`;
- const sc=ensureScene();
- if(sc)sc.setLayout(currentLayout);
+ const layout=buildMultiActionLayout(preset.title,preset.members,preset.spacing);
  updatePresetSelection();
- if(showOnDesktop)void showCurrentOnDesktop();
+ el('notice').textContent=`正在桌面同屏播放：${layout.name}`;
+ void send('cafe-preview',layout);
 }
 
 function updatePresetSelection(){
@@ -390,27 +310,13 @@ function updatePresetSelection(){
  });
 }
 
-function applySpacing(){
- if(!currentLayout||!activeMembers.length)return;
- const next=buildMultiActionLayout(currentLayout.name,activeMembers,spacing);
- currentLayout=next;
- // Fast in-place transform update in CafeScene (ZERO GLB reload!)
- scene?.setLayout(next);
-}
-
-async function showCurrentOnDesktop(){
- if(!currentLayout)return;
- el('notice').textContent=`正在桌面同屏播放：${currentLayout.name}`;
- await send('cafe-preview',currentLayout);
-}
-
 async function loadCharacterActions(actor:string){
  if(!actor||actionCache.has(actor)||actionLoading.has(actor))return;
  actionLoading.add(actor);
  try{
   const acts=window.panel.characterActions
    ? await window.panel.characterActions(actor)
-   : ((await cachedCafeAsset({character:actor})).character.actions||[]);
+   : ((await window.panel.cafeAsset({character:actor})).character.actions||[]);
   actionCache.set(actor,acts);
  }catch{
   actionCache.set(actor,[]);
@@ -423,26 +329,23 @@ async function loadCharacterActions(actor:string){
 
 function buildCustomLayout():CafeLayout {
  const names=new Map((state?.characters||[]).map(c=>[c.id,c.name]));
- activeMembers=customSlots
+ const members=customSlots
   .filter(s=>!!s.actor)
   .map(s=>({
    actor:s.actor,
    action:s.action||'idle',
    ...(s.endAction?{endAction:s.endAction}:{}),
   }));
- const title='自由组合 · '+activeMembers.map(m=>names.get(m.actor)||m.actor).join(' & ');
- return buildMultiActionLayout(title,activeMembers,spacing);
+ const title='自由组合 · '+members.map(m=>names.get(m.actor)||m.actor).join(' & ');
+ return buildMultiActionLayout(title,members,customSpacing);
 }
 
-function previewCustomCombo(showOnDesktop=false){
+function playCustomOnDesktop(){
  activePresetId='';
- currentLayout=buildCustomLayout();
- el('multiStageTitle').textContent=currentLayout.name;
- el('multiStageMeta').textContent=`自由编排 · ${currentLayout.multiCast?.length||0} 位角色同屏播放`;
- const sc=ensureScene();
- if(sc)sc.setLayout(currentLayout);
+ const layout=buildCustomLayout();
  updatePresetSelection();
- if(showOnDesktop)void showCurrentOnDesktop();
+ el('notice').textContent=`正在桌面同屏播放：${layout.name}`;
+ void send('cafe-preview',layout);
 }
 
 function renderPresets(){
@@ -496,18 +399,14 @@ function renderPresets(){
 
   const actions=document.createElement('div');
   actions.className='multi-card-actions';
-  const prevBtn=document.createElement('button');
-  prevBtn.type='button';
-  prevBtn.textContent='▷ 预览';
-  prevBtn.onclick=e=>{e.stopPropagation();selectPreset(preset,false);};
   const deskBtn=document.createElement('button');
   deskBtn.type='button';
   deskBtn.className='primary';
-  deskBtn.textContent='桌面同屏';
-  deskBtn.onclick=e=>{e.stopPropagation();selectPreset(preset,true);};
-  actions.append(prevBtn,deskBtn);
+  deskBtn.textContent='桌面同屏播放';
+  deskBtn.onclick=e=>{e.stopPropagation();playPresetOnDesktop(preset);};
+  actions.append(deskBtn);
 
-  card.onclick=()=>selectPreset(preset,false);
+  card.onclick=()=>playPresetOnDesktop(preset);
   card.append(thumbs,head,sub,actions);
   frag.append(card);
  }
@@ -679,17 +578,13 @@ function syncFilterVisibility(){
 export function setupMultiActions(command:typeof send,preview:CafeHoverPreview){
  send=command;
  hoverPreview=preview;
- el('multiReplay').onclick=()=>scene?.replayMultiCast();
- el('multiResetView').onclick=()=>scene?.setView(0,0,0);
- el('multiShowDesktop').onclick=()=>void showCurrentOnDesktop();
  el('multiBackPet').onclick=()=>void send('cafe-show','');
  const sp=el<HTMLInputElement>('multiSpacing');
- sp.value=String(spacing);
- el('multiSpacingVal').textContent=spacing.toFixed(2)+'m';
+ sp.value=String(customSpacing);
+ el('multiSpacingVal').textContent=customSpacing.toFixed(2)+'m';
  sp.oninput=()=>{
-  spacing=Number(sp.value);
-  el('multiSpacingVal').textContent=spacing.toFixed(2)+'m';
-  applySpacing();
+  customSpacing=Number(sp.value);
+  el('multiSpacingVal').textContent=customSpacing.toFixed(2)+'m';
  };
  el('multiSearch').addEventListener('input',()=>{renderPresets();renderMultiFurniture();});
  for(const btn of document.querySelectorAll<HTMLButtonElement>('#multiFilterTabs [data-multi-filter]')){
@@ -706,47 +601,26 @@ export function setupMultiActions(command:typeof send,preview:CafeHoverPreview){
   customKey='';
   renderCustomBuilder();
  };
- el('multiPreviewCustom').onclick=()=>previewCustomCombo(false);
- el('multiDesktopCustom').onclick=()=>previewCustomCombo(true);
+ el('multiDesktopCustom').onclick=()=>playCustomOnDesktop();
 
  const page=el('page-multi-actions');
  new MutationObserver(()=>{
-  const visible=pageVisible();
-  if(visible){
-   // Paint tab UI immediately first, then hydrate WebGL & secondary lists on next frame so switching tabs never freezes!
+  if(pageVisible()){
    renderPresets();
-   requestAnimationFrame(()=>{
-    if(!pageVisible())return;
-    if(!currentLayout&&state){
-     const installed=new Set(state.characters.map(c=>c.id));
-     const first=MULTI_ACTION_PRESETS.find(p=>p.members.every(m=>installed.has(m.actor)));
-     if(first)selectPreset(first,false);
-    }
-    const sc=ensureScene();
-    if(sc){sc.pause(false);sc.resize();}
-    renderMultiFurniture();
-    renderCustomBuilder();
-   });
-  }else{
-   scene?.pause(true);
+   renderMultiFurniture();
+   renderCustomBuilder();
   }
  }).observe(page,{attributes:true,attributeFilter:['hidden']});
- window.addEventListener('pagehide',()=>scene?.dispose());
  syncFilterVisibility();
 }
 
 export function renderMultiActions(value:PanelState){
  state=value;
- if(scene)scene.settings=value.settings;
  const installed=new Set(value.characters.map(c=>c.id));
  const presetCount=MULTI_ACTION_PRESETS.filter(p=>p.members.every(m=>installed.has(m.actor))).length;
  const furnCount=value.furnitureCatalog.reduce((n,item)=>n+item.variants.filter(v=>v.multi||v.participants.length>=2).length,0);
  el('multiActionsCount').textContent=`${presetCount} 组联动动作 · ${furnCount} 组多人家具`;
  if(pageVisible()){
-  if(!currentLayout){
-   const first=MULTI_ACTION_PRESETS.find(p=>p.members.every(m=>installed.has(m.actor)));
-   if(first)selectPreset(first,false);
-  }
   renderPresets();
   renderMultiFurniture();
   renderCustomBuilder();

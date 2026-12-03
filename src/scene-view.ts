@@ -333,7 +333,20 @@ export class SceneView {
   renderer.render(this.scene,this.camera);
  }
  orientation(s:Settings,roaming:number,smooth:boolean){const yaw=(roaming?roaming*Math.PI/2:s.yaw)+(this.furniture?.standalone?0:this.character.yaw)+(this.furniture?(this.furniture.yaw??Math.PI*.75):0);if(smooth)this.turnTarget=yaw;else{this.root.rotation.set(roaming?0:s.pitch,yaw,roaming?0:s.roll,'YXZ');this.turnTarget=null;}}
- play(id:string,s:Settings,loop=false,count=1){
+ private hasExtremeScaleJump(prev:THREE.AnimationClip,next:THREE.AnimationClip):boolean{
+  const extreme=(clip:THREE.AnimationClip)=>{
+   for(const tr of clip.tracks){
+    if(!tr.name.endsWith('.scale'))continue;
+    for(let i=0;i<tr.values.length;i++){
+     const v=Math.abs(tr.values[i]);
+     if(v>=10||(v>1e-6&&v<=0.02))return true;
+    }
+   }
+   return false;
+  };
+  return extreme(prev)||extreme(next);
+ }
+ play(id:string,s:Settings,loop=false,count=1,instant=false){
   const next=this.actions.get(id)||(id==='idle'?this.idle:undefined);if(!next)return;
   if(this.furniture&&!this.furniture.standalone&&this.furniture.id!==id){
    const selected=this.character.furniture?.find(f=>f.id===id&&f.model===this.furniture!.model);
@@ -352,7 +365,14 @@ export class SceneView {
    if(maxEnd>prevTime+0.02)this.carryClip={name:prevName,time:prevTime,remaining:Math.min(2.0,maxEnd-prevTime)};
   }
   next.reset().setEffectiveWeight(1).setEffectiveTimeScale(effectiveSpeed(s).playback);next.setLoop(loop||count>1?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:count);next.clampWhenFinished=true;next.play();
-  if(previous&&previous!==next){this.props.begin(next.getClip(),duration);previous.stopFading().setEffectiveWeight(1).crossFadeTo(next,duration,false);this.fading=previous;this.fadeLeft=duration;}
+  if(previous&&previous!==next){
+   if(instant||this.hasExtremeScaleJump(previous.getClip(),next.getClip())){
+    previous.stop();
+    this.props.begin(next.getClip(),0);
+   }else{
+    this.props.begin(next.getClip(),duration);previous.stopFading().setEffectiveWeight(1).crossFadeTo(next,duration,false);this.fading=previous;this.fadeLeft=duration;
+   }
+  }
   this.active=next;this.frameCamera(s);this.mouth();
   const audioEvents=this.furniture?this.furniture.audio:this.character.audio?.[id];
   this.audio.begin(audioEvents,s,this.furniture?'furniture':id);

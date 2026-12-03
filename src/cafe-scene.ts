@@ -359,13 +359,17 @@ export class CafeScene {
  private async syncMultiCast(cast:MultiCastMember[]){
   const rosterKey=JSON.stringify(cast.map(m=>[m.actor,m.action,m.endAction||'']));
   // Fast path: when only spacing/position/yaw changes, move existing rigs in-place at 60 FPS with ZERO GLB reload!
+  // When clicking the same preset again unchanged, cleanly replay the synchronized start animation.
   if(rosterKey===this.multiRosterKey&&this.multiCast.length===cast.length){
+   let moved=false;
    for(let i=0;i<cast.length;i++){
     const m=cast[i],mc=this.multiCast[i];
+    if(mc.member.x!==m.x||(mc.member.z??0)!==(m.z??0)||(mc.member.yaw??0)!==(m.yaw??0))moved=true;
     mc.member=m;
     mc.object.position.set(m.x,0,m.z??0);
     mc.object.rotation.y=(m.yaw??0)*Math.PI/180;
    }
+   if(!moved)this.replayMultiCast();
    this.multiGroup.updateWorldMatrix(true,true);
    this.resize();
    return;
@@ -425,7 +429,7 @@ export class CafeScene {
    mc.phase='start';
    const action=mc.view.actions.has(mc.member.action)?mc.member.action:'idle';
    const hasEnd=Boolean(mc.member.endAction&&mc.view.actions.has(mc.member.endAction));
-   mc.view.play(action,this.unitSettings(mc.member.actor),!hasEnd,1);
+   mc.view.play(action,this.unitSettings(mc.member.actor),!hasEnd,1,true);
   }
  }
  private clearShadowReceivers(){
@@ -817,7 +821,7 @@ export class CafeScene {
     for(const mc of this.multiCast){
      if(mc.bip){
       mc.bip.getWorldPosition(wp);
-      if(Number.isFinite(wp.x)&&Math.abs(wp.x)<8){
+      if(Number.isFinite(wp.x)&&Number.isFinite(wp.z)&&Math.abs(wp.x)<4&&Math.abs(wp.z)<4){
        mb.expandByPoint(new T.Vector3(wp.x-.68,0,wp.z-.55));
        mb.expandByPoint(new T.Vector3(wp.x+.68,1.48,wp.z+.55));
       }

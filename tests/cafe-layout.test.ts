@@ -772,8 +772,10 @@ test('Multi-action layout validation and official presets resolve to installed c
   assert.equal(tea3.spacing, 0.86);
   assert.deepEqual(tea3.members.map(m => [m.actor, m.slot, m.dz ?? 0]), [['seia_swimsuit', 0, 0], ['nagisa_swimsuit', 0, 0], ['mika_swimsuit', 1, 0.2]]);
   const arius4 = MULTI_ACTION_PRESETS.find(p => p.id === 'arius-swimsuit-4')!;
-  assert.equal(arius4.spacing, 0.62);
-  assert.deepEqual(arius4.members.map(m => [m.actor, m.slot]), [['saori_swimsuit', -1], ['misaki_swimsuit', 0], ['atsuko_swimsuit', 1], ['hiyori_swimsuit', 1]]);
+  assert.equal(arius4.spacing, 0.75);
+  assert.deepEqual(arius4.members.map(m => [m.actor, m.slot]), [['misaki_swimsuit', -0.5], ['saori_swimsuit', -0.5], ['atsuko_swimsuit', 0.33], ['hiyori_swimsuit', 0.5]]);
+  const panelHtml = fs.readFileSync(path.join(root, 'src', 'panel.html'), 'utf8');
+  assert.ok(!panelHtml.includes('id="multiCanvas"'), 'multi-actions page should not embed a 3D preview canvas');
   const magicalDuo = MULTI_ACTION_PRESETS.find(p => p.id === 'magical-duo')!;
   assert.equal(magicalDuo.spacing, 0.0);
   assert.deepEqual(magicalDuo.members.map(m => [m.actor, m.slot]), [['reisa_magical', -0.5], ['suzumi_magical', 0.5]]);
