@@ -506,6 +506,8 @@ def build_empty_prop_from_scene(src_glb: pathlib.Path, out_glb: pathlib.Path, la
 
 def main():
     raw_only = '--raw-only' in sys.argv
+    only_arg = next((a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--only=')), '')
+    only_zones = {z.strip() for z in only_arg.split(',') if z.strip()} if only_arg else set()
     sel = pathlib.Path('.assets/selected')
     bundles = sorted(set([
         *glob.glob(str(sel / 'field-scenes-artlevel-field833-_mxload-scenes-*.bundle')),
@@ -531,6 +533,8 @@ def main():
     raw_catalog_entries = []
 
     target_zones = [z for z in ZONES if z.get('cropBox')] if raw_only else ZONES
+    if only_zones:
+        target_zones = [z for z in target_zones if z['zone'] in only_zones or z['stageId'] in only_zones]
     for orig_zcfg in target_zones:
         zcfg = dict(orig_zcfg)
         orig_stage_id = zcfg['stageId']
@@ -832,6 +836,9 @@ def main():
         total_tris = 0
         overall_min = np.array([1e9, 1e9, 1e9])
         overall_max = np.array([-1e9, -1e9, -1e9])
+        floor_min = np.array([1e9, 1e9, 1e9])
+        floor_max = np.array([-1e9, -1e9, -1e9])
+        floor_mesh_hits = 0
         inspect_candidates = []
 
         for o in sf.objects.values():
@@ -928,6 +935,10 @@ def main():
                 p_g[:, 1] = p_w[:, 1] - OY
                 p_g[:, 2] = OZ - p_w[:, 2]
 
+                # Prevent Z-fighting on coplanar floor patch (e.g. Prop_Field_833_Zone04_Floor on field_04_ground_01)
+                if go.m_Name == 'Prop_Field_833_Zone04_Floor':
+                    p_g[:, 1] += 0.009
+
                 if crop_box:
                     cx0, cx1, cz0, cz1 = crop_box
                     # Skip distant objects completely outside the crop box
@@ -999,6 +1010,14 @@ def main():
                 exported_count += 1
                 if not is_outline_name(go.m_Name):
                     inspect_candidates.append((go.m_Name, (obj_min + obj_max) / 2.0))
+                    nl_f = go.m_Name.lower()
+                    if (obj_min[1] < 0.35 and obj_max[1] > -0.25 and obj_max[1] < 1.8
+                        and (obj_max[0] - obj_min[0]) > 1.2 and (obj_max[2] - obj_min[2]) > 1.2
+                        and not any(k in nl_f for k in ('glow', 'sky', 'backdrop', 'water', 'plinth', 'cloud'))
+                        and any(k in nl_f for k in ('floor', 'ground', 'tile', 'road', 'base', 'stage', 'room', 'corridor'))):
+                        floor_min = np.minimum(floor_min, obj_min)
+                        floor_max = np.maximum(floor_max, obj_max)
+                        floor_mesh_hits += 1
                     if mesh_obs_kws and any(kw in go.m_Name.lower() for kw in mesh_obs_kws):
                         mesh_obstacles.append({
                             'id': f'mesh_{go.m_Name}_{len(mesh_obstacles)}',
@@ -1170,7 +1189,7 @@ def main():
         out_stage = pathlib.Path(f'furniture/models/{zcfg["stageId"]}.glb')
         save(out_stage, doc, bytes(bin_buf))
 
-        # Build walkBounds & obstacles from centered BoxColliders
+        # Build walkBounds & obstacles from centered BoxColliders (clamped strictly inside actual exported floor!)
         if crop_box:
             walk_bounds = {
                 'minX': round(crop_box[0] + 0.6, 2),
@@ -1185,6 +1204,14 @@ def main():
                 'minZ': round(float(OZ - fmax[2]) + 0.45, 2),
                 'maxZ': round(float(OZ - fmin[2]) - 0.45, 2),
             }
+        clamp_min = floor_min if floor_mesh_hits > 0 else overall_min
+        clamp_max = floor_max if floor_mesh_hits > 0 else overall_max
+        if clamp_min[0] < 1e8 and clamp_max[0] > -1e8:
+            inset = 0.35
+            walk_bounds['minX'] = round(max(walk_bounds['minX'], float(clamp_min[0]) + inset), 2)
+            walk_bounds['maxX'] = round(min(walk_bounds['maxX'], float(clamp_max[0]) - inset), 2)
+            walk_bounds['minZ'] = round(max(walk_bounds['minZ'], float(clamp_min[2]) + inset), 2)
+            walk_bounds['maxZ'] = round(min(walk_bounds['maxZ'], float(clamp_max[2]) - inset), 2)
 
         obstacles = []
         for idx_bc, (bname, bmin, bmax) in enumerate(raw_bcs):
@@ -1367,16 +1394,32 @@ def main():
         print(f'Updated {out_meta} & {cat_path} with {len(raw_catalog_entries)} raw Field833 stage(s).')
         return
 
-    # Export empty interactive prop GLBs for Zone03, Zone05, Zone06, Zone10
-    build_empty_prop_from_scene(pathlib.Path('characters/hina/field_bookshelf_start.glb'), pathlib.Path('furniture/models/field_833_bookshelf.glb'), 'Field833 Bookshelf (empty)')
-    build_empty_prop_from_scene(pathlib.Path('characters/hina/field_piano_ing.glb'), pathlib.Path('furniture/models/field_833_piano.glb'), 'Field833 Piano (empty)')
-    build_empty_prop_from_scene(pathlib.Path('characters/hina/field_cat_ing.glb'), pathlib.Path('furniture/models/field_833_cat.glb'), 'Field833 Cat (idle loop)', preserve_anim=True)
-    build_empty_prop_from_scene(pathlib.Path('characters/hina_dress/field_table_start.glb'), pathlib.Path('furniture/models/field_833_table.glb'), 'Field833 Party Table (empty)')
+    if not only_zones:
+        # Export empty interactive prop GLBs for Zone03, Zone05, Zone06, Zone10
+        build_empty_prop_from_scene(pathlib.Path('characters/hina/field_bookshelf_start.glb'), pathlib.Path('furniture/models/field_833_bookshelf.glb'), 'Field833 Bookshelf (empty)')
+        build_empty_prop_from_scene(pathlib.Path('characters/hina/field_piano_ing.glb'), pathlib.Path('furniture/models/field_833_piano.glb'), 'Field833 Piano (empty)')
+        build_empty_prop_from_scene(pathlib.Path('characters/hina/field_cat_ing.glb'), pathlib.Path('furniture/models/field_833_cat.glb'), 'Field833 Cat (idle loop)', preserve_anim=True)
+        build_empty_prop_from_scene(pathlib.Path('characters/hina_dress/field_table_start.glb'), pathlib.Path('furniture/models/field_833_table.glb'), 'Field833 Party Table (empty)')
 
-    # Write generated stage metadata JSON
+    # Write generated stage metadata JSON (preserving untouched stages & rawModel fields)
     out_meta = pathlib.Path('src/field-stages-generated.json')
-    out_meta.write_text(json.dumps({'stages': generated_stages, 'presets': generated_presets}, ensure_ascii=False, indent=2), encoding='utf8')
-    print(f'Wrote {out_meta} ({len(generated_stages)} stages, {len(generated_presets)} presets)')
+    prev_meta = json.loads(out_meta.read_text(encoding='utf8')) if out_meta.exists() else {'stages': {}, 'presets': []}
+    merged_stages = dict(prev_meta.get('stages', {})) if only_zones else {}
+    for sid, entry in generated_stages.items():
+        old = prev_meta.get('stages', {}).get(sid, {})
+        for rk in ('rawModel', 'rawFramingBounds', 'rawDescription'):
+            if rk in old and rk not in entry:
+                entry[rk] = old[rk]
+        merged_stages[sid] = entry
+    if only_zones:
+        new_p_map = {p['id']: p for p in generated_presets}
+        merged_presets = [new_p_map.get(p['id'], p) for p in prev_meta.get('presets', [])]
+        existing_pids = {p['id'] for p in merged_presets}
+        merged_presets.extend(p for p in generated_presets if p['id'] not in existing_pids)
+    else:
+        merged_presets = generated_presets
+    out_meta.write_text(json.dumps({'stages': merged_stages, 'presets': merged_presets}, ensure_ascii=False, indent=2), encoding='utf8')
+    print(f'Wrote {out_meta} ({len(merged_stages)} stages, {len(merged_presets)} presets)')
 
 
 if __name__ == '__main__':

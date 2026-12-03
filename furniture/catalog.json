@@ -15068,18 +15068,6 @@
     "sourceTimeline": "field_833_zone08_stage_raw"
   },
   {
-    "id": "field_843_zone02_stage_raw",
-    "name": "千禧年地下安保通道（探索场景）（原版未处理）",
-    "category": "Special",
-    "subCategory": "FieldStage",
-    "subCategoryLabel": "探索场景",
-    "model": "field_843_zone02_stage_raw.glb",
-    "clip": "idle",
-    "duration": 1.0,
-    "yaw": 0,
-    "sourceTimeline": "field_843_zone02_stage_raw"
-  },
-  {
     "id": "field_843_zone06_stage_raw",
     "name": "千禧年博览会科技展厅（探索场景）（原版未处理）",
     "category": "Special",
@@ -15104,30 +15092,6 @@
     "sourceTimeline": "field_843_zone07_stage_raw"
   },
   {
-    "id": "field_843_zone09_stage_raw",
-    "name": "千禧年博览会主中庭（探索场景）（原版未处理）",
-    "category": "Special",
-    "subCategory": "FieldStage",
-    "subCategoryLabel": "探索场景",
-    "model": "field_843_zone09_stage_raw.glb",
-    "clip": "idle",
-    "duration": 1.0,
-    "yaw": 0,
-    "sourceTimeline": "field_843_zone09_stage_raw"
-  },
-  {
-    "id": "field_843_zone10_stage_raw",
-    "name": "千禧年工程部机库（探索场景）（原版未处理）",
-    "category": "Special",
-    "subCategory": "FieldStage",
-    "subCategoryLabel": "探索场景",
-    "model": "field_843_zone10_stage_raw.glb",
-    "clip": "idle",
-    "duration": 1.0,
-    "yaw": 0,
-    "sourceTimeline": "field_843_zone10_stage_raw"
-  },
-  {
     "id": "field_ex2_zone02_stage_raw",
     "name": "港湾渔港码头 · 白天（探索场景）（原版未处理）",
     "category": "Special",
@@ -15150,18 +15114,6 @@
     "duration": 1.0,
     "yaw": 0,
     "sourceTimeline": "field_ex2_zone03_stage_raw"
-  },
-  {
-    "id": "field_ex2_zone04_stage_raw",
-    "name": "港湾物流仓库（探索场景）（原版未处理）",
-    "category": "Special",
-    "subCategory": "FieldStage",
-    "subCategoryLabel": "探索场景",
-    "model": "field_ex2_zone04_stage_raw.glb",
-    "clip": "idle",
-    "duration": 1.0,
-    "yaw": 0,
-    "sourceTimeline": "field_ex2_zone04_stage_raw"
   },
   {
     "id": "carrier_bridge_day_stage",
@@ -15378,5 +15330,53 @@
     "duration": 1.0,
     "yaw": 0,
     "sourceTimeline": "minigame_janken_night_stage_raw"
+  },
+  {
+    "id": "field_843_zone02_stage_raw",
+    "name": "千禧年地下安保通道（探索场景）（原版未处理）",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "field_843_zone02_stage_raw.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "field_843_zone02_stage_raw"
+  },
+  {
+    "id": "field_843_zone09_stage_raw",
+    "name": "千禧年博览会主中庭（探索场景）（原版未处理）",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "field_843_zone09_stage_raw.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "field_843_zone09_stage_raw"
+  },
+  {
+    "id": "field_843_zone10_stage_raw",
+    "name": "千禧年工程部机库（探索场景）（原版未处理）",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "field_843_zone10_stage_raw.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "field_843_zone10_stage_raw"
+  },
+  {
+    "id": "field_ex2_zone04_stage_raw",
+    "name": "港湾物流仓库（探索场景）（原版未处理）",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "field_ex2_zone04_stage_raw.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "field_ex2_zone04_stage_raw"
   }
 ]

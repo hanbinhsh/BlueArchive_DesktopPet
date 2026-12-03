@@ -21,8 +21,11 @@ export interface MultiActionPreset {
  }>;
 }
 
-// Verified left-to-right order & official Blue Archive Victory Formation spacing (0.75m standard slot,
-// 0.92m 4-piece band stage, 0.00m shared-vehicle Tea Party car) computed directly from Bip001/Hand contact frames.
+// Verified left-to-right order & official Blue Archive Victory Formation spacing:
+// - 0.75m standard slot-separated pairs/squads (end_bip.x & face.x same sign -> +X left, -X right)
+// - 0.92m 4-piece band stage (sweets-band-4)
+// - 0.00m shared-origin pairs (end_bip.x & face.x opposite sign -> -X left, +X right: erika-kirara,
+//   iroha-ibuki-swimsuit, racing-duo) and shared-vehicle Tea Party car (teaparty-swimsuit-3).
 export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  {
   id:'maid-twins',
@@ -92,24 +95,24 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  },
  {
   id:'racing-duo',
-  title:'日富美 · 赛车服 & 梓 · 赛车服',
+  title:'梓 · 赛车服 & 日富美 · 赛车服',
   subtitle:'补习部赛车服双人胜利联动',
   category:'duo',
-  spacing:0.75,
+  spacing:0.0,
   members:[
-   {actor:'hifumi_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'azusa_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'azusa_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
+   {actor:'hifumi_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
   ],
  },
  {
   id:'iroha-ibuki-swimsuit',
-  title:'伊吕波 · 泳装 & 伊吹 · 泳装',
-  subtitle:'万魔殿泳装双人胜利联动',
+  title:'伊吹 · 泳装 & 伊吕波 · 泳装',
+  subtitle:'万魔殿泳装双人分冰棍胜利联动',
   category:'duo',
-  spacing:0.95,
+  spacing:0.0,
   members:[
-   {actor:'iroha_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'ibuki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'ibuki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
+   {actor:'iroha_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
   ],
  },
  {

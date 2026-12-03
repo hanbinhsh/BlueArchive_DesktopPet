@@ -774,6 +774,12 @@ test('Multi-action layout validation and official presets resolve to installed c
   const erikaKirara = MULTI_ACTION_PRESETS.find(p => p.id === 'erika-kirara')!;
   assert.equal(erikaKirara.spacing, 0.0);
   assert.deepEqual(erikaKirara.members.map(m => m.actor), ['kirara', 'erika']);
+  const irohaIbuki = MULTI_ACTION_PRESETS.find(p => p.id === 'iroha-ibuki-swimsuit')!;
+  assert.equal(irohaIbuki.spacing, 0.0);
+  assert.deepEqual(irohaIbuki.members.map(m => [m.actor, m.slot]), [['ibuki_swimsuit', -0.5], ['iroha_swimsuit', 0.5]]);
+  const racingDuo = MULTI_ACTION_PRESETS.find(p => p.id === 'racing-duo')!;
+  assert.equal(racingDuo.spacing, 0.0);
+  assert.deepEqual(racingDuo.members.map(m => [m.actor, m.slot]), [['azusa_racing', -0.5], ['hifumi_racing', 0.5]]);
 
   for (const preset of MULTI_ACTION_PRESETS) {
     for (const m of preset.members) {
@@ -844,4 +850,72 @@ test('CafeVisitors separates overlapping characters and throttles simultaneous t
   (a as unknown as {bubbleTimer: number}).bubbleTimer = 3.0;
   (a as unknown as {bubbleFadingOut?: boolean}).bubbleFadingOut = false;
   assert.equal((mgr as unknown as {hasActiveTextBubble: () => boolean}).hasActiveTextBubble(), true);
+});
+
+test('All 37 field stages clamp walkBounds inside exported floor meshes, night lamps glow, and np0283 cat audio is wired', () => {
+  const root = path.resolve(__dirname, '..');
+  const allStages = Object.values(FIELD_STAGES);
+  assert.ok(allStages.length >= 36);
+
+  for (const st of allStages) {
+    const glbPath = path.join(root, 'furniture', 'models', st.model);
+    assert.ok(fs.existsSync(glbPath), `missing stage GLB: ${st.id}`);
+    const buf = fs.readFileSync(glbPath);
+    const jsonLen = buf.readUInt32LE(12);
+    const gltf = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8')) as {
+      nodes: Array<{name?: string; mesh?: number}>;
+      meshes: Array<{primitives: Array<{attributes: {POSITION?: number}}>}>;
+      accessors: Array<{min?: number[]; max?: number[]}>;
+    };
+    let fminX = Infinity, fmaxX = -Infinity, fminZ = Infinity, fmaxZ = -Infinity;
+    let aminX = Infinity, amaxX = -Infinity, aminZ = Infinity, amaxZ = -Infinity;
+    let floorHits = 0;
+    for (const n of gltf.nodes || []) {
+      if (n.mesh === undefined) continue;
+      const nl = (n.name || '').toLowerCase();
+      if (/(glow|sky|backdrop|water|plinth|cloud)/.test(nl)) continue;
+      let mn0 = Infinity, mn1 = Infinity, mn2 = Infinity;
+      let mx0 = -Infinity, mx1 = -Infinity, mx2 = -Infinity;
+      for (const prim of gltf.meshes[n.mesh]?.primitives || []) {
+        const pi = prim.attributes?.POSITION;
+        if (pi === undefined) continue;
+        const acc = gltf.accessors[pi];
+        if (!acc?.min || !acc?.max) continue;
+        mn0 = Math.min(mn0, acc.min[0]); mn1 = Math.min(mn1, acc.min[1]); mn2 = Math.min(mn2, acc.min[2]);
+        mx0 = Math.max(mx0, acc.max[0]); mx1 = Math.max(mx1, acc.max[1]); mx2 = Math.max(mx2, acc.max[2]);
+      }
+      if (!Number.isFinite(mn0)) continue;
+      aminX = Math.min(aminX, mn0); amaxX = Math.max(amaxX, mx0);
+      aminZ = Math.min(aminZ, mn2); amaxZ = Math.max(amaxZ, mx2);
+      if (mn1 < 0.35 && mx1 > -0.25 && mx1 < 1.8 && (mx0 - mn0) > 1.2 && (mx2 - mn2) > 1.2 &&
+          /(floor|ground|tile|road|base|stage|room|lobby|hangar|bridge|deck|corridor|carpet|maintop)/.test(nl)) {
+        fminX = Math.min(fminX, mn0); fmaxX = Math.max(fmaxX, mx0);
+        fminZ = Math.min(fminZ, mn2); fmaxZ = Math.max(fmaxZ, mx2);
+        floorHits++;
+      }
+    }
+    const minX = floorHits > 0 ? fminX : aminX;
+    const maxX = floorHits > 0 ? fmaxX : amaxX;
+    const minZ = floorHits > 0 ? fminZ : aminZ;
+    const maxZ = floorHits > 0 ? fmaxZ : amaxZ;
+    const wb = st.walkBounds;
+    assert.ok(wb.minX >= minX - 0.15, `${st.id} walkBounds.minX ${wb.minX} < floor ${minX.toFixed(2)}`);
+    assert.ok(wb.maxX <= maxX + 0.15, `${st.id} walkBounds.maxX ${wb.maxX} > floor ${maxX.toFixed(2)}`);
+    assert.ok(wb.minZ >= minZ - 0.15, `${st.id} walkBounds.minZ ${wb.minZ} < floor ${minZ.toFixed(2)}`);
+    assert.ok(wb.maxZ <= maxZ + 0.15, `${st.id} walkBounds.maxZ ${wb.maxZ} > floor ${maxZ.toFixed(2)}`);
+  }
+
+  // Night indoor HQ (field_ex2_zone05_stage) must have all 4 lamp glow nodes (standing lamp + floor pool + 2 wall sconces)
+  const z05Buf = fs.readFileSync(path.join(root, 'furniture', 'models', 'field_ex2_zone05_stage.glb'));
+  const z05Gltf = JSON.parse(z05Buf.subarray(20, 20 + z05Buf.readUInt32LE(12)).toString('utf8')) as {nodes: Array<{name?: string}>};
+  const z05Glows = (z05Gltf.nodes || []).filter(n => (n.name || '').toLowerCase().includes('glow'));
+  assert.equal(z05Glows.length, 4, 'field_ex2_zone05_stage should have 4 lamp glow nodes');
+
+  // np0283 field_cat_ing has SFX_Field_Purr.ogg audio wired and present on disk
+  const np0283 = JSON.parse(fs.readFileSync(path.join(root, 'characters', 'np0283', 'character.json'), 'utf8')) as {
+    furniture: Array<{id: string; audio?: Array<{clip: string}>}>;
+  };
+  const catIng = np0283.furniture.find(f => f.id === 'field_cat_ing')!;
+  assert.ok(catIng?.audio?.some(a => a.clip === 'SFX_Field_Purr.ogg'), 'np0283 field_cat_ing must wire SFX_Field_Purr.ogg');
+  assert.ok(fs.existsSync(path.join(root, 'audio', 'SFX_Field_Purr.ogg')));
 });
