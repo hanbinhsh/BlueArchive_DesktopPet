@@ -224,7 +224,9 @@ export class CafeParticle{
   if(s.loop&&age>=0)age%=s.period;
   age=particleAge(age,this.life,s.ringMode,s.ringRange);
   if(sampleAge!==undefined)age=Math.min(sampleAge,this.life);
-  const alive=clip===s.clip&&time>=c.start&&(s.persistent||time<c.start+c.duration)&&age>=0&&age<this.life;
+  const extra=Array.isArray(s.extraClips)&&s.extraClips.includes(clip);
+  if(extra)age=Math.min(Math.max(0,age),this.life-1e-4);
+  const alive=(clip===s.clip||extra)&&(extra||(time>=c.start&&(s.persistent||time<c.start+c.duration)&&age>=0&&age<this.life));
   // Hidden Unity renderers still simulate and trigger their sub-emitters.
   this.mesh.visible=alive&&s.renderer?.m_Enabled!==false;if(!alive&&sampleAge===undefined)return;
   for(const track of s.propertyTracks||[]){

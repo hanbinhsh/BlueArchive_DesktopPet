@@ -77,7 +77,7 @@ export class SceneView {
    const mesh=o as THREE.Mesh;if(!mesh.isMesh)return;this.meshes++;mesh.frustumCulled=false;this.geometries.add(mesh.geometry);
    if((o as THREE.SkinnedMesh).isSkinnedMesh)this.skeletons.add((o as THREE.SkinnedMesh).skeleton);
    const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
-   if(activeClips&&mats.length>0&&mats.every(m=>{const cp=m.userData.BA_cafeParticle||m.userData.BA_cafeTrail;return !!cp&&cp.clip&&!activeClips.has(cp.clip);})){
+   if(activeClips&&mats.length>0&&mats.every(m=>{const cp=m.userData.BA_cafeParticle||m.userData.BA_cafeTrail;return !!cp&&cp.clip&&!activeClips.has(cp.clip)&&!(Array.isArray(cp.extraClips)&&cp.extraClips.some((c:string)=>activeClips.has(c)));})){
     mesh.visible=false;mesh.userData.BA_auxiliary=true;
     for(const m of mats){inactiveParticleMats.add(m);this.materials.add(m);}
     return;

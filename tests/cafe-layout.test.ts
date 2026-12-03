@@ -827,6 +827,20 @@ test('Multi-action layout validation and official presets resolve to installed c
     assert.ok(fxCount > 0, `${cid}:${actId} must have attached BA_cafeParticle FX (got ${fxCount})`);
   }
 
+  // Atsuko Swimsuit keeps her original 1.0x halo hidden in Victory_End_Interaction and preserves her 0.6x FX halo via extraClips
+  const atsukoBuf = fs.readFileSync(path.join(root, 'characters', 'atsuko_swimsuit', 'model.glb'));
+  const atsukoGltf = JSON.parse(atsukoBuf.subarray(20, 20 + atsukoBuf.readUInt32LE(12)).toString('utf8')) as {
+    nodes: Array<{name?: string}>;
+    scenes: Array<{extras?: {BA_pet_visibility?: {clips?: Record<string, Array<{node: number; keys: [number, boolean][]}>>}}}>;
+    materials: Array<{extras?: {BA_cafeParticle?: {sourceName?: string; extraClips?: string[]}}}>;
+  };
+  const atsukoHaloNode = atsukoGltf.nodes.findIndex(n => n.name === 'Atsuko_Original_Halo');
+  const atsukoEndClip = 'CH0267_Victory_End_Interaction--7dfc5eeed5d0d57d';
+  const atsukoEndVis = atsukoGltf.scenes[0]?.extras?.BA_pet_visibility?.clips?.[atsukoEndClip] || [];
+  assert.ok(atsukoEndVis.some(t => t.node === atsukoHaloNode && t.keys.some(([, v]) => v === false)), 'Atsuko Victory_End_Interaction must keep Atsuko_Original_Halo hidden');
+  const atsukoFxHalo = atsukoGltf.materials.find(m => /FX_CH0267_Victory_Interaction_Halo/i.test(m.extras?.BA_cafeParticle?.sourceName || ''));
+  assert.ok(atsukoFxHalo?.extras?.BA_cafeParticle?.extraClips?.includes(atsukoEndClip), 'Atsuko 0.6x FX Halo must persist into Victory_End_Interaction');
+
   for (const preset of MULTI_ACTION_PRESETS) {
     for (const m of preset.members) {
       const charPath = path.join(root, 'characters', m.actor, 'character.json');
