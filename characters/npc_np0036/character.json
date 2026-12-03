@@ -13,16 +13,32 @@
     "description": "Assets/_MX/AddressableAsset/Character/NP0036/NP0036.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "Field_NPC_NP0036_Millennium_Student_NonWeapon_Normal_Idle--2746e4279c80b59b",
+    "interact": "CutIn_843_UC_Stage09_Op_01_Field_NPC_NP0036_Millennium_Student_NonWeapon--7228b7a760af391a"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_NP0036_Millennium_Student_NonWeapon_Normal_Idle--2746e4279c80b59b",
+      "sourceName": "Field_NPC_NP0036_Millennium_Student_NonWeapon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_cutin_843_uc_stage09_op_01_field_npc_millennium_student_nonweapon",
+      "label": "CutIn · 843 · UC · Stage09 · Op · 01 · Field · NPC · Millennium · Student · NonWeapon",
+      "clip": "CutIn_843_UC_Stage09_Op_01_Field_NPC_NP0036_Millennium_Student_NonWeapon--7228b7a760af391a",
+      "sourceName": "CutIn_843_UC_Stage09_Op_01_Field_NPC_NP0036_Millennium_Student_NonWeapon",
+      "category": "战斗"
+    },
+    {
+      "id": "native_field_npc_millennium_student_nonweapon_walk_ing",
+      "label": "Field · NPC · Millennium · Student · NonWeapon · 步行 · 持续",
+      "clip": "Field_NPC_NP0036_Millennium_Student_NonWeapon_Walk_Ing--b4804a928fb7fa92",
+      "sourceName": "Field_NPC_NP0036_Millennium_Student_NonWeapon_Walk_Ing",
+      "category": "移动"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "sd"
 }

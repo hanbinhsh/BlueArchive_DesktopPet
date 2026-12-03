@@ -12243,5 +12243,65 @@
       "iroha_swimsuit"
     ],
     "items": []
+  },
+  {
+    "id": "official-minigame-dicerace-summer",
+    "name": "小游戏场景：夏日渔船骰子赛（RABBIT小队）",
+    "official": true,
+    "width": 10,
+    "depth": 8,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_dicerace_summer_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "npc_dr_npc_0001",
+      "npc_dr_npc_0002",
+      "saki_swimsuit",
+      "moe_swimsuit"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-dicerace-sports",
+    "name": "小游戏场景：晄轮大祭运动会骰子赛",
+    "official": true,
+    "width": 10,
+    "depth": 8,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_dicerace_sports_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "hasumi_track",
+      "yuuka_track",
+      "mari_track",
+      "haruna_track"
+    ],
+    "items": []
+  },
+  {
+    "id": "official-minigame-dicerace-wildhunt",
+    "name": "小游戏场景：狂猎艺术学院骰子赛",
+    "official": true,
+    "width": 10,
+    "depth": 8,
+    "floor": "",
+    "wall": "",
+    "background": "",
+    "fieldStage": "minigame_dicerace_wildhunt_stage",
+    "fieldControl": "auto",
+    "defaultMode": "visit",
+    "defaultVisitors": [
+      "eri",
+      "kanoe",
+      "tsumugi",
+      "fuyu"
+    ],
+    "items": []
   }
 ]

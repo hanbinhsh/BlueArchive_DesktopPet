@@ -13,16 +13,179 @@
     "description": "Assets/_MX/AddressableAsset/Character/EN0003/EN0003.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "EN0003_Battle--1ef67b47c9ce974",
+    "interact": "EN0003_Battle_End--bdf30dab4afabf22"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "EN0003_Battle--1ef67b47c9ce974",
+      "sourceName": "EN0003_Battle",
+      "category": "常用"
+    },
+    {
+      "id": "native_battle_end",
+      "label": "Battle · 结束",
+      "clip": "EN0003_Battle_End--bdf30dab4afabf22",
+      "sourceName": "EN0003_Battle_End",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready",
+      "label": "战斗准备",
+      "clip": "EN0003_BattleReady--f29eb0db864bad84",
+      "sourceName": "EN0003_BattleReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_00",
+      "label": "战斗准备 · 00",
+      "clip": "EN0003_BattleReady_00--79e6dbcd1155f363",
+      "sourceName": "EN0003_BattleReady_00",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_01",
+      "label": "战斗准备 · 01",
+      "clip": "EN0003_BattleReady_01--1403cc431ebbebfc",
+      "sourceName": "EN0003_BattleReady_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_02",
+      "label": "战斗准备 · 02",
+      "clip": "EN0003_BattleReady_02--8f743370400f1e8c",
+      "sourceName": "EN0003_BattleReady_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_black",
+      "label": "战斗准备 · black",
+      "clip": "EN0003_BattleReady_black--633a6feb1bd149fd",
+      "sourceName": "EN0003_BattleReady_black",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_green",
+      "label": "战斗准备 · green",
+      "clip": "EN0003_BattleReady_green--665ee2ed728d355c",
+      "sourceName": "EN0003_BattleReady_green",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_pink",
+      "label": "战斗准备 · pink",
+      "clip": "EN0003_BattleReady_pink--cd643d5f147a49cd",
+      "sourceName": "EN0003_BattleReady_pink",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_red",
+      "label": "战斗准备 · red",
+      "clip": "EN0003_BattleReady_red--45bf85670a1f0cde",
+      "sourceName": "EN0003_BattleReady_red",
+      "category": "战斗"
+    },
+    {
+      "id": "native_battleready_yellow",
+      "label": "战斗准备 · yellow",
+      "clip": "EN0003_BattleReady_yellow--57d9c141396af64e",
+      "sourceName": "EN0003_BattleReady_yellow",
+      "category": "战斗"
+    },
+    {
+      "id": "native_epilogue",
+      "label": "Epilogue",
+      "clip": "EN0003_Epilogue--beaa8d07e6afa2c5",
+      "sourceName": "EN0003_Epilogue",
+      "category": "战斗"
+    },
+    {
+      "id": "native_epilogue_black",
+      "label": "Epilogue · Black",
+      "clip": "EN0003_Epilogue_Black--3ed7afcdeec2415d",
+      "sourceName": "EN0003_Epilogue_Black",
+      "category": "战斗"
+    },
+    {
+      "id": "native_epilogue_green",
+      "label": "Epilogue · Green",
+      "clip": "EN0003_Epilogue_Green--8a4db89d0fae602a",
+      "sourceName": "EN0003_Epilogue_Green",
+      "category": "战斗"
+    },
+    {
+      "id": "native_epilogue_pink",
+      "label": "Epilogue · Pink",
+      "clip": "EN0003_Epilogue_Pink--24fd12c36ffccb9c",
+      "sourceName": "EN0003_Epilogue_Pink",
+      "category": "战斗"
+    },
+    {
+      "id": "native_epilogue_red",
+      "label": "Epilogue · Red",
+      "clip": "EN0003_Epilogue_Red--a43728e174aad2c5",
+      "sourceName": "EN0003_Epilogue_Red",
+      "category": "战斗"
+    },
+    {
+      "id": "native_epilogue_yellow",
+      "label": "Epilogue · Yellow",
+      "clip": "EN0003_Epilogue_Yellow--b1fe3ccb2faa8eea",
+      "sourceName": "EN0003_Epilogue_Yellow",
+      "category": "战斗"
+    },
+    {
+      "id": "native_finishready",
+      "label": "FinishReady",
+      "clip": "EN0003_FinishReady--11431e397013f24d",
+      "sourceName": "EN0003_FinishReady",
+      "category": "战斗"
+    },
+    {
+      "id": "native_finishready_black",
+      "label": "FinishReady · Black",
+      "clip": "EN0003_FinishReady_Black--15ee5fb8c786c847",
+      "sourceName": "EN0003_FinishReady_Black",
+      "category": "战斗"
+    },
+    {
+      "id": "native_finishready_cockpit",
+      "label": "FinishReady · Cockpit",
+      "clip": "EN0003_FinishReady_Cockpit--8cfb44c0131e76cf",
+      "sourceName": "EN0003_FinishReady_Cockpit",
+      "category": "战斗"
+    },
+    {
+      "id": "native_finishready_green",
+      "label": "FinishReady · Green",
+      "clip": "EN0003_FinishReady_Green--3c49ee6747c9d04",
+      "sourceName": "EN0003_FinishReady_Green",
+      "category": "战斗"
+    },
+    {
+      "id": "native_finishready_pink",
+      "label": "FinishReady · Pink",
+      "clip": "EN0003_FinishReady_Pink--8bbab8326d640fc9",
+      "sourceName": "EN0003_FinishReady_Pink",
+      "category": "战斗"
+    },
+    {
+      "id": "native_finishready_red",
+      "label": "FinishReady · Red",
+      "clip": "EN0003_FinishReady_Red--dcb4019fe348aa34",
+      "sourceName": "EN0003_FinishReady_Red",
+      "category": "战斗"
+    },
+    {
+      "id": "native_finishready_yellow",
+      "label": "FinishReady · Yellow",
+      "clip": "EN0003_FinishReady_Yellow--952da58f6b5a3cfd",
+      "sourceName": "EN0003_FinishReady_Yellow",
+      "category": "战斗"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "other"
 }

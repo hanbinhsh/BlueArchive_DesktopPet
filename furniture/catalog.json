@@ -15378,5 +15378,41 @@
     "duration": 1.0,
     "yaw": 0,
     "sourceTimeline": "field_ex2_zone04_stage_raw"
+  },
+  {
+    "id": "minigame_dicerace_summer_stage",
+    "name": "夏日渔船骰子赛",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "minigame_dicerace_summer_stage.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "minigame_dicerace_summer_stage"
+  },
+  {
+    "id": "minigame_dicerace_sports_stage",
+    "name": "晄轮大祭运动会骰子赛",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "minigame_dicerace_sports_stage.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "minigame_dicerace_sports_stage"
+  },
+  {
+    "id": "minigame_dicerace_wildhunt_stage",
+    "name": "狂猎艺术学院骰子赛",
+    "category": "Special",
+    "subCategory": "FieldStage",
+    "subCategoryLabel": "探索场景",
+    "model": "minigame_dicerace_wildhunt_stage.glb",
+    "clip": "idle",
+    "duration": 1.0,
+    "yaw": 0,
+    "sourceTimeline": "minigame_dicerace_wildhunt_stage"
   }
 ]

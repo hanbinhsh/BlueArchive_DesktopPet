@@ -13,16 +13,18 @@
     "description": "Assets/_MX/AddressableAsset/Field/NPC/NPC_Field_NPC_Cat3.prefab"
   },
   "animations": {
-    "idle": "source-pose",
+    "idle": "Field_NPC_Cat3_Normal_Idle--149c2258d7b4d244",
     "interact": "source-pose-preview"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_Cat3_Normal_Idle--149c2258d7b4d244",
+      "sourceName": "Field_NPC_Cat3_Normal_Idle",
+      "category": "常用"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "other"
 }

@@ -13,16 +13,74 @@
     "description": "Assets/_MX/AddressableAsset/Character/NP0024/NP0024.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "Field_NPC_NP0024_Trinity_Student_NonWeapon_Normal_Idle--a6d0daa157b52ea4",
+    "interact": "CutIn_843_UC_Stage09_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon--ff2204ca12354d77"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_NP0024_Trinity_Student_NonWeapon_Normal_Idle--a6d0daa157b52ea4",
+      "sourceName": "Field_NPC_NP0024_Trinity_Student_NonWeapon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_cutin_843_uc_stage09_op_01_field_npc_trinity_student_nonweapon",
+      "label": "CutIn · 843 · UC · Stage09 · Op · 01 · Field · NPC · Trinity · Student · NonWeapon",
+      "clip": "CutIn_843_UC_Stage09_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon--ff2204ca12354d77",
+      "sourceName": "CutIn_843_UC_Stage09_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone07_field01_op_01_field_npc_trinity_student_nonweapon_01_l",
+      "label": "CutIn · 843 · Zone07 · Field01 · Op · 01 · Field · NPC · Trinity · Student · NonWeapon · 01 · L",
+      "clip": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_01_L--558f23e7fee7d29b",
+      "sourceName": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_01_L",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone07_field01_op_01_field_npc_trinity_student_nonweapon_01_r",
+      "label": "CutIn · 843 · Zone07 · Field01 · Op · 01 · Field · NPC · Trinity · Student · NonWeapon · 01 · R",
+      "clip": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_01_R--8b515b08f3ad832e",
+      "sourceName": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_01_R",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone07_field01_op_01_field_npc_trinity_student_nonweapon_03_l",
+      "label": "CutIn · 843 · Zone07 · Field01 · Op · 01 · Field · NPC · Trinity · Student · NonWeapon · 03 · L",
+      "clip": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_03_L--96ebcc4725174f91",
+      "sourceName": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_03_L",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone07_field01_op_01_field_npc_trinity_student_nonweapon_03_r",
+      "label": "CutIn · 843 · Zone07 · Field01 · Op · 01 · Field · NPC · Trinity · Student · NonWeapon · 03 · R",
+      "clip": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_03_R--976d2880874aefaa",
+      "sourceName": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_03_R",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone07_field01_op_01_field_npc_trinity_student_nonweapon_04_l",
+      "label": "CutIn · 843 · Zone07 · Field01 · Op · 01 · Field · NPC · Trinity · Student · NonWeapon · 04 · L",
+      "clip": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_04_L--e08f18393fa270c2",
+      "sourceName": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_04_L",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone07_field01_op_01_field_npc_trinity_student_nonweapon_04_r",
+      "label": "CutIn · 843 · Zone07 · Field01 · Op · 01 · Field · NPC · Trinity · Student · NonWeapon · 04 · R",
+      "clip": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_04_R--70dcb0df97425bfa",
+      "sourceName": "CutIn_843_Zone07_Field01_Op_01_Field_NPC_NP0024_Trinity_Student_NonWeapon_04_R",
+      "category": "战斗"
+    },
+    {
+      "id": "native_field_npc_trinity_student_nonweapon_walk_ing",
+      "label": "Field · NPC · Trinity · Student · NonWeapon · 步行 · 持续",
+      "clip": "Field_NPC_NP0024_Trinity_Student_NonWeapon_Walk_Ing--fa969c5edf67fa36",
+      "sourceName": "Field_NPC_NP0024_Trinity_Student_NonWeapon_Walk_Ing",
+      "category": "移动"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "sd"
 }

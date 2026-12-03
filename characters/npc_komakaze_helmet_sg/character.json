@@ -1,12 +1,13 @@
 {
   "id": "npc_komakaze_helmet_sg",
-  "name": "Komakaze Helmet SG",
+  "name": "兰舞 · 敌方（头盔团）",
   "model": "model.glb",
   "scale": 1,
   "yaw": 0,
   "aliases": [
     "Komakaze_Helmet_SG",
-    "komakaze_helmet_sg"
+    "komakaze_helmet_sg",
+    "Komakaze Helmet SG"
   ],
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r97_s71wespocqarqo4ywey2/Windows_PatchPack/BundlePackingInfo.json",

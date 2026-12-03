@@ -1818,6 +1818,241 @@
         ]
       },
       "rawDescription": "恢复原版超出沙滩两侧边缘的海面网格"
+    },
+    "minigame_dicerace_summer_stage": {
+      "id": "minigame_dicerace_summer_stage",
+      "name": "夏日渔船骰子赛",
+      "model": "minigame_dicerace_summer_stage.glb",
+      "defaultActor": "npc_dr_npc_0001",
+      "spawn": {
+        "x": 0.0,
+        "z": 1.18,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -2.85,
+        "maxX": 2.85,
+        "minZ": -1.45,
+        "maxZ": 1.45
+      },
+      "framingBounds": {
+        "min": [
+          -4.5,
+          -0.8,
+          -3.8
+        ],
+        "max": [
+          4.5,
+          3.2,
+          2.73
+        ]
+      },
+      "obstacles": [],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "dr827_start",
+          "label": "骰子赛起点格",
+          "x": 1.12,
+          "z": 1.2,
+          "radius": 0.8,
+          "standX": 1.12,
+          "standZ": 1.15,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "投出骰子，向下一格进发！",
+            "RABBIT 小队的夏日海滨巡逻开始啦 ♪"
+          ]
+        },
+        {
+          "id": "dr827_deck",
+          "label": "甲板中央区域",
+          "x": 0.0,
+          "z": 0.0,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 0.25,
+          "faceYaw": 0.0,
+          "action": "think",
+          "lines": [
+            "海风带着淡淡的咸味，船身稳稳地漂在海面上呢。",
+            "旁边停着好多海鸥，好像在等美游分小鱼干 ♪"
+          ]
+        },
+        {
+          "id": "dr827_bow",
+          "label": "右侧赛道弯道",
+          "x": -2.55,
+          "z": 0.0,
+          "radius": 0.8,
+          "standX": -2.35,
+          "standZ": 0.0,
+          "faceYaw": 1.57,
+          "action": "interact",
+          "lines": [
+            "小心脚下别踩滑了，继续沿着格子往前走吧！",
+            "这一圈跑完就能领到夏日补给奖励啦 ♪"
+          ]
+        }
+      ],
+      "idleLines": [
+        "今天的海风真舒服，来掷一局骰子吧！",
+        "海鸥们也来围观 RABBIT 小队的海上巡逻了 ♪",
+        "下一格会抽到什么夏日补给呢？"
+      ]
+    },
+    "minigame_dicerace_sports_stage": {
+      "id": "minigame_dicerace_sports_stage",
+      "name": "晄轮大祭运动会骰子赛",
+      "model": "minigame_dicerace_sports_stage.glb",
+      "defaultActor": "hasumi_track",
+      "spawn": {
+        "x": 0.0,
+        "z": 1.12,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -2.75,
+        "maxX": 2.75,
+        "minZ": -1.35,
+        "maxZ": 1.35
+      },
+      "framingBounds": {
+        "min": [
+          -3.52,
+          -0.42,
+          -2.44
+        ],
+        "max": [
+          3.52,
+          1.6,
+          2.03
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "dr818_infield_props",
+          "minX": -1.55,
+          "maxX": 1.55,
+          "minZ": -0.55,
+          "maxZ": 0.55
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "dr818_track",
+          "label": "运动场中央跑道",
+          "x": 0.0,
+          "z": 0.0,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 1.05,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "JUST KEEP RUNNING！晄轮大祭的热血气氛最棒了！",
+            "沿着跑道格子全力冲刺吧 ♪"
+          ]
+        },
+        {
+          "id": "dr818_ball",
+          "label": "大球滚滚赛道",
+          "x": -2.4,
+          "z": 0.0,
+          "radius": 0.85,
+          "standX": -2.2,
+          "standZ": 0.0,
+          "faceYaw": 1.57,
+          "action": "think",
+          "lines": [
+            "大球比赛的道具都已经摆在场地边上啦。",
+            "接下来该轮到哪一所学院出场了呢？"
+          ]
+        }
+      ],
+      "idleLines": [
+        "晄轮大祭的操场真热闹，来掷骰子前进吧！",
+        "热身运动做完了吗，老师？♪",
+        "JUST KEEP RUNNING！一口气跑完这一圈！"
+      ]
+    },
+    "minigame_dicerace_wildhunt_stage": {
+      "id": "minigame_dicerace_wildhunt_stage",
+      "name": "狂猎艺术学院骰子赛",
+      "model": "minigame_dicerace_wildhunt_stage.glb",
+      "defaultActor": "eri",
+      "spawn": {
+        "x": 0.0,
+        "z": 1.15,
+        "yaw": 0.0
+      },
+      "walkBounds": {
+        "minX": -2.75,
+        "maxX": 2.75,
+        "minZ": -1.35,
+        "maxZ": 1.35
+      },
+      "framingBounds": {
+        "min": [
+          -4.5,
+          -0.32,
+          -3.8
+        ],
+        "max": [
+          4.5,
+          2.1,
+          3.8
+        ]
+      },
+      "obstacles": [
+        {
+          "id": "dr849_center_fountain",
+          "minX": -1.45,
+          "maxX": 1.45,
+          "minZ": -0.55,
+          "maxZ": 0.55
+        }
+      ],
+      "propInteractions": [],
+      "inspectSpots": [
+        {
+          "id": "dr849_emblem",
+          "label": "狂猎校徽广场",
+          "x": 0.0,
+          "z": 0.0,
+          "radius": 0.9,
+          "standX": 0.0,
+          "standZ": 1.05,
+          "faceYaw": 0.0,
+          "action": "interact",
+          "lines": [
+            "Passion and Tempest——狂猎艺术学院的校徽气势十足呢！",
+            "石砖广场上的每一格都藏着灵感与惊喜 ♪"
+          ]
+        },
+        {
+          "id": "dr849_corner",
+          "label": "学院步道拐角",
+          "x": 2.35,
+          "z": 0.0,
+          "radius": 0.85,
+          "standX": 2.2,
+          "standZ": 0.0,
+          "faceYaw": -1.57,
+          "action": "think",
+          "lines": [
+            "从这个角度可以望见整座狂猎学院广场的布局呢。",
+            "稍微驻足构思一下接下来的作品吧…"
+          ]
+        }
+      ],
+      "idleLines": [
+        "欢迎来到狂猎艺术学院的骰子赛广场 ♪",
+        "热情与风暴，下一格会遇见什么样的灵感呢？",
+        "沿着学院石板路慢慢散步也不错呢。"
+      ]
     }
   },
   "presets": [
@@ -2046,6 +2281,66 @@
       "defaultVisitors": [
         "ibuki_swimsuit",
         "iroha_swimsuit"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-minigame-dicerace-summer",
+      "name": "小游戏场景：夏日渔船骰子赛（RABBIT小队）",
+      "official": true,
+      "width": 10,
+      "depth": 8,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "minigame_dicerace_summer_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "npc_dr_npc_0001",
+        "npc_dr_npc_0002",
+        "saki_swimsuit",
+        "moe_swimsuit"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-minigame-dicerace-sports",
+      "name": "小游戏场景：晄轮大祭运动会骰子赛",
+      "official": true,
+      "width": 10,
+      "depth": 8,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "minigame_dicerace_sports_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "hasumi_track",
+        "yuuka_track",
+        "mari_track",
+        "haruna_track"
+      ],
+      "items": []
+    },
+    {
+      "id": "official-minigame-dicerace-wildhunt",
+      "name": "小游戏场景：狂猎艺术学院骰子赛",
+      "official": true,
+      "width": 10,
+      "depth": 8,
+      "floor": "",
+      "wall": "",
+      "background": "",
+      "fieldStage": "minigame_dicerace_wildhunt_stage",
+      "fieldControl": "auto",
+      "defaultMode": "visit",
+      "defaultVisitors": [
+        "eri",
+        "kanoe",
+        "tsumugi",
+        "fuyu"
       ],
       "items": []
     }

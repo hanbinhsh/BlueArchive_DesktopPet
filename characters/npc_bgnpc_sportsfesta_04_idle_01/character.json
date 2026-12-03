@@ -14,7 +14,7 @@
   },
   "animations": {
     "idle": "BGNPC_SportsFesta_Idle_01--93078b0e89e019c7",
-    "interact": "source-pose-preview"
+    "interact": "BGNPC_SportsFesta_Talking_02--c8771f8525c345b2"
   },
   "actions": [
     {
@@ -23,6 +23,62 @@
       "clip": "BGNPC_SportsFesta_Idle_01--93078b0e89e019c7",
       "sourceName": "BGNPC_SportsFesta_Idle_01",
       "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "BGNPC_SportsFesta_Talking_02--c8771f8525c345b2",
+      "sourceName": "BGNPC_SportsFesta_Talking_02",
+      "category": "常用"
+    },
+    {
+      "id": "native_bgnpc_sportsfesta_cheerup_01",
+      "label": "BGNPC · SportsFesta · Cheerup · 01",
+      "clip": "BGNPC_SportsFesta_Cheerup_01--4d7d45631988c513",
+      "sourceName": "BGNPC_SportsFesta_Cheerup_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_bgnpc_sportsfesta_cheerup_02",
+      "label": "BGNPC · SportsFesta · Cheerup · 02",
+      "clip": "BGNPC_SportsFesta_Cheerup_02--ed6975b06657dd0c",
+      "sourceName": "BGNPC_SportsFesta_Cheerup_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_bgnpc_sportsfesta_cheerup_stand_01",
+      "label": "BGNPC · SportsFesta · Cheerup · Stand · 01",
+      "clip": "BGNPC_SportsFesta_Cheerup_Stand_01--de20cd6c79385e23",
+      "sourceName": "BGNPC_SportsFesta_Cheerup_Stand_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_bgnpc_sportsfesta_flag_01",
+      "label": "BGNPC · SportsFesta · Flag · 01",
+      "clip": "BGNPC_SportsFesta_Flag_01--695006db851b6599",
+      "sourceName": "BGNPC_SportsFesta_Flag_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_bgnpc_sportsfesta_flag_02",
+      "label": "BGNPC · SportsFesta · Flag · 02",
+      "clip": "BGNPC_SportsFesta_Flag_02--d633acb33bacbbd",
+      "sourceName": "BGNPC_SportsFesta_Flag_02",
+      "category": "战斗"
+    },
+    {
+      "id": "native_bgnpc_sportsfesta_flag_03",
+      "label": "BGNPC · SportsFesta · Flag · 03",
+      "clip": "BGNPC_SportsFesta_Flag_03--968d5b1747ccb330",
+      "sourceName": "BGNPC_SportsFesta_Flag_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_bgnpc_sportsfesta_talking_01",
+      "label": "BGNPC · SportsFesta · 说话 · 01",
+      "clip": "BGNPC_SportsFesta_Talking_01--73089727f85a944b",
+      "sourceName": "BGNPC_SportsFesta_Talking_01",
+      "category": "战斗"
     }
   ],
   "note": "日服 r97 原版 NPC 模型与绑定动作。",

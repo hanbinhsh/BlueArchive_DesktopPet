@@ -13,16 +13,39 @@
     "description": "Assets/_MX/AddressableAsset/Field/NPC/NPC_Field_NPC_NP0143_AR_Weapon.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "Field_NPC_NP0143_AR_Weapon_Normal_Idle--9931dd7b1c92197c",
+    "interact": "CutIn_Ex2_Zone02_Op_01_Field_NPC_NP0143_AR_Weapon_05 1--cae7b76c61cfc573"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_NP0143_AR_Weapon_Normal_Idle--9931dd7b1c92197c",
+      "sourceName": "Field_NPC_NP0143_AR_Weapon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_cutin_ex2_zone02_op_01_field_npc_np0143_ar_weapon_02",
+      "label": "CutIn · Ex2 · Zone02 · Op · 01 · Field · NPC · NP0143 · AR · Weapon · 02",
+      "clip": "CutIn_Ex2_Zone02_Op_01_Field_NPC_NP0143_AR_Weapon_02--6a50b4afdb579c04",
+      "sourceName": "CutIn_Ex2_Zone02_Op_01_Field_NPC_NP0143_AR_Weapon_02",
+      "category": "剧情"
+    },
+    {
+      "id": "native_cutin_ex2_zone02_op_01_field_npc_np0143_ar_weapon_05_1",
+      "label": "CutIn · Ex2 · Zone02 · Op · 01 · Field · NPC · NP0143 · AR · Weapon · 05 1",
+      "clip": "CutIn_Ex2_Zone02_Op_01_Field_NPC_NP0143_AR_Weapon_05 1--cae7b76c61cfc573",
+      "sourceName": "CutIn_Ex2_Zone02_Op_01_Field_NPC_NP0143_AR_Weapon_05 1",
+      "category": "战斗"
+    },
+    {
+      "id": "native_field_npc_np0143_ar_weapon_walk_ing",
+      "label": "Field · NPC · NP0143 · AR · Weapon · 步行 · 持续",
+      "clip": "Field_NPC_NP0143_AR_Weapon_Walk_Ing--ec15ce2f6554c046",
+      "sourceName": "Field_NPC_NP0143_AR_Weapon_Walk_Ing",
+      "category": "移动"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "sd"
 }

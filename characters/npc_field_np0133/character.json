@@ -13,16 +13,32 @@
     "description": "Assets/_MX/AddressableAsset/Field/NPC/NPC_NP0133.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "Field_NPC_NP0133_Normal_Idle--1027b0dbaac4cfc0",
+    "interact": "Field_NPC_NP0133_Normal_Idle_Fishing--362bc2acfd8f2be8"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_NP0133_Normal_Idle--1027b0dbaac4cfc0",
+      "sourceName": "Field_NPC_NP0133_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_field_normal_idle_fishing",
+      "label": "Field · 常规 · 待机 · Fishing",
+      "clip": "Field_NPC_NP0133_Normal_Idle_Fishing--362bc2acfd8f2be8",
+      "sourceName": "Field_NPC_NP0133_Normal_Idle_Fishing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_field_walk_ing",
+      "label": "Field · 步行 · 持续",
+      "clip": "Field_NPC_NP0133_Walk_Ing--9dc1c322aab4d5b3",
+      "sourceName": "Field_NPC_NP0133_Walk_Ing",
+      "category": "移动"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "sd"
 }

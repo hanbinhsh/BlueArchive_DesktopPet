@@ -113,8 +113,8 @@ test('validateCafe rejects malformed dimensions, duplicate item IDs, path traver
   assert.equal(validateCafe({...base, bgFeather: 30, bgBlur: 25}).bgFeather, 30);
 });
 
-test('all 57 official cafe, exploration, carrier & minigame presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
-  assert.equal(cafePresets.length, 57, `expected strictly 57 official presets (20 cafes + 26 field explorations + 11 carrier/minigame scenes), got ${cafePresets.length}`);
+test('all 60 official cafe, exploration, carrier & minigame presets are 100% official BA templates and build valid layouts in fixed and visit modes', () => {
+  assert.equal(cafePresets.length, 60, `expected strictly 60 official presets (20 cafes + 26 field explorations + 14 carrier/minigame scenes), got ${cafePresets.length}`);
   assert.ok(cafePresets.every(p => p.official === true && p.id.startsWith('official-')), 'every preset must be an official BA template');
   const root = path.resolve(__dirname, '..');
   const charDir = path.join(root, 'characters');
@@ -450,9 +450,9 @@ test('centered empty furniture GLBs have zero stray prefab/animation XZ offset',
   }
 });
 
-test('all 37 exploration, carrier & minigame stages have valid walkable spawns, framing bounds, night lighting presets, and cafeAutoExpandView toggle', () => {
+test('all 40 exploration, carrier & minigame stages have valid walkable spawns, framing bounds, night lighting presets, and cafeAutoExpandView toggle', () => {
   const stages = Object.values(FIELD_STAGES);
-  assert.equal(stages.length, 37, 'should include all 37 official 3D stages (26 field explorations + 11 carrier/minigame scenes)');
+  assert.equal(stages.length, 40, 'should include all 40 official 3D stages (26 field explorations + 14 carrier/minigame scenes)');
   for (const st of stages) {
     assert.ok(st.walkBounds.maxX > st.walkBounds.minX, `${st.id} walkBounds X`);
     assert.ok(st.walkBounds.maxZ > st.walkBounds.minZ, `${st.id} walkBounds Z`);
@@ -978,4 +978,45 @@ test('All 37 field stages clamp walkBounds inside exported floor meshes, night l
   const catIng = np0283.furniture.find(f => f.id === 'field_cat_ing')!;
   assert.ok(catIng?.audio?.some(a => a.clip === 'SFX_Field_Purr.ogg'), 'np0283 field_cat_ing must wire SFX_Field_Purr.ogg');
   assert.ok(fs.existsSync(path.join(root, 'audio', 'SFX_Field_Purr.ogg')));
+});
+
+test('Dice Race skins face forward, Komakaze groups with Rabu, high-halo NPCs are calibrated, field NPCs have official clips, and Dice Race 3D stages are registered', () => {
+  const root = path.resolve(__dirname, '..');
+  // 1. Dice Race swimsuit skins + NP0186 rotated to face forward
+  for (const id of ['npc_dr_npc_0001', 'npc_dr_npc_0002', 'npc_np0186']) {
+    const c = JSON.parse(fs.readFileSync(path.join(root, 'characters', id, 'character.json'), 'utf8')) as {yaw: number};
+    assert.ok(c.yaw < -1.0, `${id} should rotate toward camera (got yaw=${c.yaw})`);
+  }
+  // 2. Komakaze Helmet SG grouped with Rabu (兰舞)
+  const komakaze = JSON.parse(fs.readFileSync(path.join(root, 'characters', 'npc_komakaze_helmet_sg', 'character.json'), 'utf8')) as {name: string; aliases?: string[]};
+  assert.ok(komakaze.name.startsWith('兰舞 · '), `Komakaze should group with 兰舞, got ${komakaze.name}`);
+  assert.ok(komakaze.aliases?.includes('Komakaze Helmet SG'), 'Komakaze should preserve original search alias');
+  // 3. Flavia & other previously double-offset high-halo NPCs have calibrated non-inverted BA_halo_follow
+  for (const id of ['npc_flavia_yustuinaswim_rl', 'npc_terror_ambrosius_communio_staff', 'npc_kether_decagram_cannon', 'npc_kether_decagram_emp', 'npc_en0013_original']) {
+    const buf = fs.readFileSync(path.join(root, 'characters', id, 'model.glb'));
+    const gltf = JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString('utf8'));
+    const ext = gltf.scenes[0].extras.BA_halo_follow as {offset: number[]; minOffset: number[]; maxOffset: number[]};
+    for (let k = 0; k < 3; k++) {
+      assert.ok(ext.minOffset[k] <= ext.maxOffset[k], `${id} halo clamp axis ${k} must not be inverted`);
+    }
+    if (id === 'npc_flavia_yustuinaswim_rl') {
+      assert.ok(Math.abs(gltf.nodes[104].translation[1] - 1.535) < 0.02, 'Flavia HaloRoot should sit at Y=1.535 matching Barbara');
+      assert.ok(Math.abs(gltf.nodes[105].translation[1]) < 1e-4 && Math.abs(gltf.nodes[106].translation[1]) < 1e-4, 'Flavia halo child offsets must be zeroed');
+    }
+  }
+  // 4. NPC Cat01 and other field/stage NPCs have real official AnimationClips (not source-pose)
+  for (const id of ['npc_field_cat01', 'npc_field_field_npc_cat3', 'npc_field_market_animal2', 'npc_field_np0132', 'npc_field_np0133', 'npc_field_np0060_justice_student', 'npc_bgnpc_sportsfesta_01_idle_01', 'npc_rg_sweeper_decagram_taser_mint', 'npc_en0003']) {
+    const c = JSON.parse(fs.readFileSync(path.join(root, 'characters', id, 'character.json'), 'utf8')) as {animations: {idle: string}; actions: Array<{clip: string}>};
+    assert.notEqual(c.animations.idle, 'source-pose', `${id} idle must use official AnimationClip`);
+    assert.ok(c.actions.every(a => a.clip !== 'source-pose'), `${id} must not fall back to source-pose`);
+  }
+  // 5. All 3 Dice Race 3D stages exist in FIELD_STAGES and cafe presets
+  for (const [sid, pid] of [
+    ['minigame_dicerace_summer_stage', 'official-minigame-dicerace-summer'],
+    ['minigame_dicerace_sports_stage', 'official-minigame-dicerace-sports'],
+    ['minigame_dicerace_wildhunt_stage', 'official-minigame-dicerace-wildhunt'],
+  ]) {
+    assert.ok(getFieldStage(sid), `missing Dice Race stage ${sid}`);
+    assert.ok(cafePresets.some(p => p.id === pid && p.fieldStage === sid), `missing Dice Race preset ${pid}`);
+  }
 });

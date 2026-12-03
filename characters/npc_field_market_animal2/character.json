@@ -13,16 +13,32 @@
     "description": "Assets/_MX/AddressableAsset/Field/NPC/NPC_market_animal2.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "Field_NPC_market_animal2_Normal_Idle--102f690a84667df2",
+    "interact": "Field_NPC_market_animal2_Normal_Idle_Solicit--6d4217346b9bbb96"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_market_animal2_Normal_Idle--102f690a84667df2",
+      "sourceName": "Field_NPC_market_animal2_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_field_normal_idle_solicit",
+      "label": "Field · 常规 · 待机 · Solicit",
+      "clip": "Field_NPC_market_animal2_Normal_Idle_Solicit--6d4217346b9bbb96",
+      "sourceName": "Field_NPC_market_animal2_Normal_Idle_Solicit",
+      "category": "战斗"
+    },
+    {
+      "id": "native_field_walk_ing",
+      "label": "Field · 步行 · 持续",
+      "clip": "Field_NPC_market_animal2_Walk_Ing--7f57cfaae4c14c3d",
+      "sourceName": "Field_NPC_market_animal2_Walk_Ing",
+      "category": "移动"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "sd"
 }

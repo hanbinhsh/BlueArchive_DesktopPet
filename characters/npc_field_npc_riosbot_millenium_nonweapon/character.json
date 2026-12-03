@@ -13,16 +13,74 @@
     "description": "Assets/_MX/AddressableAsset/Character/Field_NPC_RiosBot_Millenium_NonWeapon/Field_NPC_RiosBot_Millenium_NonWeapon.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "Field_NPC_RiosBot_Millenium_NonWeapon_Normal_Idle--d5e630745716e66d",
+    "interact": "Field_NPC_RiosBot_Millenium_NonWeapon_Move_Ing--b81e9f9f5306b208"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_RiosBot_Millenium_NonWeapon_Normal_Idle--d5e630745716e66d",
+      "sourceName": "Field_NPC_RiosBot_Millenium_NonWeapon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "互动",
+      "clip": "Field_NPC_RiosBot_Millenium_NonWeapon_Move_Ing--b81e9f9f5306b208",
+      "sourceName": "Field_NPC_RiosBot_Millenium_NonWeapon_Move_Ing",
+      "category": "常用"
+    },
+    {
+      "id": "native_bark",
+      "label": "Bark",
+      "clip": "Field_NPC_RiosBot_Millenium_NonWeapon_Bark--ae29375f0e5bd794",
+      "sourceName": "Field_NPC_RiosBot_Millenium_NonWeapon_Bark",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone03_field01_op_01_riosbot_millenium_nonweapon_01",
+      "label": "CutIn · 843 · Zone03 · Field01 · Op · 01 · RiosBot · Millenium · NonWeapon · 01",
+      "clip": "CutIn_843_Zone03_Field01_Op_01_RiosBot_Millenium_NonWeapon_01--d4f6382bdbf392f9",
+      "sourceName": "CutIn_843_Zone03_Field01_Op_01_RiosBot_Millenium_NonWeapon_01",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone03_field01_op_01_riosbot_millenium_nonweapon_03",
+      "label": "CutIn · 843 · Zone03 · Field01 · Op · 01 · RiosBot · Millenium · NonWeapon · 03",
+      "clip": "CutIn_843_Zone03_Field01_Op_01_RiosBot_Millenium_NonWeapon_03--15c5364093c9a05e",
+      "sourceName": "CutIn_843_Zone03_Field01_Op_01_RiosBot_Millenium_NonWeapon_03",
+      "category": "战斗"
+    },
+    {
+      "id": "native_cutin_843_zone03_field01_op_01_riosbot_millenium_nonweapon_05",
+      "label": "CutIn · 843 · Zone03 · Field01 · Op · 01 · RiosBot · Millenium · NonWeapon · 05",
+      "clip": "CutIn_843_Zone03_Field01_Op_01_RiosBot_Millenium_NonWeapon_05--8e85a6a4051ba2a8",
+      "sourceName": "CutIn_843_Zone03_Field01_Op_01_RiosBot_Millenium_NonWeapon_05",
+      "category": "战斗"
+    },
+    {
+      "id": "native_dog_end_stand",
+      "label": "Dog · 结束 · Stand",
+      "clip": "Field_NPC_RiosBot_Millenium_NonWeapon_Dog_End_Stand--b265b150733f5c1f",
+      "sourceName": "Field_NPC_RiosBot_Millenium_NonWeapon_Dog_End_Stand",
+      "category": "战斗"
+    },
+    {
+      "id": "native_dog_ing",
+      "label": "Dog · 持续",
+      "clip": "Field_NPC_RiosBot_Millenium_NonWeapon_Dog_Ing--27155e6be38079d5",
+      "sourceName": "Field_NPC_RiosBot_Millenium_NonWeapon_Dog_Ing",
+      "category": "战斗"
+    },
+    {
+      "id": "native_walk_ing",
+      "label": "步行 · 持续",
+      "clip": "Field_NPC_RiosBot_Millenium_NonWeapon_Walk_Ing--a6369c26f307847b",
+      "sourceName": "Field_NPC_RiosBot_Millenium_NonWeapon_Walk_Ing",
+      "category": "移动"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "other"
 }

@@ -13,16 +13,25 @@
     "description": "Assets/_MX/AddressableAsset/Field/NPC/NPC_NP0138_NonWeapon.prefab"
   },
   "animations": {
-    "idle": "source-pose",
-    "interact": "source-pose-preview"
+    "idle": "Field_NPC_NP0138_NonWeapon_Normal_Idle--8a96129b70590647",
+    "interact": "Field_NPC_NP0138_NonWeapon_Normal_Walk_Ing--32299f50de4ae026"
   },
   "actions": [
     {
       "id": "idle",
-      "label": "原版姿势",
-      "clip": "source-pose"
+      "label": "待机",
+      "clip": "Field_NPC_NP0138_NonWeapon_Normal_Idle--8a96129b70590647",
+      "sourceName": "Field_NPC_NP0138_NonWeapon_Normal_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "native_field_normal_walk_ing",
+      "label": "Field · 常规 · 步行 · 持续",
+      "clip": "Field_NPC_NP0138_NonWeapon_Normal_Walk_Ing--32299f50de4ae026",
+      "sourceName": "Field_NPC_NP0138_NonWeapon_Normal_Walk_Ing",
+      "category": "移动"
     }
   ],
-  "note": "日服 r97 原版模型，当前预制件无可绑定的独立待机片段。",
+  "note": "日服 r97 原版 NPC 模型与绑定动作。",
   "modelKind": "sd"
 }
