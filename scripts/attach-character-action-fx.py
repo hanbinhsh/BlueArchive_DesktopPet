@@ -63,6 +63,18 @@ def main():
             shutil.copyfile(model_path, backup)
 
         doc, binary = load(backup)
+        cur_doc, cur_binary = load(model_path)
+        bak_clips = {a['name'] for a in doc.get('animations', [])}
+        cur_clips = {a['name'] for a in cur_doc.get('animations', [])}
+        # If model_path gained new clips (e.g. Victory_Interaction) since backup was created,
+        # attach only the newly missing clip spawns directly onto model_path so we NEVER lose clips!
+        already_attached_clips = set()
+        if not cur_clips.issubset(bak_clips):
+            doc, binary = cur_doc, cur_binary
+            for m in doc.get('materials', []):
+                sp_ex = (m.get('extras') or {}).get('BA_cafeParticle')
+                if sp_ex and sp_ex.get('clip'):
+                    already_attached_clips.add(sp_ex['clip'])
         # Ensure all target clips actually exist in model.glb
         existing_clips = {a['name'] for a in doc.get('animations', [])}
         material_templates = {m['name']: copy.deepcopy(m) for m in doc.get('materials', []) if m.get('name')}
@@ -72,7 +84,7 @@ def main():
 
         for sp in spawns:
             clip_name = sp['clip']
-            if clip_name not in existing_clips:
+            if clip_name not in existing_clips or clip_name in already_attached_clips:
                 continue
             effect_tree = effects.get(sp['prefab'])
             if not effect_tree:

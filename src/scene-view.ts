@@ -48,6 +48,7 @@ export class SceneView {
  private depth:CafeDepth={texture:{value:null},size:{value:new THREE.Vector2()},range:{value:new THREE.Vector2(.01,100)},scale:{value:1},required:false};
  private depthTarget?:THREE.WebGLRenderTarget;
  private fading?:THREE.AnimationAction;private fadeLeft=0;private blinkElapsed=0;private turnTarget:number|null=null;
+ private carryClip?:{name:string;time:number;remaining:number};
  private cameraBlend?:{target:CameraFrame;from:CameraFrame;elapsed:number;duration:number};
  private cameraPath?:CameraFrame[];
  private walkStrideWorld=0.87;
@@ -342,7 +343,15 @@ export class SceneView {
   const duration=.18/effectiveSpeed(s).transition;
   if(this.fading){this.fading.stop();this.fading=undefined;}
   for(const halo of this.halos)halo.setClip(next.getClip().name);
-  const previous=this.active;next.reset().setEffectiveWeight(1).setEffectiveTimeScale(effectiveSpeed(s).playback);next.setLoop(loop||count>1?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:count);next.clampWhenFinished=true;next.play();
+  const previous=this.active;
+  this.carryClip=undefined;
+  if(previous&&previous!==next){
+   const prevName=previous.getClip().name,prevTime=previous.time;
+   let maxEnd=0;
+   for(const p of this.particles){if(p.clip===prevName&&p.endTime>maxEnd)maxEnd=p.endTime;}
+   if(maxEnd>prevTime+0.02)this.carryClip={name:prevName,time:prevTime,remaining:Math.min(2.0,maxEnd-prevTime)};
+  }
+  next.reset().setEffectiveWeight(1).setEffectiveTimeScale(effectiveSpeed(s).playback);next.setLoop(loop||count>1?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:count);next.clampWhenFinished=true;next.play();
   if(previous&&previous!==next){this.props.begin(next.getClip(),duration);previous.stopFading().setEffectiveWeight(1).crossFadeTo(next,duration,false);this.fading=previous;this.fadeLeft=duration;}
   this.active=next;this.frameCamera(s);this.mouth();
   const audioEvents=this.furniture?this.furniture.audio:this.character.audio?.[id];
@@ -378,7 +387,9 @@ export class SceneView {
   if(allowBlink&&!this.furniture&&this.character.idleBlink&&this.active===this.idle){this.blinkElapsed+=dt;if(this.blinkElapsed>=this.character.idleBlink.interval)this.play(this.character.idleBlink.action,s);}
   this.eye.reset();this.mixer.update(dt);if(this.fading){this.fadeLeft-=dt;if(this.fadeLeft<=0){this.fading.stop();this.fading=undefined;}}
   if(this.cameraPath)this.placeCamera(sampleCamera(this.cameraPath,this.active.time/this.active.getClip().duration));
-  this.mouth();this.visibility();this.audio.update(this.active.time,rate,this.active.paused,s);for(const o of this.billboards)updateFxBillboard(o,this.roomCamera??this.camera,o.userData.BA_fxBillboard.fixedY);for(const particle of this.particles)particle.update(this.active.time,this.active.getClip().name,this.roomCamera??this.camera,undefined,this.active.time+this.ambientLoopOffset);
+  if(this.carryClip){this.carryClip.time+=dt*rate;this.carryClip.remaining-=dt*rate;if(this.carryClip.remaining<=0)this.carryClip=undefined;}
+  const activeClipName=this.active.getClip().name;
+  this.mouth();this.visibility();this.audio.update(this.active.time,rate,this.active.paused,s);for(const o of this.billboards)updateFxBillboard(o,this.roomCamera??this.camera,o.userData.BA_fxBillboard.fixedY);for(const particle of this.particles){if(this.carryClip&&particle.clip===this.carryClip.name&&particle.clip!==activeClipName)particle.update(this.carryClip.time,this.carryClip.name,this.roomCamera??this.camera,undefined,this.carryClip.time);else particle.update(this.active.time,activeClipName,this.roomCamera??this.camera,undefined,this.active.time+this.ambientLoopOffset);}
   for(const trail of this.trails)trail.update(this.active.time,this.active.getClip().name,this.roomCamera??this.camera);
   // Shader UV scrolling uses a continuous clock in the source engine. Resetting
   // it at each animation loop teleports the pool's colour/foam pattern.

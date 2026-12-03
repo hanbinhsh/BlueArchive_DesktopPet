@@ -769,8 +769,19 @@ test('Multi-action layout validation and official presets resolve to installed c
   assert.equal(battle4.multiCast![0].x, -0.75);
   assert.equal(battle4.multiCast![3].x, 0.75);
   const tea3 = MULTI_ACTION_PRESETS.find(p => p.id === 'teaparty-swimsuit-3')!;
-  assert.equal(tea3.spacing, 0.75);
-  assert.deepEqual(tea3.members.map(m => [m.actor, m.slot]), [['seia_swimsuit', 0], ['nagisa_swimsuit', 0], ['mika_swimsuit', 1]]);
+  assert.equal(tea3.spacing, 0.86);
+  assert.deepEqual(tea3.members.map(m => [m.actor, m.slot, m.dz ?? 0]), [['seia_swimsuit', 0, 0], ['nagisa_swimsuit', 0, 0], ['mika_swimsuit', 1, 0.2]]);
+  const arius4 = MULTI_ACTION_PRESETS.find(p => p.id === 'arius-swimsuit-4')!;
+  assert.equal(arius4.spacing, 0.62);
+  assert.deepEqual(arius4.members.map(m => [m.actor, m.slot]), [['saori_swimsuit', -1], ['misaki_swimsuit', 0], ['atsuko_swimsuit', 1], ['hiyori_swimsuit', 1]]);
+  const magicalDuo = MULTI_ACTION_PRESETS.find(p => p.id === 'magical-duo')!;
+  assert.equal(magicalDuo.spacing, 0.0);
+  assert.deepEqual(magicalDuo.members.map(m => [m.actor, m.slot]), [['reisa_magical', -0.5], ['suzumi_magical', 0.5]]);
+  const tokiRio = MULTI_ACTION_PRESETS.find(p => p.id === 'toki-rio-battle')!;
+  assert.deepEqual(tokiRio.members.map(m => m.actor), ['toki_battle', 'rio_battle']);
+  const himariEimi = MULTI_ACTION_PRESETS.find(p => p.id === 'himari-eimi-battle')!;
+  assert.equal(himariEimi.spacing, 0.0);
+  assert.deepEqual(himariEimi.members.map(m => [m.actor, m.slot]), [['himari_battle', 0], ['eimi_battle', 0]]);
   const erikaKirara = MULTI_ACTION_PRESETS.find(p => p.id === 'erika-kirara')!;
   assert.equal(erikaKirara.spacing, 0.0);
   assert.deepEqual(erikaKirara.members.map(m => m.actor), ['kirara', 'erika']);
@@ -780,6 +791,39 @@ test('Multi-action layout validation and official presets resolve to installed c
   const racingDuo = MULTI_ACTION_PRESETS.find(p => p.id === 'racing-duo')!;
   assert.equal(racingDuo.spacing, 0.0);
   assert.deepEqual(racingDuo.members.map(m => [m.actor, m.slot]), [['azusa_racing', -0.5], ['hifumi_racing', 0.5]]);
+
+  // Verify official Victory Interaction particle FX are attached for all FX-bearing multi-action characters
+  for (const [cid, actId] of [
+    ['shiroko_terror', 'original_victory_start_interaction_01'],
+    ['mari_idol', 'original_victory_start_interaction'],
+    ['suzumi_magical', 'original_victory_start_interaction'],
+    ['reisa_magical', 'original_victory_start_interaction'],
+    ['seia_swimsuit', 'original_victory_start_interaction'],
+    ['mika_swimsuit', 'original_victory_start_interaction'],
+    ['aris_battle', 'original_victory_start_interaction'],
+    ['kei', 'original_victory_start_interaction_01'],
+    ['kei', 'original_victory_start_interaction_02'],
+    ['momoi_maid', 'original_victory_start_interaction'],
+    ['nozomi', 'original_victory_start_interaction'],
+    ['azusa_racing', 'original_victory_start_interaction'],
+    ['natsu_band', 'original_victory_start_interaction'],
+    ['toki_battle', 'original_victory_start_interaction'],
+    ['seia', 'original_victory_start_interaction'],
+    ['atsuko_swimsuit', 'original_victory_start_interaction'],
+  ] as const) {
+    const c = JSON.parse(fs.readFileSync(path.join(root, 'characters', cid, 'character.json'), 'utf8')) as {
+      model: string;
+      actions: Array<{id: string; clip: string}>;
+    };
+    const clip = c.actions.find(a => a.id === actId)?.clip;
+    assert.ok(clip, `${cid} missing ${actId}`);
+    const mbuf = fs.readFileSync(path.join(root, 'characters', cid, c.model));
+    const mgltf = JSON.parse(mbuf.subarray(20, 20 + mbuf.readUInt32LE(12)).toString('utf8')) as {
+      materials?: Array<{extras?: {BA_cafeParticle?: {clip?: string}}}>;
+    };
+    const fxCount = (mgltf.materials || []).filter(m => m.extras?.BA_cafeParticle?.clip === clip).length;
+    assert.ok(fxCount > 0, `${cid}:${actId} must have attached BA_cafeParticle FX (got ${fxCount})`);
+  }
 
   for (const preset of MULTI_ACTION_PRESETS) {
     for (const m of preset.members) {

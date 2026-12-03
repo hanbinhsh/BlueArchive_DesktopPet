@@ -171,6 +171,8 @@ export class CafeParticle{
   }
   if(shader.includes('Add')&&s.material.floats._DstBlend===1){material.blending=THREE.AdditiveBlending;}
  }
+ get clip():string{return this.spec.clip||'';}
+ get endTime():number{return (this.spec.control?.start||0)+(this.spec.control?.duration||0);}
  diagnostics(camera:THREE.Camera){const p=this.mesh.getWorldPosition(new THREE.Vector3()),bounds=new THREE.Box3(),v=new THREE.Vector3(),positions=this.mesh.geometry.getAttribute('position');for(let i=0;i<positions.count;i++)bounds.expandByPoint(v.fromBufferAttribute(positions,i).applyMatrix4(this.mesh.matrixWorld).project(camera));return {name:this.mesh.name,source:safeSource(this.spec),parent:this.mesh.parent?.name,visible:this.mesh.visible,opacity:this.material.opacity,scale:this.mesh.getWorldScale(new THREE.Vector3()).toArray(),position:p.toArray(),screen:p.project(camera).toArray(),screenBounds:[bounds.min.toArray(),bounds.max.toArray()]};}
  private birthMatrix=new THREE.Matrix4();
  private timelineTime(age:number){const s=this.spec,c=s.control;return c.start+((this.birth+age)/(s.simulationSpeed??1)-c.clipIn)/c.speed;}

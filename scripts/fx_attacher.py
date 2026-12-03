@@ -230,21 +230,22 @@ def attach_effect(
                         'extensions': {'KHR_materials_unlit': {}},
                         'extras': {'BA_surfaceAdaptation': 'original-urp-unlit-alpha'},
                     }
-            if template is None and original_shader in ['MX/E-Standard', 'MX/E-Standard-FX']:
+            if template is None and original_shader in ['MX/E-Standard', 'MX/E-Standard-FX', 'MX/C-Halo/UnlitTextured']:
                 original = n['materials'][0]
                 main = next((t for t in original['textures'] if t['slot'] == '_MainTex' and 'file' in t), None)
                 if main and not any(v for k, v in original['floats'].items() if ('Speed' in k or 'Distortion_Power' in k or k == '_Custom_Data_Offset_Use')):
+                    is_halo = original_shader == 'MX/C-Halo/UnlitTextured'
                     template = {
                         'pbrMetallicRoughness': {
                             'baseColorTexture': {'index': texture(main)},
-                            'baseColorFactor': original['colors'].get('_BaseColor', [1, 1, 1, 1]),
+                            'baseColorFactor': original['colors'].get('_Color', original['colors'].get('_BaseColor', [1, 1, 1, 1])),
                             'metallicFactor': 0,
                             'roughnessFactor': 1,
                         },
-                        'alphaMode': 'OPAQUE',
-                        'doubleSided': original['floats'].get('_Cull', 2) == 0,
+                        'alphaMode': 'BLEND' if is_halo else 'OPAQUE',
+                        'doubleSided': True if is_halo else (original['floats'].get('_Cull', 2) == 0),
                         'extensions': {'KHR_materials_unlit': {}},
-                        'extras': {'BA_surfaceAdaptation': 'original-diffuse'},
+                        'extras': {'BA_surfaceAdaptation': 'original-halo-unlit' if is_halo else 'original-diffuse'},
                     }
 
             reason = None

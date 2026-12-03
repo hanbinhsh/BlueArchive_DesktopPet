@@ -304,13 +304,16 @@ def main():
         pointer, read, visit = make_serializer(env, errors)
 
         # Index all AnimationClips and fxParentBones MonoBehaviours ONCE for this batch!
+        # Prefer the copy with the most m_Events so duplicate stub clips never shadow AniEvt_InstantiateFx!
         clips_by_name = {}
         for obj in env.objects:
             if obj.type.name == 'AnimationClip':
                 tt = obj.read_typetree()
                 nm = tt.get('m_Name', '')
-                if nm and nm not in clips_by_name:
-                    clips_by_name[nm] = (obj, tt)
+                if nm:
+                    prev = clips_by_name.get(nm)
+                    if prev is None or len(tt.get('m_Events', [])) > len(prev[1].get('m_Events', [])):
+                        clips_by_name[nm] = (obj, tt)
 
         mb_by_goname = {}
         for obj in env.objects:
@@ -440,10 +443,24 @@ def main():
 
         print(f'  Batch {bstart // BATCH + 1}/{(len(jobs) + BATCH - 1) // BATCH} done: {len(characters_out)} chars, {len(effects)} FX prefabs', flush=True)
 
-    (dest / 'source.json').write_text(
-        json.dumps({'characters': characters_out, 'effects': effects, 'errors': errors}, indent=2),
-        encoding='utf8',
-    )
+    src_path = dest / 'source.json'
+    if only and src_path.exists():
+        prev = json.loads(src_path.read_text(encoding='utf8'))
+        merged_chars = dict(prev.get('characters', {}))
+        merged_chars.update(characters_out)
+        merged_fx = dict(prev.get('effects', {}))
+        merged_fx.update(effects)
+        prev_errs = [e for e in prev.get('errors', []) if e.get('character') not in only]
+        merged_errs = prev_errs + errors
+        src_path.write_text(
+            json.dumps({'characters': merged_chars, 'effects': merged_fx, 'errors': merged_errs}, indent=2),
+            encoding='utf8',
+        )
+    else:
+        src_path.write_text(
+            json.dumps({'characters': characters_out, 'effects': effects, 'errors': errors}, indent=2),
+            encoding='utf8',
+        )
     total_spawns = sum(len(v) for v in characters_out.values())
     print(f'DONE char-action-fx: {len(characters_out)} characters, {total_spawns} FX spawns, {len(effects)} unique FX prefabs, {len(errors)} errors', flush=True)
 

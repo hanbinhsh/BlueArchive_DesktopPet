@@ -117,13 +117,13 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  },
  {
   id:'magical-duo',
-  title:'铃美 · 魔法少女 & 玲纱 · 魔法少女',
+  title:'玲纱 · 魔法少女 & 铃美 · 魔法少女',
   subtitle:'圣三一自警团魔法少女双人胜利联动',
   category:'duo',
-  spacing:0.75,
+  spacing:0.0,
   members:[
-   {actor:'suzumi_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'reisa_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'reisa_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
+   {actor:'suzumi_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
   ],
  },
  {
@@ -149,6 +149,28 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   ],
  },
  {
+  id:'toki-rio-battle',
+  title:'时 · 临战 & 莉音 · 临战',
+  subtitle:'千禧年临战双人胜利联动',
+  category:'duo',
+  spacing:0.75,
+  members:[
+   {actor:'toki_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'rio_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+  ],
+ },
+ {
+  id:'himari-eimi-battle',
+  title:'日鞠 · 临战 & 艾米 · 临战',
+  subtitle:'超现象特务部浮空摩托双人胜利联动',
+  category:'duo',
+  spacing:0.0,
+  members:[
+   {actor:'himari_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+   {actor:'eimi_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+  ],
+ },
+ {
   id:'sweets-band-4',
   title:'放学后甜点部 · 乐队 4 人',
   subtitle:'夏 · 和纱 · 爱理 · 好美 乐队同步胜利联动',
@@ -164,14 +186,14 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  {
   id:'arius-swimsuit-4',
   title:'阿里乌斯小队 · 泳装 4 人',
-  subtitle:'纱织 · 美咲 · 日和 · 亚津子 泳装同步胜利联动',
+  subtitle:'纱织 · 美咲 · 亚津子 · 日和 泳装同步胜利联动',
   category:'squad',
-  spacing:0.75,
+  spacing:0.62,
   members:[
-   {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-1},
+   {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1},
+   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1},
   ],
  },
  {
@@ -179,11 +201,11 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'茶话会 · 泳装 3 人',
   subtitle:'圣娅 · 渚 · 未花 同乘沙滩车胜利联动',
   category:'squad',
-  spacing:0.75,
+  spacing:0.86,
   members:[
    {actor:'seia_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
    {actor:'nagisa_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1},
+   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1,dz:0.20},
   ],
  },
  {
