@@ -768,6 +768,12 @@ test('Multi-action layout validation and official presets resolve to installed c
   assert.equal(battle4.multiCast![2].x, 0);
   assert.equal(battle4.multiCast![0].x, -0.75);
   assert.equal(battle4.multiCast![3].x, 0.75);
+  const tea3 = MULTI_ACTION_PRESETS.find(p => p.id === 'teaparty-swimsuit-3')!;
+  assert.equal(tea3.spacing, 0.75);
+  assert.deepEqual(tea3.members.map(m => [m.actor, m.slot]), [['seia_swimsuit', 0], ['nagisa_swimsuit', 0], ['mika_swimsuit', 1]]);
+  const erikaKirara = MULTI_ACTION_PRESETS.find(p => p.id === 'erika-kirara')!;
+  assert.equal(erikaKirara.spacing, 0.0);
+  assert.deepEqual(erikaKirara.members.map(m => m.actor), ['kirara', 'erika']);
 
   for (const preset of MULTI_ACTION_PRESETS) {
     for (const m of preset.members) {

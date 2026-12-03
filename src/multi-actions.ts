@@ -106,7 +106,7 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'伊吕波 · 泳装 & 伊吹 · 泳装',
   subtitle:'万魔殿泳装双人胜利联动',
   category:'duo',
-  spacing:0.75,
+  spacing:0.95,
   members:[
    {actor:'iroha_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'ibuki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
@@ -125,13 +125,13 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  },
  {
   id:'erika-kirara',
-  title:'绘梨香 & 绮良（回家部）',
-  subtitle:'格黑娜回家部双人胜利联动',
+  title:'绮良 & 绘梨香（回家部）',
+  subtitle:'格黑娜回家部双人挽手胜利联动',
   category:'duo',
-  spacing:0.75,
+  spacing:0.0,
   members:[
-   {actor:'erika',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'kirara',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'kirara',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
+   {actor:'erika',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
   ],
  },
  {
@@ -176,11 +176,11 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'茶话会 · 泳装 3 人',
   subtitle:'圣娅 · 渚 · 未花 同乘沙滩车胜利联动',
   category:'squad',
-  spacing:0.0,
+  spacing:0.75,
   members:[
    {actor:'seia_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
    {actor:'nagisa_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1},
   ],
  },
  {
