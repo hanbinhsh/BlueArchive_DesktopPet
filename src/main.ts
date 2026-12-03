@@ -70,12 +70,25 @@ function cafeMode(id:string){
  if(id&&alreadyCafe&&!failed&&windowAlive()){win.webContents.send('cafe:layout',activeCafe());win.webContents.send('cafe:view',cafeView());setVisible(true);updatePanel();refreshMenu();return;}
  loadDesktopPage(Boolean(id));
 }
+const charModelCache=new Map<string,{character:Character;model:ArrayBuffer}>();
 async function cafeAsset(ref:CafeRef){
  if(!ref||typeof ref!=='object')throw Error('无效家具');
  if('character' in ref){
   if(!costumeDirectories.has(ref.character))throw Error('缺少角色 '+String(ref.character));
+  const hit=charModelCache.get(ref.character);
+  if(hit){
+   charModelCache.delete(ref.character);
+   charModelCache.set(ref.character,hit);
+   return hit;
+  }
   const manifest=validateCharacter(JSON.parse(readFileSync(path.join(characterRootPath(),ref.character,'character.json'),'utf8')));
-  return {character:manifest,model:await readModelFile(path.join(characterRootPath(),ref.character,manifest.model))};
+  const entry={character:manifest,model:await readModelFile(path.join(characterRootPath(),ref.character,manifest.model))};
+  charModelCache.set(ref.character,entry);
+  if(charModelCache.size>10){
+   const oldest=charModelCache.keys().next().value;
+   if(oldest!==undefined)charModelCache.delete(oldest);
+  }
+  return entry;
  }
  if('empty' in ref){if(!emptyFurnitureMap.has(ref.empty))throw Error('缺少无人家具 '+String(ref.empty));return asset('__empty__:'+ref.empty);}
  if(!costumeDirectories.has(ref.actor))throw Error('缺少角色 '+String(ref.actor));

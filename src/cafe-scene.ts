@@ -2,7 +2,7 @@ import * as T from 'three';
 import {SceneView} from './scene-view';
 import {FrameClock} from './frame-clock';
 import {CafeVisitors} from './cafe-visitors';
-import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef,type MultiCastMember} from './cafe-layout';
+import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafePayload,type CafeRef,type MultiCastMember} from './cafe-layout';
 import {isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight,resolveFieldLightingOverride} from './ba-lighting';
 import {getFieldStage,type FieldInspectSpot} from './field-stages';
 import type {Settings,FurnitureCatalogItem} from './shared';
@@ -110,6 +110,7 @@ export class CafeScene {
  private multiRosterKey='';
  private multiGen=0;
  private multiFramed=false;
+ private charAssetCache=new Map<string,Promise<CafePayload>>();
  lastAutoExpand?:boolean;
  lastShowRawStage?:boolean;
  frames=0;
@@ -356,6 +357,21 @@ export class CafeScene {
   }
   this.multiCast=[];
  }
+ private loadCharPayload(actor:string):Promise<CafePayload>{
+  const hit=this.charAssetCache.get(actor);
+  if(hit){
+   this.charAssetCache.delete(actor);
+   this.charAssetCache.set(actor,hit);
+   return hit;
+  }
+  const p=this.api.cafeAsset({character:actor}).catch(err=>{this.charAssetCache.delete(actor);throw err;});
+  this.charAssetCache.set(actor,p);
+  if(this.charAssetCache.size>10){
+   const oldest=this.charAssetCache.keys().next().value;
+   if(oldest!==undefined)this.charAssetCache.delete(oldest);
+  }
+  return p;
+ }
  private async syncMultiCast(cast:MultiCastMember[]){
   const rosterKey=JSON.stringify(cast.map(m=>[m.actor,m.action,m.endAction||'']));
   // Fast path: when only spacing/position/yaw changes, move existing rigs in-place at 60 FPS with ZERO GLB reload!
@@ -388,12 +404,19 @@ export class CafeScene {
   this.busy++;
   try{
    const loaded=await Promise.all(entries.map(async entry=>{
-    const payload=await this.api.cafeAsset({character:entry.member.actor});
+    const payload=await this.loadCharPayload(entry.member.actor);
+    const activeClips=new Set<string>();
+    const actClip=payload.character.actions?.find(a=>a.id===entry.member.action)?.clip;
+    if(actClip)activeClips.add(actClip);
+    const endClip=entry.member.endAction?payload.character.actions?.find(a=>a.id===entry.member.endAction)?.clip:undefined;
+    if(endClip)activeClips.add(endClip);
+    if(!activeClips.size)activeClips.add(payload.character.animations.idle);
     const view=await SceneView.create(
      payload,
      this.unitSettings(entry.member.actor),
      this.audio?(clip=>this.audio!(entry.member.actor,clip)):undefined,
      this.camera,
+     activeClips,
     );
     return {entry,payload,view};
    }));
@@ -1262,7 +1285,7 @@ export class CafeScene {
   this.clearPartContent(p);
  }
  dispose(){
-  this.disposed=true;cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();window.removeEventListener('resize',this.onWindowResize);this.queue=[];this.visitors.dispose();this.clearMultiCast();
+  this.disposed=true;cancelAnimationFrame(this.frame);this.resizeObserver.disconnect();window.removeEventListener('resize',this.onWindowResize);this.queue=[];this.visitors.dispose();this.clearMultiCast();this.charAssetCache.clear();
   if(this.fieldMarker){this.fieldMarker.removeFromParent();this.fieldMarker.geometry.dispose();(this.fieldMarker.material as T.Material).dispose();this.fieldMarker=undefined;}
   for(const [id,p] of this.parts)this.remove(id,p);
   this.clearGrid();this.clearOob();this.clearShadowReceivers();this.selection.dispose();this.target?.dispose();

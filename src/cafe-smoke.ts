@@ -76,6 +76,19 @@ diffuseColor=vec4(mix(base,highlight,amount)*_Multiply,clamp(alpha,0.,1.));
 
 cafeMaterialShaders.cloudNoDepth=cloud.replace(/float sceneDepth=[\s\S]*?alpha\*=.*?;/,'');
 
+const parserTextureCache=new WeakMap<object,{white:THREE.DataTexture;srgb:WeakMap<THREE.Texture,THREE.Texture>}>();
+function smokeTexPool(parser:object,textures:Set<THREE.Texture>){
+ let pool=parserTextureCache.get(parser);
+ if(!pool){
+  const white=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+  white.needsUpdate=true;
+  textures.add(white);
+  pool={white,srgb:new WeakMap()};
+  parserTextureCache.set(parser,pool);
+ }
+ return pool;
+}
+
 export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:any,textures:Set<THREE.Texture>,depth:CafeDepth){
  const spec=material.userData.BA_smokeFx;if(!spec)return undefined;
  const uniforms:Record<string,THREE.IUniform>={fxTime:{value:0},fxAtlas:{value:new THREE.Vector4(1,1,0,0)},cd1:{value:new THREE.Vector4()},cd2:{value:new THREE.Vector4()},fxDepthTex:depth.texture,fxDepthSize:depth.size,fxDepthRange:depth.range,fxUnitScale:depth.scale};
@@ -85,13 +98,25 @@ export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:an
  // the same shader registers, including a Custom2-only source layout.
  for(const [name,value] of Object.entries(spec.floats)){if(!/^_[A-Za-z0-9_]+$/.test(name))continue;uniforms[name]={value};declarations.push(`uniform float ${name};`);}
  for(const [name,value] of Object.entries(spec.colors)){if(!/^_[A-Za-z0-9_]+$/.test(name))continue;uniforms[name]={value:new THREE.Vector4(...value as [number,number,number,number])};declarations.push(`uniform vec4 ${name};`);}
- const white=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);white.needsUpdate=true;textures.add(white);
+ const pool=smokeTexPool(parser,textures);
+ const white=pool.white;
  const hdrColor=spec.colors?._Color;
  const hdrGlow=(spec.kind==='blend'||spec.kind==='add')&&Array.isArray(hdrColor)&&Math.max(hdrColor[0]||0,hdrColor[1]||0,hdrColor[2]||0)>=4;
  for(const name of ['main','mask','distort','dissolve']){
-  const info=spec[`${name}Texture`];let texture=white;
+  const info=spec[`${name}Texture`];let texture:THREE.Texture=white;
   const decodeSrgb=!!info&&(!!info.srgb||(name==='main'&&hdrGlow));
-  if(info){const base=await parser.getDependency('texture',info.index);texture=decodeSrgb?base.clone():base;texture.colorSpace=decodeSrgb?THREE.SRGBColorSpace:THREE.NoColorSpace;if(decodeSrgb)texture.needsUpdate=true;textures.add(texture);}
+  if(info){
+   const base=await parser.getDependency('texture',info.index) as THREE.Texture;
+   if(decodeSrgb){
+    let cloned=pool.srgb.get(base);
+    if(!cloned){cloned=base.clone();cloned.colorSpace=THREE.SRGBColorSpace;cloned.needsUpdate=true;pool.srgb.set(base,cloned);textures.add(cloned);}
+    texture=cloned;
+   }else{
+    base.colorSpace=THREE.NoColorSpace;
+    textures.add(base);
+    texture=base;
+   }
+  }
   const rawST=info?.st;const st=rawST&&(rawST[0]!==0||rawST[1]!==0)?rawST:[1,1,0,0];
   uniforms[`${name}Tex`]={value:texture};uniforms[`${name}ST`]={value:new THREE.Vector4(...st as [number,number,number,number])};
  }

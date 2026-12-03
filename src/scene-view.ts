@@ -59,10 +59,10 @@ export class SceneView {
  meshes=0;bones=0;disposed=false;
  constructor(audioLoader?:(clip:string)=>Promise<ArrayBuffer|null>){this.audio=new AudioPlayer(audioLoader);}
  private roomCamera?:THREE.OrthographicCamera;
- static async create(payload:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings,audioLoader?:(clip:string)=>Promise<ArrayBuffer|null>,roomCamera?:THREE.OrthographicCamera):Promise<SceneView>{
-  const v=new SceneView(audioLoader);v.roomCamera=roomCamera;try{await v.load(payload,settings);return v;}catch(e){v.dispose();throw e;}
+ static async create(payload:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings,audioLoader?:(clip:string)=>Promise<ArrayBuffer|null>,roomCamera?:THREE.OrthographicCamera,activeClips?:Set<string>):Promise<SceneView>{
+  const v=new SceneView(audioLoader);v.roomCamera=roomCamera;try{await v.load(payload,settings,activeClips);return v;}catch(e){v.dispose();throw e;}
  }
- private async load({character,furniture,model}:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings){
+ private async load({character,furniture,model}:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings,activeClips?:Set<string>){
   this.character=character;this.furniture=furniture;
   const bytes=new Uint8Array(model),length=new DataView(model).getUint32(12,true),json=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+length)));
   if([...(json.images||[]),...(json.buffers||[])].some(i=>i.uri))throw Error('角色资源必须内嵌贴图');
@@ -70,12 +70,18 @@ export class SceneView {
   this.scene.matrixWorldAutoUpdate=false;this.camera.position.set(0,1,8);this.camera.lookAt(0,1,0);
   let particleTransforms:ParticleTransforms|undefined;
   const pendingParticles:{mesh:THREE.Mesh;material:THREE.MeshBasicMaterial}[]=[];
+  const inactiveParticleMats=new Set<THREE.Material>();
   gltf.scene.traverse(o=>{
    if(o.userData.BA_fxBillboard)this.billboards.push(o);
    if((o as THREE.Bone).isBone)this.bones++;
    const mesh=o as THREE.Mesh;if(!mesh.isMesh)return;this.meshes++;mesh.frustumCulled=false;this.geometries.add(mesh.geometry);
    if((o as THREE.SkinnedMesh).isSkinnedMesh)this.skeletons.add((o as THREE.SkinnedMesh).skeleton);
    const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+   if(activeClips&&mats.length>0&&mats.every(m=>{const cp=m.userData.BA_cafeParticle||m.userData.BA_cafeTrail;return !!cp&&cp.clip&&!activeClips.has(cp.clip);})){
+    mesh.visible=false;mesh.userData.BA_auxiliary=true;
+    for(const m of mats){inactiveParticleMats.add(m);this.materials.add(m);}
+    return;
+   }
    for(const m of mats){this.materials.add(m);for(const value of Object.values(m))if(value instanceof THREE.Texture)this.textures.add(value);
     if(m.userData.BA_depthWrite===false)m.depthWrite=false;
     if(m.userData.BA_additive){m.blending=THREE.AdditiveBlending;m.transparent=true;m.depthWrite=false;}
@@ -138,23 +144,36 @@ export class SceneView {
   const particleByName=new Map(this.particles.map(p=>[p.name,p]));
   gltf.scene.traverse(o=>{
    const spawn=o.userData.BA_subEmitter;if(!spawn)return;
-   const parent=particleByName.get(spawn.parent);if(!parent)throw Error('缺少子发射器父粒子：'+spawn.parent);
+   const parent=particleByName.get(spawn.parent);if(!parent){if(activeClips)return;throw Error('缺少子发射器父粒子：'+spawn.parent);}
    const event=parent.emissionState(spawn.event);o.position.copy(event.position);particleTransforms!.refresh(o);
    o.traverse(child=>{const particle=particleByName.get(child.name);if(particle){particle.startAt(event.time);particle.inheritFrom(event,spawn.properties||0);}});
   });
-  for(const material of this.materials){for(const update of [await attachPoolWater(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),attachHarborWater(material as THREE.MeshBasicMaterial),await attachWaterFx(material as THREE.MeshBasicMaterial,gltf.parser,this.textures),await attachCafeSmoke(material as THREE.MeshBasicMaterial,gltf.parser,this.textures,this.depth)])if(update)this.fxUpdates.push(update);}
-  for(const material of this.materials){const update=attachLiquidReceiver(material,gltf.scene);if(update)this.fxUpdates.push(update);}
-  for(const material of this.materials){const update=await attachColourMaterial(material as THREE.MeshBasicMaterial,gltf.parser,this.textures);if(update)this.fxUpdates.push(update);}
-  for(const material of this.materials){
+  const activeMats=[...this.materials].filter(m=>!inactiveParticleMats.has(m));
+  const fxPromises:Promise<((time:number,clipTime?:number)=>void)|undefined>[]=[];
+  for(const material of activeMats){
+   const m=material as THREE.MeshBasicMaterial,ud=m.userData;
+   if(ud.BA_poolWater)fxPromises.push(attachPoolWater(m,gltf.parser,this.textures));
+   if(ud.BA_harborWater){const u=attachHarborWater(m);if(u)this.fxUpdates.push(u);}
+   if(ud.BA_waterFx)fxPromises.push(attachWaterFx(m,gltf.parser,this.textures));
+   if(ud.BA_smokeFx)fxPromises.push(attachCafeSmoke(m,gltf.parser,this.textures,this.depth));
+   if(ud.BA_liquidReceiver){const u=attachLiquidReceiver(material,gltf.scene);if(u)this.fxUpdates.push(u);}
+   if(ud.BA_colourMaterial)fxPromises.push(attachColourMaterial(m,gltf.parser,this.textures));
+  }
+  for(const u of await Promise.all(fxPromises))if(u)this.fxUpdates.push(u);
+  const lmPromises:Promise<void>[]=[];
+  for(const material of activeMats){
    const lm=material.userData?.BA_fieldLightmap as {texture:number;intensity?:number}|undefined;
    if(!lm||!(material instanceof THREE.MeshBasicMaterial))continue;
-   const tex=(await gltf.parser.getDependency('texture',lm.texture)) as THREE.Texture;
-   tex.colorSpace=THREE.SRGBColorSpace;tex.channel=1;tex.needsUpdate=true;
-   this.textures.add(tex);
-   material.lightMap=tex;
-   material.lightMapIntensity=(lm.intensity??1)*Math.PI;
-   material.needsUpdate=true;
+   lmPromises.push((async()=>{
+    const tex=(await gltf.parser.getDependency('texture',lm.texture)) as THREE.Texture;
+    tex.colorSpace=THREE.SRGBColorSpace;tex.channel=1;tex.needsUpdate=true;
+    this.textures.add(tex);
+    material.lightMap=tex;
+    material.lightMapIntensity=(lm.intensity??1)*Math.PI;
+    material.needsUpdate=true;
+   })());
   }
+  if(lmPromises.length)await Promise.all(lmPromises);
   if(this.roomCamera){
    const dl=resolveCafeDaylight(settings);
    this.baLight.uBaLightEnabled.value=settings.lighting?1:0;
@@ -169,7 +188,7 @@ export class SceneView {
     return false;
    };
    const charMats=new Set<THREE.Material>();
-   const skipToonMats=new Set<THREE.Material>();
+   const skipToonMats=new Set<THREE.Material>(inactiveParticleMats);
    gltf.scene.traverse(o=>{
     const mesh=o as THREE.Mesh;if(!mesh.isMesh)return;
     const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
@@ -177,7 +196,7 @@ export class SceneView {
     if(!hasNormal||isHaloObject(mesh)){for(const m of mats)skipToonMats.add(m);return;}
     if(!isFurnNode(mesh))for(const m of mats)charMats.add(m);
    });
-   for(const material of this.materials){
+   for(const material of activeMats){
     if(skipToonMats.has(material))continue;
     attachBaToonLighting(material,{isCharacter:charMats.has(material)},this.baLight);
    }

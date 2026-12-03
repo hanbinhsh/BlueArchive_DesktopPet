@@ -189,10 +189,10 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   category:'squad',
   spacing:0.75,
   members:[
-   {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
-   {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
-   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.33},
-   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
+   {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.56},
+   {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.48},
+   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.27},
+   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.52},
   ],
  },
  {
