@@ -213,4 +213,4 @@ export interface PetApi extends importCafeApi {
 }
 
 export interface PanelState { cafes?:import('./cafe-layout').CafeStore; ready: boolean; settings: Settings; characters: CharacterSummary[]; furnitureCatalog: FurnitureCatalogItem[]; character: Character | null; voices?: VoiceEntry[]; furniture?: Furniture; error?: string; playback?:PlaybackStatus; durations:Record<string,number>; startup:{enabled:boolean;registered:boolean;available:boolean}; range?:{radius:number;actual:number}; }
-export interface PanelApi extends importCafeApi { dirty:(value:boolean)=>void; state(): Promise<PanelState>; voice(clip:string):Promise<ArrayBuffer|null>; command(command: string, value?: unknown): Promise<PanelState>; onState(cb: (value: PanelState) => void): void; }
+export interface PanelApi extends importCafeApi { dirty:(value:boolean)=>void; state(): Promise<PanelState>; voice(clip:string):Promise<ArrayBuffer|null>; characterActions(actor:string):Promise<NonNullable<Character['actions']>>; command(command: string, value?: unknown): Promise<PanelState>; onState(cb: (value: PanelState) => void): void; }

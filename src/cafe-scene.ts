@@ -3,7 +3,7 @@ import {SceneView} from './scene-view';
 import {FrameClock} from './frame-clock';
 import {CafeVisitors} from './cafe-visitors';
 import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafeRef,type MultiCastMember} from './cafe-layout';
-import {createContactShadowMesh,isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight,resolveFieldLightingOverride} from './ba-lighting';
+import {isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight,resolveFieldLightingOverride} from './ba-lighting';
 import {getFieldStage,type FieldInspectSpot} from './field-stages';
 import type {Settings,FurnitureCatalogItem} from './shared';
 
@@ -106,8 +106,8 @@ export class CafeScene {
  private shadowMat:T.ShadowMaterial;
  private shadowKey='';
  private multiGroup=new T.Group();
- private multiCast:Array<{member:MultiCastMember;object:T.Group;view?:SceneView;shadow?:T.Mesh;bip?:T.Object3D;phase:'start'|'end'}>=[];
- private multiKey='';
+ private multiCast:Array<{member:MultiCastMember;object:T.Group;view?:SceneView;bip?:T.Object3D;phase:'start'|'end'}>=[];
+ private multiRosterKey='';
  private multiGen=0;
  private multiFramed=false;
  lastAutoExpand?:boolean;
@@ -345,32 +345,40 @@ export class CafeScene {
   this.pump();this.highlight(this.selected);
  }
  private clearMultiCast(){
-  if(!this.multiCast.length&&!this.multiKey)return;
+  if(!this.multiCast.length&&!this.multiRosterKey)return;
   this.multiGen++;
-  this.multiKey='';
+  this.multiRosterKey='';
   this.multiFramed=false;
   for(const mc of this.multiCast){
    mc.view?.audio.stop();
    mc.view?.dispose();
-   if(mc.shadow){mc.shadow.geometry.dispose();(mc.shadow.material as T.Material).dispose();}
    mc.object.removeFromParent();
   }
   this.multiCast=[];
  }
  private async syncMultiCast(cast:MultiCastMember[]){
-  const key=JSON.stringify(cast);
-  if(key===this.multiKey&&this.multiCast.length)return;
+  const rosterKey=JSON.stringify(cast.map(m=>[m.actor,m.action,m.endAction||'']));
+  // Fast path: when only spacing/position/yaw changes, move existing rigs in-place at 60 FPS with ZERO GLB reload!
+  if(rosterKey===this.multiRosterKey&&this.multiCast.length===cast.length){
+   for(let i=0;i<cast.length;i++){
+    const m=cast[i],mc=this.multiCast[i];
+    mc.member=m;
+    mc.object.position.set(m.x,0,m.z??0);
+    mc.object.rotation.y=(m.yaw??0)*Math.PI/180;
+   }
+   this.multiGroup.updateWorldMatrix(true,true);
+   this.resize();
+   return;
+  }
   this.clearMultiCast();
-  this.multiKey=key;
+  this.multiRosterKey=rosterKey;
   const gen=++this.multiGen;
   const entries=cast.map(member=>{
    const object=new T.Group();
    object.position.set(member.x,0,member.z??0);
    object.rotation.y=(member.yaw??0)*Math.PI/180;
-   const shadow=createContactShadowMesh(0.28,0.85);
-   if(shadow){shadow.visible=!!this.settings.shadows;object.add(shadow);}
    this.multiGroup.add(object);
-   return {member,object,shadow,bip:undefined as T.Object3D|undefined,phase:'start' as 'start'|'end',view:undefined as SceneView|undefined};
+   return {member,object,bip:undefined as T.Object3D|undefined,phase:'start' as 'start'|'end',view:undefined as SceneView|undefined};
   });
   this.multiCast=entries;
   this.busy++;
@@ -394,10 +402,6 @@ export class CafeScene {
     view.root.position.set(0,0,0);
     view.root.rotation.set(0,payload.character.yaw||0,0);
     view.root.scale.setScalar(1);
-    view.root.traverse(o=>{
-     const mesh=o as T.Mesh;
-     if(mesh.isMesh&&isShadowCasterMesh(mesh))mesh.castShadow=true;
-    });
     entry.object.add(view.root);
     entry.view=view;
     entry.bip=view.root.getObjectByName('Bip001')||undefined;
@@ -432,25 +436,10 @@ export class CafeScene {
  }
  private updateShadowReceivers(layout:CafeLayout){
   if(layout.multiCast?.length){
-   const xs=layout.multiCast.map(m=>m.x);
-   const zs=layout.multiCast.map(m=>m.z??0);
-   const minX=Math.min(...xs)-1.2,maxX=Math.max(...xs)+1.2;
-   const minZ=Math.min(...zs)-1.2,maxZ=Math.max(...zs)+1.2;
-   const key=`multi:${minX.toFixed(2)}:${maxX.toFixed(2)}:${minZ.toFixed(2)}:${maxZ.toFixed(2)}`;
-   if(this.shadowKey===key)return;
-   this.shadowKey=key;
-   this.clearShadowReceivers();
-   const W=Math.max(2.4,maxX-minX),D=Math.max(2.4,maxZ-minZ);
-   const floor=new T.Mesh(new T.PlaneGeometry(W,D),this.shadowMat);
-   floor.rotation.x=-Math.PI/2;
-   floor.position.set((minX+maxX)/2,.002,(minZ+maxZ)/2);
-   floor.receiveShadow=true;
-   floor.renderOrder=2;
-   floor.userData.BA_auxiliary=true;
-   this.shadowGroup.add(floor);
-   const half=Math.max(W,D)*.7+2;
-   Object.assign(this.sunLight.shadow.camera,{left:-half,right:half,top:half,bottom:-half});
-   this.sunLight.shadow.camera.updateProjectionMatrix();
+   if(this.shadowKey!=='multi:none'){
+    this.shadowKey='multi:none';
+    this.clearShadowReceivers();
+   }
    return;
   }
   const stage=getFieldStage(layout.fieldStage);
@@ -906,7 +895,7 @@ export class CafeScene {
   }
   this.rendering=true;
   try{
-  const shadowsOn=!!this.settings.shadows;
+  const shadowsOn=!!this.settings.shadows&&!this.layout.multiCast?.length;
   const stage=getFieldStage(this.layout.fieldStage);
   const fieldLightOverride=resolveFieldLightingOverride(stage?.lightingPreset);
   const dl=resolveCafeDaylight(this.settings);
@@ -933,7 +922,6 @@ export class CafeScene {
     views.push(p.view);
    }
   }
-  const mcTmp=new T.Vector3();
   for(const mc of this.multiCast){
    if(!mc.view)continue;
    mc.view.syncBaLight(this.settings);
@@ -941,17 +929,6 @@ export class CafeScene {
    if(mc.phase==='start'&&mc.member.endAction&&mc.view.finished&&mc.view.actions.has(mc.member.endAction)){
     mc.phase='end';
     mc.view.play(mc.member.endAction,this.unitSettings(mc.member.actor),true);
-   }
-   if(mc.shadow){
-    mc.shadow.visible=shadowsOn;
-    (mc.shadow.material as T.MeshBasicMaterial).opacity=Math.min(1,0.85*((this.settings.shadowOpacity??24)/24));
-    if(mc.bip){
-     mc.bip.getWorldPosition(mcTmp);
-     mc.object.worldToLocal(mcTmp);
-     if(Number.isFinite(mcTmp.x)&&Number.isFinite(mcTmp.z)){
-      mc.shadow.position.set(mcTmp.x,0.004,mcTmp.z);
-     }
-    }
    }
    views.push(mc.view);
   }

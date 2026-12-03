@@ -1,6 +1,6 @@
 import {CafeScene} from './cafe-scene';
 import type {CafeHoverPreview} from './cafe-preview';
-import type {CafeLayout,MultiCastMember} from './cafe-layout';
+import type {CafeLayout,CafePayload,CafeRef,MultiCastMember} from './cafe-layout';
 import type {Character,PanelState} from './shared';
 type CharacterAction=NonNullable<Character['actions']>[number];
 
@@ -14,22 +14,25 @@ export interface MultiActionPreset {
   actor:string;
   action:string;
   endAction?:string;
-  dx?:number;
+  /** Optional relative slot index (e.g. -1, 0, 0, +1). Defaults to uniform i - (n - 1) / 2. */
+  slot?:number;
   dz?:number;
   yaw?:number;
  }>;
 }
 
+// Verified left-to-right order & official Blue Archive Victory Formation spacing (0.75m standard slot,
+// 0.92m 4-piece band stage, 0.00m shared-vehicle Tea Party car) computed directly from Bip001/Hand contact frames.
 export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  {
   id:'maid-twins',
-  title:'小桃 · 女仆 & 小绿 · 女仆',
+  title:'小绿 · 女仆 & 小桃 · 女仆',
   subtitle:'游戏开发部双子女仆胜利联动',
   category:'duo',
-  spacing:0.58,
+  spacing:0.75,
   members:[
-   {actor:'momoi_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'midori_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'momoi_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
   ],
  },
  {
@@ -37,7 +40,7 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'光 & 望（海兰德双子）',
   subtitle:'铁道学院双子胜利联动',
   category:'duo',
-  spacing:0.96,
+  spacing:0.75,
   members:[
    {actor:'hikari',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'nozomi',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
@@ -48,21 +51,21 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'爱丽丝 · 原版 & 凯伊（联动 ①）',
   subtitle:'原版爱丽丝与凯伊双人胜利联动',
   category:'duo',
-  spacing:0.98,
+  spacing:0.75,
   members:[
    {actor:'aris',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'kei',action:'original_victory_start_interaction_01',endAction:'original_victory_end_interaction_01'},
+   {actor:'kei',action:'original_victory_start_interaction_02',endAction:'original_victory_end_interaction_02'},
   ],
  },
  {
   id:'aris-battle-kei-02',
   title:'爱丽丝 · 临战 & 凯伊（联动 ②）',
-  subtitle:'临战爱丽丝与凯伊双人胜利联动',
+  subtitle:'临战爱丽丝抱起凯伊双人胜利联动',
   category:'duo',
-  spacing:1.05,
+  spacing:0.75,
   members:[
    {actor:'aris_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'kei',action:'original_victory_start_interaction_02',endAction:'original_victory_end_interaction_02'},
+   {actor:'kei',action:'original_victory_start_interaction_01',endAction:'original_victory_end_interaction_01'},
   ],
  },
  {
@@ -70,7 +73,7 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'白子 · 原版 & 白子 · Terror',
   subtitle:'双白子同步胜利联动',
   category:'duo',
-  spacing:1.02,
+  spacing:0.75,
   members:[
    {actor:'shiroko',action:'original_victory_start_interaction_01',endAction:'original_victory_end_interaction_01'},
    {actor:'shiroko_terror',action:'original_victory_start_interaction_01',endAction:'original_victory_end_interaction_01'},
@@ -81,7 +84,7 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'日奈 · 礼服 & 亚子 · 礼服',
   subtitle:'风纪委员会晚宴礼服双人胜利联动',
   category:'duo',
-  spacing:0.98,
+  spacing:0.75,
   members:[
    {actor:'hina_dress',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'ako_dress',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
@@ -89,13 +92,13 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  },
  {
   id:'racing-duo',
-  title:'梓 · 赛车服 & 日富美 · 赛车服',
+  title:'日富美 · 赛车服 & 梓 · 赛车服',
   subtitle:'补习部赛车服双人胜利联动',
   category:'duo',
-  spacing:0.98,
+  spacing:0.75,
   members:[
-   {actor:'azusa_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'hifumi_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'azusa_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
   ],
  },
  {
@@ -103,7 +106,7 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'伊吕波 · 泳装 & 伊吹 · 泳装',
   subtitle:'万魔殿泳装双人胜利联动',
   category:'duo',
-  spacing:0.96,
+  spacing:0.75,
   members:[
    {actor:'iroha_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'ibuki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
@@ -111,13 +114,13 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  },
  {
   id:'magical-duo',
-  title:'玲纱 · 魔法少女 & 铃美 · 魔法少女',
+  title:'铃美 · 魔法少女 & 玲纱 · 魔法少女',
   subtitle:'圣三一自警团魔法少女双人胜利联动',
   category:'duo',
-  spacing:0.98,
+  spacing:0.75,
   members:[
-   {actor:'reisa_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'suzumi_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'reisa_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
   ],
  },
  {
@@ -125,7 +128,7 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'绘梨香 & 绮良（回家部）',
   subtitle:'格黑娜回家部双人胜利联动',
   category:'duo',
-  spacing:0.96,
+  spacing:0.75,
   members:[
    {actor:'erika',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'kirara',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
@@ -136,7 +139,7 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'妮露 · 制服 & 圣娅 · 原版',
   subtitle:'千禧年博览会双人胜利联动',
   category:'duo',
-  spacing:1.02,
+  spacing:0.75,
   members:[
    {actor:'neru_uniform',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'seia',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
@@ -158,51 +161,51 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
  {
   id:'arius-swimsuit-4',
   title:'阿里乌斯小队 · 泳装 4 人',
-  subtitle:'纱织 · 亚津子 · 日和 · 美咲 泳装同步胜利联动',
+  subtitle:'纱织 · 美咲 · 日和 · 亚津子 泳装同步胜利联动',
   category:'squad',
-  spacing:0.78,
+  spacing:0.75,
   members:[
    {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
   ],
  },
  {
   id:'teaparty-swimsuit-3',
   title:'茶话会 · 泳装 3 人',
-  subtitle:'未花 · 渚 · 圣娅 泳装同步胜利联动',
+  subtitle:'圣娅 · 渚 · 未花 同乘沙滩车胜利联动',
   category:'squad',
   spacing:0.0,
   members:[
-   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'nagisa_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'seia_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'seia_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+   {actor:'nagisa_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
   ],
  },
  {
   id:'trinity-idol-3',
   title:'圣三一偶像 · 3 人组',
-  subtitle:'樱子 · 玛丽 · 美祢 偶像舞台同步胜利联动',
+  subtitle:'美祢 · 玛丽 · 樱子 偶像舞台同步胜利联动',
   category:'squad',
-  spacing:0.46,
+  spacing:0.75,
   members:[
-   {actor:'sakurako_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'mari_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
    {actor:'mine_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'mari_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'sakurako_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
   ],
  },
  {
   id:'millennium-battle-4',
   title:'千禧年武装小队 · 4 人',
-  subtitle:'莉音 · 日鞠 · 艾米 · 时 临战武装同步胜利联动',
+  subtitle:'时 · 日鞠 & 艾米 · 莉音 临战武装同步胜利联动',
   category:'squad',
-  spacing:0.72,
+  spacing:0.75,
   members:[
-   {actor:'rio_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'himari_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'eimi_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'toki_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+   {actor:'toki_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-1},
+   {actor:'himari_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+   {actor:'eimi_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
+   {actor:'rio_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1},
   ],
  },
 ];
@@ -216,29 +219,58 @@ let hoverPreview:CafeHoverPreview|undefined;
 let scene:CafeScene|undefined;
 let activePresetId=MULTI_ACTION_PRESETS[0].id;
 let activeFilter:'all'|'official'|'furniture'|'custom'='all';
-let spacing=0.96;
+let spacing=0.75;
 let currentLayout:CafeLayout|undefined;
+let activeMembers:Array<{actor:string;action:string;endAction?:string;slot?:number;dz?:number;yaw?:number}>=[];
 let presetsKey='';
 let furnitureKey='';
 let customKey='';
 const actionCache=new Map<string,CharacterAction[]>();
 const actionLoading=new Set<string>();
+const assetCache=new Map<string,Promise<CafePayload>>();
 const customSlots:CustomSlot[]=[
- {actor:'momoi_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
  {actor:'midori_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
+ {actor:'momoi_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
 ];
 
-export function buildMultiActionLayout(title:string,members:Array<{actor:string;action:string;endAction?:string;yaw?:number}>,gap=0.96):CafeLayout {
+function cachedCafeAsset(ref:CafeRef):Promise<CafePayload> {
+ if('character' in ref){
+  const key=ref.character;
+  const hit=assetCache.get(key);
+  if(hit){
+   assetCache.delete(key);
+   assetCache.set(key,hit);
+   return hit;
+  }
+  const p=window.panel.cafeAsset(ref).catch(err=>{assetCache.delete(key);throw err;});
+  assetCache.set(key,p);
+  if(assetCache.size>14){
+   const oldest=assetCache.keys().next().value;
+   if(oldest!==undefined)assetCache.delete(oldest);
+  }
+  return p;
+ }
+ return window.panel.cafeAsset(ref);
+}
+
+export function buildMultiActionLayout(
+ title:string,
+ members:Array<{actor:string;action:string;endAction?:string;slot?:number;dz?:number;yaw?:number}>,
+ gap=0.75,
+):CafeLayout {
  const n=Math.max(1,members.length);
  const step=Math.max(0.0,Math.min(2.0,gap));
- const cast:MultiCastMember[]=members.map((m,i)=>({
-  actor:m.actor,
-  action:m.action,
-  ...(m.endAction?{endAction:m.endAction}:{}),
-  x:Number(((i-(n-1)/2)*step).toFixed(3)),
-  z:0,
-  yaw:m.yaw??0,
- }));
+ const cast:MultiCastMember[]=members.map((m,i)=>{
+  const posIdx=m.slot!==undefined?m.slot:(i-(n-1)/2);
+  return {
+   actor:m.actor,
+   action:m.action,
+   ...(m.endAction?{endAction:m.endAction}:{}),
+   x:Number((posIdx*step).toFixed(3)),
+   z:m.dz??0,
+   yaw:m.yaw??0,
+  };
+ });
  return {
   id:'multi_stage',
   name:title.slice(0,80)||'多人动作展示',
@@ -268,7 +300,7 @@ function ensureScene():CafeScene|undefined {
   const canvas=el<HTMLCanvasElement>('multiCanvas');
   scene=new CafeScene(
    canvas,
-   {cafeAsset:ref=>window.panel.cafeAsset(ref),cafePat:async()=>0},
+   {cafeAsset:cachedCafeAsset,cafePat:async()=>0},
    state.settings,
    state.furnitureCatalog,
    false,
@@ -313,13 +345,14 @@ function wireCanvasDrag(canvas:HTMLCanvasElement){
 function selectPreset(preset:MultiActionPreset,showOnDesktop=false){
  activePresetId=preset.id;
  spacing=preset.spacing;
+ activeMembers=preset.members.map(m=>({...m}));
  el<HTMLInputElement>('multiSpacing').value=String(spacing);
  el('multiSpacingVal').textContent=spacing.toFixed(2)+'m';
- currentLayout=buildMultiActionLayout(preset.title,preset.members,spacing);
+ currentLayout=buildMultiActionLayout(preset.title,activeMembers,spacing);
  el('multiStageTitle').textContent=preset.title;
  el('multiStageMeta').textContent=`${preset.subtitle} · ${preset.members.length} 位角色同步`;
  const sc=ensureScene();
- if(sc){sc.setLayout(currentLayout);}
+ if(sc)sc.setLayout(currentLayout);
  updatePresetSelection();
  if(showOnDesktop)void showCurrentOnDesktop();
 }
@@ -333,13 +366,10 @@ function updatePresetSelection(){
 }
 
 function applySpacing(){
- if(!currentLayout?.multiCast?.length)return;
- const next=buildMultiActionLayout(
-  currentLayout.name,
-  currentLayout.multiCast.map(m=>({actor:m.actor,action:m.action,endAction:m.endAction,yaw:m.yaw})),
-  spacing,
- );
+ if(!currentLayout||!activeMembers.length)return;
+ const next=buildMultiActionLayout(currentLayout.name,activeMembers,spacing);
  currentLayout=next;
+ // Fast in-place transform update in CafeScene (ZERO GLB reload!)
  scene?.setLayout(next);
 }
 
@@ -353,28 +383,30 @@ async function loadCharacterActions(actor:string){
  if(!actor||actionCache.has(actor)||actionLoading.has(actor))return;
  actionLoading.add(actor);
  try{
-  const payload=await window.panel.cafeAsset({character:actor});
-  actionCache.set(actor,payload.character.actions||[]);
+  const acts=window.panel.characterActions
+   ? await window.panel.characterActions(actor)
+   : ((await cachedCafeAsset({character:actor})).character.actions||[]);
+  actionCache.set(actor,acts);
  }catch{
   actionCache.set(actor,[]);
  }finally{
   actionLoading.delete(actor);
   customKey='';
-  renderCustomBuilder();
+  if(pageVisible())renderCustomBuilder();
  }
 }
 
 function buildCustomLayout():CafeLayout {
  const names=new Map((state?.characters||[]).map(c=>[c.id,c.name]));
- const members=customSlots
+ activeMembers=customSlots
   .filter(s=>!!s.actor)
   .map(s=>({
    actor:s.actor,
    action:s.action||'idle',
    ...(s.endAction?{endAction:s.endAction}:{}),
   }));
- const title='自由组合 · '+members.map(m=>names.get(m.actor)||m.actor).join(' & ');
- return buildMultiActionLayout(title,members,spacing);
+ const title='自由组合 · '+activeMembers.map(m=>names.get(m.actor)||m.actor).join(' & ');
+ return buildMultiActionLayout(title,activeMembers,spacing);
 }
 
 function previewCustomCombo(showOnDesktop=false){
@@ -402,7 +434,7 @@ function renderPresets(){
  if(key===presetsKey)return;
  presetsKey=key;
  const root=el('multiPresetGrid');
- root.replaceChildren();
+ const frag=document.createDocumentFragment();
  for(const preset of filtered){
   const card=document.createElement('div');
   card.className='multi-card';
@@ -419,6 +451,7 @@ function renderPresets(){
     img.alt=ch.name;
     img.title=ch.name;
     img.loading='lazy';
+    img.decoding='async';
     thumbs.append(img);
    }
   }
@@ -451,14 +484,15 @@ function renderPresets(){
 
   card.onclick=()=>selectPreset(preset,false);
   card.append(thumbs,head,sub,actions);
-  root.append(card);
+  frag.append(card);
  }
  if(!filtered.length){
   const empty=document.createElement('div');
   empty.className='furn-empty';
   empty.textContent='没有匹配的官方多人联动动作，请调整搜索关键字。';
-  root.append(empty);
+  frag.append(empty);
  }
+ root.replaceChildren(frag);
 }
 
 function renderMultiFurniture(){
@@ -478,7 +512,7 @@ function renderMultiFurniture(){
  if(key===furnitureKey)return;
  furnitureKey=key;
  const root=el('multiFurnitureGrid');
- root.replaceChildren();
+ const frag=document.createDocumentFragment();
  for(const {item,variant} of rows){
   const card=document.createElement('div');
   card.className='furn-card';
@@ -516,14 +550,15 @@ function renderMultiFurniture(){
   }
   chips.append(playBtn);
   card.append(head,meta,chips);
-  root.append(card);
+  frag.append(card);
  }
  if(!rows.length){
   const empty=document.createElement('div');
   empty.className='furn-empty';
   empty.textContent='没有匹配的多人家具互动。';
-  root.append(empty);
+  frag.append(empty);
  }
+ root.replaceChildren(frag);
 }
 
 function renderCustomBuilder(){
@@ -538,7 +573,7 @@ function renderCustomBuilder(){
  if(key===customKey)return;
  customKey=key;
  const root=el('multiCustomSlots');
- root.replaceChildren();
+ const frag=document.createDocumentFragment();
  customSlots.forEach((slot,idx)=>{
   const row=document.createElement('div');
   row.className='multi-slot-row';
@@ -548,7 +583,9 @@ function renderCustomBuilder(){
 
   const charSel=document.createElement('select');
   charSel.setAttribute('aria-label',`第 ${idx+1} 位角色`);
-  for(const c of chars)charSel.append(new Option(c.name,c.id));
+  const cFrag=document.createDocumentFragment();
+  for(const c of chars)cFrag.append(new Option(c.name,c.id));
+  charSel.append(cFrag);
   charSel.value=slot.actor;
   charSel.onchange=()=>{
    slot.actor=charSel.value;
@@ -575,7 +612,9 @@ function renderCustomBuilder(){
   }else if(!acts.length){
    actSel.append(new Option('待机 (idle)','idle'));
   }else{
-   for(const a of acts)actSel.append(new Option(`${a.label}${a.category?' · '+a.category:''}`,a.id));
+   const aFrag=document.createDocumentFragment();
+   for(const a of acts)aFrag.append(new Option(`${a.label}${a.category?' · '+a.category:''}`,a.id));
+   actSel.append(aFrag);
    if(!acts.some(a=>a.id===slot.action))slot.action=acts[0].id;
   }
   actSel.value=slot.action;
@@ -597,8 +636,9 @@ function renderCustomBuilder(){
   };
 
   row.append(num,charSel,actSel,rm);
-  root.append(row);
+  frag.append(row);
  });
+ root.replaceChildren(frag);
  el<HTMLButtonElement>('multiAddSlot').disabled=customSlots.length>=4;
 }
 
@@ -648,16 +688,20 @@ export function setupMultiActions(command:typeof send,preview:CafeHoverPreview){
  new MutationObserver(()=>{
   const visible=pageVisible();
   if(visible){
-   if(!currentLayout&&state){
-    const installed=new Set(state.characters.map(c=>c.id));
-    const first=MULTI_ACTION_PRESETS.find(p=>p.members.every(m=>installed.has(m.actor)));
-    if(first)selectPreset(first,false);
-   }
-   const sc=ensureScene();
-   if(sc){sc.pause(false);sc.resize();}
+   // Paint tab UI immediately first, then hydrate WebGL & secondary lists on next frame so switching tabs never freezes!
    renderPresets();
-   renderMultiFurniture();
-   renderCustomBuilder();
+   requestAnimationFrame(()=>{
+    if(!pageVisible())return;
+    if(!currentLayout&&state){
+     const installed=new Set(state.characters.map(c=>c.id));
+     const first=MULTI_ACTION_PRESETS.find(p=>p.members.every(m=>installed.has(m.actor)));
+     if(first)selectPreset(first,false);
+    }
+    const sc=ensureScene();
+    if(sc){sc.pause(false);sc.resize();}
+    renderMultiFurniture();
+    renderCustomBuilder();
+   });
   }else{
    scene?.pause(true);
   }

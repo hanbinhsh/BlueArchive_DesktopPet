@@ -6,6 +6,7 @@ const api: PanelApi = {
   dirty:value=>ipcRenderer.send('panel:dirty',value),
   state: () => ipcRenderer.invoke('panel:state'),
   voice: clip => ipcRenderer.invoke('panel:voice', clip),
+  characterActions: actor => ipcRenderer.invoke('panel:character-actions', actor),
   command: (command, value) => ipcRenderer.invoke('panel:command', command, value),
   onState: cb => { ipcRenderer.on('panel:state', (_e, state) => cb(state)); }
 };

@@ -391,7 +391,7 @@ SCENES = [
         'visitors': ['aris_battle', 'kei', 'momoi_coat', 'midori_coat', 'yuzu_battle', 'rio_battle', 'himari_battle', 'toki_battle', 'eimi_battle'],
         'skipSubtrees': {'Collision', 'Bake_Lights', 'Lights', 'EnemyMovePath', 'ScenePPV', 'FX'},
         'skipNames': {'Plane', 'Fade', 'Fade_1', 'Quad', 'Carrier_Lobby_backupground'},
-        'clipLobbyFrontZ': 6.38,
+        'clipLobbyFrontZ': 6.359,
         'rawDescription': '恢复船舱大厅靠近镜头一侧的原版遮挡墙壁',
         'floorKeywords': ('floor', 'path', 'lobby'),
         'explicitOrigin': (0.0, 0.0, 0.0),
@@ -1316,7 +1316,7 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
                         continue
                     # Seal cut left 2F wall cross-section at Z = z_cut (facing +Z, CCW from +Z)
                     cap_p = np.array([
-                        [-6.46, 2.10, z_cut], [-5.96, 2.10, z_cut], [-5.96, 5.67, z_cut], [-6.46, 5.67, z_cut],
+                        [-6.465, 2.096, z_cut], [-5.96, 2.096, z_cut], [-5.96, 5.67, z_cut], [-6.465, 5.67, z_cut],
                     ], dtype=np.float32)
                     cap_n = np.array([[0.0, 0.0, 1.0]] * 4, dtype=np.float32)
                     cap_u = np.array([wall_cap_uv] * 4, dtype=np.float32)
@@ -1340,18 +1340,31 @@ def export_single_scene(env, env_mats_by_name, mesh_decode_cache, cfg, raw_mode=
                     p_g, n_g, u_g, tris = clip_triangles_z(p_g, n_g, u_g, tris, -100.0, z_cut)
                     if p_g is None or len(tris) == 0:
                         continue
-                    # Cap 1F front skirt (X=[2.46, 8.34], matching the floor edge right of the stairs, Y=[-0.81, 0.00])
-                    # and 2F front skirt (X=[-6.46, -1.96], Y=[1.82, 2.15])
+                    # Seal the ENTIRE front cutaway facade flush at z_cap = z_cut - 0.001 (0mm gap to stairs & floor!)
+                    # down to Y = -0.810 across 2F walkway, diagonal staircase trapezoid, and 1F floor skirt,
+                    # plus close the left (-X) plinth face under 2F so rotating left never exposes hollow undersides!
+                    z_cap = z_cut - 0.001
                     cap_p = np.array([
-                        [2.46, -0.81, z_cut], [8.34, -0.81, z_cut], [8.34, 0.00, z_cut], [2.46, 0.00, z_cut],
-                        [-6.46, 1.82, z_cut], [-1.96, 1.82, z_cut], [-1.96, 2.15, z_cut], [-6.46, 2.15, z_cut],
+                        # 1) Under-2F front wall: X=[-6.465, -1.142], Y=[-0.810, 2.096] (+Z)
+                        [-6.465, -0.810, z_cap], [-1.142, -0.810, z_cap], [-1.142, 2.096, z_cap], [-6.465, 2.096, z_cap],
+                        # 2) Under-staircase trapezoid: (-1.142,-0.810)->(2.565,-0.810)->(2.565,0.000)->(-1.142,2.028) (+Z)
+                        [-1.142, -0.810, z_cap], [2.565, -0.810, z_cap], [2.565, 0.000, z_cap], [-1.142, 2.028, z_cap],
+                        # 3) 1F front skirt: X=[2.565, 8.341], Y=[-0.810, 0.000] (+Z)
+                        [2.565, -0.810, z_cap], [8.341, -0.810, z_cap], [8.341, 0.000, z_cap], [2.565, 0.000, z_cap],
+                        # 4) Left (-X) plinth wall under 2F: X=-6.465, Z=[-5.734, z_cap], Y=[-0.810, 2.096] (-X)
+                        [-6.465, -0.810, -5.734], [-6.465, -0.810, z_cap], [-6.465, 2.096, z_cap], [-6.465, 2.096, -5.734],
                     ], dtype=np.float32)
-                    cap_n = np.array([[0.0, 0.0, 1.0]] * 8, dtype=np.float32)
-                    cap_u = np.array([skirt_uv] * 8, dtype=np.float32)
+                    cap_n = np.array(
+                        [[0.0, 0.0, 1.0]] * 12 + [[-1.0, 0.0, 0.0]] * 4,
+                        dtype=np.float32,
+                    )
+                    cap_u = np.array([skirt_uv] * 16, dtype=np.float32)
                     bvi = len(p_g)
                     cap_t = np.array([
                         [bvi + 0, bvi + 1, bvi + 2], [bvi + 0, bvi + 2, bvi + 3],
                         [bvi + 4, bvi + 5, bvi + 6], [bvi + 4, bvi + 6, bvi + 7],
+                        [bvi + 8, bvi + 9, bvi + 10], [bvi + 8, bvi + 10, bvi + 11],
+                        [bvi + 12, bvi + 13, bvi + 14], [bvi + 12, bvi + 14, bvi + 15],
                     ], dtype=np.uint32)
                     p_g = np.vstack([p_g, cap_p])
                     if n_g is not None:

@@ -635,6 +635,15 @@ else {
       if (!panelTrusted(e) || typeof clip !== 'string' || !currentVoices().some(voice=>voice.clip===clip)) throw new Error('语音不可用');
       return audioAsset(clip);
     });
+    ipcMain.handle('panel:character-actions', (e, actor: unknown) => {
+      if (!panelTrusted(e) || typeof actor !== 'string' || !costumeDirectories.has(actor)) return [];
+      try {
+        const manifest = validateCharacter(JSON.parse(readFileSync(path.join(characterRootPath(), actor, 'character.json'), 'utf8')));
+        return manifest.actions || [];
+      } catch {
+        return [];
+      }
+    });
     ipcMain.handle('panel:command', (e, command, value) => {
       if (!panelTrusted(e)) throw new Error('Invalid sender');
       if(command==='cafe-save')saveLayout(value as CafeLayout);

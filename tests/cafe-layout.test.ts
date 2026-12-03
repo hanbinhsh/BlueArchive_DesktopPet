@@ -723,12 +723,13 @@ test('Field-Cafe interactions include official particle FX, SFX audio clips, sea
   const lobbyGltf = JSON.parse(lobbyBuf.subarray(20, 20 + lobbyChunk).toString('utf8')) as {
     nodes?: Array<{name?: string; mesh?: number}>;
     meshes?: Array<{primitives: Array<{attributes: {POSITION: number}}>}>;
-    accessors?: Array<{max?: number[]; count?: number}>;
+    accessors?: Array<{min?: number[]; max?: number[]; count?: number}>;
   };
   const lobbyFloorNode = (lobbyGltf.nodes || []).find(n => n.name === 'Carrier_Lobby_floor_01');
   assert.ok(lobbyFloorNode && lobbyFloorNode.mesh !== undefined, 'Carrier Lobby must contain Carrier_Lobby_floor_01');
   const floorPosAcc = lobbyGltf.accessors![lobbyGltf.meshes![lobbyFloorNode!.mesh!].primitives[0].attributes.POSITION];
-  assert.ok(floorPosAcc.max && floorPosAcc.max[2] <= 6.40, `Carrier Lobby floor max Z should be clipped <=6.40, got ${floorPosAcc.max?.[2]}`);
+  assert.ok(floorPosAcc.max && floorPosAcc.max[2] <= 6.37, `Carrier Lobby floor max Z should be clipped <=6.37 flush with stairs, got ${floorPosAcc.max?.[2]}`);
+  assert.ok(floorPosAcc.min && floorPosAcc.min[0] <= -6.46 && floorPosAcc.min[1] <= -0.80, 'Carrier Lobby must include full-depth 2F + staircase trapezoid side enclosure down to Y=-0.81');
 
   // Item 4: Old Mansion under-floor backing slab seals hairline seams
   const mansionGltf = readGlbJson(path.join(root, 'furniture/models/minigame_shooting_mansion_stage.glb'));
@@ -754,6 +755,20 @@ test('Multi-action layout validation and official presets resolve to installed c
   assert.throws(() => validateCafe({...sample, multiCast: [{actor: '../bad', action: 'idle', x: 0}]}), /多人动作角色参数无效/);
 
   assert.ok(MULTI_ACTION_PRESETS.length >= 15);
+  // Item 1 & 2: verify exact official left-to-right order, official 0.75m slot spacing, and Kei 1<->2 swap
+  const maidPreset = MULTI_ACTION_PRESETS.find(p => p.id === 'maid-twins')!;
+  assert.deepEqual(maidPreset.members.map(m => m.actor), ['midori_maid', 'momoi_maid']);
+  assert.equal(maidPreset.spacing, 0.75);
+  const aris1 = MULTI_ACTION_PRESETS.find(p => p.id === 'aris-kei-01')!;
+  const aris2 = MULTI_ACTION_PRESETS.find(p => p.id === 'aris-battle-kei-02')!;
+  assert.equal(aris1.members[1].action, 'original_victory_start_interaction_02');
+  assert.equal(aris2.members[1].action, 'original_victory_start_interaction_01');
+  const battle4 = buildMultiActionLayout('武装小队', MULTI_ACTION_PRESETS.find(p => p.id === 'millennium-battle-4')!.members, 0.75);
+  assert.equal(battle4.multiCast![1].x, 0);
+  assert.equal(battle4.multiCast![2].x, 0);
+  assert.equal(battle4.multiCast![0].x, -0.75);
+  assert.equal(battle4.multiCast![3].x, 0.75);
+
   for (const preset of MULTI_ACTION_PRESETS) {
     for (const m of preset.members) {
       const charPath = path.join(root, 'characters', m.actor, 'character.json');
