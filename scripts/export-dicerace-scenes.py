@@ -92,6 +92,75 @@ def decode_mesh(mesh_obj):
     return pos, nrm, uv0, submeshes
 
 
+def clip_triangles_halfspace(pos, uv, tris, axis, bound, keep_ge=True):
+    """Exact half-space triangle clipper preserving UVs and winding."""
+    vals = pos[:, axis]
+    if keep_ge and vals.min() >= bound - 1e-6:
+        return pos, uv, tris
+    if (not keep_ge) and vals.max() <= bound + 1e-6:
+        return pos, uv, tris
+    out_p = []
+    out_uv = [] if uv is not None else None
+    out_t = []
+
+    def inside(v):
+        return v[axis] >= bound - 1e-6 if keep_ge else v[axis] <= bound + 1e-6
+
+    def intersect(p0, p1, u0, u1):
+        denom = float(p1[axis] - p0[axis])
+        t = 0.0 if abs(denom) < 1e-9 else float((bound - p0[axis]) / denom)
+        t = max(0.0, min(1.0, t))
+        pi = p0 + t * (p1 - p0)
+        ui = (u0 + t * (u1 - u0)) if (u0 is not None and u1 is not None) else None
+        return pi, ui
+
+    for tri in tris:
+        pts = [pos[i] for i in tri]
+        uvs = [uv[i] for i in tri] if uv is not None else [None, None, None]
+        ins = [inside(p) for p in pts]
+        if all(ins):
+            base = len(out_p)
+            out_p.extend(pts)
+            if out_uv is not None:
+                out_uv.extend(uvs)
+            out_t.append((base, base + 1, base + 2))
+            continue
+        if not any(ins):
+            continue
+        poly_p = []
+        poly_u = []
+        for k in range(3):
+            p0, p1 = pts[k], pts[(k + 1) % 3]
+            u0, u1 = uvs[k], uvs[(k + 1) % 3]
+            in0, in1 = ins[k], ins[(k + 1) % 3]
+            if in0:
+                poly_p.append(p0)
+                poly_u.append(u0)
+            if in0 != in1:
+                pi, ui = intersect(p0, p1, u0, u1)
+                poly_p.append(pi)
+                poly_u.append(ui)
+        if len(poly_p) >= 3:
+            base = len(out_p)
+            out_p.extend(poly_p)
+            if out_uv is not None:
+                out_uv.extend(poly_u)
+            for k in range(1, len(poly_p) - 1):
+                out_t.append((base, base + k, base + k + 1))
+
+    if not out_t:
+        return (
+            np.empty((0, 3), dtype=np.float32),
+            (np.empty((0, 2), dtype=np.float32) if uv is not None else None),
+            np.empty((0, 3), dtype=np.uint32),
+        )
+    return (
+        np.asarray(out_p, dtype=np.float32),
+        (np.asarray(out_uv, dtype=np.float32) if out_uv is not None else None),
+        np.asarray(out_t, dtype=np.uint32),
+    )
+
+
 STAGES = [
     {
         'prefabMatch': 'dicerace_back_827.prefab',
@@ -99,19 +168,26 @@ STAGES = [
         'presetId': 'official-minigame-dicerace-summer',
         'name': '小游戏场景：夏日渔船骰子赛（RABBIT小队）',
         'stageName': '夏日渔船骰子赛',
-        'defaultActor': 'npc_dr_npc_0001',
-        'visitors': ['npc_dr_npc_0001', 'npc_dr_npc_0002', 'saki_swimsuit', 'moe_swimsuit'],
-        'skipSubtrees': {'DR_NPC_0001', 'DR_NPC_0002', 'FX_DiceRaceBackGround_827'},
-        'skipNames': {'Background3D', 'Background3D_Line'},
+        'defaultActor': 'miyako_swimsuit',
+        'visitors': ['miyako_swimsuit', 'miyu_swimsuit', 'saki_swimsuit', 'moe_swimsuit'],
+        'skipSubtrees': {'DR_NPC_0001', 'DR_NPC_0002', 'FX_DiceRaceBackGround_827', 'DiceRace_Back_828'},
+        'skipNames': {'Background3D', 'Background3D_Line', 'DiceRace_Back_828'},
+        'clipRules': [
+            # Trim underwater hull skirt below waterline (Y=-1.05) so the boat forms a crisp diorama with no hanging dark-navy slab
+            {'match': 'dicerace_back_827', 'axis': 1, 'bound': -1.05, 'keep_ge': True},
+        ],
         'rotX_deg': 0.0,
         'rotY_deg': 180.0,
         'scale_mult': 1.0,
         'floorY_override': 0.26,
         'walkBounds': {'minX': -2.85, 'maxX': 2.85, 'minZ': -1.45, 'maxZ': 1.45},
+        'obstacles': [
+            {'id': 'dr827_center_hatch', 'minX': -1.60, 'maxX': 1.60, 'minZ': -0.58, 'maxZ': 0.58},
+        ],
         'spawn': {'x': 0.0, 'z': 1.18, 'yaw': 0.0},
         'inspectSpots': [
             {'id': 'dr827_start', 'label': '骰子赛起点格', 'x': 1.12, 'z': 1.20, 'radius': 0.8, 'standX': 1.12, 'standZ': 1.15, 'faceYaw': 0.0, 'action': 'interact', 'lines': ['投出骰子，向下一格进发！', 'RABBIT 小队的夏日海滨巡逻开始啦 ♪']},
-            {'id': 'dr827_deck', 'label': '甲板中央区域', 'x': 0.0, 'z': 0.0, 'radius': 0.9, 'standX': 0.0, 'standZ': 0.25, 'faceYaw': 0.0, 'action': 'think', 'lines': ['海风带着淡淡的咸味，船身稳稳地漂在海面上呢。', '旁边停着好多海鸥，好像在等美游分小鱼干 ♪']},
+            {'id': 'dr827_deck', 'label': '甲板中央区域', 'x': 0.0, 'z': 0.0, 'radius': 0.9, 'standX': 0.0, 'standZ': 1.15, 'faceYaw': 0.0, 'action': 'think', 'lines': ['海风带着淡淡的咸味，船身稳稳地漂在海面上呢。', '旁边停着好多海鸥，好像在等美游分小鱼干 ♪']},
             {'id': 'dr827_bow', 'label': '右侧赛道弯道', 'x': -2.55, 'z': 0.0, 'radius': 0.8, 'standX': -2.35, 'standZ': 0.0, 'faceYaw': 1.57, 'action': 'interact', 'lines': ['小心脚下别踩滑了，继续沿着格子往前走吧！', '这一圈跑完就能领到夏日补给奖励啦 ♪']},
         ],
         'idleLines': ['今天的海风真舒服，来掷一局骰子吧！', '海鸥们也来围观 RABBIT 小队的海上巡逻了 ♪', '下一格会抽到什么夏日补给呢？'],
@@ -151,6 +227,10 @@ STAGES = [
         'visitors': ['eri', 'kanoe', 'tsumugi', 'fuyu'],
         'skipSubtrees': {'FX_DiceRaceBackGround_849'},
         'skipNames': {'Background3D', 'Background3D_Line'},
+        'clipRules': [
+            # Trim the 5.6m empty green grass backdrop extending behind the back castle wall (Z=-4.46)
+            {'match': 'dicerace_back_849_a', 'axis': 2, 'bound': -4.46, 'keep_ge': True},
+        ],
         'rotX_deg': 0.0,
         'rotY_deg': 180.0,
         'scale_mult': 1.0,
@@ -392,6 +472,22 @@ def export_stage(env, env_mats_by_name, cfg):
             # Unity left-handed -> glTF right-handed (Z flip) flips winding; check det(wm)
             if np.linalg.det(wm[:3, :3]) > 0:
                 tris = tris[:, [0, 2, 1]]
+
+            uv_u = None
+            if uv0 is not None and len(uv0) == len(pos):
+                uv_u = uv0[uniq].astype(np.float32).copy()
+                uv_u[:, 1] = 1.0 - uv_u[:, 1]
+
+            # Apply per-stage geometry clip rules (in final glTF coordinates)
+            gn_low = go_name.lower()
+            for rule in cfg.get('clipRules', []):
+                if rule['match'] in gn_low:
+                    p_g, uv_u, tris = clip_triangles_halfspace(
+                        p_g, uv_u, tris, rule['axis'], rule['bound'], rule.get('keep_ge', True)
+                    )
+            if len(tris) == 0:
+                continue
+
             idx_arr = tris.reshape(-1).astype(np.uint32)
             total_tris += len(tris)
 
@@ -399,9 +495,8 @@ def export_stage(env, env_mats_by_name, cfg):
             pmax = p_g.max(axis=0)
             overall_min = np.minimum(overall_min, pmin)
             overall_max = np.maximum(overall_max, pmax)
-            if 'dicerace_back_828' not in go_name.lower():
-                board_min = np.minimum(board_min, pmin)
-                board_max = np.maximum(board_max, pmax)
+            board_min = np.minimum(board_min, pmin)
+            board_max = np.maximum(board_max, pmax)
 
             bv_p = add_view(p_g.tobytes(), 34962)
             acc_p = len(accessors)
@@ -410,9 +505,7 @@ def export_stage(env, env_mats_by_name, cfg):
                 'min': [float(x) for x in pmin], 'max': [float(x) for x in pmax],
             })
             attrs = {'POSITION': acc_p}
-            if uv0 is not None and len(uv0) == len(pos):
-                uv_u = uv0[uniq].astype(np.float32).copy()
-                uv_u[:, 1] = 1.0 - uv_u[:, 1]
+            if uv_u is not None:
                 bv_u = add_view(uv_u.tobytes(), 34962)
                 acc_u = len(accessors)
                 accessors.append({'bufferView': bv_u, 'componentType': 5126, 'count': len(uv_u), 'type': 'VEC2'})
@@ -463,9 +556,9 @@ def export_stage(env, env_mats_by_name, cfg):
 
     out_glb = OUT_MODELS / f'{cfg["stageId"]}.glb'
     save(out_glb, doc, bytes(bin_buf))
-    # Tight framing around board (not outer ocean)
-    fmin = [round(float(max(-4.5, board_min[0])), 2), round(float(max(-0.8, board_min[1])), 2), round(float(max(-3.8, board_min[2])), 2)]
-    fmax = [round(float(min(4.5, board_max[0])), 2), round(float(min(3.2, max(1.6, board_max[1]))), 2), round(float(min(3.8, board_max[2])), 2)]
+    # True unclipped framing bounds so the entire ship / stadium / castle fits inside the viewport with zero cropping
+    fmin = [round(float(overall_min[0]), 2), round(float(overall_min[1]), 2), round(float(overall_min[2]), 2)]
+    fmax = [round(float(overall_max[0]), 2), round(float(max(1.6, overall_max[1])), 2), round(float(overall_max[2]), 2)]
     print(f'Exported {out_glb.name}: {len(root_children)} meshes, {total_tris} tris, {out_glb.stat().st_size // 1024} KB')
     print(f'  overall: {np.round(overall_min, 2)} .. {np.round(overall_max, 2)} | framing: {fmin} .. {fmax} | OY={OY:.3f}')
 

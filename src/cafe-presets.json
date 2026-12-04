@@ -12257,8 +12257,8 @@
     "fieldControl": "auto",
     "defaultMode": "visit",
     "defaultVisitors": [
-      "npc_dr_npc_0001",
-      "npc_dr_npc_0002",
+      "miyako_swimsuit",
+      "miyu_swimsuit",
       "saki_swimsuit",
       "moe_swimsuit"
     ],

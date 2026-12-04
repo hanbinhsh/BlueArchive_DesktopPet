@@ -12,7 +12,8 @@ import * as THREE from 'three';
 import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles, resolveCafeDaylight, resolveFieldLightingOverride, sampleDaylightAtHour} from '../src/ba-lighting';
 import {bondRankFromPats, evaluateCafeComfort} from '../src/cafe-comfort';
 import {applyInviteToRoster, currentVisitSlot, rollVisitRoster} from '../src/cafe-visit';
-import {CafeVisitors} from '../src/cafe-visitors';
+import {CafeVisitors, resolveVisitorWalkAction} from '../src/cafe-visitors';
+import {shouldCarryParticles} from '../src/scene-view';
 import {buildMultiActionLayout, MULTI_ACTION_PRESETS} from '../src/multi-actions';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
@@ -1075,4 +1076,100 @@ test('NP0144 & NP0060 unify with other split NPC families, CutIn/BoxCat clips ar
   assert.ok(src.includes('globalVoiceCooldown'), 'CafeVisitors must throttle multi-visitor voice audio globally');
   assert.ok(src.includes('hasActiveVoice'), 'CafeVisitors must check active voices across all visitors');
   assert.ok(src.includes('stopOtherVoices'), 'CafeVisitors must stop overlapping voices on manual interaction');
+});
+
+test('pickup FX clears on drop, all presets have walking visitors, head-on walkers sidestep cleanly, and Dice Race stages are unclipped & cleaned', () => {
+  const root = path.resolve(__dirname, '..');
+
+  // 1. Pickup/Reaction particles never linger after dropping to idle, while Victory Start->End still carries over
+  assert.equal(shouldCarryParticles('CH0145_Formation_Pickup--51762c3146d687d7', 'CH0145_Cafe_Idle--b1c23409fb4bdfa9'), false);
+  assert.equal(shouldCarryParticles('CH0145_Cafe_Reaction--8131ce7585bed5b5', 'CH0145_Cafe_Idle--b1c23409fb4bdfa9'), false);
+  assert.equal(shouldCarryParticles('CH0145_Formation_Pickup--51762c3146d687d7', 'CH0145_Victory_End--1f12f7c6f7872618'), false);
+  assert.equal(shouldCarryParticles('CH0145_Victory_Start--731f501083746494', 'CH0145_Victory_End--1f12f7c6f7872618'), true);
+  assert.equal(shouldCarryParticles('CH0247_Victory_Interaction--aaa', 'CH0247_Victory_End_Interaction--bbb'), true);
+
+  // 2. Walk animation resolution & every preset's defaultVisitors can walk
+  assert.equal(resolveVisitorWalkAction(['idle', 'walk', 'interact'], 'miyu_swimsuit'), 'walk');
+  assert.equal(resolveVisitorWalkAction(['idle', 'native_move_ing', 'native_move_end_normal'], 'npc_amas_millenium_ar'), 'native_move_ing');
+  assert.equal(resolveVisitorWalkAction(['idle', 'interact'], 'npc_dr_npc_0001'), null);
+  assert.equal(resolveVisitorWalkAction(['idle', 'walk'], 'npc_dr_npc_0002'), null);
+  for (const preset of cafePresets) {
+    for (const actor of preset.defaultVisitors || []) {
+      const charPath = path.join(root, 'characters', actor, 'character.json');
+      assert.ok(fs.existsSync(charPath), `missing visitor ${actor} in ${preset.id}`);
+      const c = JSON.parse(fs.readFileSync(charPath, 'utf8')) as {actions: Array<{id: string}>};
+      assert.ok(c.actions.some(a => a.id === 'walk'), `${preset.id} defaultVisitor ${actor} must have a walk action`);
+    }
+  }
+  const summerPreset = cafePresets.find(p => p.id === 'official-minigame-dicerace-summer')!;
+  assert.deepEqual(summerPreset.defaultVisitors, ['miyako_swimsuit', 'miyu_swimsuit', 'saki_swimsuit', 'moe_swimsuit']);
+
+  // 3. Head-on walking visitors sidestep laterally in opposite directions instead of deadlocking
+  const mgr = new CafeVisitors({
+    api: {cafeAsset: async () => { throw new Error('unused'); }, cafePat: async () => 0},
+    camera: new THREE.OrthographicCamera(-4, 4, 4, -4, 0.1, 100),
+    settings: normalizeSettings({}),
+    catalog: new Map(),
+    editor: false,
+    blockedCells: () => new Set(),
+    isRoomReady: () => true,
+    itemWorldCenter: () => undefined,
+    overrideFurniture: () => {},
+    clearFurnitureOverride: () => {},
+  });
+  (mgr as unknown as {layout: CafeLayout}).layout = { ...newCafe(), mode: 'visit' };
+  const mkWalker = (actor: string, x: number, yaw: number, goalX: number) => ({
+    actor, name: actor, object: new THREE.Group(), state: 'walk' as const, timer: 0,
+    gx: 5, gz: 4, x, y: 0, z: 0, yaw, walkBlend: 1, stuckTime: 0, stuckX: x, stuckZ: 0,
+    path: [], worldPath: [[goalX, 0] as [number, number]],
+    bubbleAge: 0, bubbleDuration: 0, bubbleTimer: 0, bubbleCooldown: 5, greetCooldown: 5,
+    hearts: [], loading: false, placed: true,
+  });
+  const a = mkWalker('miyako_swimsuit', -0.2, Math.PI / 2, 2);
+  const b = mkWalker('miyu_swimsuit', 0.2, -Math.PI / 2, -2);
+  const resolveSep = (mgr as unknown as {
+    resolveVisitorSeparation: (list: unknown[], stage: unknown, blocked: Set<string>, controlled: unknown, dt: number) => void;
+  }).resolveVisitorSeparation.bind(mgr);
+  for (let step = 0; step < 8; step++) {
+    resolveSep([a, b], undefined, new Set(), undefined, 0.05);
+  }
+  assert.ok(a.z > 0.05 && b.z < -0.05, `head-on walkers must sidestep in opposite Z directions (got a.z=${a.z}, b.z=${b.z})`);
+  assert.ok(Math.hypot(b.x - a.x, b.z - a.z) >= 0.45, 'head-on walkers must separate beyond overlap distance');
+
+  // 4. All 3 Dice Race stages' framingBounds cover their full exported GLB geometry, and Summer/Wildhunt artifacts are cleaned
+  for (const sid of ['minigame_dicerace_summer_stage', 'minigame_dicerace_sports_stage', 'minigame_dicerace_wildhunt_stage']) {
+    const st = getFieldStage(sid)!;
+    assert.ok(st.framingBounds, `${sid} must define framingBounds`);
+    const buf = fs.readFileSync(path.join(root, 'furniture', 'models', `${sid}.glb`));
+    const gltf = JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString('utf8')) as {
+      meshes: Array<{name?: string; primitives: Array<{attributes: {POSITION: number}}>}>;
+      accessors: Array<{min: number[]; max: number[]}>;
+    };
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (const m of gltf.meshes) {
+      if (sid === 'minigame_dicerace_summer_stage') {
+        assert.notEqual(m.name, 'DiceRace_Back_828', 'Summer Dice Race must not export crooked half-screen sea strip DiceRace_Back_828');
+      }
+      for (const pr of m.primitives) {
+        const acc = gltf.accessors[pr.attributes.POSITION];
+        for (let k = 0; k < 3; k++) {
+          if (acc.min[k] < min[k]) min[k] = acc.min[k];
+          if (acc.max[k] > max[k]) max[k] = acc.max[k];
+        }
+      }
+    }
+    for (let k = 0; k < 3; k++) {
+      assert.ok(st.framingBounds!.min[k] <= min[k] + 0.02, `${sid} framingBounds.min[${k}] (${st.framingBounds!.min[k]}) clips geometry min (${min[k]})`);
+      assert.ok(st.framingBounds!.max[k] >= max[k] - 0.02, `${sid} framingBounds.max[${k}] (${st.framingBounds!.max[k]}) clips geometry max (${max[k]})`);
+    }
+    if (sid === 'minigame_dicerace_summer_stage') {
+      assert.ok(min[1] >= -1.10, `Summer ship underwater hull skirt should be trimmed (got minY=${min[1]})`);
+      assert.ok(st.obstacles.some(o => o.id === 'dr827_center_hatch'), 'Summer ship must block central deck hatch');
+      assert.ok(st.inspectSpots.every(sp => isWalkableOnFieldStage(st, sp.standX, sp.standZ)), 'Summer ship inspect spots must stand on walkable tiles');
+    }
+    if (sid === 'minigame_dicerace_wildhunt_stage') {
+      assert.ok(min[2] >= -4.55, `Wildhunt empty back grass void should be trimmed (got minZ=${min[2]})`);
+    }
+  }
 });

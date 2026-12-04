@@ -23,6 +23,11 @@ import { attachBaToonLighting,createBaLightUniforms,isHaloObject,lightDirectionF
 type Tracks = {node:number;keys:[number,boolean][]}[];
 const npcFrames=npcFraming as unknown as Record<string,Record<string,ClipFraming>>;
 const isCameraPath=(frame:ClipFraming):frame is CameraFrame[]=>Array.isArray(frame[0]);
+export function shouldCarryParticles(prevClipName:string,nextClipName:string):boolean{
+ if(!prevClipName||!nextClipName||prevClipName===nextClipName)return false;
+ if(/pickup|reaction/i.test(prevClipName))return false;
+ return /(?:victory|start|interaction)/i.test(prevClipName)&&/end/i.test(nextClipName);
+}
 export class SceneView {
  readonly scene=new THREE.Scene();readonly camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,120);readonly root=new THREE.Group();
  readonly actions=new Map<string,THREE.AnimationAction>();
@@ -378,10 +383,12 @@ export class SceneView {
   const previous=this.active;
   this.carryClip=undefined;
   if(previous&&previous!==next){
-   const prevName=previous.getClip().name,prevTime=previous.time;
-   let maxEnd=0;
-   for(const p of this.particles){if(p.clip===prevName&&p.endTime>maxEnd)maxEnd=p.endTime;}
-   if(maxEnd>prevTime+0.02)this.carryClip={name:prevName,time:prevTime,remaining:Math.min(2.0,maxEnd-prevTime)};
+   const prevName=previous.getClip().name,nextName=next.getClip().name,prevTime=previous.time;
+   if(shouldCarryParticles(prevName,nextName)){
+    let maxEnd=0;
+    for(const p of this.particles){if(p.clip===prevName&&p.endTime>maxEnd)maxEnd=p.endTime;}
+    if(maxEnd>prevTime+0.02)this.carryClip={name:prevName,time:prevTime,remaining:Math.min(2.0,maxEnd-prevTime)};
+   }
   }
   next.reset().setEffectiveWeight(1).setEffectiveTimeScale(effectiveSpeed(s).playback);next.setLoop(loop||count>1?THREE.LoopRepeat:THREE.LoopOnce,loop?Infinity:count);next.clampWhenFinished=true;next.play();
   if(previous&&previous!==next){
