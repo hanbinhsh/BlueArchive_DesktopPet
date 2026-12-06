@@ -16,6 +16,7 @@ from glb import load
 R = pathlib.Path(__file__).resolve().parents[1]
 W = R / '.assets'
 sel = W / 'selected'
+r97_sel = W / 'r97' / 'selected'
 r98_sel = W / 'r98' / 'selected'
 dest = W / 'char-action-fx'
 dest.mkdir(exist_ok=True)
@@ -23,7 +24,11 @@ dest.mkdir(exist_ok=True)
 cab_index = json.loads((W / 'cab-index.json').read_text(encoding='utf8'))['cabs']
 
 # Shared tiny shader bundles only — resolve_cached() loads any extra CAB lazily on demand!
-ALL_SELECTED = list(sel.glob('*.bundle')) + (list(r98_sel.glob('*.bundle')) if r98_sel.exists() else [])
+ALL_SELECTED = (
+    list(sel.glob('*.bundle'))
+    + (list(r97_sel.glob('*.bundle')) if r97_sel.exists() else [])
+    + (list(r98_sel.glob('*.bundle')) if r98_sel.exists() else [])
+)
 SHARED_BUNDLES = [
     str(p) for p in ALL_SELECTED
     if 'shader' in p.name.lower()

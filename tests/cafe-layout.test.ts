@@ -1238,4 +1238,19 @@ test('Manami hides holstered CH0339_Weapon02 in Cafe Idle/Walk/Reaction and Mana
     const c = mat!.extras?.BA_cafeParticle?.particle?.InitialModule?.startColor?.maxColor;
     assert.ok(c && c.r > 0.8 && c.g < 0.3 && c.b < 0.3, `${suffix} must keep red startColor`);
   }
+
+  // 4. Rana (CH0322) has official JP voices, Cutin SFX, and Formation_Pickup FX attached
+  const ranaManifest = JSON.parse(fs.readFileSync(path.join(root, 'characters/rana/character.json'), 'utf8')) as {
+    audio?: Record<string, Array<{ clip: string; category?: string; variants?: string[] }>>;
+  };
+  assert.ok(ranaManifest.audio, 'rana must have audio configured');
+  for (const key of ['interact', 'pickup', 'formation_idle', 'tactical_start', 'cutin_1']) {
+    assert.ok(ranaManifest.audio![key]?.some(e => e.category === 'voice' && e.clip.startsWith('voice/ch0322_')), `rana.${key} must include CH0322 voice`);
+  }
+  assert.ok(ranaManifest.audio!.cutin_1?.some(e => e.clip === 'SFX_CH0322_Cutin.ogg'), 'rana.cutin_1 must include SFX_CH0322_Cutin.ogg');
+  const ranaGlb = readGlb('characters/rana/model.glb');
+  assert.ok(
+    ranaGlb.materials.some(m => m.extras?.BA_cafeParticle?.clip?.startsWith('CH0322_Formation_Pickup--')),
+    'rana must have CH0322_Formation_Pickup FX attached',
+  );
 });
