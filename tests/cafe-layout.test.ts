@@ -1220,4 +1220,22 @@ test('Manami hides holstered CH0339_Weapon02 in Cafe Idle/Walk/Reaction and Mana
       assert.ok(attached.has(clipPrefix), `${cid} must have BA_cafeParticle FX attached for ${clipPrefix}`);
     }
   }
+
+  // 3. Serika Swimsuit Cafe_Reaction includes all 3 red zigzag lightning particles (FX_MAT_Img_Imo_14)
+  const serikaBuf = fs.readFileSync(path.join(root, 'characters/serika_swimsuit/model.glb'));
+  const serika = JSON.parse(serikaBuf.subarray(20, 20 + serikaBuf.readUInt32LE(12)).toString('utf8')) as {
+    materials: Array<{
+      pbrMetallicRoughness?: { baseColorTexture?: { index?: number } };
+      extras?: { BA_cafeParticle?: { clip?: string; sourceName?: string; material?: { name?: string }; particle?: { InitialModule?: { startColor?: { maxColor?: { r: number; g: number; b: number } } } } } };
+    }>;
+  };
+  for (const suffix of ['zigzag_1', 'zigzag_2', 'zigzag_3']) {
+    const mat = serika.materials.find(m => m.extras?.BA_cafeParticle?.sourceName?.endsWith('/' + suffix));
+    assert.ok(mat, `serika_swimsuit must include ${suffix} particle`);
+    assert.ok(mat!.extras?.BA_cafeParticle?.clip?.startsWith('CH0189_Cafe_Reaction--'));
+    assert.equal(mat!.extras?.BA_cafeParticle?.material?.name, 'FX_MAT_Img_Imo_14');
+    assert.equal(typeof mat!.pbrMetallicRoughness?.baseColorTexture?.index, 'number');
+    const c = mat!.extras?.BA_cafeParticle?.particle?.InitialModule?.startColor?.maxColor;
+    assert.ok(c && c.r > 0.8 && c.g < 0.3 && c.b < 0.3, `${suffix} must keep red startColor`);
+  }
 });
