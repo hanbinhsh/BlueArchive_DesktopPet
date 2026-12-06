@@ -25,6 +25,7 @@ const api: PetApi = {
   report: error => ipcRenderer.send('pet:error', error),
   onVisibility: cb => { ipcRenderer.on('pet:visibility', (_e, value) => cb(value)); },
   onSettings: cb => { ipcRenderer.on('pet:settings', (_e, value) => cb(value)); },
+  onOtherAudio: cb => { ipcRenderer.on('pet:other-audio', (_e, value) => cb(Boolean(value))); },
   onCursor: cb => { ipcRenderer.on('pet:cursor', (_e, value) => cb(value)); },
   onAction: cb => { ipcRenderer.on('pet:action', (_e, value) => cb(value)); }
 };

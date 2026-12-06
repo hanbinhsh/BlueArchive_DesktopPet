@@ -40,6 +40,10 @@
       {
         "from": "native/bin/wheel-forwarder.exe",
         "to": "native/wheel-forwarder.exe"
+      },
+      {
+        "from": "native/bin/audio-monitor.exe",
+        "to": "native/audio-monitor.exe"
       }
     ],
     "win": {

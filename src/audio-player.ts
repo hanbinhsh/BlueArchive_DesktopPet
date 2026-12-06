@@ -3,6 +3,36 @@ import type { AudioCategory, AudioEvent, Settings } from './shared';
 let sharedCtx: AudioContext | undefined;
 const sharedBuffers = new Map<string, Promise<AudioBuffer | null>>();
 const sharedResolved = new Map<string, AudioBuffer>();
+let externalMuted = false;
+let lastVoiceAtMs = -Infinity;
+let audioClock: () => number = () => Date.now();
+const livePlayers = new Set<AudioPlayer>();
+
+export function setExternalAudioMuted(muted: boolean) {
+  const next = Boolean(muted);
+  if (externalMuted === next) return;
+  externalMuted = next;
+  for (const player of livePlayers) player.applyExternalMute();
+}
+
+export function isExternalAudioMuted() {
+  return externalMuted;
+}
+
+export function canTriggerVoice(minIntervalSeconds: number): boolean {
+  if (!(minIntervalSeconds > 0)) return true;
+  return audioClock() - lastVoiceAtMs >= minIntervalSeconds * 1000;
+}
+
+export function resetAudioRuntimeForTest(clock?: () => number) {
+  externalMuted = false;
+  lastVoiceAtMs = -Infinity;
+  audioClock = clock || (() => Date.now());
+  sharedCtx = undefined;
+  sharedBuffers.clear();
+  sharedResolved.clear();
+  for (const player of livePlayers) player.applyExternalMute();
+}
 
 function categoryOf(ev: AudioEvent): AudioCategory {
   return ev.category || (ev.loop ? 'bgm' : 'sfx');
@@ -24,10 +54,26 @@ export class AudioPlayer {
   private voiceVolume = 90;
   private bgmVolume = 70;
   private pickupAudioRepeat = false;
+  private muteWhenOtherAudio = false;
+  private voiceMinInterval = 0;
   private actionId = '';
   private lastClips: string[] = [];
 
-  constructor(private loader?: (clip: string) => Promise<ArrayBuffer | null>) {}
+  constructor(private loader?: (clip: string) => Promise<ArrayBuffer | null>) {
+    livePlayers.add(this);
+  }
+
+  private isEffectivelyEnabled(): boolean {
+    return this.enabled && !(this.muteWhenOtherAudio && externalMuted);
+  }
+
+  applyExternalMute() {
+    const active = this.isEffectivelyEnabled();
+    if (this.master && sharedCtx) {
+      this.master.gain.setValueAtTime(active ? 1 : 0, sharedCtx.currentTime);
+    }
+    if (!active) this.stopActive(true);
+  }
 
   private context(): AudioContext | undefined {
     if (typeof AudioContext === 'undefined') return undefined;
@@ -36,7 +82,7 @@ export class AudioPlayer {
     }
     if (!this.master || !this.buses) {
       this.master = sharedCtx.createGain();
-      this.master.gain.value = this.enabled ? 1 : 0;
+      this.master.gain.value = this.isEffectivelyEnabled() ? 1 : 0;
       this.master.connect(sharedCtx.destination);
       const makeBus = (vol: number) => {
         const g = sharedCtx!.createGain();
@@ -123,14 +169,17 @@ export class AudioPlayer {
     this.voiceVolume = Number.isFinite(s.voiceVolume) ? Math.max(0, Math.min(100, s.voiceVolume)) : 90;
     this.bgmVolume = Number.isFinite(s.bgmVolume) ? Math.max(0, Math.min(100, s.bgmVolume)) : 70;
     this.pickupAudioRepeat = s.pickupAudioRepeat === true;
+    this.muteWhenOtherAudio = s.muteWhenOtherAudio === true;
+    this.voiceMinInterval = Number.isFinite(s.voiceMinInterval) ? Math.max(0, Math.min(300, s.voiceMinInterval)) : 0;
+    const active = this.isEffectivelyEnabled();
     if (this.master && this.buses && sharedCtx) {
       const now = sharedCtx.currentTime;
-      this.master.gain.setValueAtTime(this.enabled ? 1 : 0, now);
+      this.master.gain.setValueAtTime(active ? 1 : 0, now);
       this.buses.sfx.gain.setValueAtTime(this.volume / 100, now);
       this.buses.voice.gain.setValueAtTime(this.voiceVolume / 100, now);
       this.buses.bgm.gain.setValueAtTime(this.bgmVolume / 100, now);
     }
-    if (!this.enabled) {
+    if (!active) {
       this.stopActive(true);
     } else {
       if (this.volume <= 0) this.stopCategory('sfx');
@@ -148,7 +197,7 @@ export class AudioPlayer {
     this.fired.clear();
     this.pending.clear();
     this.syncSettings(s);
-    if (this.enabled) {
+    if (this.isEffectivelyEnabled()) {
       for (let i = 0; i < this.events.length; i++) {
         const cat = categoryOf(this.events[i]);
         if (this.categoryVolume(cat) > 0) void this.ensureBuffer(this.resolvedClips[i]);
@@ -169,7 +218,7 @@ export class AudioPlayer {
       this.fired.delete(i);
       if (ev.variants && ev.variants.length > 1) {
         this.resolvedClips[i] = this.pickClip(ev);
-        if (this.enabled && this.categoryVolume(cat) > 0) {
+        if (this.isEffectivelyEnabled() && this.categoryVolume(cat) > 0) {
           void this.ensureBuffer(this.resolvedClips[i]);
         }
       }
@@ -183,7 +232,7 @@ export class AudioPlayer {
       const ev = this.events[i];
       if (!ev) continue;
       const cat = categoryOf(ev);
-      const canPlay = this.enabled && this.categoryVolume(cat) > 0;
+      const canPlay = this.isEffectivelyEnabled() && this.categoryVolume(cat) > 0;
       const clip = this.resolvedClips[i] || ev.clip;
       if (this.fired.has(i)) {
         if (ev.loop && canPlay && !this.active.has(i) && !this.pending.has(i)) {
@@ -203,9 +252,11 @@ export class AudioPlayer {
   }
 
   private trigger(index: number, ev: AudioEvent, clip: string, category: AudioCategory, offset: number, rate: number) {
+    if (category === 'voice' && !canTriggerVoice(this.voiceMinInterval)) return;
     const gen = this.generation;
     const playBuffer = (buf: AudioBuffer) => {
-      if (gen !== this.generation || !this.enabled || this.categoryVolume(category) <= 0) return;
+      if (gen !== this.generation || !this.isEffectivelyEnabled() || this.categoryVolume(category) <= 0) return;
+      if (category === 'voice' && !canTriggerVoice(this.voiceMinInterval)) return;
       const ctx = this.context();
       const bus = this.buses?.[category];
       if (!ctx || !bus) return;
@@ -238,6 +289,7 @@ export class AudioPlayer {
         };
         try {
           source.start(0, Math.max(0, offset));
+          lastVoiceAtMs = audioClock();
         } catch {
           if (this.activeVoice === voiceEntry) this.activeVoice = undefined;
         }
@@ -295,6 +347,9 @@ export class AudioPlayer {
       voiceVolume: this.voiceVolume,
       bgmVolume: this.bgmVolume,
       pickupAudioRepeat: this.pickupAudioRepeat,
+      muteWhenOtherAudio: this.muteWhenOtherAudio,
+      otherAudioMuted: this.muteWhenOtherAudio && externalMuted,
+      voiceMinInterval: this.voiceMinInterval,
       scheduled: this.events.length,
       fired: this.fired.size,
       playing: this.active.size + (this.activeVoice ? 1 : 0),
@@ -305,6 +360,7 @@ export class AudioPlayer {
   }
 
   dispose() {
+    livePlayers.delete(this);
     this.stop();
     if (this.buses) {
       for (const b of Object.values(this.buses)) {

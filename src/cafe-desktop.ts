@@ -1,4 +1,5 @@
 import {CafeScene} from './cafe-scene';
+import {setExternalAudioMuted} from './audio-player';
 
 const api=window.pet,canvas=document.querySelector('canvas')!,message=document.getElementById('message')!;
 let room:CafeScene|undefined,hit='',visible=true;
@@ -76,9 +77,10 @@ canvas.addEventListener('wheel',e=>{
 api.onCafeLayout(layout=>{room?.setLayout(layout);});
 api.onCafeView(view=>{room?.setView(view.yaw,view.pitch,view.roll);});
 api.onCursor(p=>locate(p.x,p.y));api.onSettings(s=>{if(room)room.settings=s;});
+api.onOtherAudio(muted=>{setExternalAudioMuted(muted);});
 api.onVisibility(v=>{visible=v;room?.pause(!v);if(!v)finish(false);});
 async function start(){
- const {layout,view,catalog,settings}=await api.cafeInit();room=new CafeScene(canvas,api,settings,catalog,false,()=>{
+ const {layout,view,catalog,settings,otherAudioMuted}=await api.cafeInit();setExternalAudioMuted(otherAudioMuted===true);room=new CafeScene(canvas,api,settings,catalog,false,()=>{
   const failures=room?.diagnostics().units.filter(u=>u.warning).map(u=>u.warning)||[];
   message.textContent=failures.join('\n');message.hidden=!failures.length;
  },(actor,clip)=>api.cafeAudio(actor,clip));

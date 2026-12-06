@@ -1,6 +1,7 @@
 import { compositeFragment } from './composite-shader';
 import * as THREE from 'three';
 import { SceneView } from './scene-view';
+import { setExternalAudioMuted } from './audio-player';
 import { viewportBounds, type PetApi,type Settings,type Character } from './shared';
 import { effectiveSpeed,type PlaybackRequest } from './activities';
 import { visiblePoseBounds } from './framing';
@@ -42,6 +43,7 @@ async function receive(r:PlaybackRequest){
 }
 api.onPlayback(r=>void receive(r));
 api.onSettings(s=>{const modeChanged=settings?.viewportManual!==s.viewportManual;settings=s;view?.audio.syncSettings(s);view?.orientation(s,roaming,false);if(modeChanged)view?.frameCamera(s,true);resize();});
+api.onOtherAudio(muted=>{setExternalAudioMuted(muted);});
 api.onRoam(direction=>{if(!view||(direction&&gesture)||(!direction&&!roaming))return;roaming=direction;view.orientation(settings,direction,true);view.play(direction?'walk':'idle',settings,true);api.activity(direction?'walk':'idle');});
 function direct(id:string){if(!view)return;request=undefined;generation++;loading=false;view.play(id,settings,id==='idle'||(id==='pickup'&&!!gesture?.moved));api.activity(id);}
 api.onAction(id=>{if(!gesture?.moved)direct(id);});
@@ -87,5 +89,5 @@ function frame(now:number){requestAnimationFrame(frame);if(!visible||!ready||!vi
  if(request?.step&&!loading&&!request.continuous){if(inGap){gapElapsed+=real;if(gapElapsed>=request.step.gap){const token=request.token;request=undefined;view.finished=false;api.playbackEvent(token,'done');}}else{elapsed+=real;if(view.finished||(request.step.mode==='seconds'&&elapsed>=request.step.value)){view.hold();inGap=true;gapElapsed=0;api.playbackEvent(request.token,'gap');if(request.step.gap===0){const token=request.token;request=undefined;view.finished=false;api.playbackEvent(token,'done');}}}}
  else if(!loading&&!request?.step&&view.finished&&!view.furniture){view.finished=false;view.play('idle',settings,true);api.activity('idle');}
 }
-async function start(){const init=await api.init();settings=init.settings;if(init.error||!init.character)throw Error(init.error||'缺少角色');character=init.character;view=await ensure(init.furniture?.id);ready=true;resize();status.hidden=true;view.orientation(settings,0,false);api.activity('idle');setHit(false);requestAnimationFrame(frame);}
+async function start(){const init=await api.init();settings=init.settings;setExternalAudioMuted(init.otherAudioMuted===true);if(init.error||!init.character)throw Error(init.error||'缺少角色');character=init.character;view=await ensure(init.furniture?.id);ready=true;resize();status.hidden=true;view.orientation(settings,0,false);api.activity('idle');setHit(false);requestAnimationFrame(frame);}
 void start().catch(e=>{message.textContent=String(e);status.hidden=false;window.petDiagnostics.error=String(e);api.report(String(e));});

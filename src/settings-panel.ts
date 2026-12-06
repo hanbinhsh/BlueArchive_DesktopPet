@@ -107,10 +107,34 @@ function speedControls(){
 export function setupSettings(command:typeof send,onDirty:(value:boolean)=>void){send=command;notifyDirty=onDirty;speedControls();
  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&state?.range){e.preventDefault();void send('range-cancel');}});
  document.querySelectorAll<HTMLButtonElement>('nav [data-page]').forEach(b=>b.onclick=()=>{if(b.hasAttribute('aria-current')||!leaveEditor())return;for(const p of document.querySelectorAll<HTMLElement>('.page'))p.hidden=p.id!=='page-'+b.dataset.page;document.querySelectorAll('nav button').forEach(n=>n.removeAttribute('aria-current'));b.setAttribute('aria-current','page');});
- for(const key of ['theme','wheelPassThrough','outline','outlineStyle','furnitureOutline','furnitureClickMode','rememberLastScene','soundEnabled','allowOffscreen','alwaysOnTop','size','fpsLimit','viewportManual','smoothTransition'])el<HTMLInputElement>(key).onchange=()=>{const input=el<HTMLInputElement>(key);void send('settings',{[key]:input.type==='checkbox'?input.checked:(key==='size'||key==='fpsLimit')?Number(input.value):input.value});};
+ const settingsTabButtons=[...document.querySelectorAll<HTMLButtonElement>('#page-appearance .settings-tabs [role="tab"]')];
+ const selectSettingsTab=(tabId:string,focus=false)=>{
+  for(const btn of settingsTabButtons){
+   const active=btn.dataset.settingsTab===tabId;
+   btn.setAttribute('aria-selected',String(active));
+   btn.tabIndex=active?0:-1;
+   const panelId=btn.getAttribute('aria-controls');
+   if(panelId)el(panelId).hidden=!active;
+   if(active&&focus)btn.focus();
+  }
+ };
+ settingsTabButtons.forEach((btn,index)=>{
+  btn.onclick=()=>selectSettingsTab(btn.dataset.settingsTab!);
+  btn.onkeydown=e=>{
+   const len=settingsTabButtons.length;
+   let next=-1;
+   if(e.key==='ArrowRight')next=(index+1)%len;
+   else if(e.key==='ArrowLeft')next=(index-1+len)%len;
+   else if(e.key==='Home')next=0;
+   else if(e.key==='End')next=len-1;
+   if(next>=0){e.preventDefault();selectSettingsTab(settingsTabButtons[next].dataset.settingsTab!,true);}
+  };
+ });
+ selectSettingsTab('window');
+ for(const key of ['theme','wheelPassThrough','outline','outlineStyle','furnitureOutline','furnitureClickMode','rememberLastScene','soundEnabled','muteWhenOtherAudio','allowOffscreen','alwaysOnTop','size','fpsLimit','viewportManual','smoothTransition'])el<HTMLInputElement>(key).onchange=()=>{const input=el<HTMLInputElement>(key);void send('settings',{[key]:input.type==='checkbox'?input.checked:(key==='size'||key==='fpsLimit')?Number(input.value):input.value});};
  el<HTMLSelectElement>('pickupAudioRepeat').onchange=()=>void send('settings',{pickupAudioRepeat:el<HTMLSelectElement>('pickupAudioRepeat').value==='repeat'});
  for(const key of ['outlineWidth','furnitureOutlineWidth'] as const)for(const id of [key,key+'Number']){const input=el<HTMLInputElement>(id);const update=(commit:boolean)=>{const value=input.valueAsNumber;if(!Number.isFinite(value)||value<0||value>400)return;const other=id===key?key+'Number':key;el<HTMLInputElement>(other).value=String(value);queueLiveSetting(key,value,commit);};input.oninput=()=>update(false);input.onchange=()=>update(true);}
- for(const [key,numId,min,max] of [['viewportSize','viewportSizeNumber',200,900],['modelScale','modelScaleNumber',40,200]] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);const update=(commit:boolean)=>{const value=Number(input.value);if(!Number.isFinite(value)||value<min||value>max)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);queueLiveSetting(key,value,commit);};input.oninput=()=>update(false);input.onchange=()=>update(true);}}
+ for(const [key,numId,min,max] of [['viewportSize','viewportSizeNumber',200,900],['modelScale','modelScaleNumber',40,200],['voiceMinInterval','voiceMinIntervalNumber',0,300]] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);const update=(commit:boolean)=>{const value=Number(input.value);if(!Number.isFinite(value)||value<min||value>max)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);queueLiveSetting(key,value,commit);};input.oninput=()=>update(false);input.onchange=()=>update(true);}}
  for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){for(const id of [key,numId]){const input=el<HTMLInputElement>(id);const update=(commit:boolean)=>{const value=Number(input.value);if(!Number.isFinite(value)||value<0||value>100)return;for(const other of [key,numId])if(other!==id)el<HTMLInputElement>(other).value=String(value);queueLiveSetting(key,value,commit);};input.oninput=()=>update(false);input.onchange=()=>update(true);}}
  el('editRange').onclick=()=>void send('range-open');el<HTMLInputElement>('startup').onchange=()=>void send('startup',el<HTMLInputElement>('startup').checked);
  el('addGroup').onclick=()=>{const id=uid();draft.groups.push({id,name:'新动作组',enabled:false,entries:[]});groupId=id;change();draw();};
@@ -121,14 +145,22 @@ export function setupSettings(command:typeof send,onDirty:(value:boolean)=>void)
 }
 export function renderSettings(value:PanelState){state=value;if(draft&&lastActionSort!==state.settings.actionSort){drawEditor();drawBatch();}lastActionSort=state.settings.actionSort;document.documentElement.dataset.theme=state.settings.theme;el('runningStatus').textContent=state.playback?`${state.playback.entry} · 第 ${state.playback.index+1}/${state.playback.total} 步 · ${{loading:'加载中',playing:'播放中',gap:'间隔等待'}[state.playback.phase]}`:state.cafes?.active?'正在展示 · '+state.cafes.layouts.find(l=>l.id===state.cafes?.active)?.name:state.furniture?state.furniture.name:'准备就绪';
  if(characterId!==state.settings.character){characterId=state.settings.character;if(state.character)reset();}
- for(const key of ['theme','wheelPassThrough','outline','outlineStyle','furnitureOutline','furnitureClickMode','rememberLastScene','soundEnabled','allowOffscreen','alwaysOnTop','size','fpsLimit','viewportManual','smoothTransition'] as const){const input=el<HTMLInputElement>(key);if(input.type==='checkbox')input.checked=state.settings[key] as boolean;else input.value=String(state.settings[key]);}el('sizeValue').textContent=state.settings.size+' px';
+ for(const key of ['theme','wheelPassThrough','outline','outlineStyle','furnitureOutline','furnitureClickMode','rememberLastScene','soundEnabled','muteWhenOtherAudio','allowOffscreen','alwaysOnTop','size','fpsLimit','viewportManual','smoothTransition'] as const){const input=el<HTMLInputElement>(key);if(input.type==='checkbox')input.checked=state.settings[key] as boolean;else input.value=String(state.settings[key]);}el('sizeValue').textContent=state.settings.size+' px';
  const vb=viewportBounds(state.settings);
  el('viewportSizeValue').textContent=`${vb.width} × ${vb.height} px`;
  el('viewportModeHint').textContent=state.settings.viewportManual?`当前为手动调整模式：窗口可视区域 ${vb.width} × ${vb.height} px，模型缩放 ${state.settings.modelScale}%（滚轮仍可微调基准大小）。`:'当前为自动适应模式；开启后可独立扩大透明窗口范围，避免大范围光效粒子被窗口边缘截断。';
  for(const [key,numId] of [['viewportSize','viewportSizeNumber'],['modelScale','modelScaleNumber']] as const){const busy=activeLiveKeys.has(key);for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(!busy&&document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.viewportManual;}}
  el('manualViewportControls').classList.toggle('disabled',!state.settings.viewportManual);
  for(const [key,toggle] of [['outlineWidth','outline'],['furnitureOutlineWidth','furnitureOutline']] as const){const busy=activeLiveKeys.has(key);for(const id of [key,key+'Number']){const input=el<HTMLInputElement>(id);if(!busy&&document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings[toggle];}}
- for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber']] as const){const busy=activeLiveKeys.has(key);for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(!busy&&document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.soundEnabled;}}
+ for(const [key,numId] of [['soundVolume','soundVolumeNumber'],['voiceVolume','voiceVolumeNumber'],['bgmVolume','bgmVolumeNumber'],['voiceMinInterval','voiceMinIntervalNumber']] as const){const busy=activeLiveKeys.has(key);for(const id of [key,numId]){const input=el<HTMLInputElement>(id);if(!busy&&document.activeElement!==input)input.value=String(state.settings[key]);input.disabled=!state.settings.soundEnabled;}}
+ el<HTMLInputElement>('muteWhenOtherAudio').disabled=!state.settings.soundEnabled;
+ const otherPill=el('otherAudioPill');
+ const showOtherPill=state.settings.soundEnabled&&state.settings.muteWhenOtherAudio;
+ otherPill.hidden=!showOtherPill;
+ otherPill.classList.toggle('active',Boolean(state.otherAudioMuted));
+ otherPill.textContent=state.otherAudioMuted?'当前状态：检测到其他应用正在播放，已自动静音':'当前状态：监听中（其他应用静音，桌宠正常发声）';
+ el('otherAudioStatus').textContent=state.settings.muteWhenOtherAudio?'检测到其他软件播放音频时将自动静音桌宠、咖啡馆与家具视频，静音后约 1.5 秒自动恢复。':'开启后，当浏览器、播放器或游戏等其他应用播放声音时自动静音桌宠，不影响主声音开关。';
+ el('voiceIntervalHint').textContent=state.settings.voiceMinInterval>0?`当前：任意两条语音之间至少间隔 ${state.settings.voiceMinInterval} 秒；动作音效与家具配乐不受此间隔限制。`:'当前：不限制（所有语音正常触发）。动作音效与家具配乐不受此间隔限制。';
  const pickupRepeat=el<HTMLSelectElement>('pickupAudioRepeat');pickupRepeat.value=state.settings.pickupAudioRepeat?'repeat':'once';pickupRepeat.disabled=!state.settings.soundEnabled;
  for(const input of document.querySelectorAll<HTMLInputElement>('[data-speed]')){const key=input.dataset.speed as 'playback'|'transition',override=input.dataset.override==='true',o=state.settings.speedOverrides[characterId]?.[key];input.disabled=override&&o===undefined;input.value=String(override?(o??effectiveSpeed(state.settings)[key]):state.settings[key==='playback'?'playbackSpeed':'transitionSpeed']);}
  for(const key of ['playback','transition'] as const)el<HTMLInputElement>('override-'+key).checked=state.settings.speedOverrides[characterId]?.[key]!==undefined;

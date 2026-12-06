@@ -24,6 +24,7 @@ const {promisify}=await import('node:util');
 const path=(await import('node:path')).default;
 await mkdir('native/bin',{recursive:true});
 await promisify(execFile)(path.join(process.env.WINDIR||'C:/Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe'),['/nologo','/target:exe','/platform:x64','/optimize+','/out:'+path.resolve('native/bin/wheel-forwarder.exe'),path.resolve('native/WindowWheel.cs')]);
+await promisify(execFile)(path.join(process.env.WINDIR||'C:/Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe'),['/nologo','/target:exe','/platform:x64','/optimize+','/out:'+path.resolve('native/bin/audio-monitor.exe'),path.resolve('native/AudioMonitor.cs')]);
 
 await build({entryPoints:["src/menu-preload.ts"],outfile:"dist/menu-preload.cjs",bundle:true,platform:"node",external:["electron"],format:"cjs"});
 await build({entryPoints:["src/menu.ts"],outfile:"dist/menu.js",bundle:true,platform:"browser",format:"esm"});

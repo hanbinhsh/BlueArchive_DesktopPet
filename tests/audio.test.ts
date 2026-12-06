@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, existsSync, openSync, readSync, closeSync } from 'node:fs';
 import path from 'node:path';
 import { normalizeSettings, validateCharacter } from '../src/shared';
-import { AudioPlayer } from '../src/audio-player';
+import { AudioPlayer, resetAudioRuntimeForTest, setExternalAudioMuted } from '../src/audio-player';
+import { OtherAudioDebouncer } from '../src/audio-debounce';
 
 test('sound and fps settings normalize with defaults and bounds', () => {
   const d = normalizeSettings({});
@@ -12,14 +13,20 @@ test('sound and fps settings normalize with defaults and bounds', () => {
   assert.equal(d.voiceVolume, 90);
   assert.equal(d.bgmVolume, 70);
   assert.equal(d.pickupAudioRepeat, false);
+  assert.equal(d.muteWhenOtherAudio, false);
+  assert.equal(d.voiceMinInterval, 0);
   assert.equal(d.fpsLimit, 30);
 
-  const custom = normalizeSettings({ soundEnabled: false, soundVolume: 150, voiceVolume: -10, bgmVolume: 55, fpsLimit: 60 });
+  const custom = normalizeSettings({ soundEnabled: false, soundVolume: 150, voiceVolume: -10, bgmVolume: 55, muteWhenOtherAudio: true, voiceMinInterval: 45, fpsLimit: 60 });
   assert.equal(custom.soundEnabled, false);
   assert.equal(custom.soundVolume, 100);
   assert.equal(custom.voiceVolume, 0);
   assert.equal(custom.bgmVolume, 55);
+  assert.equal(custom.muteWhenOtherAudio, true);
+  assert.equal(custom.voiceMinInterval, 45);
   assert.equal(custom.fpsLimit, 60);
+  assert.equal(normalizeSettings({ voiceMinInterval: -5 }).voiceMinInterval, 0);
+  assert.equal(normalizeSettings({ voiceMinInterval: 999 }).voiceMinInterval, 300);
 
   assert.equal(normalizeSettings({ fpsLimit: 0 }).fpsLimit, 0);
   assert.equal(normalizeSettings({ fpsLimit: 20 }).fpsLimit, 20);
@@ -226,6 +233,7 @@ test('AudioPlayer lets active JP voice finish after action hold/idle while stopp
     if (ctxRef) ctxRef.state = 'closed';
     if (prevCtx === undefined) delete (globalThis as any).AudioContext;
     else (globalThis as any).AudioContext = prevCtx;
+    resetAudioRuntimeForTest();
   }
 });
 
@@ -304,5 +312,200 @@ test('pickupAudioRepeat controls once vs repeat and short pickup loops wait for 
     if (ctxRef) ctxRef.state = 'closed';
     if (prevCtx === undefined) delete (globalThis as any).AudioContext;
     else (globalThis as any).AudioContext = prevCtx;
+    resetAudioRuntimeForTest();
+  }
+});
+
+test('OtherAudioDebouncer attacks immediately and releases after consecutive silent polls', () => {
+  const debouncer = new OtherAudioDebouncer(3);
+  assert.equal(debouncer.state, false);
+  assert.equal(debouncer.push(false), false);
+  // Immediate attack
+  assert.equal(debouncer.push(true), true);
+  assert.equal(debouncer.state, true);
+  assert.equal(debouncer.push(true), false);
+  // Brief silence pauses must not release early
+  assert.equal(debouncer.push(false), false);
+  assert.equal(debouncer.push(false), false);
+  assert.equal(debouncer.state, true);
+  // Sound resumes -> streak resets
+  assert.equal(debouncer.push(true), false);
+  assert.equal(debouncer.push(false), false);
+  assert.equal(debouncer.push(false), false);
+  assert.equal(debouncer.state, true);
+  // 3rd consecutive silent poll releases
+  assert.equal(debouncer.push(false), true);
+  assert.equal(debouncer.state, false);
+  // Reset clears active state immediately
+  assert.equal(debouncer.push(true), true);
+  assert.equal(debouncer.reset(), true);
+  assert.equal(debouncer.state, false);
+  assert.equal(debouncer.reset(), false);
+});
+
+test('AudioPlayer enforces voiceMinInterval across players without blocking SFX/BGM', async () => {
+  let nowMs = 10_000;
+  resetAudioRuntimeForTest(() => nowMs);
+  const started: { clip: string; stopped: boolean }[] = [];
+  class FakeGain {
+    gain = { value: 1, setValueAtTime(v: number) { this.value = v; } };
+    connect() {}
+    disconnect() {}
+  }
+  class FakeSource {
+    buffer: any = null;
+    loop = false;
+    playbackRate = { value: 1 };
+    onended: (() => void) | null = null;
+    entry?: { clip: string; stopped: boolean };
+    connect() {}
+    disconnect() {}
+    start() {
+      this.entry = { clip: this.buffer?.clip || '', stopped: false };
+      started.push(this.entry);
+    }
+    stop() { if (this.entry) this.entry.stopped = true; }
+  }
+  let ctxRef: FakeAudioContext | undefined;
+  class FakeAudioContext {
+    state = 'running';
+    currentTime = 0;
+    destination = {};
+    constructor() { ctxRef = this; }
+    createGain() { return new FakeGain(); }
+    createBufferSource() { return new FakeSource(); }
+    async decodeAudioData(raw: ArrayBuffer) {
+      return { duration: 2.0, clip: new TextDecoder().decode(new Uint8Array(raw)) };
+    }
+    async resume() {}
+  }
+  const prevCtx = (globalThis as any).AudioContext;
+  (globalThis as any).AudioContext = FakeAudioContext;
+  try {
+    const loader = async (clip: string) => new TextEncoder().encode(clip).buffer as ArrayBuffer;
+    const p1 = new AudioPlayer(loader);
+    const p2 = new AudioPlayer(loader);
+    const s = normalizeSettings({ soundEnabled: true, voiceMinInterval: 15 });
+
+    // First voice + SFX both play immediately
+    p1.begin([
+      { time: 0, clip: 'SFX_Test_01.ogg', category: 'sfx' },
+      { time: 0.05, clip: 'voice/test_v1.ogg', category: 'voice' },
+    ], s, 'interact');
+    p1.update(0.1, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.deepEqual(started.map(x => x.clip), ['SFX_Test_01.ogg', 'voice/test_v1.ogg']);
+
+    // 5 seconds later (< 15s): voice on another player is skipped, SFX still plays
+    nowMs += 5_000;
+    p2.begin([
+      { time: 0, clip: 'SFX_Test_02.ogg', category: 'sfx' },
+      { time: 0.05, clip: 'voice/test_v2.ogg', category: 'voice' },
+    ], s, 'interact');
+    p2.update(0.1, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.deepEqual(started.map(x => x.clip), ['SFX_Test_01.ogg', 'voice/test_v1.ogg', 'SFX_Test_02.ogg']);
+
+    // 10 more seconds later (total 15s >= 15s): voice plays again!
+    nowMs += 10_000;
+    p2.begin([{ time: 0, clip: 'voice/test_v3.ogg', category: 'voice' }], s, 'interact');
+    p2.update(0.05, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.deepEqual(started.map(x => x.clip), ['SFX_Test_01.ogg', 'voice/test_v1.ogg', 'SFX_Test_02.ogg', 'voice/test_v3.ogg']);
+
+    p1.dispose();
+    p2.dispose();
+  } finally {
+    if (ctxRef) ctxRef.state = 'closed';
+    if (prevCtx === undefined) delete (globalThis as any).AudioContext;
+    else (globalThis as any).AudioContext = prevCtx;
+    resetAudioRuntimeForTest();
+  }
+});
+
+test('AudioPlayer mutes and restores audio when other apps play and muteWhenOtherAudio is enabled', async () => {
+  resetAudioRuntimeForTest();
+  const gains: any[] = [];
+  const started: { clip: string; stopped: boolean }[] = [];
+  class FakeGain {
+    gain = { value: 1, setValueAtTime(v: number) { this.value = v; } };
+    constructor() { gains.push(this); }
+    connect() {}
+    disconnect() {}
+  }
+  class FakeSource {
+    buffer: any = null;
+    loop = false;
+    playbackRate = { value: 1 };
+    onended: (() => void) | null = null;
+    entry?: { clip: string; stopped: boolean };
+    connect() {}
+    disconnect() {}
+    start() {
+      this.entry = { clip: this.buffer?.clip || '', stopped: false };
+      started.push(this.entry);
+    }
+    stop() { if (this.entry) this.entry.stopped = true; }
+  }
+  let ctxRef: FakeAudioContext | undefined;
+  class FakeAudioContext {
+    state = 'running';
+    currentTime = 0;
+    destination = {};
+    constructor() { ctxRef = this; }
+    createGain() { return new FakeGain(); }
+    createBufferSource() { return new FakeSource(); }
+    async decodeAudioData(raw: ArrayBuffer) {
+      return { duration: 3.0, clip: new TextDecoder().decode(new Uint8Array(raw)) };
+    }
+    async resume() {}
+  }
+  const prevCtx = (globalThis as any).AudioContext;
+  (globalThis as any).AudioContext = FakeAudioContext;
+  try {
+    const loader = async (clip: string) => new TextEncoder().encode(clip).buffer as ArrayBuffer;
+    const player = new AudioPlayer(loader);
+    const s = normalizeSettings({ soundEnabled: true, muteWhenOtherAudio: true });
+
+    player.begin([{ time: 0, clip: 'BGM_Test_Loop.ogg', loop: true, category: 'bgm' }], s, 'furniture');
+    player.update(0.05, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(started.length, 1);
+    assert.equal(started[0].stopped, false);
+    assert.equal(player.diagnostics().otherAudioMuted, false);
+
+    // Other app starts playing -> immediately stops active audio and sets master gain to 0
+    setExternalAudioMuted(true);
+    assert.equal(started[0].stopped, true);
+    assert.equal(gains[0].gain.value, 0);
+    assert.equal(player.diagnostics().otherAudioMuted, true);
+    assert.equal(player.diagnostics().enabled, true);
+
+    // While externally muted, update must NOT restart the loop
+    player.update(0.2, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(started.length, 1);
+
+    // Other app stops playing -> master gain restores and loop resumes automatically
+    setExternalAudioMuted(false);
+    assert.equal(gains[0].gain.value, 1);
+    assert.equal(player.diagnostics().otherAudioMuted, false);
+    player.update(0.3, 1, false, s);
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(started.length, 2);
+
+    // When muteWhenOtherAudio is false, external audio does NOT mute the player
+    const sOff = normalizeSettings({ soundEnabled: true, muteWhenOtherAudio: false });
+    player.syncSettings(sOff);
+    setExternalAudioMuted(true);
+    assert.equal(player.diagnostics().otherAudioMuted, false);
+    assert.equal(gains[0].gain.value, 1);
+
+    player.dispose();
+  } finally {
+    if (ctxRef) ctxRef.state = 'closed';
+    if (prevCtx === undefined) delete (globalThis as any).AudioContext;
+    else (globalThis as any).AudioContext = prevCtx;
+    resetAudioRuntimeForTest();
   }
 });

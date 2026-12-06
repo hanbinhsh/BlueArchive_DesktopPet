@@ -14,6 +14,7 @@ import {defaultProfile,normalizeProfile,pickEntry,stepError,type ActionEntry,typ
 import {startupStatus,setStartup,relocateStartup,startupAppId} from './startup';
 import {RangeEditor} from './range-editor';
 import {installWheelForwarding} from './wheel-forwarder';
+import {OtherAudioMonitor} from './audio-monitor';
 import { defaults, normalizeSettings, clampSize, viewportBounds, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture, type FurnitureCatalogItem } from './shared';
 
 const isolatedData=process.env.BA_TEST_DATA?path.resolve(process.env.BA_TEST_DATA):!app.isPackaged?path.join(app.getAppPath(),'.dev-profile'):undefined;
@@ -137,13 +138,31 @@ let playbackToken=0,sequence:{entry:ActionEntry;index:number;returnFurnitureId?:
 let durations:Record<string,number>={},lastRandom:Record<string,string>={};
 let rangeEditor:RangeEditor;
 let popupMenu:PopupMenu;
+let audioMonitor:OtherAudioMonitor|undefined;
+let otherAudioMuted=false;
 let quitting=false,cleanedUp=false,editorDirty=false;
 let ticker:NodeJS.Timeout|undefined,metricsTimer:NodeJS.Timeout|undefined;
 app.setAppUserModelId(startupAppId);
 const windowAlive=()=>!!win&&!win.isDestroyed()&&!win.webContents.isDestroyed();
+const isOtherAudioMuting=()=>settings.soundEnabled&&settings.muteWhenOtherAudio&&otherAudioMuted;
+function applyExternalAudioMute(notifyPanel=true){
+ const muted=isOtherAudioMuting();
+ if(!quitting&&windowAlive()){
+  win.webContents.setAudioMuted(muted);
+  win.webContents.send('pet:other-audio',muted);
+ }
+ if(furnitureVideo&&!furnitureVideo.isDestroyed()){
+  furnitureVideo.webContents.setAudioMuted(!settings.soundEnabled||settings.bgmVolume===0||muted);
+ }
+ if(notifyPanel)updatePanel();
+}
+function syncAudioMonitor(){
+ audioMonitor?.setEnabled(!quitting&&!suspended&&settings.soundEnabled&&settings.muteWhenOtherAudio);
+}
 function cleanup(){
  if(cleanedUp)return;cleanedUp=true;
  clearInterval(ticker);clearInterval(metricsTimer);clearTimeout(saveTimer);
+ audioMonitor?.dispose();
  if(windowAlive()){const b=win.getBounds();windowPrefs().position={x:b.x,y:b.y};}
  walk=null;dragOrigin=null;sequence=undefined;rangeEditor?.close();popupMenu?.close();
  if(configPath)saveNow();if(tray&&!tray.isDestroyed())tray.destroy();
@@ -196,7 +215,7 @@ function openFurnitureVideo(entry: EmptyFurnitureRecord) {
   furnitureVideo.on('closed', () => { furnitureVideo = null; playingFurnitureVideo = undefined; });
  }
  furnitureVideo.setTitle(entry.name);
- furnitureVideo.webContents.setAudioMuted(!settings.soundEnabled || settings.bgmVolume === 0);
+ furnitureVideo.webContents.setAudioMuted(!settings.soundEnabled || settings.bgmVolume === 0 || isOtherAudioMuting());
  furnitureVideo.show();
  const player = furnitureVideo, url = pathToFileURL(file).href;
  if (playingFurnitureVideo === url) return;
@@ -280,7 +299,7 @@ function stopWalk() {
 }
 function pauseAutomatic() { stopWalk(); deferAutomatic(); }
 function panelState(): PanelState {
-  return { cafes, ready: activity !== 'loading' && !failed, settings, character, voices: currentVoices(), furniture, error: loadError,playback,durations,startup:startupStatus(),range:rangeEditor?.active?{radius:rangeEditor.radius,actual:rangeEditor.actual}:undefined, furnitureCatalog: furnitureCatalogCache, characters: costumes.map(c => {
+  return { cafes, ready: activity !== 'loading' && !failed, settings, otherAudioMuted: isOtherAudioMuting(), character, voices: currentVoices(), furniture, error: loadError,playback,durations,startup:startupStatus(),range:rangeEditor?.active?{radius:rangeEditor.radius,actual:rangeEditor.actual}:undefined, furnitureCatalog: furnitureCatalogCache, characters: costumes.map(c => {
     const thumbnail = `ba-thumbnail://character/${encodeURIComponent(c.directory)}`;
     const meta = characterMeta(c.directory);
     return { id: c.directory, name: c.name, ...(c.aliases?.length ? { aliases: c.aliases } : {}), modelKind: c.modelKind, school: meta.school, club: meta.club, tags: meta.tags, thumbnail };
@@ -621,6 +640,8 @@ else {
     });
     win = new BrowserWindow({ ...sizeOf(), frame: false, transparent: true, resizable: false, maximizable: false, hasShadow: false, skipTaskbar: true, alwaysOnTop: settings.alwaysOnTop, show: false, backgroundColor: '#00000000', webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: true } });
     installWheelForwarding(win,()=>settings.wheelPassThrough&&!dragOrigin,()=>{if(windowAlive())applyHit(true);});
+    audioMonitor = new OtherAudioMonitor(active => { otherAudioMuted = active; applyExternalAudioMute(true); });
+    syncAudioMonitor();
     win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
     win.webContents.on('will-navigate', event => event.preventDefault());
     const pixels = Buffer.alloc(24 * 24 * 4);
@@ -640,7 +661,7 @@ else {
      const nextBonds={...(cafes.bonds||{}),[actor]:(cafes.bonds?.[actor]||0)+1};
      cafes={...cafes,bonds:nextBonds};persist();updatePanel();return nextBonds[actor];
     });
-    ipcMain.handle('cafe:init',e=>{if(!trusted(e)||!activeCafe())throw Error('布局未启用');return {layout:activeCafe(),view:cafeView(),catalog:furnitureCatalogCache,settings};});
+    ipcMain.handle('cafe:init',e=>{if(!trusted(e)||!activeCafe())throw Error('布局未启用');return {layout:activeCafe(),view:cafeView(),catalog:furnitureCatalogCache,settings,otherAudioMuted:isOtherAudioMuting()};});
     ipcMain.handle('cafe:audio',(e,actor,clip)=>{if(!trusted(e)||!costumeDirectories.has(actor))return null;const cur=activeCafe();if(!cur)return null;if(cur.mode!=='visit'&&!cur.items.some(i=>i.actor===actor)&&!cur.multiCast?.some(m=>m.actor===actor))return null;return audioAsset(clip,actor);});
     ipcMain.on('panel:dirty',(e,value)=>{if(panelTrusted(e)&&typeof value==='boolean')editorDirty=value;});
     ipcMain.handle('panel:state', e => { if (!panelTrusted(e)) throw new Error('Invalid sender'); return panelState(); });
@@ -745,14 +766,15 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','cafeAutoExpandView','cafeShowRawStage','theme','wheelPassThrough','outline','outlineStyle','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeLightColor','cafeTimeMode','cafeCycleMinutes','lightAzimuth','lightElevation','shadowOpacity','cafeUnlimitedVisitors','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','smoothTransition','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','cafeAutoExpandView','cafeShowRawStage','theme','wheelPassThrough','outline','outlineStyle','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeLightColor','cafeTimeMode','cafeCycleMinutes','lightAzimuth','lightElevation','shadowOpacity','cafeUnlimitedVisitors','furnitureClickMode','rememberLastScene','soundEnabled','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','muteWhenOtherAudio','voiceMinInterval','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','smoothTransition','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldWin=sizeOf(),oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
         const newWin=sizeOf();
         if(newWin.width!==oldWin.width||newWin.height!==oldWin.height){
           if(windowAlive()){const b=win.getBounds();settings.position={x:Math.round(b.x+(oldWin.width-newWin.width)/2),y:Math.round(b.y+(oldWin.height-newWin.height)/2)};}
           recover();
         }else if(oldOffscreen!==settings.allowOffscreen)recover();
-        if (furnitureVideo && !furnitureVideo.isDestroyed()) furnitureVideo.webContents.setAudioMuted(!settings.soundEnabled || settings.bgmVolume === 0);
+        syncAudioMonitor();
+        applyExternalAudioMute(false);
         if (Object.hasOwn(patch, 'alwaysOnTop')) win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');
         persist();deferAutomatic();broadcast();
         const menuKeys=['alwaysOnTop','outline','furnitureOutline','eyeFollow','randomIdle','roaming','soundEnabled','allowOffscreen','wheelPassThrough','contextMenu','theme','rememberLastScene','furnitureClickMode'];
@@ -807,7 +829,7 @@ else {
       const action = character?.furniture?.find(entry => entry.id === furniture?.clickAction);
       if (action) playEntry({id:'furniture-click',name:action.name,steps:[{kind:'furniture',id:action.id,mode:'count',value:1,gap:0}]}, furniture.id);
     });
-    ipcMain.handle('pet:init', e => { if (!trusted(e)) throw new Error('Invalid sender'); return { settings, character, furniture, error: loadError }; });
+    ipcMain.handle('pet:init', e => { if (!trusted(e)) throw new Error('Invalid sender'); return { settings, character, furniture, error: loadError, otherAudioMuted: isOtherAudioMuting() }; });
     ipcMain.on('pet:hit', (e, value) => { if (trusted(e) && typeof value === 'boolean') { hit = value; if (hit) pauseAutomatic(); applyHit(); } });
     ipcMain.on('pet:drag', (e, active) => {
       if (!trusted(e) || typeof active !== 'boolean') return;
@@ -887,8 +909,8 @@ else {
     screen.on('display-added', () => {rangeEditor.close();recover(false,true);});
     screen.on('display-removed', () => {rangeEditor.close();recover(false,true);});
     screen.on('display-metrics-changed', () => {rangeEditor.close();recover(false,true);});
-    powerMonitor.on('suspend', () => { if(quitting||!windowAlive())return;suspended = true; pauseAutomatic();win.webContents.send('pet:visibility',false); });
-    powerMonitor.on('resume', () => { if(quitting||!windowAlive())return;suspended = false; recover(); win.webContents.send('pet:visibility', win.isVisible()); });
+    powerMonitor.on('suspend', () => { if(quitting||!windowAlive())return;suspended = true; syncAudioMonitor(); pauseAutomatic();win.webContents.send('pet:visibility',false); });
+    powerMonitor.on('resume', () => { if(quitting||!windowAlive())return;suspended = false; syncAudioMonitor(); recover(); win.webContents.send('pet:visibility', win.isVisible()); });
     win.once('ready-to-show', () => setVisible(true));
     win.webContents.on('render-process-gone', (_event, details) => { if(quitting||!windowAlive())return;failed = true; console.error('Renderer stopped', details); void dialog.showMessageBox({ type: 'error', message: '桌宠渲染进程已停止，请退出后重新启动。系统托盘仍可退出。' }); });
     void win.loadFile(path.join(__dirname, cafes.active?'cafe-desktop.html':'index.html'));

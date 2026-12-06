@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { canTriggerVoice } from './audio-player';
 import { SceneView } from './scene-view';
 import { cell, type CafeApi, type CafeItem, type CafeLayout } from './cafe-layout';
 import { bondRankFromPats } from './cafe-comfort';
@@ -1040,9 +1041,12 @@ export class CafeVisitors {
     v.yaw = Math.atan2(-dir.x, -dir.z);
     v.object.rotation.y = v.yaw;
     if (v.view) {
-      this.stopOtherVoices(v);
-      this.globalVoiceCooldown = Math.max(this.globalVoiceCooldown, 5.0);
-      const s = this.visitorSettings(v.actor, undefined, true);
+      const allowVoice = canTriggerVoice(this.host.settings.voiceMinInterval);
+      if (allowVoice) {
+        this.stopOtherVoices(v);
+        this.globalVoiceCooldown = Math.max(this.globalVoiceCooldown, 5.0, this.host.settings.voiceMinInterval || 0);
+      }
+      const s = this.visitorSettings(v.actor, undefined, allowVoice);
       const clip = v.view.actions.has('interact') ? 'interact' : 'idle';
       v.view.play(clip, s, false, 1);
     }
@@ -1259,10 +1263,10 @@ export class CafeVisitors {
     v.yaw = spot.faceYaw;
     v.object.rotation.y = v.yaw;
     const isPlayerManual = this.isFieldManual() && v === this.controlledVisitor();
-    const canSpeak = isPlayerManual || (!this.hasActiveVoice() && this.globalVoiceCooldown <= 0);
+    const canSpeak = canTriggerVoice(this.host.settings.voiceMinInterval) && (isPlayerManual || (!this.hasActiveVoice() && this.globalVoiceCooldown <= 0));
     if (v.view) {
-      if (isPlayerManual) this.stopOtherVoices(v);
-      if (canSpeak) this.globalVoiceCooldown = Math.max(this.globalVoiceCooldown, isPlayerManual ? 5.5 : (7.5 + Math.random() * 5.0));
+      if (isPlayerManual && canSpeak) this.stopOtherVoices(v);
+      if (canSpeak) this.globalVoiceCooldown = Math.max(this.globalVoiceCooldown, this.host.settings.voiceMinInterval || 0, isPlayerManual ? 5.5 : (7.5 + Math.random() * 5.0));
       const clip = v.view.actions.has(spot.action) ? spot.action : (v.view.actions.has('interact') ? 'interact' : 'idle');
       v.view.play(clip, this.visitorSettings(v.actor, undefined, canSpeak), false, 1);
     }
