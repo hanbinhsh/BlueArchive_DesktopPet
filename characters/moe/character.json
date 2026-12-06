@@ -314,7 +314,19 @@
       "yaw": 0.47123889803846897,
       "sourceTimeline": "my_military_01_moe_chair",
       "sourceGroup": "RequiredTrack_20018",
-      "sourceStudentTrack": "20018"
+      "sourceStudentTrack": "20018",
+      "audio": [
+        {
+          "time": 0.0,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.122,
+          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

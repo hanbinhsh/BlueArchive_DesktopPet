@@ -167,7 +167,19 @@
       "yaw": 0.785398,
       "sourceTimeline": "my_defaultroom_table",
       "sourceGroup": "RequiredTrack_20012",
-      "sourceStudentTrack": "20012"
+      "sourceStudentTrack": "20012",
+      "audio": [
+        {
+          "time": 8.117,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 9.367,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

@@ -452,7 +452,24 @@
           "tile": 704
         }
       ],
-      "yaw": 1.8849555921538759
+      "yaw": 1.8849555921538759,
+      "audio": [
+        {
+          "time": 8.467,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 12.633,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 20.5,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

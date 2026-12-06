@@ -565,7 +565,19 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event069_hammock",
       "sourceGroup": "RequiredTrack_10097",
-      "sourceStudentTrack": "10097"
+      "sourceStudentTrack": "10097",
+      "audio": [
+        {
+          "time": 9.333,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 11.133,
+          "clip": "SFX_Emoticon_Motion_Chat.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

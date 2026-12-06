@@ -456,7 +456,14 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event078_mirror",
       "sourceGroup": "RequiredTrack_10116",
-      "sourceStudentTrack": "10116"
+      "sourceStudentTrack": "10116",
+      "audio": [
+        {
+          "time": 38.8,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "framing": {

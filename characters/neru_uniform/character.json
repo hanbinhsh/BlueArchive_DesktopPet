@@ -938,7 +938,14 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_millenniumlounge_01_escalator_01",
       "sourceGroup": "RequiredTrack_10111",
-      "sourceStudentTrack": "10111"
+      "sourceStudentTrack": "10111",
+      "audio": [
+        {
+          "time": 15.267,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

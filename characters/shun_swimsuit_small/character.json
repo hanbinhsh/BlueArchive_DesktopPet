@@ -731,7 +731,24 @@
       "yaw": 5.497787143782138,
       "sourceTimeline": "my_event093_dioramapool",
       "sourceGroup": "RequiredTrack_10143",
-      "sourceStudentTrack": "10144_1"
+      "sourceStudentTrack": "10144_1",
+      "audio": [
+        {
+          "time": 0.033,
+          "clip": "SFX_Emoticon_Motion_Surprise.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 0.7,
+          "clip": "SFX_Emoticon_Motion_Shy.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 3.7,
+          "clip": "SFX_Emoticon_Motion_Shy.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ]
 }

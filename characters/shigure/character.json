@@ -521,7 +521,19 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_seahouse_01_table_04",
       "sourceGroup": "RequiredTrack_10055",
-      "sourceStudentTrack": "10055"
+      "sourceStudentTrack": "10055",
+      "audio": [
+        {
+          "time": 4.0,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 4.6,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

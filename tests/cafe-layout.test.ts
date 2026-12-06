@@ -1253,4 +1253,23 @@ test('Manami hides holstered CH0339_Weapon02 in Cafe Idle/Walk/Reaction and Mana
     ranaGlb.materials.some(m => m.extras?.BA_cafeParticle?.clip?.startsWith('CH0322_Formation_Pickup--')),
     'rana must have CH0322_Formation_Pickup FX attached',
   );
+
+  // 5. Remaining recovered furniture & character FX (saberstand, simplekitchen turbo, wall04 rain trails, divingpool blue filter, ramentable steam)
+  const particleSources = (rel: string) => {
+    const buf = fs.readFileSync(path.join(root, rel));
+    const g = JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString('utf8')) as {
+      materials: Array<{ extras?: { BA_cafeParticle?: { sourceName?: string } } }>;
+    };
+    return g.materials.map(m => m.extras?.BA_cafeParticle?.sourceName).filter((v): v is string => !!v);
+  };
+  const saber = particleSources('characters/makoto_swimsuit/f211309_0.glb');
+  assert.ok(saber.some(s => s.endsWith('/Sword_Smear')) && saber.some(s => s.endsWith('/Sword_Slash_01')), 'makoto_swimsuit saberstand must include sword slash & smear FX');
+  const turbo = particleSources('characters/himari_battle/f210392_0.glb');
+  assert.ok(turbo.some(s => s.endsWith('/Booster_Fire_01')) && turbo.some(s => s.endsWith('/FireParticle_02')), 'himari_battle simplekitchen must include turbo fire FX');
+  for (const wallRel of ['characters/misaki/f1108_0.glb', 'characters/saori/f1108_0.glb', 'furniture/models/f1108.glb']) {
+    const wall = particleSources(wallRel);
+    assert.ok(wall.some(s => s.endsWith('/Rain_Trail_01')) && wall.some(s => s.endsWith('/Rain_Trail_07')), `${wallRel} must include Rain_Trail_01..07`);
+  }
+  assert.ok(particleSources('furniture/models/f211314.glb').some(s => s.endsWith('/multilight_01_Blue_Filter')), 'divingpool must include Blue_Filter FX');
+  assert.ok(particleSources('furniture/models/f210388.glb').some(s => s.endsWith('/smoke_circle_1')), 'ramentable must include smoke_circle_1 FX');
 });

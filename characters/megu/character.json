@@ -625,7 +625,19 @@
       "yaw": 3.926991,
       "sourceTimeline": "my_hotsprings_01_woodenbathtub",
       "sourceGroup": "OnlyTrack_10060",
-      "sourceStudentTrack": "10060"
+      "sourceStudentTrack": "10060",
+      "audio": [
+        {
+          "time": 12.433,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 14.133,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

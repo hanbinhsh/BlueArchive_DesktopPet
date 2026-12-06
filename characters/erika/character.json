@@ -369,7 +369,29 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event091_accstand",
       "sourceGroup": "RequiredTrack_20058",
-      "sourceStudentTrack": "20058"
+      "sourceStudentTrack": "20058",
+      "audio": [
+        {
+          "time": 10.867,
+          "clip": "SFX_Emoticon_Motion_Exclaim.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 16.367,
+          "clip": "SFX_Emoticon_Motion_Exclaim.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 21.767,
+          "clip": "SFX_Emoticon_Motion_Exclaim.ogg",
+          "volume": 0.7
+        },
+        {
+          "time": 25.367,
+          "clip": "SFX_Emoticon_Motion_Twinkle.ogg",
+          "volume": 0.7
+        }
+      ]
     }
   ],
   "audio": {

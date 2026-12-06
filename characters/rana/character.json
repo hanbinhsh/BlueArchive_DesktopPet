@@ -271,5 +271,141 @@
       "sourceGroup": "RequiredTrack_26017",
       "sourceStudentTrack": "26017"
     }
-  ]
+  ],
+  "audio": {
+    "interact": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0322_cafe_monolog_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_cafe_monolog_1.ogg",
+          "voice/ch0322_cafe_monolog_2.ogg",
+          "voice/ch0322_cafe_monolog_3.ogg",
+          "voice/ch0322_cafe_monolog_4.ogg",
+          "voice/ch0322_cafe_monolog_5.ogg"
+        ]
+      }
+    ],
+    "pickup": [
+      {
+        "time": 0.0,
+        "clip": "SFX_Common_Cloth_01.ogg",
+        "volume": 0.6
+      },
+      {
+        "time": 0.08,
+        "clip": "voice/ch0322_formation_select.ogg",
+        "volume": 0.95,
+        "category": "voice"
+      }
+    ],
+    "formation_idle": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0322_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_formation_in_1.ogg",
+          "voice/ch0322_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "formation_random": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0322_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_formation_in_1.ogg",
+          "voice/ch0322_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "tactical_start": [
+      {
+        "time": 0.1,
+        "clip": "voice/ch0322_formation_in_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_formation_in_1.ogg",
+          "voice/ch0322_formation_in_2.ogg"
+        ]
+      }
+    ],
+    "cutin_1": [
+      {
+        "time": 0.05,
+        "clip": "SFX_CH0322_Cutin.ogg",
+        "volume": 0.75
+      },
+      {
+        "time": 0.15,
+        "clip": "voice/ch0322_exskill_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_exskill_1.ogg",
+          "voice/ch0322_exskill_2.ogg",
+          "voice/ch0322_exskill_3.ogg"
+        ]
+      }
+    ],
+    "cutin_2": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0322_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_exskill_level_1.ogg",
+          "voice/ch0322_exskill_level_2.ogg",
+          "voice/ch0322_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "cutin_3": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0322_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_exskill_level_1.ogg",
+          "voice/ch0322_exskill_level_2.ogg",
+          "voice/ch0322_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "cutin_4": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0322_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_exskill_level_1.ogg",
+          "voice/ch0322_exskill_level_2.ogg",
+          "voice/ch0322_exskill_level_3.ogg"
+        ]
+      }
+    ],
+    "cutin_5": [
+      {
+        "time": 0.15,
+        "clip": "voice/ch0322_exskill_level_1.ogg",
+        "volume": 0.95,
+        "category": "voice",
+        "variants": [
+          "voice/ch0322_exskill_level_1.ogg",
+          "voice/ch0322_exskill_level_2.ogg",
+          "voice/ch0322_exskill_level_3.ogg"
+        ]
+      }
+    ]
+  }
 }
