@@ -16,17 +16,18 @@ from glb import load
 R = pathlib.Path(__file__).resolve().parents[1]
 W = R / '.assets'
 sel = W / 'selected'
+r98_sel = W / 'r98' / 'selected'
 dest = W / 'char-action-fx'
 dest.mkdir(exist_ok=True)
 
 cab_index = json.loads((W / 'cab-index.json').read_text(encoding='utf8'))['cabs']
 
 # Shared tiny shader bundles only — resolve_cached() loads any extra CAB lazily on demand!
+ALL_SELECTED = list(sel.glob('*.bundle')) + (list(r98_sel.glob('*.bundle')) if r98_sel.exists() else [])
 SHARED_BUNDLES = [
-    str(p) for p in sel.glob('*.bundle')
+    str(p) for p in ALL_SELECTED
     if 'shader' in p.name.lower()
 ]
-ALL_SELECTED = list(sel.glob('*.bundle'))
 print(f'Shared shader bundles: {len(SHARED_BUNDLES)}', flush=True)
 
 # Actions to SKIP (combat / camera cutin / projectiles / death)
@@ -67,8 +68,8 @@ def char_code_prefixes(cid, manifest):
     prefixes = set()
     for clip in [manifest['animations']['idle'], manifest['animations']['interact']] + [a['clip'] for a in manifest.get('actions', [])[:6]]:
         base = clip.split('--')[0]
-        # Match CH0251, CH0355_01, Aru_Newyear, Hina_Original, Zunko_Original, etc.
-        m = re.match(r'^((?:CH|NP)\d{4}(?:_\d{2})?|[A-Za-z]+_(?:Original|Newyear|Swimsuit|Dress|Maid|Bunny|Gym|Track|Christmas|Onsen|Sport|Idol|Camp|Band|Pajama|Qipao|Uniform|Riding|Cheerleader|Winter|Casual|Guide|Racing|Magical|Battle|Combat|Armor|Small|Terror|School)[A-Za-z0-9_]*)_', base, re.I)
+        # Match CH0251, CH0355_01, Aru_Newyear, Hina_Original, Reizyo_Original, Zunko_Original, etc.
+        m = re.match(r'^((?:CH|NP)\d{4}(?:_\d{2})?|[A-Za-z]+_(?:Original|Newyear|Swimsuit|Dress|Maid|Bunny|Gym|Track|Christmas|Onsen|Sport|Idol|Camp|Band|Pajama|Qipao|Uniform|Riding|Cheerleader|Winter|Casual|Guide|Racing|Magical|Battle|Combat|Armor|Small|Terror|School))_', base, re.I)
         if m:
             code = m.group(1).lower()
             prefixes.add(code)

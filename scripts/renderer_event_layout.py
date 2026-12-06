@@ -37,6 +37,10 @@ LAYOUTS={
     # leaving both bodies visible and z-fighting.
     'fubuki_swimsuit':{3:'CH0261_Body01',4:'CH0261_Body02'},
     'shun_swimsuit_small':{3:'CH0355_02_Face01_Mesh',4:'CH0355_02_Face02_Mesh'},
+    # CH0339 Cafe clips address CH0339_Weapon02 (holstered sidearm) at prefab
+    # child index 3 (bone_root is child 0). Enumerating renderers alone shifted
+    # index 3 onto CH0339_Weapon_magazine, leaving her gun visible in Cafe Idle/Walk/Reaction.
+    'manami':{3:'CH0339_Weapon02'},
 }
 def renderer_event_layout(character,names):
     result=list(names)

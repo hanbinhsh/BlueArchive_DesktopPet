@@ -1173,3 +1173,51 @@ test('pickup FX clears on drop, all presets have walking visitors, head-on walke
     }
   }
 });
+
+test('Manami hides holstered CH0339_Weapon02 in Cafe Idle/Walk/Reaction and Manami/Urara/Reijo/Original students have Pickup & Cafe_Reaction FX attached', () => {
+  const root = path.resolve(__dirname, '..');
+  const readGlb = (rel: string) => {
+    const buf = fs.readFileSync(path.join(root, rel));
+    return JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString('utf8')) as {
+      nodes: Array<{name?: string}>;
+      materials: Array<{extras?: {BA_cafeParticle?: {clip?: string}}}>;
+      scenes: Array<{extras?: {BA_pet_visibility?: {clips?: Record<string, Array<{node: number; keys: Array<[number, boolean]>}>>}}}>;
+    };
+  };
+
+  // 1. Manami Cafe_Idle / Cafe_Walk / Cafe_Reaction hide CH0339_Weapon02 (prefab child 3), NOT CH0339_Weapon_magazine
+  const manami = readGlb('characters/manami/model.glb');
+  const clips = manami.scenes[0].extras?.BA_pet_visibility?.clips || {};
+  for (const prefix of ['CH0339_Cafe_Idle', 'CH0339_Cafe_Walk', 'CH0339_Cafe_Reaction']) {
+    const entry = Object.entries(clips).find(([k]) => k.startsWith(prefix + '--'));
+    assert.ok(entry, `Manami must have visibility track for ${prefix}`);
+    const hiddenNames = entry![1].filter(t => t.keys.some(([, v]) => v === false)).map(t => manami.nodes[t.node]?.name);
+    assert.ok(hiddenNames.includes('CH0339_Weapon02'), `Manami ${prefix} must hide CH0339_Weapon02, got ${hiddenNames}`);
+    assert.ok(!hiddenNames.includes('CH0339_Weapon_magazine'), `Manami ${prefix} must not mis-target CH0339_Weapon_magazine`);
+  }
+
+  // 2. Manami, Urara, Reijo, and previously missed *_Original students have Pickup / Cafe_Reaction BA_cafeParticle FX attached
+  const requiredFx: Array<[string, string[]]> = [
+    ['manami', ['CH0339_Formation_Pickup', 'CH0339_Cafe_Reaction']],
+    ['urara', ['CH0340_Formation_Pickup', 'CH0340_Cafe_Reaction']],
+    ['reijo', ['Reizyo_Original_Formation_Pickup', 'Reizyo_Original_Cafe_Reaction']],
+    ['mari', ['Mari_Original_Formation_Pickup']],
+    ['miyako', ['Miyako_Original_Formation_Pickup']],
+    ['kirara', ['Kirara_Original_Formation_Pickup', 'Kirara_Original_Cafe_Reaction']],
+    ['ibuki', ['Ibuki_Original_Formation_Pickup']],
+    ['shigure', ['Shigure_Original_Formation_Pickup']],
+    ['momiji', ['Momiji_Original_Formation_Pickup']],
+    ['moe', ['Moe_Original_Formation_Pickup']],
+  ];
+  for (const [cid, expectedClips] of requiredFx) {
+    const gltf = readGlb(`characters/${cid}/model.glb`);
+    const attached = new Set(
+      (gltf.materials || [])
+        .map(m => m.extras?.BA_cafeParticle?.clip?.split('--')[0])
+        .filter((v): v is string => !!v)
+    );
+    for (const clipPrefix of expectedClips) {
+      assert.ok(attached.has(clipPrefix), `${cid} must have BA_cafeParticle FX attached for ${clipPrefix}`);
+    }
+  }
+});
