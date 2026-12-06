@@ -109,7 +109,8 @@ try{
   }
   await window.panel.command('cafe-save',l);return l;
  });
- await panel.locator('[data-page="general"]').click();
+ await panel.locator('[data-page="appearance"]').click();
+ await panel.locator('#settings-tab-general').click();
  const show=id=>panel.evaluate(id=>window.panel.command('cafe-show',id),id);
  await show(fixture.id);await pet.waitForURL('**/cafe-desktop.html');await ready(pet);
  const diag=()=>pet.evaluate(()=>window.petDiagnostics);
