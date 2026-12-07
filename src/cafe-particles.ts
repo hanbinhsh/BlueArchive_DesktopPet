@@ -19,7 +19,7 @@ export function unityCurve(c:any,t:number,random=.5):number{
    return (2*u*u*u-3*u*u+1)*a.value+(u*u*u-2*u*u+u)*d*a.outSlope+(-2*u*u*u+3*u*u)*b.value+(u*u*u-u*u)*d*b.inSlope;
   }return keys.at(-1).value;
  };
- switch(c.minMaxState){case 1:return c.scalar*evalCurve(c.maxCurve);case 2:return THREE.MathUtils.lerp(c.minScalar*evalCurve(c.minCurve),c.scalar*evalCurve(c.maxCurve),random);case 3:return THREE.MathUtils.lerp(c.minScalar,c.scalar,random);default:return c.scalar??0;}
+ switch(c.minMaxState){case 1:return c.scalar*evalCurve(c.maxCurve);case 2:return c.scalar*THREE.MathUtils.lerp(evalCurve(c.minCurve),evalCurve(c.maxCurve),random);case 3:return THREE.MathUtils.lerp(c.minScalar,c.scalar,random);default:return c.scalar??0;}
 }
 // Stable per-property samples make seeking, pause and playback-speed changes
 // reproducible. This is not a claim to reproduce Unity's private RNG bitwise.
@@ -78,7 +78,7 @@ function maxCurveValue(c:any):number{
  const curveMax=(v:any)=>Math.max(...(v?.m_Curve||[{value:1}]).map((k:{value:number})=>k.value));
  switch(c.minMaxState){
   case 1:return (c.scalar??0)*curveMax(c.maxCurve);
-  case 2:return Math.max((c.minScalar??0)*curveMax(c.minCurve),(c.scalar??0)*curveMax(c.maxCurve));
+  case 2:return (c.scalar??0)*Math.max(curveMax(c.minCurve),curveMax(c.maxCurve));
   case 3:return Math.max(c.minScalar??0,c.scalar??0);
   default:return c.scalar??0;
  }

@@ -1388,3 +1388,31 @@ test('findMouthMaterial prefers a material with an active texture map over an un
   other.dispose();
   tex.dispose();
 });
+
+test('Tea Party table interactive variants restore built-in teacup steam and keep FX_01 active on Nagisa solo', () => {
+  const repoRoot = path.resolve(__dirname, '..');
+  const loadDoc = (rel: string) => {
+    const raw = fs.readFileSync(path.join(repoRoot, rel));
+    const jl = raw.readUInt32LE(12);
+    return JSON.parse(raw.subarray(20, 20 + jl).toString('utf8')) as {
+      nodes: Array<{ name?: string; children?: number[] }>;
+      scenes?: Array<{ extras?: { BA_pet_visibility?: { defaults?: Record<string, boolean> } } }>;
+    };
+  };
+  const nagSolo = loadDoc('characters/nagisa/f207312_0.glb');
+  const fx01Cup = nagSolo.nodes.find(n => n.name === 'furniture_10_Smoke (2)');
+  assert.ok(fx01Cup?.children?.some(i => nagSolo.nodes[i].name?.startsWith('teacup_steam_patch_')), 'nagisa/f207312_0 must attach FX_01 teacup steam');
+  const fx01Idx = nagSolo.nodes.findIndex(n => n.name === 'furniture_9_FX_my_event15_teapartytable_Tea_02');
+  const fx02Idx = nagSolo.nodes.findIndex(n => n.name === 'furniture_12_FX_my_event15_teapartytable_Tea_02_0');
+  const visDefaults = nagSolo.scenes?.[0]?.extras?.BA_pet_visibility?.defaults || {};
+  assert.notEqual(visDefaults[String(fx01Idx)], false, 'FX_01 Tea_02 must remain visible in Nagisa solo');
+  assert.equal(visDefaults[String(fx02Idx)], false, 'FX_02 Tea_02_0 should be muted in favor of Smoke_01 in Nagisa solo');
+
+  for (const rel of ['characters/nagisa/f207312_multi3.glb', 'characters/mika/f207312_0.glb', 'characters/seia/f207312_0.glb']) {
+    const doc = loadDoc(rel);
+    for (const cupName of ['furniture_10_Smoke (2)', 'furniture_13_Smoke (2)_0']) {
+      const cup = doc.nodes.find(n => n.name === cupName);
+      assert.ok(cup?.children?.some(i => doc.nodes[i].name?.startsWith('teacup_steam_patch_')), `${rel} must attach steam to ${cupName}`);
+    }
+  }
+});

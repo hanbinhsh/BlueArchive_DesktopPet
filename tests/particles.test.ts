@@ -12,6 +12,9 @@ test('ring buffers preserve a water surface past its six second particle lifetim
 test('two-constant and two-curve samples preserve a particle-specific random factor',()=>{
  assert.equal(unityCurve({minMaxState:3,minScalar:2,scalar:6},0,.25),3);
  const keys=(value:number)=>({m_Curve:[{time:0,value,outSlope:0},{time:1,value,inSlope:0}]});
+ // In Unity MinMaxCurve TwoCurves mode (minMaxState=2), scalar is the sole curveMultiplier
+ // for both minCurve and maxCurve; minScalar is a stale leftover from TwoConstants mode.
+ assert.equal(unityCurve({minMaxState:2,minScalar:-5,scalar:0.1,minCurve:keys(-1),maxCurve:keys(1)},.7,.25),-0.05);
  assert.equal(unityCurve({minMaxState:2,minScalar:1,scalar:1,minCurve:keys(2),maxCurve:keys(6)},.7,.25),3);
  assert.equal(particleRandom(51,'size'),particleRandom(51,'size'));assert.notEqual(particleRandom(51,'size'),particleRandom(51,'lifetime'));
 });
