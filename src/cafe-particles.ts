@@ -105,6 +105,19 @@ export function particleLoopWaves(spec:any,siblingCount=1){
  return {waves,period:cyclePeriod,offsets};
 }
 
+export function uvSheetTile(uv:any,u:number,seed:number,sample:(c:any,t:number)=>number){
+ const nx=Math.max(1,uv.tilesX||1),ny=Math.max(1,uv.tilesY||1);
+ const singleRow=uv.animationType===1;
+ const total=singleRow?nx:nx*ny;
+ const raw=(((sample(uv.startFrame,0)+sample(uv.frameOverTime,u)*(uv.cycles??1))%1)+1)%1;
+ const f=Math.min(total-1,Math.floor(raw*total));
+ const col=f%nx;
+ const row=singleRow
+  ?(uv.rowMode===1?Math.min(ny-1,Math.floor(particleRandom(seed,'uvRow')*ny)):Math.max(0,Math.min(ny-1,uv.rowIndex||0)))
+  :Math.floor(f/nx);
+ return {nx,ny,col,row};
+}
+
 function safeSource(spec:any){return spec.sourceName||'';}
 export class CafeParticle{
  get name(){return this.mesh.name;}
@@ -264,8 +277,19 @@ export class CafeParticle{
    else{this.mesh.parent!.updateWorldMatrix(true,false);this.sourceRoot?.updateWorldMatrix(true,false);current=new THREE.Matrix4().copy(this.sourceRoot?.matrixWorld||new THREE.Matrix4()).invert().multiply(this.mesh.parent!.matrixWorld);}
    relative=current.invert().multiply(this.birthMatrix);this.mesh.position.applyMatrix4(relative);
   }
-  if(s.renderer?.m_RenderAlignment===4||p.ShapeModule?.alignToDirection){const direction=this.direction.clone();direction.x*=-1;this.mesh.quaternion.premultiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),direction));}
-  if(relative&&s.renderer?.m_RenderAlignment!==1)this.mesh.quaternion.premultiply(new THREE.Quaternion().setFromRotationMatrix(relative.clone().extractRotation(relative)));
+  const cameraOrWorldAligned=[0,4].includes(s.renderer?.m_RenderMode)&&[0,1,3].includes(s.renderer?.m_RenderAlignment);
+  if(s.renderer?.m_RenderAlignment===4){
+   const velPrev=next>frame?frame:Math.max(0,next-1);
+   const direction=new THREE.Vector3(...this.velocity[next].map((val,k)=>val-this.velocity[velPrev][k]));
+   if(direction.lengthSq()>1e-12)direction.normalize();
+   else direction.copy(this.direction);
+   direction.x*=-1;
+   this.mesh.quaternion.premultiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),direction));
+  }else if(p.ShapeModule?.alignToDirection&&!cameraOrWorldAligned){
+   const direction=this.direction.clone();direction.x*=-1;
+   this.mesh.quaternion.premultiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,0,1),direction));
+  }
+  if(relative&&!cameraOrWorldAligned)this.mesh.quaternion.premultiply(new THREE.Quaternion().setFromRotationMatrix(relative.clone().extractRotation(relative)));
   if(s.renderer?.m_RenderMode===2){
    const parent=this.mesh.parent!.getWorldQuaternion(new THREE.Quaternion()).invert();
    const world=this.sourceRoot?.getWorldQuaternion(new THREE.Quaternion())||new THREE.Quaternion();
@@ -343,13 +367,13 @@ export class CafeParticle{
   if(this.material.userData.BA_smokeFx||this.material.userData.BA_waterFx){this.material.userData.BA_customData=[0,1].map(group=>[0,1,2,3].map(axis=>p.CustomDataModule?.enabled&&p.CustomDataModule[`mode${group}`]!==0?(p.CustomDataModule[`mode${group}`]===2?color(p.CustomDataModule[`color${group}`],u,this.randoms.get(p.CustomDataModule[`color${group}`]))[axis]:this.sample(p.CustomDataModule[`vector${group}_${axis}`],u)):0));}
   const tint=s.surfaceTint||(this.material.userData.BA_smokeFx?[1,1,1,1]:s.material.colors._Color||s.material.colors._Main_Color||[1,1,1,1]),multiply=s.surfaceTint||this.material.userData.BA_smokeFx?1:s.material.floats._Multiply??1;
   this.material.color.setRGB(particleTint[0],particleTint[1],particleTint[2]);if(s.renderer?.m_ApplyActiveColorSpace)this.material.color.convertSRGBToLinear();this.material.color.multiply(new THREE.Color().setRGB(tint[0]*multiply,tint[1]*multiply,tint[2]*multiply));this.material.opacity=THREE.MathUtils.clamp(particleTint[3]*multiply*(s.surfaceTint?tint[3]:1),0,1);
-  const sheet=p.UVModule;if(sheet?.enabled){const nx=sheet.tilesX,ny=sheet.tilesY,total=nx*ny,f=Math.floor((((this.sample(sheet.startFrame,0)+this.sample(sheet.frameOverTime,u)*sheet.cycles)%1)+1)%1*total);this.material.userData.BA_uvFrame=[1/nx,1/ny,(f%nx)/nx,1-(Math.floor(f/nx)+1)/ny];}
+  const sheet=p.UVModule;if(sheet?.enabled){const {nx,ny,col,row}=uvSheetTile(sheet,u,s.seed||0,(c,t)=>this.sample(c,t));this.material.userData.BA_uvFrame=[1/nx,1/ny,col/nx,1-(row+1)/ny];}
   if(this.map){
    const tex=s.texture,st=tex?.scale||[1,1],off=tex?.offset||[0,0],uv=p.UVModule;
    let sx=st[0],sy=st[1],ox=off[0],oy=off[1];
    // AlphaBlend_0 adds the particle's first custom-data XY to source UVs.
    if(s.material.shader==='DSFX/FX_SHADER_AlphaBlend_0'&&s.material.floats._Custom_Data_Offset_Use&&p.CustomDataModule?.enabled){ox+=this.sample(p.CustomDataModule.vector0_0,u);oy+=this.sample(p.CustomDataModule.vector0_1,u);}
-   if(uv?.enabled){const nx=uv.tilesX,ny=uv.tilesY,total=nx*ny;const f=Math.floor((((this.sample(uv.startFrame,0)+this.sample(uv.frameOverTime,u)*uv.cycles)%1)+1)%1*total);sx/=nx;sy/=ny;ox+=(f%nx)/nx;oy+=1-(Math.floor(f/nx)+1)/ny;}
+   if(uv?.enabled){const {nx,ny,col,row}=uvSheetTile(uv,u,s.seed||0,(c,t)=>this.sample(c,t));sx/=nx;sy/=ny;ox+=col/nx;oy+=1-(row+1)/ny;}
    this.map.repeat.set(sx,sy);this.map.offset.set(ox,1-sy-oy);
   }
  }
