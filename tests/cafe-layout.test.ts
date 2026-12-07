@@ -1272,4 +1272,69 @@ test('Manami hides holstered CH0339_Weapon02 in Cafe Idle/Walk/Reaction and Mana
   }
   assert.ok(particleSources('furniture/models/f211314.glb').some(s => s.endsWith('/multilight_01_Blue_Filter')), 'divingpool must include Blue_Filter FX');
   assert.ok(particleSources('furniture/models/f210388.glb').some(s => s.endsWith('/smoke_circle_1')), 'ramentable must include smoke_circle_1 FX');
+
+  // 6. Anchor placement, duplicate-root -90X bindings, FxBillboard restoration, and Eri background glow clearance
+  const loadGlbDoc = (rel: string) => {
+    const buf = fs.readFileSync(path.join(root, rel));
+    return JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString('utf8')) as {
+      nodes: Array<{ name?: string; children?: number[]; mesh?: number; extras?: { BA_fxBillboard?: { fixedY?: boolean } } }>;
+      meshes: Array<{ primitives: Array<{ attributes: { POSITION: number }; material?: number }> }>;
+      accessors: Array<{ min: number[]; max: number[] }>;
+      materials: Array<{ extras?: { BA_cafeParticle?: { sourceName?: string; renderer?: { m_RenderAlignment?: number }; particle?: { InitialModule?: { startSize?: { scalar?: number } } } } } }>;
+    };
+  };
+  const parentNameOf = (doc: ReturnType<typeof loadGlbDoc>, predicate: (n: { name?: string; children?: number[] }) => boolean) => {
+    const parents = new Map<number, number>();
+    doc.nodes.forEach((n, i) => (n.children || []).forEach(c => parents.set(c, i)));
+    const idx = doc.nodes.findIndex(predicate);
+    assert.ok(idx >= 0, 'expected node not found');
+    const p = parents.get(idx);
+    return p !== undefined ? doc.nodes[p].name : undefined;
+  };
+
+  // 6a. Makoto Swimsuit saberstand: Sword FX on furniture_9_Pos_Sword, Motion_02 on saberstand_Mesh, zero patch stubs on CH0344
+  const makotoDoc = loadGlbDoc('characters/makoto_swimsuit/f211309_0.glb');
+  assert.equal(parentNameOf(makotoDoc, n => !!n.name?.endsWith('_FX_my_event094_saberstand_Sword') && !!(n.children?.length)), 'furniture_9_Pos_Sword');
+  assert.equal(parentNameOf(makotoDoc, n => !!n.name?.endsWith('_FX_my_event094_saberstand_Motion_02') && !!(n.children?.length)), 'furniture_1_my_event094_saberstand_Mesh');
+  const ch0344Children = (makotoDoc.nodes[0].children || []).map(i => makotoDoc.nodes[i].name || '');
+  assert.ok(!ch0344Children.some(nm => nm.startsWith('saber_fx_patch_')), 'no saber_fx_patch nodes may remain on CH0344 root');
+  const makotoBill = makotoDoc.nodes.find(n => n.name === 'saber_fx_patch_252_FX_Bill');
+  assert.equal(makotoBill?.extras?.BA_fxBillboard?.fixedY, true, 'Makoto saberstand FX_Bill must carry BA_fxBillboard(fixedY=true)');
+
+  // 6b. Duplicate-root -90X bindings: Himari simplekitchen, Kanoe weirdcauldron, Nodoka onsen table
+  const himariDoc = loadGlbDoc('characters/himari_battle/f210392_0.glb');
+  assert.equal(parentNameOf(himariDoc, n => n.name === 'cafe_fx_392_FX_CH0332_my_event088_simplekitchen_Emotion_01'), 'furniture_2_my_event088_simplekitchen_0');
+  const himariBill = himariDoc.nodes.find(n => n.name === 'cafe_fx_395_Pos_Bill');
+  assert.equal(himariBill?.extras?.BA_fxBillboard?.fixedY, false, 'Himari simplekitchen Pos_Bill must carry BA_fxBillboard(fixedY=false)');
+  const kanoeDoc = loadGlbDoc('characters/kanoe/f210379_0.glb');
+  assert.equal(parentNameOf(kanoeDoc, n => n.name === 'cafe_fx_233_FX_CH0306_my_event083_weirdcauldron_Emotion_01'), 'furniture_2_my_event083_weirdcauldron_0');
+  const nodokaDoc = loadGlbDoc('characters/nodoka_onsen/f6201_0.glb');
+  assert.equal(parentNameOf(nodokaDoc, n => n.name === 'cafe_fx_150_FX_my_hotsprings_01_table_01_Cup'), 'furniture_5_my_hotsprings_01_table_01_0');
+
+  // 6c. Wall04 rain trails deduplicated & parented to wall_04; ramentable smoke_circle_1 parented to Food_Light_1
+  for (const rel of ['characters/misaki/f1108_0.glb', 'characters/misaki/f1108_1.glb', 'characters/saori/f1108_0.glb', 'characters/saori/f1108_1.glb']) {
+    const d = loadGlbDoc(rel);
+    assert.ok(!(d.nodes[0].children || []).some(i => d.nodes[i].name?.startsWith('wall04_rain_patch_')), `${rel} must not attach rain patch to character root`);
+    const wallNode = d.nodes.find(n => n.name === 'furniture_0_my_cafe_01_b_wall_04');
+    const rainRoots = (wallNode?.children || []).filter(i => d.nodes[i].name?.startsWith('wall04_rain_patch_'));
+    assert.equal(rainRoots.length, 1, `${rel} must attach exactly one wall04_rain_patch to wall_04`);
+  }
+  const emptyWallDoc = loadGlbDoc('furniture/models/f1108.glb');
+  const emptyRainRoots = (emptyWallDoc.nodes[0].children || []).filter(i => emptyWallDoc.nodes[i].name?.startsWith('wall04_rain_patch_'));
+  assert.equal(emptyRainRoots.length, 1, 'furniture/models/f1108.glb must have exactly one wall04_rain_patch');
+  const ramenDoc = loadGlbDoc('furniture/models/f210388.glb');
+  assert.equal(parentNameOf(ramenDoc, n => !!n.name?.startsWith('empty_fx_patch_') && !!(n.children?.length)), 'FX_my_event087_ramentable_Food_Light_1');
+
+  // 6d. Eri Cafe_Reaction background Glow clears CH0304_Hat back radius (0.37m)
+  const eriDoc = loadGlbDoc('characters/eri/model.glb');
+  const eriGlowNode = eriDoc.nodes.find(n => {
+    if (n.mesh === undefined) return false;
+    const mi = eriDoc.meshes[n.mesh].primitives[0]?.material;
+    return mi !== undefined && eriDoc.materials[mi].extras?.BA_cafeParticle?.sourceName === '/FX_CH0304_Cafe_Reaction_01/pos/Glow';
+  });
+  assert.ok(eriGlowNode && eriGlowNode.mesh !== undefined, 'eri Glow mesh must exist');
+  const eriPrim = eriDoc.meshes[eriGlowNode.mesh].primitives[0];
+  const eriPosAcc = eriDoc.accessors[eriPrim.attributes.POSITION];
+  const eriPz = (eriPosAcc.min[2] + eriPosAcc.max[2]) * 0.5;
+  assert.ok(eriPz <= -0.33, `eri Glow pivot.z (${eriPz}) must recede far enough behind CH0304_Hat`);
 });

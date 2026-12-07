@@ -9,6 +9,7 @@ import { OtherAudioDebouncer } from '../src/audio-debounce';
 test('sound and fps settings normalize with defaults and bounds', () => {
   const d = normalizeSettings({});
   assert.equal(d.soundEnabled, true);
+  assert.equal(d.clickSfx, true);
   assert.equal(d.soundVolume, 80);
   assert.equal(d.voiceVolume, 90);
   assert.equal(d.bgmVolume, 70);
@@ -17,8 +18,9 @@ test('sound and fps settings normalize with defaults and bounds', () => {
   assert.equal(d.voiceMinInterval, 0);
   assert.equal(d.fpsLimit, 30);
 
-  const custom = normalizeSettings({ soundEnabled: false, soundVolume: 150, voiceVolume: -10, bgmVolume: 55, muteWhenOtherAudio: true, voiceMinInterval: 45, fpsLimit: 60 });
+  const custom = normalizeSettings({ soundEnabled: false, clickSfx: false, soundVolume: 150, voiceVolume: -10, bgmVolume: 55, muteWhenOtherAudio: true, voiceMinInterval: 45, fpsLimit: 60 });
   assert.equal(custom.soundEnabled, false);
+  assert.equal(custom.clickSfx, false);
   assert.equal(custom.soundVolume, 100);
   assert.equal(custom.voiceVolume, 0);
   assert.equal(custom.bgmVolume, 55);
@@ -501,6 +503,71 @@ test('AudioPlayer mutes and restores audio when other apps play and muteWhenOthe
     assert.equal(player.diagnostics().otherAudioMuted, false);
     assert.equal(gains[0].gain.value, 1);
 
+    player.dispose();
+  } finally {
+    if (ctxRef) ctxRef.state = 'closed';
+    if (prevCtx === undefined) delete (globalThis as any).AudioContext;
+    else (globalThis as any).AudioContext = prevCtx;
+    resetAudioRuntimeForTest();
+  }
+});
+
+test('click pop SFX UI_Bubble.ogg exists and AudioPlayer.playOneShot survives immediate begin() while respecting mute', async () => {
+  const bubblePath = path.resolve('audio/UI_Bubble.ogg');
+  assert.ok(existsSync(bubblePath), 'audio/UI_Bubble.ogg must exist');
+  const hdr = readFileSync(bubblePath).subarray(0, 4).toString('ascii');
+  assert.equal(hdr, 'OggS', 'audio/UI_Bubble.ogg must be valid Ogg Vorbis');
+
+  resetAudioRuntimeForTest();
+  const started: Array<{ clip: string; stopped: boolean }> = [];
+  class FakeGain { gain = { value: 1, setValueAtTime(v: number) { this.value = v; } }; connect() {} disconnect() {} }
+  class FakeSource {
+    buffer: any;
+    onended?: () => void;
+    entry?: { clip: string; stopped: boolean };
+    connect() {}
+    disconnect() {}
+    start() {
+      this.entry = { clip: this.buffer?.clip || '', stopped: false };
+      started.push(this.entry);
+    }
+    stop() { if (this.entry) this.entry.stopped = true; }
+  }
+  let ctxRef: FakeAudioContext | undefined;
+  class FakeAudioContext {
+    state = 'running';
+    currentTime = 0;
+    destination = {};
+    constructor() { ctxRef = this; }
+    createGain() { return new FakeGain(); }
+    createBufferSource() { return new FakeSource(); }
+    async decodeAudioData(raw: ArrayBuffer) {
+      return { duration: 0.073, clip: new TextDecoder().decode(new Uint8Array(raw)) };
+    }
+    async resume() {}
+  }
+  const prevCtx = (globalThis as any).AudioContext;
+  (globalThis as any).AudioContext = FakeAudioContext;
+  try {
+    const loader = async (clip: string) => new TextEncoder().encode(clip).buffer as ArrayBuffer;
+    const player = new AudioPlayer(loader);
+    const sOn = normalizeSettings({ soundEnabled: true, clickSfx: true, soundVolume: 80 });
+    player.playOneShot('UI_Bubble.ogg', sOn);
+    // Calling begin() right after playOneShot (as clicking a character triggers interact) must NOT cut off the pop
+    player.begin([], sOn, 'interact');
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(started.length, 1);
+    assert.equal(started[0].clip, 'UI_Bubble.ogg');
+    assert.equal(started[0].stopped, false);
+    assert.ok(player.diagnostics().lastClips.includes('UI_Bubble.ogg'));
+
+    // Muted or zero SFX volume suppresses playOneShot
+    player.playOneShot('UI_Bubble.ogg', normalizeSettings({ soundEnabled: false, clickSfx: true }));
+    player.playOneShot('UI_Bubble.ogg', normalizeSettings({ soundEnabled: true, clickSfx: true, soundVolume: 0 }));
+    setExternalAudioMuted(true);
+    player.playOneShot('UI_Bubble.ogg', normalizeSettings({ soundEnabled: true, clickSfx: true, muteWhenOtherAudio: true }));
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(started.length, 1);
     player.dispose();
   } finally {
     if (ctxRef) ctxRef.state = 'closed';

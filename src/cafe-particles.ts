@@ -58,8 +58,11 @@ export function particleShape(shape:any,seed:number,ordinal=0,count=1,emissionTi
  if(shape.randomPositionAmount){const z=2*r('positionZ')-1,theta=r('positionAngle')*Math.PI*2,radius=shape.randomPositionAmount*Math.cbrt(r('positionRadius')),xy=Math.sqrt(1-z*z);position.add(new THREE.Vector3(xy*Math.cos(theta),xy*Math.sin(theta),z).multiplyScalar(radius));}
  if(shape.sphericalDirectionAmount&&position.lengthSq()>1e-12)direction.lerp(position.clone().normalize(),shape.sphericalDirectionAmount).normalize();
  if(shape.randomDirectionAmount){const z=2*r('directionZ')-1,theta=r('directionAngle')*Math.PI*2,xy=Math.sqrt(1-z*z);direction.lerp(new THREE.Vector3(xy*Math.cos(theta),xy*Math.sin(theta),z),shape.randomDirectionAmount).normalize();}
+ const shapeScale=new THREE.Vector3(shape.m_Scale.x,shape.m_Scale.y,shape.m_Scale.z);
  const q=new THREE.Quaternion().setFromEuler(new THREE.Euler(shape.m_Rotation.x*Math.PI/180,shape.m_Rotation.y*Math.PI/180,shape.m_Rotation.z*Math.PI/180,'YXZ'));
- position.multiply(new THREE.Vector3(shape.m_Scale.x,shape.m_Scale.y,shape.m_Scale.z)).applyQuaternion(q).add(new THREE.Vector3(shape.m_Position.x,shape.m_Position.y,shape.m_Position.z));direction.applyQuaternion(q);return {position,direction};
+ position.multiply(shapeScale).applyQuaternion(q).add(new THREE.Vector3(shape.m_Position.x,shape.m_Position.y,shape.m_Position.z));
+ const scaledDir=direction.clone().multiply(shapeScale);if(scaledDir.lengthSq()>1e-12)direction.copy(scaledDir).normalize();
+ direction.applyQuaternion(q);return {position,direction};
 }
 
 // Unity ring buffers retain particles beyond their ordinary lifetime.
@@ -297,7 +300,8 @@ export class CafeParticle{
    this.mesh.position.add(new THREE.Vector3(0,0,-2*pivot.z*this.mesh.scale.z).applyQuaternion(this.mesh.quaternion));
   }
   if(camera&&s.renderer?.m_RenderMode===1){
-   const velocity=new THREE.Vector3(...this.velocity[next].map((v,k)=>(v-this.velocity[frame][k])*this.integrationRate));velocity.x*=-1;
+   const prev=next>frame?frame:Math.max(0,next-1);
+   const velocity=new THREE.Vector3(...this.velocity[next].map((v,k)=>(v-this.velocity[prev][k])*this.integrationRate));velocity.x*=-1;
    const speed=velocity.length();if(relative)velocity.applyMatrix3(new THREE.Matrix3().setFromMatrix4(relative));
    this.mesh.parent!.updateWorldMatrix(true,false);velocity.transformDirection(this.mesh.parent!.matrixWorld);
    const cq=camera.getWorldQuaternion(new THREE.Quaternion()),right=new THREE.Vector3(1,0,0).applyQuaternion(cq),up=new THREE.Vector3(0,1,0).applyQuaternion(cq),x=velocity.dot(right),y=velocity.dot(up);

@@ -325,6 +325,41 @@ export class AudioPlayer {
     }
   }
 
+  playOneShot(clip: string, s: Settings, volume = 1) {
+    this.syncSettings(s);
+    if (!this.isEffectivelyEnabled() || this.volume <= 0) return;
+    const playBuffer = (buf: AudioBuffer) => {
+      if (!this.isEffectivelyEnabled() || this.volume <= 0) return;
+      const ctx = this.context();
+      const bus = this.buses?.sfx;
+      if (!ctx || !bus) return;
+      const source = ctx.createBufferSource();
+      source.buffer = buf;
+      const gain = ctx.createGain();
+      gain.gain.value = Math.max(0.05, Math.min(2, volume));
+      source.connect(gain);
+      gain.connect(bus);
+      this.lastClips.push(clip);
+      if (this.lastClips.length > 12) this.lastClips.shift();
+      source.onended = () => {
+        try { source.disconnect(); gain.disconnect(); } catch {}
+      };
+      try {
+        source.start(0);
+      } catch {
+        try { source.disconnect(); gain.disconnect(); } catch {}
+      }
+    };
+    const cached = sharedResolved.get(clip);
+    if (cached) {
+      playBuffer(cached);
+    } else {
+      void this.ensureBuffer(clip).then(buf => {
+        if (buf) playBuffer(buf);
+      });
+    }
+  }
+
   stopActive(includeVoice = true) {
     for (const { source, gain } of this.active.values()) {
       try { source.stop(); source.disconnect(); gain.disconnect(); } catch {}

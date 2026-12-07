@@ -61,6 +61,7 @@ function finishGesture(click:boolean){
  }
  if(click&&!old.moved){
   if(!furniture){
+   if(settings.clickSfx)view?.audio.playOneShot('UI_Bubble.ogg',settings);
    api.activity('manual');direct('interact');
   }else if(!loading&&(!request?.step||request.continuous)){
    if(settings.furnitureClickMode==='interact'&&(furniture.clickAction||furniture.clickVideo))api.furnitureClick(furniture.id);

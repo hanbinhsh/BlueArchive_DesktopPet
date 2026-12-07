@@ -1069,6 +1069,9 @@ export class CafeVisitors {
   async pat(actor: string) {
     const v = this.visitors.get(actor);
     if (!v) return;
+    if (this.host.settings.clickSfx && v.view) {
+      v.view.audio.playOneShot('UI_Bubble.ogg', this.host.settings);
+    }
     if (v.targetItemId && this.groups.has(v.targetItemId)) {
       this.beginSwapOut(v.targetItemId, actor);
       return;
@@ -1080,6 +1083,10 @@ export class CafeVisitors {
     const grp = this.groups.get(itemId);
     if (!grp || !grp.members.length) return;
     const actor = grp.members[Math.floor(Math.random() * grp.members.length)];
+    const v = this.visitors.get(actor);
+    if (this.host.settings.clickSfx && v?.view) {
+      v.view.audio.playOneShot('UI_Bubble.ogg', this.host.settings);
+    }
     this.beginSwapOut(itemId, actor);
   }
 

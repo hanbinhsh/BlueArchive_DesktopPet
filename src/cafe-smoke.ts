@@ -181,5 +181,5 @@ ${spec.kind==='add'||pureAdditive?'diffuseColor.a=clamp(max(max(diffuseColor.r,d
    const value=THREE.MathUtils.lerp(track.values[left],track.values[right],w);
    if(track.component===null)uniform.value=value;else uniform.value.setComponent(track.component,value);
   }
-  uniforms.fxAtlas.value.fromArray(material.userData.BA_uvFrame||[1,1,0,0]);const raw=material.userData.BA_customData||[[0,0,0,0],[0,0,0,0]],data=['step','twoStep'].includes(spec.kind)?particleShaderData(streams,raw):raw;uniforms.cd1.value.fromArray(data[0]);uniforms.cd2.value.fromArray(data[1]);};
+  uniforms.fxAtlas.value.fromArray(material.userData.BA_uvFrame||[1,1,0,0]);const raw=material.userData.BA_customData||[[0,0,0,0],[0,0,0,0]],data=['step','twoStep','distort','distortSoft'].includes(spec.kind)?particleShaderData(streams,raw):raw;uniforms.cd1.value.fromArray(data[0]);uniforms.cd2.value.fromArray(data[1]);};
 }
