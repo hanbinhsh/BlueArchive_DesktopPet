@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {particleShaderData} from './particle-streams';
 import {cafeMaterialShaders} from './cafe-material-shaders';
+import {isZeroStartAlpha} from './cafe-particles';
 
 export interface CafeDepth {
  texture:THREE.IUniform;size:THREE.IUniform;range:THREE.IUniform;scale:THREE.IUniform;
@@ -124,7 +125,7 @@ export async function attachCafeSmoke(material:THREE.MeshBasicMaterial,parser:an
  // selects pure additive glow mode (Blend One OneMinusSrcAlpha with A=0 -> One One).
  // Also covers explicit One/One additive channel/distort1 and non-vertex-alpha step HUD/glow FX.
  const sc=material.userData.BA_cafeParticle?.particle?.InitialModule?.startColor;
- const zeroStartAlpha=!!sc&&((sc.minMaxState===0&&(sc.maxColor?.a??1)<.02)||(sc.minMaxState===2&&(sc.maxColor?.a??1)<.02&&(sc.minColor?.a??1)<.02));
+ const zeroStartAlpha=isZeroStartAlpha(sc);
  const pureAdditive=zeroStartAlpha&&(
   ['blend','mask','distort','distortSoft'].includes(spec.kind)
   ||(spec.kind==='step'&&!(spec.floats._Step_Scroll_Use&&spec.floats._Step_Custom_DataVertex_color_Use))

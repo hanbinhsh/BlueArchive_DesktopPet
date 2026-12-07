@@ -149,7 +149,7 @@ export class SceneView {
     if(m.userData.BA_depthWrite===false)m.depthWrite=false;
     if(m.userData.BA_additive){m.blending=THREE.AdditiveBlending;m.transparent=true;m.depthWrite=false;}
     if(Number.isFinite(m.userData.BA_renderOrder))mesh.renderOrder=m.userData.BA_renderOrder;
-    if(m.userData.BA_smokeFx?.kind==='channel')mesh.geometry.setAttribute('fxSecondUV',mesh.geometry.getAttribute('uv1')||new THREE.BufferAttribute(new Float32Array(mesh.geometry.getAttribute('position').count*2),2));
+    if(m.userData.BA_smokeFx?.kind==='channel')mesh.geometry.setAttribute('fxSecondUV',mesh.geometry.getAttribute('uv1')||mesh.geometry.getAttribute('uv')||new THREE.BufferAttribute(new Float32Array(mesh.geometry.getAttribute('position').count*2),2));
     if(['cloud','doubleSoft','distortSoft'].includes(m.userData.BA_smokeFx?.kind))this.softParticles.push(mesh);
     if(m.userData.BA_cafeParticle||m.userData.BA_cafeTrail)particleTransforms??=new ParticleTransforms(gltf.scene,gltf.animations);
     if(m.userData.BA_cafeParticle){pendingParticles.push({mesh,material:m as THREE.MeshBasicMaterial});}
@@ -236,7 +236,7 @@ export class SceneView {
    if(ud.BA_waterFx)fxPromises.push(attachWaterFx(m,gltf.parser,this.textures));
    if(ud.BA_smokeFx)fxPromises.push(attachCafeSmoke(m,gltf.parser,this.textures,this.depth));
    if(ud.BA_liquidReceiver){const u=attachLiquidReceiver(material,gltf.scene);if(u)this.fxUpdates.push(u);}
-   if(ud.BA_colourMaterial)fxPromises.push(attachColourMaterial(m,gltf.parser,this.textures));
+   if(ud.BA_colourMaterial||ud.BA_terrorMaterial)fxPromises.push(attachColourMaterial(m,gltf.parser,this.textures));
   }
   for(const u of await Promise.all(fxPromises))if(u)this.fxUpdates.push(u);
   const lmPromises:Promise<void>[]=[];

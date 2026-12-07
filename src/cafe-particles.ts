@@ -27,11 +27,38 @@ export function particleRandom(seed:number,key:string){let h=seed>>>0;for(let i=
 function gradient(g:any,t:number){
  const channel=(alpha:boolean)=>{
   const count=g?.[alpha?'m_NumAlphaKeys':'m_NumColorKeys']||0;if(!count)return alpha?[1]:[1,1,1];
-  let prev=0;for(let i=1;i<count;i++){if(t*65535<g[`${alpha?'a':'c'}time${i}`])break;prev=i;}
-  const a=g[`key${prev}`],b=g[`key${Math.min(prev+1,count-1)}`],ta=g[`${alpha?'a':'c'}time${prev}`]/65535,tb=g[`${alpha?'a':'c'}time${Math.min(prev+1,count-1)}`]/65535;
-  const w=g.m_Mode===1?0:THREE.MathUtils.clamp((t-ta)/(tb-ta||1),0,1);
+  const prefix=alpha?'a':'c';
+  if(g.m_Mode===1){
+   let idx=count-1;
+   for(let i=0;i<count;i++){if(t*65535<=g[`${prefix}time${i}`]){idx=i;break;}}
+   const k=g[`key${idx}`];
+   return (alpha?['a']:['r','g','b']).map(c=>k[c]);
+  }
+  let prev=0;for(let i=1;i<count;i++){if(t*65535<g[`${prefix}time${i}`])break;prev=i;}
+  const a=g[`key${prev}`],b=g[`key${Math.min(prev+1,count-1)}`],ta=g[`${prefix}time${prev}`]/65535,tb=g[`${prefix}time${Math.min(prev+1,count-1)}`]/65535;
+  const w=THREE.MathUtils.clamp((t-ta)/(tb-ta||1),0,1);
   return (alpha?['a']:['r','g','b']).map(k=>THREE.MathUtils.lerp(a[k],b[k],w));
  };return [...channel(false),...channel(true)];
+}
+export function isZeroStartAlpha(sc:any):boolean{
+ if(!sc)return false;
+ const gradZero=(g:any)=>{const n=g?.m_NumAlphaKeys||0;if(!n)return false;for(let i=0;i<n;i++)if((g[`key${i}`]?.a??1)>=.02)return false;return true;};
+ if(sc.minMaxState===0)return (sc.maxColor?.a??1)<.02;
+ if(sc.minMaxState===2)return (sc.maxColor?.a??1)<.02&&(sc.minColor?.a??1)<.02;
+ if(sc.minMaxState===1||sc.minMaxState===4)return gradZero(sc.maxGradient);
+ if(sc.minMaxState===3)return gradZero(sc.minGradient)&&gradZero(sc.maxGradient);
+ return false;
+}
+const ZTEST_PROP_SHADERS=/(?:_1a(?:_MXChar)?|_SmoothStep_|_Flipbook_0|_AlphaBlend_2|_Main_Add_Channel_0|_Main_Add_Distort_0|_Step_0_MXChar|_AlphaBlend_Add_Mask_0_MXChar)/;
+const FIXED_ZTEST_SHADERS=new Set(['DSFX/FX_SHADER_AlwaysView_Add','DSFX/FX_SHADER_AlphaBlend_Add_Distort_Sp_0','DSFX/FX_SHADER_Water_Distortion_0','DSFX/FX_SHADER_Two_Step_Distort_0','DSFX/FX_SHADER_Matcap','DSFX/FX_SHADER_Smoke_Scroll_0','DSFX/FX_SHADER_AlphaBlend_Add_Mask_Channel_0','DSFX/FX_SHADER_Step_Shadow_0','DSFX/FX_SHADER_Fire_Step_Distort_Triplanar_0','DSFX/FX_SHADER_Fire_Step_Distort_View_0','DSFX/FX_SHADER_Explosion_Smoke_Mask_0','DSFX/FX_SHADER_Step_VertexNormal_0']);
+export function applyUnityZTest(material:THREE.Material,shader:string,floats?:Record<string,number>){
+ if(!shader||!floats||!shader.startsWith('DSFX/')||FIXED_ZTEST_SHADERS.has(shader))return;
+ const raw=ZTEST_PROP_SHADERS.test(shader)?floats._ZTest:floats._ZTest_Mode;
+ if(raw===8){material.depthTest=false;}
+ else if(raw===6){material.depthFunc=THREE.NotEqualDepth;}
+ else if(raw===2){material.depthFunc=THREE.LessDepth;}
+ else if(raw===5){material.depthFunc=THREE.GreaterDepth;}
+ else if(raw===7){material.depthFunc=THREE.GreaterEqualDepth;}
 }
 export function particleColor(c:any,t:number,r=.5){if(!c)return [1,1,1,1];if(c.minMaxState===1)return gradient(c.maxGradient,t);if(c.minMaxState===4)return gradient(c.maxGradient,r);if(c.minMaxState===3){const a=gradient(c.minGradient,t),b=gradient(c.maxGradient,t);return a.map((v,k)=>THREE.MathUtils.lerp(v,b[k],r));}const a=c.maxColor;return ['r','g','b','a'].map(k=>c.minMaxState===2?THREE.MathUtils.lerp(c.minColor[k],a[k],r):a[k]);}
 const color=particleColor;
@@ -109,7 +136,9 @@ export function uvSheetTile(uv:any,u:number,seed:number,sample:(c:any,t:number)=
  const nx=Math.max(1,uv.tilesX||1),ny=Math.max(1,uv.tilesY||1);
  const singleRow=uv.animationType===1;
  const total=singleRow?nx:nx*ny;
- const raw=(((sample(uv.startFrame,0)+sample(uv.frameOverTime,u)*(uv.cycles??1))%1)+1)%1;
+ const cycles=uv.cycles??1;
+ const sum=sample(uv.startFrame,0)+sample(uv.frameOverTime,u)*cycles;
+ const raw=sum>=0&&sum<=1&&cycles<=1?sum:sum>0&&Math.abs(sum-cycles)<1e-6?1:((sum%1)+1)%1;
  const f=Math.min(total-1,Math.floor(raw*total));
  const col=f%nx;
  const row=singleRow
@@ -189,6 +218,7 @@ export class CafeParticle{
    else if(cull===1)material.side=THREE.FrontSide;
   }
   if(shader.includes('Add')&&s.material.floats._DstBlend===1){material.blending=THREE.AdditiveBlending;}
+  applyUnityZTest(material,shader,s.material.floats);
  }
  get clip():string{return this.spec.clip||'';}
  get endTime():number{return (this.spec.control?.start||0)+(this.spec.control?.duration||0);}
@@ -268,7 +298,8 @@ export class CafeParticle{
   // glTF right-handed space yields +Z for Local/World billboards (which have no
   // camera view half-turn), while View/Facing/Mesh keep -Z.
   const zSign=s.renderer?.m_RenderMode===0&&(s.renderer.m_RenderAlignment===1||s.renderer.m_RenderAlignment===2)?1:-1;
-  this.mesh.rotation.set((i.rotation3D?this.sample(i.startRotationX,this.initialTime):0)+a[0],-((i.rotation3D?this.sample(i.startRotationY,this.initialTime):0)+a[1]),zSign*(this.sample(i.startRotation,this.initialTime)+a[2]),'YXZ');
+  const rotDir=i.randomizeRotationDirection&&particleRandom(s.seed||0,'rotDir')<i.randomizeRotationDirection?-1:1;
+  this.mesh.rotation.set(rotDir*((i.rotation3D?this.sample(i.startRotationX,this.initialTime):0)+a[0]),-rotDir*((i.rotation3D?this.sample(i.startRotationY,this.initialTime):0)+a[1]),zSign*rotDir*(this.sample(i.startRotation,this.initialTime)+a[2]),'YXZ');
   if(this.inheritedRotation){this.mesh.rotation.x+=this.inheritedRotation.x;this.mesh.rotation.y+=this.inheritedRotation.y;this.mesh.rotation.z+=this.inheritedRotation.z;}
   let relative:THREE.Matrix4|undefined;
   if(s.simulationSpace===1){
@@ -295,7 +326,7 @@ export class CafeParticle{
    const world=this.sourceRoot?.getWorldQuaternion(new THREE.Quaternion())||new THREE.Quaternion();
    this.mesh.quaternion.copy(parent).multiply(world)
     .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),-Math.PI/2))
-    .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-(this.sample(i.startRotation,this.initialTime)+a[2])));
+    .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-rotDir*(this.sample(i.startRotation,this.initialTime)+a[2])));
   }
   if((camera||s.renderer?.m_RenderAlignment===1)&&[0,4].includes(s.renderer?.m_RenderMode)&&[0,1,3].includes(s.renderer.m_RenderAlignment)){
    const authored=this.mesh.quaternion.clone(),q=new THREE.Quaternion();this.mesh.parent!.updateWorldMatrix(true,false);this.mesh.parent!.getWorldQuaternion(q).invert();

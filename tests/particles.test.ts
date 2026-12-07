@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {CafeParticle,particleAge,particleLoopWaves,particleShape,particleRandom,unityCurve} from '../src/cafe-particles';
+import {applyUnityZTest,CafeParticle,isZeroStartAlpha,particleAge,particleColor,particleLoopWaves,particleRandom,particleShape,unityCurve,uvSheetTile} from '../src/cafe-particles';
+import {isEligibleForBaToon} from '../src/ba-lighting';
 test('ring buffers preserve a water surface past its six second particle lifetime',()=>{
  assert.equal(particleAge(26,6,2),2);
  assert.ok(particleAge(26,6,1)<6);
@@ -130,4 +131,104 @@ test('looping emitters whose lifetime exceeds period expand into overlapping con
  p.update(2.6,'idle',undefined,undefined,2.6);
  assert.equal(mesh.visible,false);
  mesh.geometry.dispose();mat.dispose();
+});
+
+test('fixed-mode gradients (m_Mode=1) select the first key >= t and reach the final band',()=>{
+ // Exact Reisa log balcony table Sleep_L 3-color RandomColor fixed gradient (blue / red / yellow)
+ const reisaZ={
+  minMaxState:4,
+  maxGradient:{
+   m_Mode:1,m_NumColorKeys:3,m_NumAlphaKeys:2,
+   ctime0:19929,ctime1:41199,ctime2:65535,
+   atime0:0,atime1:65535,
+   key0:{r:.19,g:.36,b:.82,a:1},
+   key1:{r:.87,g:.26,b:.28,a:1},
+   key2:{r:.56,g:.55,b:.20,a:0},
+  },
+ };
+ assert.deepEqual(particleColor(reisaZ,0,.15),[.19,.36,.82,1]);
+ assert.deepEqual(particleColor(reisaZ,0,.50),[.87,.26,.28,1]);
+ assert.deepEqual(particleColor(reisaZ,0,.82),[.56,.55,.20,1]);
+
+ // 5-key discrete blinking alpha gradient (1 -> 0 -> 1 -> 0 -> 1)
+ const blink={
+  minMaxState:1,
+  maxGradient:{
+   m_Mode:1,m_NumColorKeys:2,m_NumAlphaKeys:5,
+   ctime0:0,ctime1:65535,
+   atime0:9761,atime1:16732,atime2:28062,atime3:38171,atime4:65535,
+   key0:{r:1,g:1,b:1,a:1},key1:{r:1,g:1,b:1,a:0},key2:{r:1,g:1,b:1,a:1},key3:{r:1,g:1,b:1,a:0},key4:{r:1,g:1,b:1,a:1},
+  },
+ };
+ assert.equal(particleColor(blink,.10)[3],1);
+ assert.equal(particleColor(blink,.20)[3],0);
+ assert.equal(particleColor(blink,.35)[3],1);
+ assert.equal(particleColor(blink,.50)[3],0);
+ assert.equal(particleColor(blink,.80)[3],1);
+});
+
+test('uvSheetTile holds the last frame at value=1.0 instead of wrapping back to frame 0',()=>{
+ const revUv={tilesX:3,tilesY:3,animationType:0,cycles:1,startFrame:{minMaxState:0,scalar:0},frameOverTime:{minMaxState:1,scalar:1,maxCurve:{m_Curve:[{time:0,value:1,outSlope:-1},{time:1,value:0,inSlope:-1}]}}};
+ const tile0=uvSheetTile(revUv,0,1,(c,t)=>unityCurve(c,t));
+ assert.deepEqual({col:tile0.col,row:tile0.row},{col:2,row:2});
+
+ const holdUv={tilesX:3,tilesY:2,animationType:0,cycles:1,startFrame:{minMaxState:0,scalar:0},frameOverTime:{minMaxState:0,scalar:1}};
+ const held=uvSheetTile(holdUv,.9,1,(c,t)=>unityCurve(c,t));
+ assert.deepEqual({col:held.col,row:held.row},{col:2,row:1});
+
+ // Multi-cycle wraps mid-cycle boundary cleanly while landing on final tile at cycle end
+ const multiUv={tilesX:4,tilesY:1,animationType:0,cycles:2,startFrame:{minMaxState:0,scalar:0},frameOverTime:{minMaxState:1,scalar:1,maxCurve:{m_Curve:[{time:0,value:0,outSlope:1},{time:1,value:1,inSlope:1}]}}};
+ assert.equal(uvSheetTile(multiUv,.5,1,(c,t)=>unityCurve(c,t)).col,0);
+ assert.equal(uvSheetTile(multiUv,1,1,(c,t)=>unityCurve(c,t)).col,3);
+});
+
+test('isZeroStartAlpha detects zero-alpha gradient and random-color startColor modes',()=>{
+ assert.equal(isZeroStartAlpha({minMaxState:4,maxGradient:{m_NumAlphaKeys:2,key0:{a:0},key1:{a:0}}}),true);
+ assert.equal(isZeroStartAlpha({minMaxState:4,maxGradient:{m_NumAlphaKeys:2,key0:{a:0},key1:{a:1}}}),false);
+ assert.equal(isZeroStartAlpha({minMaxState:3,minGradient:{m_NumAlphaKeys:2,key0:{a:0},key1:{a:0}},maxGradient:{m_NumAlphaKeys:2,key0:{a:0},key1:{a:0}}}),true);
+ assert.equal(isZeroStartAlpha({minMaxState:0,maxColor:{a:0}}),true);
+ assert.equal(isZeroStartAlpha({minMaxState:0,maxColor:{a:1}}),false);
+});
+
+test('applyUnityZTest honors DSFX _ZTest_Mode and _ZTest while ignoring unused floats',()=>{
+ const mAlways=new THREE.MeshBasicMaterial();
+ applyUnityZTest(mAlways,'DSFX/FX_SHADER_Additive_0',{_ZTest_Mode:8,_ZTest:0});
+ assert.equal(mAlways.depthTest,false);
+
+ const mNotEq=new THREE.MeshBasicMaterial();
+ applyUnityZTest(mNotEq,'DSFX/FX_SHADER_Step_0',{_ZTest_Mode:6});
+ assert.equal(mNotEq.depthTest,true);
+ assert.equal(mNotEq.depthFunc,THREE.NotEqualDepth);
+
+ const m1a=new THREE.MeshBasicMaterial();
+ applyUnityZTest(m1a,'DSFX/FX_SHADER_Explosion_Smoke_Blur_1a',{_ZTest:8,_ZTest_Mode:4});
+ assert.equal(m1a.depthTest,false);
+
+ const mIgnore=new THREE.MeshBasicMaterial();
+ applyUnityZTest(mIgnore,'DSFX/FX_SHADER_AlphaBlend_0',{_ZTest:8,_ZTest_Mode:4});
+ assert.equal(mIgnore.depthTest,true);
+ assert.equal(mIgnore.depthFunc,THREE.LessEqualDepth);
+});
+
+test('randomizeRotationDirection flips particle rotation and ba-lighting skips colour/terror materials',()=>{
+ const c=(scalar:number)=>({minMaxState:0,scalar});
+ const make=(randomizeRotationDirection:number)=>{
+  const mat=new THREE.MeshBasicMaterial();
+  mat.userData.BA_cafeParticle={clip:'test',control:{start:0,duration:10,speed:1,clipIn:0},seed:7,burst:0,delay:c(0),renderer:{m_RenderMode:0,m_RenderAlignment:2},material:{queue:3000,shader:'test',floats:{},colors:{}},particle:{InitialModule:{startLifetime:c(2),startSpeed:c(0),startSize:c(1),startRotation:c(.5),randomizeRotationDirection,startColor:{minMaxState:0,maxColor:{r:1,g:1,b:1,a:1}}}}};
+  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);
+  const p=new CafeParticle(mesh,mat,new Set());
+  p.update(.5,'test');
+  const rz=mesh.rotation.z;
+  mesh.geometry.dispose();mat.dispose();
+  return rz;
+ };
+ assert.ok(Math.abs(make(0)+make(1))<1e-6);
+
+ const terrorMat=new THREE.MeshBasicMaterial();
+ terrorMat.userData.BA_terrorMaterial={glow:[1,0,0,1]};
+ assert.equal(isEligibleForBaToon(terrorMat),false);
+ const colourMat=new THREE.MeshBasicMaterial();
+ colourMat.userData.BA_colourMaterial={lite:false};
+ assert.equal(isEligibleForBaToon(colourMat),false);
+ terrorMat.dispose();colourMat.dispose();
 });

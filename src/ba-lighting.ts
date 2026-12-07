@@ -285,6 +285,8 @@ export function isEligibleForBaToon(material: THREE.Material): material is THREE
     ud.BA_cafeParticle ||
     ud.BA_cafeTrail ||
     ud.BA_colourMat ||
+    ud.BA_colourMaterial ||
+    ud.BA_terrorMaterial ||
     ud.BA_liquidReceiver ||
     ud.BA_mirrorSurface ||
     ud.BA_fieldOutline ||

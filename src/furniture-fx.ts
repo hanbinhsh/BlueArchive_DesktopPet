@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {particleShaderData} from './particle-streams';
+import {isZeroStartAlpha} from './cafe-particles';
 
 // Authored DSFX water equations. UVs are converted back to Unity convention
 // before source texture transforms, then flipped for embedded PNG sampling.
@@ -21,7 +22,7 @@ export async function attachWaterFx(material:THREE.MeshBasicMaterial,parser:any,
  uniforms.fxUVAddST={value:new THREE.Vector4(...(spec.uvAddST||[0,0,0,0]) as [number,number,number,number])};
  uniforms.fxParams={value:new THREE.Vector4(f._Step_Power||0,f._Multiply??1,f._RGBRGBA||0,f._Main_Texture_No||0)};
  const sc=material.userData.BA_cafeParticle?.particle?.InitialModule?.startColor;
- const zeroStartAlpha=!!sc&&((sc.minMaxState===0&&(sc.maxColor?.a??1)<.02)||(sc.minMaxState===2&&(sc.maxColor?.a??1)<.02&&(sc.minColor?.a??1)<.02));
+ const zeroStartAlpha=isZeroStartAlpha(sc);
  const pureAdditive=spec.kind==='step'&&zeroStartAlpha&&!(f._Step_Scroll_Use&&f._Step_Custom_DataVertex_color_Use);
  material.transparent=true;material.depthWrite=material.userData.BA_depthWrite!==false;
  material.blending=THREE.CustomBlending;material.blendEquation=THREE.AddEquation;
