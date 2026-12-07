@@ -208,6 +208,21 @@ export class SceneView {
   gltf.scene.traverse(o=>{
    const spawn=o.userData.BA_subEmitter;if(!spawn)return;
    const parent=particleByName.get(spawn.parent);if(!parent){if(activeClips)return;throw Error('缺少子发射器父粒子：'+spawn.parent);}
+   if(spawn.event===0){
+    const baseEvent=parent.emissionState(0);
+    o.updateMatrix();
+    const invO=o.matrix.clone().invert();
+    o.traverse(child=>{
+     const particle=particleByName.get(child.name);
+     if(!particle)return;
+     const parentAge=Math.max(0,particle.birthOffset*(parent.simSpeed/particle.simSpeed));
+     const state=parent.emissionState(0,parentAge);
+     particle.setSubEmitterOffset(state.position.clone().applyMatrix4(invO));
+     particle.startAt(baseEvent.time);
+     particle.inheritFrom(state,spawn.properties||0);
+    });
+    return;
+   }
    const event=parent.emissionState(spawn.event);o.position.copy(event.position);particleTransforms!.refresh(o);
    o.traverse(child=>{const particle=particleByName.get(child.name);if(particle){particle.startAt(event.time);particle.inheritFrom(event,spawn.properties||0);}});
   });

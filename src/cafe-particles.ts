@@ -108,22 +108,25 @@ export function particleLoopWaves(spec:any,siblingCount=1){
 function safeSource(spec:any){return spec.sourceName||'';}
 export class CafeParticle{
  get name(){return this.mesh.name;}
+ get birthOffset(){return this.birth;}
+ get simSpeed(){return this.spec.simulationSpeed??1;}
  // Sub-emitter events use this same deterministic integration as visible
  // particles, including sampled lifetime and shape origin. They are evaluated
  // once when the scene is linked, so seeking cannot spawn duplicate children.
- emissionState(event:number){
-  const c=this.spec.control,age=event===2?this.life:0;
+ emissionState(event:number,ageOverride?:number){
+  const c=this.spec.control,age=ageOverride!==undefined?THREE.MathUtils.clamp(ageOverride,0,this.life):(event===2?this.life:0);
   this.update(c.start,this.spec.clip,undefined,age);
   return {time:c.start+((this.birth+age)/(this.spec.simulationSpeed??1)-c.clipIn)/c.speed,
    position:this.mesh.position.clone(),rotation:this.mesh.rotation.clone(),size:this.mesh.scale.clone(),color:this.tint(age)};
  }
  startAt(time:number){const c=this.spec.control;c.clipIn=(c.start-time)*c.speed;this.integrate();}
+ setSubEmitterOffset(offset:THREE.Vector3){this.subEmitterOffset=offset.clone();}
  inheritFrom(event:ReturnType<CafeParticle['emissionState']>,properties:number){
   if(properties&1)this.inheritedColor=event.color;
   if(properties&2)this.inheritedSize=event.size;
   if(properties&4)this.inheritedRotation=event.rotation;
  }
- private inheritedColor=[1,1,1,1];private inheritedSize?:THREE.Vector3;private inheritedRotation?:THREE.Euler;
+ private inheritedColor=[1,1,1,1];private inheritedSize?:THREE.Vector3;private inheritedRotation?:THREE.Euler;private subEmitterOffset?:THREE.Vector3;
  private map?:THREE.Texture;private spec:any;private velocity:number[][]=[];private angles:number[][]=[];private life=1;private birth=0;private samples=0;
  private initialTime=0;
  private speeds?:number[];
@@ -247,6 +250,7 @@ export class CafeParticle{
   const integrated=(table:number[][])=>table[frame].map((v,a)=>THREE.MathUtils.lerp(v,table[next][a],weight));
   const v=integrated(this.velocity),a=integrated(this.angles);
   this.mesh.position.copy(this.origin).add(new THREE.Vector3(...v));this.mesh.position.x*=-1;
+  if(this.subEmitterOffset)this.mesh.position.add(this.subEmitterOffset);
   // Unity billboard Z-rotation is clockwise around +Z; conjugating across X into
   // glTF right-handed space yields +Z for Local/World billboards (which have no
   // camera view half-turn), while View/Facing/Mesh keep -Z.
