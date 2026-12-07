@@ -1292,8 +1292,10 @@ test('Manami hides holstered CH0339_Weapon02 in Cafe Idle/Walk/Reaction and Mana
     return p !== undefined ? doc.nodes[p].name : undefined;
   };
 
-  // 6a. Makoto Swimsuit saberstand: Sword FX on furniture_9_Pos_Sword, Motion_02 on saberstand_Mesh, zero patch stubs on CH0344
+  // 6a. Makoto Swimsuit saberstand: Pos_Sword under bone_sword_02, Pos_Head under Bip001 Head, Motion_02 on saberstand_Mesh, zero patch stubs on CH0344
   const makotoDoc = loadGlbDoc('characters/makoto_swimsuit/f211309_0.glb');
+  assert.equal(parentNameOf(makotoDoc, n => n.name === 'furniture_9_Pos_Sword'), 'bone_sword_02');
+  assert.equal(parentNameOf(makotoDoc, n => n.name === 'furniture_8_Pos_Head'), 'Bip001 Head');
   assert.equal(parentNameOf(makotoDoc, n => !!n.name?.endsWith('_FX_my_event094_saberstand_Sword') && !!(n.children?.length)), 'furniture_9_Pos_Sword');
   assert.equal(parentNameOf(makotoDoc, n => !!n.name?.endsWith('_FX_my_event094_saberstand_Motion_02') && !!(n.children?.length)), 'furniture_1_my_event094_saberstand_Mesh');
   const ch0344Children = (makotoDoc.nodes[0].children || []).map(i => makotoDoc.nodes[i].name || '');
