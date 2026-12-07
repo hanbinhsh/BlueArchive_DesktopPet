@@ -7,13 +7,13 @@ import {cafePresets, buildPresetLayout, matchingCafeVisitors} from '../src/cafe-
 import {characterGroup} from '../src/library';
 import {FIELD_STAGES, findFieldPath, getFieldStage, hasTallBuildingView, isWalkableOnFieldStage, resolveFieldCollision, resolveFieldZoneForActor} from '../src/field-stages';
 import {buildFurnitureCatalog, type CostumeFurnitureSource, type EmptyFurnitureRecord} from '../src/catalog';
-import {normalizeSettings, validateCharacter, type FurnitureCatalogItem} from '../src/shared';
+import {cafeViewportScale, cafeWindowSize, normalizeSettings, validateCharacter, viewportBounds, type FurnitureCatalogItem} from '../src/shared';
 import * as THREE from 'three';
 import {isEligibleForBaToon, isFaceMaterialName, isHaloName, isShadowCasterMesh, lightDirectionFromAngles, resolveCafeDaylight, resolveFieldLightingOverride, sampleDaylightAtHour} from '../src/ba-lighting';
 import {bondRankFromPats, evaluateCafeComfort} from '../src/cafe-comfort';
 import {applyInviteToRoster, currentVisitSlot, rollVisitRoster} from '../src/cafe-visit';
 import {CafeVisitors, resolveVisitorWalkAction} from '../src/cafe-visitors';
-import {shouldCarryParticles} from '../src/scene-view';
+import {findMouthMaterial, shouldCarryParticles} from '../src/scene-view';
 import {buildMultiActionLayout, MULTI_ACTION_PRESETS} from '../src/multi-actions';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
@@ -771,8 +771,8 @@ test('Multi-action layout validation and official presets resolve to installed c
   assert.equal(battle4.multiCast![0].x, -0.75);
   assert.equal(battle4.multiCast![3].x, 0.75);
   const tea3 = MULTI_ACTION_PRESETS.find(p => p.id === 'teaparty-swimsuit-3')!;
-  assert.equal(tea3.spacing, 0.86);
-  assert.deepEqual(tea3.members.map(m => [m.actor, m.slot, m.dz ?? 0]), [['seia_swimsuit', 0, 0], ['nagisa_swimsuit', 0, 0], ['mika_swimsuit', 1, 0.2]]);
+  assert.equal(tea3.spacing, 0.67);
+  assert.deepEqual(tea3.members.map(m => [m.actor, m.slot, m.dz ?? 0, m.yaw ?? 0]), [['seia_swimsuit', 0, 0, 0], ['nagisa_swimsuit', 0, 0, -5], ['mika_swimsuit', 1, 0.3, -15]]);
   const arius4 = MULTI_ACTION_PRESETS.find(p => p.id === 'arius-swimsuit-4')!;
   assert.equal(arius4.spacing, 0.75);
   assert.deepEqual(arius4.members.map(m => [m.actor, m.slot]), [['misaki_swimsuit', -0.56], ['saori_swimsuit', -0.48], ['atsuko_swimsuit', 0.27], ['hiyori_swimsuit', 0.52]]);
@@ -1339,4 +1339,52 @@ test('Manami hides holstered CH0339_Weapon02 in Cafe Idle/Walk/Reaction and Mana
   const eriPosAcc = eriDoc.accessors[eriPrim.attributes.POSITION];
   const eriPz = (eriPosAcc.min[2] + eriPosAcc.max[2]) * 0.5;
   assert.ok(eriPz <= -0.33, `eri Glow pivot.z (${eriPz}) must recede far enough behind CH0304_Hat`);
+});
+
+test('cafeWindowSize and cafeViewportScale honor manual viewport and modelScale in cafe/multi mode', () => {
+  const auto = normalizeSettings({ size: 280, viewportManual: false, viewportSize: 600, modelScale: 120 });
+  assert.deepEqual(cafeWindowSize(440, auto), { width: 660, height: 440 });
+  assert.equal(cafeViewportScale(auto), 1);
+
+  const manual = normalizeSettings({ size: 280, viewportManual: true, viewportSize: 600, modelScale: 100 });
+  const vb = viewportBounds(manual);
+  assert.deepEqual(cafeWindowSize(440, manual), { width: vb.width, height: vb.height });
+  assert.ok(Math.abs(cafeViewportScale(manual) - 600 / 280) < 1e-6);
+
+  const zoomed = normalizeSettings({ size: 280, viewportManual: true, viewportSize: 600, modelScale: 150 });
+  assert.ok(cafeViewportScale(zoomed) < cafeViewportScale(manual), 'increasing modelScale must zoom model larger (smaller ortho extent)');
+  assert.ok(Math.abs(cafeViewportScale(zoomed) - 600 / 420) < 1e-6);
+});
+
+test('teaparty-swimsuit-3 preset aligns Nagisa (-5deg) and Mika (0.67, 0.30, -15deg) to car seats', () => {
+  const preset = MULTI_ACTION_PRESETS.find(p => p.id === 'teaparty-swimsuit-3');
+  assert.ok(preset, 'teaparty-swimsuit-3 preset must exist');
+  const layout = buildMultiActionLayout(preset.title, preset.members, preset.spacing);
+  assert.equal(layout.multiCast?.length, 3);
+  const [seia, nagisa, mika] = layout.multiCast!;
+  assert.equal(seia.actor, 'seia_swimsuit');
+  assert.equal(seia.x, 0);
+  assert.equal(seia.yaw, 0);
+  assert.equal(nagisa.actor, 'nagisa_swimsuit');
+  assert.equal(nagisa.x, 0);
+  assert.equal(nagisa.yaw, -5);
+  assert.equal(mika.actor, 'mika_swimsuit');
+  assert.equal(mika.x, 0.67);
+  assert.equal(mika.z, 0.3);
+  assert.equal(mika.yaw, -15);
+  assert.doesNotThrow(() => validateCafe(layout));
+});
+
+test('findMouthMaterial prefers a material with an active texture map over an unmapped duplicate', () => {
+  const unmapped = new THREE.MeshBasicMaterial({ name: 'CH0001_Mouth' });
+  const tex = new THREE.Texture();
+  const mapped = new THREE.MeshBasicMaterial({ name: 'CH0001_Mouth', map: tex });
+  const other = new THREE.MeshBasicMaterial({ name: 'CH0001_Body' });
+  assert.equal(findMouthMaterial([other, unmapped, mapped], 'CH0001_Mouth'), mapped);
+  assert.equal(findMouthMaterial([other, unmapped], 'CH0001_Mouth'), unmapped);
+  assert.equal(findMouthMaterial([other], 'CH0001_Mouth'), undefined);
+  unmapped.dispose();
+  mapped.dispose();
+  other.dispose();
+  tex.dispose();
 });

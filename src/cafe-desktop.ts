@@ -63,8 +63,13 @@ let wheelTarget=0,wheelRaf=0,wheelResetTimer=0;
 canvas.addEventListener('wheel',e=>{
  if(!room||room.settings.wheelPassThrough||!hit)return;
  e.preventDefault();
- const base=wheelTarget||innerHeight;
- wheelTarget=Math.min(1000,Math.max(180,Math.round(base-Math.sign(e.deltaY)*24)));
+ if(room.settings.viewportManual){
+  const base=wheelTarget||room.settings.size;
+  wheelTarget=Math.min(480,Math.max(160,Math.round(base-Math.sign(e.deltaY)*20)));
+ }else{
+  const base=wheelTarget||innerHeight;
+  wheelTarget=Math.min(1000,Math.max(180,Math.round(base-Math.sign(e.deltaY)*24)));
+ }
  clearTimeout(wheelResetTimer);
  wheelResetTimer=window.setTimeout(()=>{wheelTarget=0;},160);
  if(!wheelRaf){
@@ -76,7 +81,7 @@ canvas.addEventListener('wheel',e=>{
 },{passive:false});
 api.onCafeLayout(layout=>{room?.setLayout(layout);});
 api.onCafeView(view=>{room?.setView(view.yaw,view.pitch,view.roll);});
-api.onCursor(p=>locate(p.x,p.y));api.onSettings(s=>{if(room)room.settings=s;});
+api.onCursor(p=>locate(p.x,p.y));api.onSettings(s=>{if(!room)return;const prev=room.settings;room.settings=s;if(prev.viewportManual!==s.viewportManual||prev.viewportSize!==s.viewportSize||prev.modelScale!==s.modelScale||prev.size!==s.size)room.resize();});
 api.onOtherAudio(muted=>{setExternalAudioMuted(muted);});
 api.onVisibility(v=>{visible=v;room?.pause(!v);if(!v)finish(false);});
 async function start(){

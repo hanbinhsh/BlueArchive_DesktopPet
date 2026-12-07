@@ -29,6 +29,49 @@ export function shouldCarryParticles(prevClipName:string,nextClipName:string):bo
  if(/pickup|reaction/i.test(prevClipName))return false;
  return /(?:victory|start|interaction)/i.test(prevClipName)&&/end/i.test(nextClipName);
 }
+export function findMouthMaterial(materials:Iterable<THREE.Material>,name:string):THREE.MeshBasicMaterial|undefined{
+ let fallback:THREE.MeshBasicMaterial|undefined;
+ for(const mat of materials){
+  if(mat.name!==name)continue;
+  const basic=mat as THREE.MeshBasicMaterial;
+  if(basic.map)return basic;
+  fallback??=basic;
+ }
+ return fallback;
+}
+async function decodeEmbeddedTexture(model:ArrayBuffer,json:any,textureIndex:number):Promise<THREE.Texture|null>{
+ const texDef=json?.textures?.[textureIndex];
+ const imgDef=texDef!==undefined?json?.images?.[texDef.source]:undefined;
+ const bv=imgDef&&Number.isInteger(imgDef.bufferView)?json?.bufferViews?.[imgDef.bufferView]:undefined;
+ if(!bv)return null;
+ const view=new DataView(model);
+ const jsonLen=view.getUint32(12,true);
+ const binStart=20+jsonLen+8;
+ const start=binStart+(bv.byteOffset||0);
+ const end=start+(bv.byteLength||0);
+ if(end>model.byteLength)return null;
+ const blob=new Blob([new Uint8Array(model,start,bv.byteLength)],{type:imgDef.mimeType||'image/png'});
+ const url=URL.createObjectURL(blob);
+ try{
+  const img=await new Promise<HTMLImageElement>((resolve,reject)=>{
+   const el=new Image();
+   el.onload=()=>resolve(el);
+   el.onerror=()=>reject(new Error('Image decode failed'));
+   el.src=url;
+  });
+  const texture=new THREE.Texture(img);
+  texture.flipY=false;
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.wrapS=THREE.RepeatWrapping;
+  texture.wrapT=THREE.RepeatWrapping;
+  texture.needsUpdate=true;
+  return texture;
+ }catch{
+  return null;
+ }finally{
+  URL.revokeObjectURL(url);
+ }
+}
 export class SceneView {
  readonly scene=new THREE.Scene();readonly camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,120);readonly root=new THREE.Group();
  readonly actions=new Map<string,THREE.AnimationAction>();
@@ -66,7 +109,21 @@ export class SceneView {
  constructor(audioLoader?:(clip:string)=>Promise<ArrayBuffer|null>){this.audio=new AudioPlayer(audioLoader);}
  private roomCamera?:THREE.OrthographicCamera;
  static async create(payload:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings,audioLoader?:(clip:string)=>Promise<ArrayBuffer|null>,roomCamera?:THREE.OrthographicCamera,activeClips?:Set<string>):Promise<SceneView>{
-  const v=new SceneView(audioLoader);v.roomCamera=roomCamera;try{await v.load(payload,settings,activeClips);return v;}catch(e){v.dispose();throw e;}
+  let lastError:unknown;
+  for(let attempt=0;attempt<2;attempt++){
+   const v=new SceneView(audioLoader);v.roomCamera=roomCamera;
+   try{await v.load(payload,settings,activeClips);return v;}
+   catch(e){
+    v.dispose();
+    lastError=e;
+    if(attempt===0&&typeof setTimeout==='function'){
+     await new Promise(r=>setTimeout(r,120));
+     continue;
+    }
+    throw e;
+   }
+  }
+  throw lastError;
  }
  private async load({character,furniture,model}:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings,activeClips?:Set<string>){
   this.character=character;this.furniture=furniture;
@@ -214,10 +271,22 @@ export class SceneView {
   const specs:NonNullable<Character['mouth']>[]=[...(extras.BA_furniture_mouths||[]),...(extras.BA_mouths||[])];
   if(character.mouth&&!furniture?.standalone){const spec=structuredClone(character.mouth);if(furniture)spec.events=Object.fromEntries((character.furniture||[]).filter(f=>f.model===furniture.model).map(f=>[f.clip,f.mouthEvents]));specs.push(spec);}
   for(const spec of specs){
-   const m=[...this.materials].find(m=>m.name===spec.material) as THREE.MeshBasicMaterial|undefined;if(!m?.map)throw Error('缺少口型贴图：'+spec.material);
+   const m=findMouthMaterial(this.materials,spec.material);
+   if(!m){console.warn('缺少口型材质，已跳过口型动画：'+spec.material);continue;}
+   let sourceMap=m.map;
+   let freshlyDecoded=false;
+   if(!sourceMap){
+    const matDef=(json.materials||[]).find((entry:any)=>entry?.name===spec.material);
+    const texIdx=matDef?.pbrMetallicRoughness?.baseColorTexture?.index??matDef?.extensions?.KHR_materials_pbrSpecularGlossiness?.diffuseTexture?.index;
+    if(Number.isInteger(texIdx)){
+     try{sourceMap=(await gltf.parser.getDependency('texture',texIdx)) as THREE.Texture|null;}catch{sourceMap=null;}
+     if(!sourceMap){sourceMap=await decodeEmbeddedTexture(model,json,texIdx);freshlyDecoded=!!sourceMap;}
+    }
+   }
+   if(!sourceMap){console.warn('缺少口型贴图，已跳过口型动画：'+spec.material);continue;}
    // GLTFLoader shares textures with identical embedded images/samplers, even
    // across different texture indices. Each mouth needs independent UV state.
-   const map=m.map.clone();m.map=map;this.textures.add(map);this.mouths.push({spec,map});
+   const map=freshlyDecoded?sourceMap:sourceMap.clone();map.needsUpdate=true;m.map=map;m.needsUpdate=true;this.textures.add(map);this.mouths.push({spec,map});
   }
   this.mixer=new THREE.AnimationMixer(gltf.scene);
   if(!furniture&&extras.BA_reactionBubble){

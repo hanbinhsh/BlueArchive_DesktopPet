@@ -200,11 +200,11 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   title:'茶话会 · 泳装 3 人',
   subtitle:'圣娅 · 渚 · 未花 同乘沙滩车胜利联动',
   category:'squad',
-  spacing:0.86,
+  spacing:0.67,
   members:[
    {actor:'seia_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-   {actor:'nagisa_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1,dz:0.20},
+   {actor:'nagisa_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0,yaw:-5},
+   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1,dz:0.30,yaw:-15},
   ],
  },
  {

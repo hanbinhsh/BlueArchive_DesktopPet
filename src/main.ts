@@ -15,7 +15,7 @@ import {startupStatus,setStartup,relocateStartup,startupAppId} from './startup';
 import {RangeEditor} from './range-editor';
 import {installWheelForwarding} from './wheel-forwarder';
 import {OtherAudioMonitor} from './audio-monitor';
-import { defaults, normalizeSettings, clampSize, viewportBounds, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture, type FurnitureCatalogItem } from './shared';
+import { defaults, normalizeSettings, clampSize, viewportBounds, cafeWindowSize, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture, type FurnitureCatalogItem } from './shared';
 
 const isolatedData=process.env.BA_TEST_DATA?path.resolve(process.env.BA_TEST_DATA):!app.isPackaged?path.join(app.getAppPath(),'.dev-profile'):undefined;
 if(isolatedData){mkdirSync(isolatedData,{recursive:true});app.setPath('userData',isolatedData);}
@@ -389,7 +389,7 @@ function automaticTick() {
     win.webContents.send('pet:roam', walk.direction);
   }
 }
-const sizeOf = () => { if(inCafeMode())return {width:Math.round(cafes.size*1.5),height:cafes.size}; const { width, height } = viewportBounds(settings); return { width, height }; };
+const sizeOf = () => { if(inCafeMode())return cafeWindowSize(cafes.size, settings); const { width, height } = viewportBounds(settings); return { width, height }; };
 function persist() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 250);
@@ -416,7 +416,7 @@ function scheduleMenuRefresh() {
 function changeSize(size: number) {
   if (!Number.isFinite(size)) return;
   pauseAutomatic();
-  if (inCafeMode()) {
+  if (inCafeMode() && !settings.viewportManual) {
     const next = Math.min(1000, Math.max(180, Math.round(size)));
     if (next === cafes.size) return;
     const prevSize = sizeOf();
@@ -434,7 +434,16 @@ function changeSize(size: number) {
   }
   const next = clampSize(size);
   if (next === settings.size) return;
+  const prevSize = sizeOf();
   settings.size = next;
+  const nextSize = sizeOf();
+  if (windowAlive() && (nextSize.width !== prevSize.width || nextSize.height !== prevSize.height)) {
+    const b = win.getBounds();
+    windowPrefs().position = {
+      x: Math.round(b.x + (prevSize.width - nextSize.width) / 2),
+      y: Math.round(b.y + (prevSize.height - nextSize.height) / 2),
+    };
+  }
   recover();
   broadcast();
   refreshMenu();
@@ -768,9 +777,12 @@ else {
         pauseAutomatic();
         const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','cafeAutoExpandView','cafeShowRawStage','theme','wheelPassThrough','outline','outlineStyle','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeLightColor','cafeTimeMode','cafeCycleMinutes','lightAzimuth','lightElevation','shadowOpacity','cafeUnlimitedVisitors','furnitureClickMode','rememberLastScene','soundEnabled','clickSfx','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','muteWhenOtherAudio','voiceMinInterval','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','smoothTransition','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldWin=sizeOf(),oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
+        if(inCafeMode()&&!settings.viewportManual&&Object.hasOwn(patch,'size')){
+          cafes.size=Math.min(1000,Math.max(180,Math.round(settings.size*1.45)));
+        }
         const newWin=sizeOf();
         if(newWin.width!==oldWin.width||newWin.height!==oldWin.height){
-          if(windowAlive()){const b=win.getBounds();settings.position={x:Math.round(b.x+(oldWin.width-newWin.width)/2),y:Math.round(b.y+(oldWin.height-newWin.height)/2)};}
+          if(windowAlive()){const b=win.getBounds();windowPrefs().position={x:Math.round(b.x+(oldWin.width-newWin.width)/2),y:Math.round(b.y+(oldWin.height-newWin.height)/2)};}
           recover();
         }else if(oldOffscreen!==settings.allowOffscreen)recover();
         syncAudioMonitor();

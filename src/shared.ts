@@ -77,6 +77,19 @@ export function viewportBounds(s: Pick<Settings, 'size' | 'viewportManual' | 'vi
   const modelSize = s.viewportManual ? Math.max(40, Math.round(clampSize(s.size) * clampModelScale(s.modelScale) / 100)) : viewportBase;
   return { viewportBase, modelSize, width: Math.round(viewportBase * 1.5), height: Math.round(viewportBase * 1.45) };
 }
+export function cafeWindowSize(cafeSize: number, s: Pick<Settings, 'size' | 'viewportManual' | 'viewportSize' | 'modelScale'>) {
+  if (s.viewportManual) {
+    const { width, height } = viewportBounds(s);
+    return { width, height };
+  }
+  const h = Math.min(1000, Math.max(180, Math.round(cafeSize)));
+  return { width: Math.round(h * 1.5), height: h };
+}
+export function cafeViewportScale(s: Pick<Settings, 'size' | 'viewportManual' | 'viewportSize' | 'modelScale'>) {
+  if (!s.viewportManual) return 1;
+  const { viewportBase, modelSize } = viewportBounds(s);
+  return Math.max(0.35, Math.min(6, viewportBase / Math.max(40, modelSize)));
+}
 const validFps = (value: unknown) => typeof value === 'number' && [0, 20, 30, 60, 90, 120, 144, 160, 240].includes(value) ? value : 30;
 const VALID_CAFE_TIME_MODES = new Set<CafeTimeMode>(['off', 'auto', 'cycle-1h', 'cycle-20m', 'cycle-2m', 'cycle-custom', 'morning', 'day', 'evening', 'night', 'manual']);
 const validCafeTimeMode = (value: unknown): CafeTimeMode =>

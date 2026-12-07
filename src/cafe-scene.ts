@@ -5,7 +5,7 @@ import {CafeVisitors} from './cafe-visitors';
 import {cell,type CafeItem,type CafeLayout,type CafeApi,type CafePayload,type CafeRef,type MultiCastMember} from './cafe-layout';
 import {isShadowCasterMesh,lightDirectionFromAngles,resolveCafeDaylight,resolveFieldLightingOverride} from './ba-lighting';
 import {getFieldStage,type FieldInspectSpot} from './field-stages';
-import type {Settings,FurnitureCatalogItem} from './shared';
+import {cafeViewportScale,type Settings,type FurnitureCatalogItem} from './shared';
 
 type Portal={holes:{mesh:T.Mesh;bias:number}[]; holeAncestors:Set<T.Object3D>; covers:T.Mesh[]; interiors:T.Mesh[]; interiorAncestors:Set<T.Object3D>};
 type Part={key:string; loadGen:number; object:T.Group; view?:SceneView; box:T.Box3; baseBox:T.Box3; warning:string; name:string; portal?:Portal};
@@ -109,7 +109,7 @@ export class CafeScene {
  private multiCast:Array<{member:MultiCastMember;object:T.Group;view?:SceneView;bip?:T.Object3D;phase:'start'|'end'}>=[];
  private multiRosterKey='';
  private multiGen=0;
- private multiFramed=false;
+ private multiBounds?:{minX:number;maxX:number;minY:number;maxY:number;minZ:number;maxZ:number};
  private charAssetCache=new Map<string,Promise<CafePayload>>();
  lastAutoExpand?:boolean;
  lastShowRawStage?:boolean;
@@ -349,13 +349,66 @@ export class CafeScene {
   if(!this.multiCast.length&&!this.multiRosterKey)return;
   this.multiGen++;
   this.multiRosterKey='';
-  this.multiFramed=false;
+  this.multiBounds=undefined;
   for(const mc of this.multiCast){
    mc.view?.audio.stop();
    mc.view?.dispose();
    mc.object.removeFromParent();
   }
   this.multiCast=[];
+ }
+ private computeMultiBounds(cast:MultiCastMember[]){
+  const xs=cast.map(m=>m.x),zs=cast.map(m=>m.z??0);
+  let minX=Math.min(...xs)-.62,maxX=Math.max(...xs)+.62;
+  const minY=-.08,maxY=1.46;
+  let minZ=Math.min(...zs)-.55,maxZ=Math.max(...zs)+.55;
+  const wp=new T.Vector3();
+  let hasCar=false;
+  this.multiGroup.updateWorldMatrix(true,true);
+  for(const mc of this.multiCast){
+   if(!mc.view)continue;
+   const carBone=mc.view.root.getObjectByName('bone_car')||undefined;
+   if(carBone)hasCar=true;
+   const startAct=mc.view.actions.get(mc.member.action)||mc.view.idle;
+   const endAct=mc.member.endAction?mc.view.actions.get(mc.member.endAction):undefined;
+   const acts=endAct&&endAct!==startAct?[startAct,endAct]:[startAct];
+   const savedAction=mc.view.active;
+   const savedTime=savedAction?.time??0;
+   const savedPaused=savedAction?.paused??false;
+   for(const act of acts){
+    const dur=Math.max(0,act.getClip().duration);
+    const steps=dur>0.05?12:1;
+    mc.view.mixer.stopAllAction();
+    act.reset().setEffectiveWeight(1).play();
+    for(let k=0;k<=steps;k++){
+     mc.view.mixer.setTime(dur*k/steps);
+     mc.object.updateWorldMatrix(true,true);
+     if(mc.bip){
+      mc.bip.getWorldPosition(wp);
+      if(Number.isFinite(wp.x)&&Number.isFinite(wp.z)&&Math.abs(wp.x)<6&&Math.abs(wp.z)<6){
+       minX=Math.min(minX,wp.x-.68);maxX=Math.max(maxX,wp.x+.68);
+       minZ=Math.min(minZ,wp.z-.55);maxZ=Math.max(maxZ,wp.z+.55);
+      }
+     }
+     if(carBone){
+      carBone.getWorldPosition(wp);
+      if(Number.isFinite(wp.x)&&Number.isFinite(wp.z)&&Math.abs(wp.x)<6&&Math.abs(wp.z)<6){
+       minX=Math.min(minX,wp.x-1.05);maxX=Math.max(maxX,wp.x+1.05);
+       minZ=Math.min(minZ,wp.z-.85);maxZ=Math.max(maxZ,wp.z+.85);
+      }
+     }
+    }
+   }
+   mc.view.mixer.stopAllAction();
+   if(savedAction){
+    savedAction.reset().setEffectiveWeight(1).play();
+    mc.view.mixer.setTime(savedTime);
+    savedAction.paused=savedPaused;
+    mc.object.updateWorldMatrix(true,true);
+   }
+  }
+  if(hasCar&&maxX>2.5)maxX+=0.55;
+  this.multiBounds={minX,maxX,minY,maxY,minZ,maxZ};
  }
  private loadCharPayload(actor:string):Promise<CafePayload>{
   const hit=this.charAssetCache.get(actor);
@@ -385,9 +438,14 @@ export class CafeScene {
     mc.object.position.set(m.x,0,m.z??0);
     mc.object.rotation.y=(m.yaw??0)*Math.PI/180;
    }
-   if(!moved)this.replayMultiCast();
-   this.multiGroup.updateWorldMatrix(true,true);
-   this.resize();
+   if(moved){
+    this.computeMultiBounds(cast);
+    this.multiGroup.updateWorldMatrix(true,true);
+    this.resize();
+   }else{
+    this.replayMultiCast();
+    this.multiGroup.updateWorldMatrix(true,true);
+   }
    return;
   }
   this.clearMultiCast();
@@ -433,11 +491,9 @@ export class CafeScene {
     entry.view=view;
     entry.bip=view.root.getObjectByName('Bip001')||undefined;
    }
+   this.computeMultiBounds(cast);
    this.replayMultiCast();
-   // Step 1 tiny animation tick so animated poses & instruments settle before framing!
-   for(const mc of this.multiCast){mc.view?.update(0.016,this.unitSettings(mc.member.actor),zero,0,false);}
    this.multiGroup.updateWorldMatrix(true,true);
-   this.multiFramed=true;
    this.resize();
    this.change();
   }catch{
@@ -452,7 +508,9 @@ export class CafeScene {
    mc.phase='start';
    const action=mc.view.actions.has(mc.member.action)?mc.member.action:'idle';
    const hasEnd=Boolean(mc.member.endAction&&mc.view.actions.has(mc.member.endAction));
-   mc.view.play(action,this.unitSettings(mc.member.actor),!hasEnd,1,true);
+   const us=this.unitSettings(mc.member.actor);
+   mc.view.play(action,us,!hasEnd,1,true);
+   mc.view.update(0,us,zero,0,false);
   }
  }
  private clearShadowReceivers(){
@@ -835,26 +893,12 @@ export class CafeScene {
   const multi=this.layout.multiCast;
   if(multi?.length){
    const xs=multi.map(m=>m.x),zs=multi.map(m=>m.z??0);
-   let minX=Math.min(...xs)-.62,maxX=Math.max(...xs)+.62;
-   let minY=-.08,maxY=1.46;
-   let minZ=Math.min(...zs)-.55,maxZ=Math.max(...zs)+.55;
-   if(this.multiFramed&&this.multiCast.some(m=>!!m.view)){
-    const mb=new T.Box3();
-    const wp=new T.Vector3();
-    for(const mc of this.multiCast){
-     if(mc.bip){
-      mc.bip.getWorldPosition(wp);
-      if(Number.isFinite(wp.x)&&Number.isFinite(wp.z)&&Math.abs(wp.x)<4&&Math.abs(wp.z)<4){
-       mb.expandByPoint(new T.Vector3(wp.x-.68,0,wp.z-.55));
-       mb.expandByPoint(new T.Vector3(wp.x+.68,1.48,wp.z+.55));
-      }
-     }
-    }
-    if(!mb.isEmpty()){
-     minX=Math.min(minX,mb.min.x);maxX=Math.max(maxX,mb.max.x);
-     minZ=Math.min(minZ,mb.min.z);maxZ=Math.max(maxZ,mb.max.z);
-    }
-   }
+   const bounds=this.multiBounds||{
+    minX:Math.min(...xs)-.62,maxX:Math.max(...xs)+.62,
+    minY:-.08,maxY:1.46,
+    minZ:Math.min(...zs)-.55,maxZ:Math.max(...zs)+.55,
+   };
+   const {minX,maxX,minY,maxY,minZ,maxZ}=bounds;
    const focus=new T.Vector3((minX+maxX)/2,.66,(minZ+maxZ)/2);
    const spanDiag=Math.hypot(maxX-minX,maxY-minY,maxZ-minZ);
    const az=-this.viewAngles.yaw,el=0.22-this.viewAngles.pitch,r=Math.max(12,spanDiag*1.6);
@@ -865,7 +909,7 @@ export class CafeScene {
    this.camera.updateMatrixWorld();
    const extent=new T.Box3();
    for(const x of [minX,maxX])for(const y of [minY,maxY])for(const z of [minZ,maxZ])extent.expandByPoint(new T.Vector3(x,y,z).applyMatrix4(this.camera.matrixWorldInverse));
-   const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w);
+   const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w)*cafeViewportScale(this.settings);
    Object.assign(this.camera,{left:-v*w/h,right:v*w/h,top:v,bottom:-v,far:Math.max(180,r*3)});this.camera.updateProjectionMatrix();
    this.updateShadowReceivers(this.layout);
    if(sizeChanged&&this.running){this.renderFrame(0);this.clock.reset();}
@@ -894,7 +938,7 @@ export class CafeScene {
   const ys=fb?[fb.min[1],fb.max[1]]:[-.3,top];
   const zs=fb?[fb.min[2],fb.max[2]]:[-halfD-pad,halfD];
   for(const x of xs)for(const y of ys)for(const z of zs)extent.expandByPoint(new T.Vector3(x,y,z).applyMatrix4(this.camera.matrixWorldInverse));
-  const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w);
+  const v=1.08*Math.max(Math.abs(extent.min.y),extent.max.y,-extent.min.x*h/w,extent.max.x*h/w)*cafeViewportScale(this.settings);
   Object.assign(this.camera,{left:-v*w/h,right:v*w/h,top:v,bottom:-v,far:Math.max(180,r*3)});this.camera.updateProjectionMatrix();
   this.updateShadowReceivers(this.layout);
   this.updateBackgroundPose();
@@ -955,7 +999,9 @@ export class CafeScene {
    mc.view.update(dt,this.unitSettings(mc.member.actor),zero,0,false);
    if(mc.phase==='start'&&mc.member.endAction&&mc.view.finished&&mc.view.actions.has(mc.member.endAction)){
     mc.phase='end';
-    mc.view.play(mc.member.endAction,this.unitSettings(mc.member.actor),true);
+    const us=this.unitSettings(mc.member.actor);
+    mc.view.play(mc.member.endAction,us,true,1,true);
+    mc.view.update(0,us,zero,0,false);
    }
    views.push(mc.view);
   }
@@ -1279,7 +1325,7 @@ export class CafeScene {
    }
   }return list;
  }
- diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,activeGroups:this.visitors.groupDiagnostics(),visitors:this.visitors.diagnostics(),multiCastCount:this.multiCast.length,multiCastLoaded:this.multiCast.filter(m=>!!m.view).length,units:[...this.parts].map(([id,p])=>({id,warning:p.warning,children:p.object.children.length,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
+ diagnostics(){return {frames:this.frames,pending:this.busy+this.queue.length,memory:{...this.renderer.info.memory},oobMarkers:this.oobHelpers.length,view:this.getView(),cameraHalfExtent:this.camera.top,selectionBox:this.selection.visible?[this.selection.box.min.toArray(),this.selection.box.max.toArray()]:null,blockedCount:this.blockedCells().size,activeGroups:this.visitors.groupDiagnostics(),visitors:this.visitors.diagnostics(),multiCastCount:this.multiCast.length,multiCastLoaded:this.multiCast.filter(m=>!!m.view).length,multiPhases:this.multiCast.map(m=>m.phase),units:[...this.parts].map(([id,p])=>({id,warning:p.warning,children:p.object.children.length,time:p.view?.active.time,bounds:p.box.isEmpty()?null:[p.box.min.toArray(),p.box.max.toArray()]}))};}
  private remove(id:string,p:Part){
   this.parts.delete(id);p.object.removeFromParent();
   this.clearPartContent(p);
