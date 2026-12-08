@@ -232,3 +232,31 @@ test('randomizeRotationDirection flips particle rotation and ba-lighting skips c
  assert.equal(isEligibleForBaToon(colourMat),false);
  terrorMat.dispose();colourMat.dispose();
 });
+
+test('full-clip unrolled emitters continue smoothly across animation loop seams without premature loop-0 visibility',()=>{
+ const c=(scalar:number)=>({minMaxState:0,scalar});
+ const mat=new THREE.MeshBasicMaterial();
+ mat.userData.BA_cafeParticle={
+  clip:'loopclip',loop:false,persistent:false,period:4,burst:8,delay:c(0),seed:9,
+  control:{start:0,duration:10,speed:1,clipIn:0},
+  material:{queue:3000,shader:'test',floats:{},colors:{}},
+  particle:{InitialModule:{startLifetime:c(3),startSpeed:c(1),startSize:c(1),startRotation:c(0),startColor:{minMaxState:0,maxColor:{r:1,g:1,b:1,a:1}}}},
+ };
+ const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),mat);
+ const p=new CafeParticle(mesh,mat,new Set());
+ // Loop 0 at t=0.5s: particle born at burst=8s must NOT be visible yet
+ p.update(.5,'loopclip',undefined,undefined,.5,10);
+ assert.equal(mesh.visible,false);
+ // Loop 0 at t=9.5s: particle age=1.5s -> visible at z=1.5
+ p.update(9.5,'loopclip',undefined,undefined,9.5,10);
+ assert.equal(mesh.visible,true);
+ assert.ok(Math.abs(mesh.position.z-1.5)<1e-6);
+ // Loop 1 at t=0.5s (ambientTime=10.5s): particle continues smoothly at age=2.5s (z=2.5)
+ p.update(.5,'loopclip',undefined,undefined,10.5,10);
+ assert.equal(mesh.visible,true);
+ assert.ok(Math.abs(mesh.position.z-2.5)<1e-6);
+ // Loop 1 at t=1.2s (ambientTime=11.2s): age=3.2s >= life=3.0s -> expired cleanly
+ p.update(1.2,'loopclip',undefined,undefined,11.2,10);
+ assert.equal(mesh.visible,false);
+ mesh.geometry.dispose();mat.dispose();
+});

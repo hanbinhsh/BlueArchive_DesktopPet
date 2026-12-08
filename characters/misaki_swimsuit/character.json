@@ -323,14 +323,7 @@
       "yaw": 2.356194,
       "sourceTimeline": "my_event083_beachsunbed",
       "sourceGroup": "RequiredTrack_20049",
-      "sourceStudentTrack": "20049",
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "20049"
     }
   ],
   "framing": {

@@ -104,6 +104,7 @@ test('all installed character manifests validate and reference valid Ogg Vorbis 
     for (const f of manifest.furniture || []) {
       const fSfxs = (f.audio || []).filter(e => (e.category || (e.loop ? 'bgm' : 'sfx')) === 'sfx');
       assert.ok(!fSfxs.some(e => e.clip === 'SFX_Swing_01.ogg'), `${manifest.id}/${f.id} must not contain spurious SFX_Swing_01.ogg`);
+      assert.ok(!fSfxs.some(e => e.clip === 'SFX_Emoticon_Motion_Zzz.ogg'), `${manifest.id}/${f.id} must not contain synthetic 2D-story SFX_Emoticon_Motion_Zzz.ogg`);
       for (let i = 0; i < fSfxs.length; i++) {
         if (!fSfxs[i].clip.startsWith('SFX_Emoticon_Motion_')) continue;
         for (let k = 0; k < fSfxs.length; k++) {

@@ -630,19 +630,7 @@
       "yaw": 2.199114857512855,
       "sourceTimeline": "my_event20_prayerchair",
       "sourceGroup": "AddTrack_10036",
-      "sourceStudentTrack": "10036",
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 23.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "10036"
     },
     {
       "id": "f207314_multi3",

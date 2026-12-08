@@ -906,14 +906,7 @@
       "yaw": 0.7853981633974483,
       "sourceTimeline": "my_event094_sandbath",
       "sourceGroup": "MakeTrack_10148",
-      "sourceStudentTrack": "10148",
-      "audio": [
-        {
-          "time": 8.183,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "10148"
     },
     {
       "id": "f211311_1",

@@ -325,14 +325,7 @@
       "yaw": 5.497787143782138,
       "sourceTimeline": "my_event082_swingchair",
       "sourceGroup": "RequiredTrack_20048",
-      "sourceStudentTrack": "20048",
-      "audio": [
-        {
-          "time": 0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "20048"
     }
   ],
   "audio": {

@@ -510,8 +510,8 @@ export class SceneView {
   this.eye.reset();this.poseTransition.beforeMixerUpdate();this.mixer.update(dt);this.poseTransition.apply(dt);if(this.fading){this.fadeLeft-=dt;if(this.fadeLeft<=0){this.fading.stop();this.fading=undefined;}}
   if(this.cameraPath)this.placeCamera(sampleCamera(this.cameraPath,this.active.time/this.active.getClip().duration));
   if(this.carryClip){this.carryClip.time+=dt*rate;this.carryClip.remaining-=dt*rate;if(this.carryClip.remaining<=0)this.carryClip=undefined;}
-  const activeClipName=this.active.getClip().name;
-  this.mouth();this.visibility();this.audio.update(this.active.time,rate,this.active.paused,s);for(const o of this.billboards)updateFxBillboard(o,this.roomCamera??this.camera,o.userData.BA_fxBillboard.fixedY);for(const particle of this.particles){if(this.carryClip&&particle.clip===this.carryClip.name&&particle.clip!==activeClipName)particle.update(this.carryClip.time,this.carryClip.name,this.roomCamera??this.camera,undefined,this.carryClip.time);else particle.update(this.active.time,activeClipName,this.roomCamera??this.camera,undefined,this.active.time+this.ambientLoopOffset);}
+  const activeClipName=this.active.getClip().name,activeClipDuration=this.active.getClip().duration;
+  this.mouth();this.visibility();this.audio.update(this.active.time,rate,this.active.paused,s);for(const o of this.billboards)updateFxBillboard(o,this.roomCamera??this.camera,o.userData.BA_fxBillboard.fixedY);for(const particle of this.particles){if(this.carryClip&&particle.clip===this.carryClip.name&&particle.clip!==activeClipName)particle.update(this.carryClip.time,this.carryClip.name,this.roomCamera??this.camera,undefined,this.carryClip.time);else particle.update(this.active.time,activeClipName,this.roomCamera??this.camera,undefined,this.active.time+this.ambientLoopOffset,activeClipDuration);}
   for(const trail of this.trails)trail.update(this.active.time,this.active.getClip().name,this.roomCamera??this.camera);
   // Shader UV scrolling uses a continuous clock in the source engine. Resetting
   // it at each animation loop teleports the pool's colour/foam pattern.

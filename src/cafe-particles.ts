@@ -266,16 +266,21 @@ export class CafeParticle{
    this.angles.push(this.angles[k-1].map((x,a)=>x+(rate(r,u,a)+rate(bySpeed,speedPhase,a))*dt));
   }
  }
- update(time:number,clip:string,camera?:THREE.Camera,sampleAge?:number,ambientTime=time){
+ update(time:number,clip:string,camera?:THREE.Camera,sampleAge?:number,ambientTime=time,clipDuration=0){
   const s=this.spec,c=s.control,p=s.particle,i=p.InitialModule;
   if(s.persistent)time=ambientTime;
   let age=((time-c.start)*c.speed+c.clipIn)*(s.simulationSpeed??1)-this.birth;
+  let wrappedFromPrevLoop=false;
+  if(!s.persistent&&!s.loop&&age<0&&clipDuration>0&&ambientTime>time+1e-4&&c.start<=.1&&c.start+c.duration>=clipDuration-.15){
+   const prevAge=age+clipDuration*c.speed*(s.simulationSpeed??1);
+   if(prevAge>=0&&prevAge<this.life){age=prevAge;wrappedFromPrevLoop=true;}
+  }
   if(s.loop&&age>=0)age%=s.period;
   age=particleAge(age,this.life,s.ringMode,s.ringRange);
   if(sampleAge!==undefined)age=Math.min(sampleAge,this.life);
   const extra=Array.isArray(s.extraClips)&&s.extraClips.includes(clip);
   if(extra)age=Math.min(Math.max(0,age),this.life-1e-4);
-  const alive=(clip===s.clip||extra)&&(extra||(time>=c.start&&(s.persistent||time<c.start+c.duration)&&age>=0&&age<this.life));
+  const alive=(clip===s.clip||extra)&&(extra||((wrappedFromPrevLoop||time>=c.start)&&(s.persistent||time<c.start+c.duration)&&age>=0&&age<this.life));
   // Hidden Unity renderers still simulate and trigger their sub-emitters.
   this.mesh.visible=alive&&s.renderer?.m_Enabled!==false;if(!alive&&sampleAge===undefined)return;
   for(const track of s.propertyTracks||[]){

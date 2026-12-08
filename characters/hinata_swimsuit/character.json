@@ -318,14 +318,7 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_event058_parasolandsunbed",
       "sourceGroup": "RequiredTrack_20028",
-      "sourceStudentTrack": "20028",
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "20028"
     }
   ],
   "audio": {

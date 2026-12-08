@@ -370,14 +370,7 @@
           "flipped": true
         }
       ],
-      "yaw": 1.0995574287564276,
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "yaw": 1.0995574287564276
     }
   ],
   "audio": {

@@ -465,14 +465,7 @@
       "yaw": 2.356194490192345,
       "sourceTimeline": "my_shoppingmall_01_bench_01",
       "sourceGroup": "RequiredTrack_20035",
-      "sourceStudentTrack": "20035",
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "20035"
     }
   ],
   "audio": {

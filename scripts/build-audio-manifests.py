@@ -533,9 +533,9 @@ def main():
                     sn = cp_spec.get('sourceName', '')
                     tn = cp_spec.get('texture', {}).get('name', '')
                     combined = (sn + ' ' + tn).lower()
-                    if any(k in combined for k in ['sweat', 'shy', 'heart', 'music', 'zzz', 'sigh', 'angry', 'sad', 'surprise', 'exclaim', 'question', 'think', 'twinkle', 'bulb', 'chat', 'steam', 'tear', 'upset', 'mark', 'note', 'rhythm', 'shine', 'flare', 'bokeh', 'bokhe', 'respond', 'helix', 'dot', 'shock', 'ghost']):
+                    if any(k in combined for k in ['sweat', 'shy', 'heart', 'music', 'sigh', 'angry', 'sad', 'surprise', 'exclaim', 'question', 'think', 'twinkle', 'bulb', 'chat', 'steam', 'tear', 'upset', 'mark', 'note', 'rhythm', 'shine', 'flare', 'bokeh', 'bokhe', 'respond', 'helix', 'dot', 'shock', 'ghost']):
                         emo = classify_emotion([sn, tn])
-                        if emo and emo.lower() in by_name:
+                        if emo and emo != 'SFX_Emoticon_Motion_Zzz' and emo.lower() in by_name:
                             fevs.append((start, by_name[emo.lower()]['name'], 0.7, False))
 
             dedup_f = []

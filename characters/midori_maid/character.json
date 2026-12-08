@@ -501,24 +501,7 @@
           "tile": 401
         }
       ],
-      "yaw": 2.5132741228718345,
-      "audio": [
-        {
-          "time": 0.033,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 15.067,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 22.5,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "yaw": 2.5132741228718345
     },
     {
       "id": "f210341_1",
@@ -561,14 +544,7 @@
         }
       ],
       "note": "与小桃 · 女仆同步互动。",
-      "yaw": 0.7853981633974483,
-      "audio": [
-        {
-          "time": 15.467,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "yaw": 0.7853981633974483
     },
     {
       "id": "f210341_2",
@@ -595,14 +571,7 @@
         }
       ],
       "note": "与小桃 · 女仆同步互动。",
-      "yaw": 0.7853981633974483,
-      "audio": [
-        {
-          "time": 15.467,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "yaw": 0.7853981633974483
     }
   ],
   "audio": {

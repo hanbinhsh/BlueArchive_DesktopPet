@@ -692,19 +692,7 @@
       "yaw": 0.6283185307179586,
       "sourceTimeline": "my_event075_beanbagblue",
       "sourceGroup": "RequiredTrack_10108",
-      "sourceStudentTrack": "10108",
-      "audio": [
-        {
-          "time": 0.0,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        },
-        {
-          "time": 36.667,
-          "clip": "SFX_Emoticon_Motion_Zzz.ogg",
-          "volume": 0.7
-        }
-      ]
+      "sourceStudentTrack": "10108"
     }
   ],
   "audio": {
