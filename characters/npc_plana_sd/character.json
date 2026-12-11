@@ -1,0 +1,108 @@
+{
+  "id": "npc_plana_sd",
+  "name": "普拉娜 · SD",
+  "model": "model.glb",
+  "source": {
+    "url": "https://prod-clientpatch.bluearchiveyostar.com/r96_nvji95owgkbcxlmkb8mi/Windows_PatchPack/BundlePackingInfo.json",
+    "description": "Custom Blue Archive SD chibi Plana sculpted in 3D bind pose from Plana_Original with official BA SD proportions, warm porcelain-peach skin & rosy cheek blush, retargeted Cafe_Idle/Reaction/Walk/Pickup, and chibi-proportioned Shittim Gacha animations."
+  },
+  "scale": 1,
+  "yaw": 0,
+  "animations": {
+    "idle": "Plana_SD_Cafe_Idle",
+    "interact": "Plana_SD_Cafe_Reaction"
+  },
+  "actions": [
+    {
+      "id": "idle",
+      "label": "待机",
+      "clip": "Plana_SD_Cafe_Idle",
+      "category": "常用"
+    },
+    {
+      "id": "interact",
+      "label": "咖啡厅互动",
+      "clip": "Plana_SD_Cafe_Reaction",
+      "category": "常用"
+    },
+    {
+      "id": "walk",
+      "label": "原地走路",
+      "clip": "Plana_SD_Cafe_Walk",
+      "category": "常用"
+    },
+    {
+      "id": "pickup",
+      "label": "编队提起",
+      "clip": "Plana_SD_Formation_Pickup",
+      "category": "常用"
+    },
+    {
+      "id": "cafe_blink",
+      "label": "眨眼",
+      "clip": "Plana_SD_Cafe_Blink",
+      "category": "常用"
+    },
+    {
+      "id": "shittim_idle",
+      "label": "什亭信封 · 待机",
+      "clip": "Plana_Original_AroPla_Cacha_02_Idle--29a64f8967a1957b",
+      "category": "常用"
+    },
+    {
+      "id": "shittim_interact",
+      "label": "什亭信封 · 回应",
+      "clip": "Plana_Original_AroPla_Cacha_02_Reaction--b46dab21451da92d",
+      "category": "常用"
+    },
+    {
+      "id": "smile",
+      "label": "什亭信封 · 微笑",
+      "clip": "Plana_Original_AroPla_Cacha_02_Smile--8d6835728f25aec4",
+      "category": "常用"
+    },
+    {
+      "id": "blink",
+      "label": "什亭信封 · 眨眼",
+      "clip": "Plana_Original_AroPla_Cacha_02_Blink--793b76d1cd6295e3",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "blink2",
+      "label": "什亭信封 · 眨眼（二）",
+      "clip": "Plana_Original_AroPla_Cacha_02_Blink_02--d69cc9fed0f3af21",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_plana_original_aropla_cacha_02_start",
+      "label": "Plana · Original · AroPla · Cacha · 02 · 开始",
+      "clip": "Plana_Original_AroPla_Cacha_02_Start--3b86fca9ebf376cb",
+      "sourceName": "Plana_Original_AroPla_Cacha_02_Start",
+      "category": "战斗"
+    },
+    {
+      "id": "original_plana_original_aropla_cacha_02_move",
+      "label": "Plana · Original · AroPla · Cacha · 02 · 移动",
+      "clip": "Plana_Original_AroPla_Cacha_02_Move--45015fdf9050203a",
+      "sourceName": "Plana_Original_AroPla_Cacha_02_Move",
+      "category": "移动"
+    },
+    {
+      "id": "original_plana_original_aropla_cacha_02_end",
+      "label": "Plana · Original · AroPla · Cacha · 02 · 结束",
+      "clip": "Plana_Original_AroPla_Cacha_02_End--557d1373fdfe4f10",
+      "sourceName": "Plana_Original_AroPla_Cacha_02_End",
+      "category": "战斗"
+    }
+  ],
+  "idleBlink": {
+    "action": "cafe_blink",
+    "interval": 6
+  },
+  "aliases": [
+    "Plana SD",
+    "プラナ",
+    "普拉娜小人"
+  ],
+  "modelKind": "sd"
+}

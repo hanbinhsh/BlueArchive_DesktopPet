@@ -78,6 +78,20 @@
       "clip": "CH0326_Victory_Start_Interaction--2a65f818ac27930a",
       "sourceName": "CH0326_Victory_Start_Interaction",
       "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_start_interaction_02",
+      "label": "胜利 · 开始 · 互动 · 02",
+      "clip": "CH0326_Victory_Start_Interaction_02--692e44468cea2905",
+      "sourceName": "CH0326_Victory_Start_Interaction_02",
+      "category": "编队与胜利"
+    },
+    {
+      "id": "original_victory_end_interaction_02",
+      "label": "胜利 · 结束 · 互动 · 02",
+      "clip": "CH0326_Victory_End_Interaction_02--766c741da22bc593",
+      "sourceName": "CH0326_Victory_End_Interaction_02",
+      "category": "编队与胜利"
     }
   ],
   "mouth": {
@@ -216,6 +230,34 @@
         {
           "time": 1.7333335,
           "tile": 504
+        }
+      ],
+      "CH0326_Victory_Start_Interaction_02--692e44468cea2905": [
+        {
+          "time": 0,
+          "tile": 704
+        },
+        {
+          "time": 0.16666667,
+          "tile": 706
+        },
+        {
+          "time": 1,
+          "tile": 704
+        },
+        {
+          "time": 1.8333334,
+          "tile": 105
+        },
+        {
+          "time": 2.2333336,
+          "tile": 705
+        }
+      ],
+      "CH0326_Victory_End_Interaction_02--766c741da22bc593": [
+        {
+          "time": 0,
+          "tile": 705
         }
       ]
     }

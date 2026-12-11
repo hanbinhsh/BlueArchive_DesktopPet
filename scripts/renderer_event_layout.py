@@ -1,5 +1,11 @@
 """Reconcile legacy renderer event indices with the current original prefab."""
 LAYOUTS={
+    # Source prefab child slots include bone_root; these events select body
+    # variants. The waterproof case and the rifle have independent renderers.
+    'hoshino_swimsuit':{3:'Hoshino_Swimsuit_Body01',4:'Hoshino_Swimsuit_Body02'},
+    'aris_battle':{2:'CH0334_Arms_Body',3:'CH0334_Body'},
+    'aris_battle_carrier':{2:'CH0334_Weapon01',3:'CH0334_Arms_Body'},
+    'izuna':{2:'Izuna_Original_Body',3:'Izuna_Original_Shuriken_Outline',4:'Izuna_Original_Weapon'},
     # CH0192's authored events retain indices 9/10 from the earlier renderer layout.
     'junko_newyear':{9:'CH0192_Body_Face01_Outline',10:'CH0192_Body_Face_Outline'},
     # CH0238 clips address the two authored face meshes as 7/8. The current

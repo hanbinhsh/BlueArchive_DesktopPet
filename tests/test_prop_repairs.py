@@ -1,13 +1,45 @@
 import unittest
 import sys
+from io import BytesIO
 from pathlib import Path
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from prop_materials import adapt_prop_material
 from prop_visibility import apply_prop_visibility
+from glb import load
 
 
 class PropRepairsTests(unittest.TestCase):
+    def test_swimsuit_hoshino_case_and_pickup_weapon(self):
+        root = Path(__file__).resolve().parents[1] / 'characters' / 'hoshino_swimsuit'
+        for path in (root / 'model.glb', root / 'f9304_0.glb'):
+            with self.subTest(path=path.name):
+                doc, binary = load(path)
+                materials = {m['name']:m for m in doc['materials']}
+                glass = materials['Hoshino_Swimsuit_BeachProp_Alpha']
+                frame = materials['Hoshino_Swimsuit_BeachProp']
+                self.assertEqual(glass.get('alphaMode'), 'BLEND')
+                self.assertFalse(glass['extras']['BA_depthWrite'])
+                self.assertFalse(glass['doubleSided'])
+                self.assertNotEqual(frame.get('alphaMode'), 'BLEND')
+                texture = glass['pbrMetallicRoughness']['baseColorTexture']['index']
+                image = doc['images'][doc['textures'][texture]['source']]
+                view = doc['bufferViews'][image['bufferView']]
+                offset = view.get('byteOffset', 0)
+                with Image.open(BytesIO(binary[offset:offset + view['byteLength']])) as img:
+                    histogram = img.getchannel('A').histogram()
+                    self.assertGreater(sum(histogram[1:255]), 0)
+                if path.name == 'model.glb':
+                    visibility = doc['scenes'][0]['extras']['BA_pet_visibility']
+                    clip = next(c for c in visibility['clips'] if 'Formation_Pickup' in c)
+                    tracks = {doc['nodes'][t['node']]['name']:t['keys'] for t in visibility['clips'][clip]}
+                    self.assertEqual(tracks['Hoshino_Swimsuit_Body01'], [[0, True]])
+                    self.assertEqual(tracks['Hoshino_Swimsuit_Body02'], [[0, False]])
+                    self.assertNotIn('Hoshino_Swimsuit_Weapon', tracks)
+                    weapon = next(i for i,n in enumerate(doc['nodes']) if n['name'] == 'Hoshino_Swimsuit_Weapon' and 'mesh' in n)
+                    self.assertTrue(visibility['defaults'][str(weapon)])
+
     def test_karin_glass_and_shigure_fruitbar_materials(self):
         karin_glass = {'name': 'CH0100_Table_02', 'alphaMode': 'BLEND', 'doubleSided': True, 'pbrMetallicRoughness': {}}
         adapt_prop_material(karin_glass)

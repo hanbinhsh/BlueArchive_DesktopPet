@@ -1,4 +1,6 @@
 """Preserve Unity renderer events and boolean curves, not invented expressions."""
+from renderer_event_layout import LAYOUTS
+
 def attach_visibility(doc, renderer_names, defaults=None, ignore_missing=False, ignored_events=()):
     nodes = {n['name']: i for i,n in enumerate(doc['nodes'])}
     clips = {}
@@ -16,6 +18,10 @@ def attach_visibility(doc, renderer_names, defaults=None, ignore_missing=False, 
                 continue
             if ignore_missing and not 0 <= event['int'] < len(renderer_names): continue
             name = renderer_names[event['int']]
+            # The carrier borrows CH0334's victory clips. Indices in a borrowed
+            # clip refer to the source hierarchy, not the carrier's reordered mesh list.
+            if doc['nodes'][0].get('name') == 'CH0334_Carrier' and clip['name'].startswith('CH0334_Victory_'):
+                name = LAYOUTS['aris_battle'].get(event['int'], name)
             if ignore_missing and name not in nodes: continue
             if name not in nodes: raise ValueError('Missing renderer: '+name)
             tracks.setdefault(name, []).append([event['time'], event['function']=='AniEvt_EnableChildRenderer'])

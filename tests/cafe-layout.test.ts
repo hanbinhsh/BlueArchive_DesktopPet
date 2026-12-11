@@ -761,6 +761,16 @@ test('Multi-action layout validation and official presets resolve to installed c
   const maidPreset = MULTI_ACTION_PRESETS.find(p => p.id === 'maid-twins')!;
   assert.deepEqual(maidPreset.members.map(m => m.actor), ['midori_maid', 'momoi_maid']);
   assert.equal(maidPreset.spacing, 0.75);
+  // JP r98, CharacterVictoryInteraction 21. PositionIndex is shared even
+  // though the animated characters finish at different points on the floor.
+  const magical = MULTI_ACTION_PRESETS.find(p => p.id === 'magical-trio')!;
+  const cast = buildMultiActionLayout(magical.title, magical.members, magical.spacing).multiCast!;
+  const suzumi = cast.find(member => member.actor === 'suzumi_magical')!;
+  const reisa = cast.find(member => member.actor === 'reisa_magical')!;
+  const shimiko = cast.find(member => member.actor === 'shimiko_magical')!;
+  assert.deepEqual([suzumi.x, suzumi.z, suzumi.yaw], [reisa.x, reisa.z, reisa.yaw]);
+  assert.ok(shimiko.x > suzumi.x);
+  assert.equal(shimiko.z, suzumi.z);
   const aris1 = MULTI_ACTION_PRESETS.find(p => p.id === 'aris-kei-01')!;
   const aris2 = MULTI_ACTION_PRESETS.find(p => p.id === 'aris-battle-kei-02')!;
   assert.equal(aris1.members[1].action, 'original_victory_start_interaction_02');

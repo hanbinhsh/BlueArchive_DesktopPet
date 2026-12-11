@@ -252,3 +252,43 @@ test('v0.2.44 follow-up fixes: mixStartColor blush, bathtub steam, Kisaki/Shun w
   }));
   assert.equal(dupUsed.length, 0);
 });
+
+test('npc_plana_sd uses true bind-pose 3D chibi sculpt (~0.95m), uniform bone scales, and full SD + Shittim actions', () => {
+  const manifest = loadChar('npc_plana_sd');
+  assert.equal(manifest.name, '普拉娜 · SD');
+  assert.equal(manifest.modelKind, 'sd');
+  assert.equal(manifest.yaw, 0);
+  assert.equal(manifest.animations.idle, 'Plana_SD_Cafe_Idle');
+  assert.equal(manifest.animations.interact, 'Plana_SD_Cafe_Reaction');
+  assert.equal(manifest.idleBlink?.action, 'cafe_blink');
+
+  const actionIds = new Set((manifest.actions || []).map((a) => a.id));
+  for (const required of ['idle', 'interact', 'walk', 'pickup', 'cafe_blink', 'shittim_idle', 'shittim_interact', 'smile']) {
+    assert.ok(actionIds.has(required), `missing required action ${required}`);
+  }
+
+  const doc = loadGlbJson('characters/npc_plana_sd/model.glb');
+  assert.equal(doc.animations.length, 13);
+
+  // Every skeleton bone must have clean unit rest scale (no lazy non-uniform bone-scale shear hacks!)
+  const headNode = doc.nodes.find((n: any) => n.name === 'Bip001 Head');
+  assert.ok(headNode);
+  assert.deepEqual(headNode.scale || [1, 1, 1], [1, 1, 1]);
+  for (const n of doc.nodes) {
+    if (n.scale) {
+      for (const c of n.scale) {
+        assert.ok(Math.abs(c - 1) < 1e-4, `node ${n.name} should have unit bind scale, got ${n.scale}`);
+      }
+    }
+  }
+
+  // Body mesh sculpted into official ~0.95m BA SD metric proportions (not 1.8m-2.4m adult height)
+  const bodyNode = doc.nodes.find((n: any) => n.name === 'Plana_Original_Body' && n.mesh !== undefined);
+  const bodyPosAcc = doc.accessors[doc.meshes[bodyNode.mesh].primitives[0].attributes.POSITION];
+  const heightSpan = Math.max(
+    bodyPosAcc.max[1] - bodyPosAcc.min[1],
+    bodyPosAcc.max[2] - bodyPosAcc.min[2],
+  );
+  assert.ok(heightSpan > 0.75 && heightSpan < 1.15, `expected official ~0.95m SD body height span, got ${heightSpan}`);
+  assert.ok(fs.existsSync(path.join(ROOT, 'characters/npc_plana_sd/thumbnail.png')));
+});

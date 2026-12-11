@@ -13,5 +13,6 @@
   "npc_komakaze_helmet_sg": { "base": "rabu", "name": "兰舞 · 敌方（头盔团）", "previous": "Komakaze Helmet SG" },
   "npc_mikaenemy_original": { "base": "mika", "name": "未花 · 敌方", "previous": "MikaEnemy Original" },
   "npc_toki_cnc_mg_boss": { "base": "toki", "name": "时 · 敌方机械装甲", "previous": "Toki CNC MG Boss" },
-  "npc_whiterabbit_millennium_mg": { "base": "koyuki", "name": "小雪 · 白兔战斗", "previous": "WhiteRabbit Millennium MG" }
+  "npc_whiterabbit_millennium_mg": { "base": "koyuki", "name": "小雪 · 白兔战斗", "previous": "WhiteRabbit Millennium MG" },
+  "npc_plana_sd": { "base": "plana", "name": "普拉娜 · SD" }
 }

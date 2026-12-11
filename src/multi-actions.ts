@@ -126,6 +126,20 @@ export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
   ],
  },
  {
+  id:'magical-trio',
+  title:'志美子、铃美与玲纱 · 魔法少女',
+  subtitle:'魔法少女与反派干部的三人胜利动作',
+  category:'squad',
+  spacing:0.75,
+  // JP CharacterVictoryInteraction 21: Suzumi and Reisa share position 2.
+  // Reisa's forward motion is already in the clip. Shimiko uses position 3.
+  members:[
+   {actor:'suzumi_magical',action:'original_victory_start_interaction_02',endAction:'original_victory_end_interaction_02',slot:-0.5},
+   {actor:'reisa_magical',action:'original_victory_start_interaction_02',endAction:'original_victory_end_interaction_02',slot:-0.5},
+   {actor:'shimiko_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
+  ],
+ },
+ {
   id:'erika-kirara',
   title:'绮良 & 绘梨香（回家部）',
   subtitle:'格黑娜回家部双人挽手胜利联动',

@@ -50,6 +50,13 @@ async function filesIn(directory) {
   return paths;
 }
 
+async function runtimeFilesIn(directory) {
+  return (await filesIn(directory)).filter(file => {
+    const relative = path.relative(directory, file);
+    return !/\.md$/i.test(relative) && !relative.split(path.sep).includes('docs');
+  });
+}
+
 async function stageFile(source, destination, summary) {
   await mkdir(path.dirname(destination), { recursive: true });
   if (!source.endsWith('.glb')) {
@@ -170,7 +177,7 @@ async function syncBucketIncremental(bucketName, compressGlb, prevEntries) {
   const srcRoot = path.join(root, bucketName);
   const dstRoot = path.join(resourcesDir, bucketName);
   await mkdir(dstRoot, { recursive: true });
-  const srcFiles = await filesIn(srcRoot);
+  const srcFiles = await runtimeFilesIn(srcRoot);
   const nextEntries = {};
   const expectedOutRels = new Set();
   const toUpdate = [];
@@ -346,7 +353,7 @@ async function runFull() {
     for (const name of ['characters', 'furniture']) {
       const source = path.join(root, name);
       const destination = path.join(stage, name);
-      for (const file of await filesIn(source)) jobs.push([name, source, file, path.join(destination, path.relative(source, file))]);
+      for (const file of await runtimeFilesIn(source)) jobs.push([name, source, file, path.join(destination, path.relative(source, file))]);
       config.extraResources.push({ from: destination, to: name });
     }
     let nextJob = 0;
@@ -377,7 +384,7 @@ async function runFull() {
       }
       const source = path.join(root, 'audio');
       const destination = path.join(packedOut, 'resources', 'audio');
-      const files = await filesIn(source);
+      const files = await runtimeFilesIn(source);
       for (let i = 0; i < files.length; i += 8) {
         await Promise.all(files.slice(i, i + 8).map(async file => {
           const rel = path.relative(source, file);

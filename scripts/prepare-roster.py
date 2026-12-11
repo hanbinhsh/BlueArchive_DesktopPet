@@ -14,7 +14,7 @@ from visibility import attach_visibility
 from mouth_events import mouth_events, normalize_repeat_uv
 from rigid_geometry import rebuild_rigid_mesh
 from renderer_event_layout import renderer_event_layout
-from prop_materials import adapt_prop_material
+from prop_materials import adapt_prop_material, set_transparent_prop, source_shader_name
 from prop_visibility import apply_prop_visibility
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -161,15 +161,10 @@ def material_index(name):
         result['doubleSided'] = floats.get('_Cull', 0) == 0
     try:
         if original.m_Shader.m_PathID:
-            shader_name = original.m_Shader.read().m_ParsedForm.m_Name
-            if shader_name == 'MX/C-Simple-Transparent' and '_Tint' in colors:
-                tint = [max(0, min(1, getattr(colors['_Tint'], k))) for k in 'rgba']
-                result['pbrMetallicRoughness']['baseColorFactor'] = tint
-                result['alphaMode'] = 'BLEND'
-                result.setdefault('extras', {}).update(BA_sourceShader=shader_name, BA_sourceColorProperty='_Tint', BA_depthWrite=False)
-            elif shader_name == 'MX/C-General/Transparent':
-                result['alphaMode'] = 'BLEND'
-                result['doubleSided'] = floats.get('_Cull', 0) == 0
+            shader_name = source_shader_name(original)
+            if shader_name in ('MX/C-Simple-Transparent', 'MX/C-General/Transparent'):
+                tint = [getattr(colors['_Tint'], k) for k in 'rgba'] if '_Tint' in colors else None
+                set_transparent_prop(result, shader_name, floats.get('_Cull', 0), tint)
     except Exception:
         pass
     adapt_prop_material(result)

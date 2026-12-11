@@ -34,4 +34,14 @@ class StaticFXTests(unittest.TestCase):
   self.assertEqual(material['pbrMetallicRoughness']['baseColorFactor'],[.84,.2,.1,1])
   self.assertEqual(material['alphaMode'],'OPAQUE')
 
+ def test_simple_transparent_without_tint_keeps_alpha_and_culling(self):
+  source = N(m_Shader=N(read=lambda: N(m_ParsedForm=N(m_Name='MX/C-Simple-Transparent'))),
+             m_SavedProperties=N(m_Colors=[], m_Floats=[('_Cull', 1)]))
+  material = {'alphaMode': 'MASK', 'alphaCutoff': 0.5, 'pbrMetallicRoughness': {}}
+  self.assertTrue(adapt_simple_tint(source, material))
+  self.assertEqual(material['alphaMode'], 'BLEND')
+  self.assertNotIn('alphaCutoff', material)
+  self.assertTrue(material['extras']['BA_cullFront'])
+  self.assertFalse(material['extras']['BA_depthWrite'])
+
 if __name__=='__main__':unittest.main()

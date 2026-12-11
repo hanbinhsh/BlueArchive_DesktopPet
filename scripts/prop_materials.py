@@ -1,5 +1,40 @@
 """Translate the draw state of selected props with verified source materials."""
 
+# Serialized JP shader references, usable when an incremental export loaded
+# the material bundle without also loading the shared shader bundle.
+TRANSPARENT_PROP_SHADERS = {
+    ('cab-38d7f184c16228480d78cd7ea10cae27', -312890765942551451): 'MX/C-General/Transparent',
+    ('cab-38d7f184c16228480d78cd7ea10cae27', 5280280719002934475): 'MX/C-Simple-Transparent',
+}
+
+def source_shader_name(original):
+    shader = original.m_Shader
+    if getattr(shader, 'm_PathID', None) == 0:
+        return ''
+    try:
+        return shader.read().m_ParsedForm.m_Name
+    except FileNotFoundError:
+        archive = original.object_reader.assets_file
+        cab = archive.externals[shader.m_FileID - 1].path.split('/')[-1] if shader.m_FileID else archive.name
+        return TRANSPARENT_PROP_SHADERS.get((cab.lower(), shader.m_PathID), '')
+
+def set_transparent_prop(material, shader, cull, tint=None):
+    # These passes alpha-blend the atlas even on assets with opaque legacy
+    # _SrcBlend / _DstBlend properties (e.g. swimsuit Hoshino's rifle case).
+    material['alphaMode'] = 'BLEND'
+    material.pop('alphaCutoff', None)
+    material['doubleSided'] = cull == 0
+    extras = material.setdefault('extras', {})
+    extras.update(BA_sourceShader=shader, BA_depthWrite=False)
+    if cull == 1:
+        extras['BA_cullFront'] = True
+    else:
+        extras.pop('BA_cullFront', None)
+    if shader == 'MX/C-Simple-Transparent' and tint is not None:
+        material['pbrMetallicRoughness']['baseColorFactor'] = [max(0, min(1, v)) for v in tint]
+        extras['BA_sourceColorProperty'] = '_Tint'
+
+
 def adapt_prop_material(material):
     extras = material.get('extras') or {}
     smoke = extras.get('BA_smokeFx')

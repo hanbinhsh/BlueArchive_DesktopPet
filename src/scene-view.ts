@@ -147,6 +147,7 @@ export class SceneView {
    }
    for(const m of mats){this.materials.add(m);for(const value of Object.values(m))if(value instanceof THREE.Texture)this.textures.add(value);
     if(m.userData.BA_depthWrite===false)m.depthWrite=false;
+    if(m.userData.BA_cullFront===true)m.side=THREE.BackSide;
     if(m.userData.BA_additive){m.blending=THREE.AdditiveBlending;m.transparent=true;m.depthWrite=false;}
     if(Number.isFinite(m.userData.BA_renderOrder))mesh.renderOrder=m.userData.BA_renderOrder;
     if(m.userData.BA_smokeFx?.kind==='channel')mesh.geometry.setAttribute('fxSecondUV',mesh.geometry.getAttribute('uv1')||mesh.geometry.getAttribute('uv')||new THREE.BufferAttribute(new Float32Array(mesh.geometry.getAttribute('position').count*2),2));
