@@ -10,6 +10,7 @@ public static class PetInput {
   [DllImport("user32.dll")] public static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
   [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extra);
   [DllImport("user32.dll")] public static extern IntPtr WindowFromPoint(Point point);
+  [DllImport("user32.dll")] public static extern IntPtr GetAncestor(IntPtr window, uint flags);
 }
 '@
 [PetInput]::SetThreadDpiAwarenessContext([IntPtr](-4)) | Out-Null
@@ -25,7 +26,17 @@ try {
                 [PetInput]::GetCursorPos([ref]$position) | Out-Null
                 Write-Output "Move success=$success actual=$($position.X),$($position.Y) hwnd=$([PetInput]::WindowFromPoint($position))"
             }
-            'down' { [PetInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero) }
+            'down' {
+                if ($action.expectedWindow) {
+                    $point = New-Object PetInput+Point
+                    [PetInput]::GetCursorPos([ref]$point) | Out-Null
+                    $hit = [PetInput]::GetAncestor([PetInput]::WindowFromPoint($point), 2)
+                    if ($hit.ToInt64() -ne [long]$action.expectedWindow) {
+                        throw "Mouse target was $hit. Expected test window $($action.expectedWindow)."
+                    }
+                }
+                [PetInput]::mouse_event(2,0,0,0,[UIntPtr]::Zero)
+            }
             'up' { [PetInput]::mouse_event(4,0,0,0,[UIntPtr]::Zero) }
             'wait' { Start-Sleep -Milliseconds ([int]$action.ms) }
         }

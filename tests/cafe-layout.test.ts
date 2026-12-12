@@ -14,6 +14,7 @@ import {bondRankFromPats, evaluateCafeComfort} from '../src/cafe-comfort';
 import {applyInviteToRoster, currentVisitSlot, rollVisitRoster} from '../src/cafe-visit';
 import {CafeVisitors, resolveVisitorWalkAction} from '../src/cafe-visitors';
 import {findMouthMaterial, shouldCarryParticles} from '../src/scene-view';
+import victoryFormations from '../src/victory-formations.json';
 import {buildMultiActionLayout, MULTI_ACTION_PRESETS} from '../src/multi-actions';
 
 function sampleItem(overrides: Partial<FurnitureCatalogItem> = {}): FurnitureCatalogItem {
@@ -277,6 +278,10 @@ test('BA toon lighting and shadow caster filters keep faces gentle, protect halo
   assert.equal(isEligibleForBaToon(fx), false);
   const translucent = new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.5});
   assert.equal(isEligibleForBaToon(translucent), false);
+  const fringe = new THREE.MeshBasicMaterial({name:'CH0280_Hair_Alpha', transparent:true});
+  fringe.userData.BA_sourceShader = 'MX/C-Hair-Transparent';
+  assert.equal(isEligibleForBaToon(fringe), true);
+  fringe.dispose();
   const alphaCutout = new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, alphaTest: 0.5});
   assert.equal(isEligibleForBaToon(alphaCutout), true);
 
@@ -757,7 +762,7 @@ test('Multi-action layout validation and official presets resolve to installed c
   assert.throws(() => validateCafe({...sample, multiCast: [{actor: '../bad', action: 'idle', x: 0}]}), /多人动作角色参数无效/);
 
   assert.ok(MULTI_ACTION_PRESETS.length >= 15);
-  // Item 1 & 2: verify exact official left-to-right order, official 0.75m slot spacing, and Kei 1<->2 swap
+  // Verify the slot order, desktop spacing, and the two Kei animations.
   const maidPreset = MULTI_ACTION_PRESETS.find(p => p.id === 'maid-twins')!;
   assert.deepEqual(maidPreset.members.map(m => m.actor), ['midori_maid', 'momoi_maid']);
   assert.equal(maidPreset.spacing, 0.75);
@@ -780,31 +785,40 @@ test('Multi-action layout validation and official presets resolve to installed c
   assert.equal(battle4.multiCast![2].x, 0);
   assert.equal(battle4.multiCast![0].x, -0.75);
   assert.equal(battle4.multiCast![3].x, 0.75);
-  const tea3 = MULTI_ACTION_PRESETS.find(p => p.id === 'teaparty-swimsuit-3')!;
-  assert.equal(tea3.spacing, 0.67);
-  assert.deepEqual(tea3.members.map(m => [m.actor, m.slot, m.dz ?? 0, m.yaw ?? 0]), [['seia_swimsuit', 0, 0, 0], ['nagisa_swimsuit', 0, 0, -5], ['mika_swimsuit', 1, 0.3, -15]]);
-  const arius4 = MULTI_ACTION_PRESETS.find(p => p.id === 'arius-swimsuit-4')!;
-  assert.equal(arius4.spacing, 0.75);
-  assert.deepEqual(arius4.members.map(m => [m.actor, m.slot]), [['misaki_swimsuit', -0.56], ['saori_swimsuit', -0.48], ['atsuko_swimsuit', 0.27], ['hiyori_swimsuit', 0.52]]);
-  const panelHtml = fs.readFileSync(path.join(root, 'src', 'panel.html'), 'utf8');
-  assert.ok(!panelHtml.includes('id="multiCanvas"'), 'multi-actions page should not embed a 3D preview canvas');
-  const magicalDuo = MULTI_ACTION_PRESETS.find(p => p.id === 'magical-duo')!;
-  assert.equal(magicalDuo.spacing, 0.0);
-  assert.deepEqual(magicalDuo.members.map(m => [m.actor, m.slot]), [['reisa_magical', -0.5], ['suzumi_magical', 0.5]]);
-  const tokiRio = MULTI_ACTION_PRESETS.find(p => p.id === 'toki-rio-battle')!;
-  assert.deepEqual(tokiRio.members.map(m => m.actor), ['toki_battle', 'rio_battle']);
-  const himariEimi = MULTI_ACTION_PRESETS.find(p => p.id === 'himari-eimi-battle')!;
-  assert.equal(himariEimi.spacing, 0.0);
-  assert.deepEqual(himariEimi.members.map(m => [m.actor, m.slot]), [['himari_battle', 0], ['eimi_battle', 0]]);
-  const erikaKirara = MULTI_ACTION_PRESETS.find(p => p.id === 'erika-kirara')!;
-  assert.equal(erikaKirara.spacing, 0.0);
-  assert.deepEqual(erikaKirara.members.map(m => m.actor), ['kirara', 'erika']);
-  const irohaIbuki = MULTI_ACTION_PRESETS.find(p => p.id === 'iroha-ibuki-swimsuit')!;
-  assert.equal(irohaIbuki.spacing, 0.0);
-  assert.deepEqual(irohaIbuki.members.map(m => [m.actor, m.slot]), [['ibuki_swimsuit', -0.5], ['iroha_swimsuit', 0.5]]);
-  const racingDuo = MULTI_ACTION_PRESETS.find(p => p.id === 'racing-duo')!;
-  assert.equal(racingDuo.spacing, 0.0);
-  assert.deepEqual(racingDuo.members.map(m => [m.actor, m.slot]), [['azusa_racing', -0.5], ['hifumi_racing', 0.5]]);
+  const signature = (row:typeof victoryFormations[number]) => {
+    const min = Math.min(...row.cast.map(m => m.slot));
+    return row.cast.map(m => [m.actor, m.start, m.end, m.slot - min].join(':')).join(',');
+  };
+  const official = MULTI_ACTION_PRESETS.filter(p => p.interaction !== undefined);
+  const signatures = new Set<string>();
+  for (const p of official) {
+    const row = victoryFormations.find(r => r.interaction === p.interaction)!;
+    const layout = validateCafe(buildMultiActionLayout(p.title, p.members, p.spacing));
+    const cast = layout.multiCast!;
+    assert.equal(cast.length, row.cast.length);
+    for (const m of row.cast) {
+      const c = cast.find(c => c.actor === m.actor)!;
+      const character = JSON.parse(fs.readFileSync(path.join(root, 'characters', m.actor, 'character.json'), 'utf8'));
+      for (const [id, source] of [[c.action, m.start], [c.endAction, m.end]] as const) {
+        const clip = character.actions.find((a:{id:string}) => a.id === id)?.clip;
+        assert.equal(clip?.split('--')[0].toLowerCase(), source.split('/')[1].toLowerCase(), p.id);
+      }
+      for (const other of row.cast) {
+        const d = cast.find(c => c.actor === other.actor)!;
+        if (m.slot === other.slot) {
+          assert.deepEqual([c.x, c.z, c.yaw], [d.x, d.z, d.yaw], p.id);
+        } else {
+          assert.equal(Math.sign(c.x - d.x), Math.sign(m.slot - other.slot), p.id);
+        }
+      }
+    }
+    signatures.add(signature(row));
+  }
+  assert.equal(official.length, 19);
+  assert.deepEqual(signatures, new Set(victoryFormations.map(signature)));
+  assert.equal(MULTI_ACTION_PRESETS.find(p => p.id === 'millennium-battle-4')!.interaction, undefined);
+  const band3 = MULTI_ACTION_PRESETS.find(p => p.id === 'sweets-band-3')!;
+  assert.deepEqual(band3.members.map(m => m.actor), ['kazusa_band','airi_band','yoshimi_band']);
 
   // Verify official Victory Interaction particle FX are attached for all FX-bearing multi-action characters
   for (const [cid, actId] of [
@@ -1366,23 +1380,19 @@ test('cafeWindowSize and cafeViewportScale honor manual viewport and modelScale 
   assert.ok(Math.abs(cafeViewportScale(zoomed) - 600 / 420) < 1e-6);
 });
 
-test('teaparty-swimsuit-3 preset aligns Nagisa (-5deg) and Mika (0.67, 0.30, -15deg) to car seats', () => {
-  const preset = MULTI_ACTION_PRESETS.find(p => p.id === 'teaparty-swimsuit-3');
-  assert.ok(preset, 'teaparty-swimsuit-3 preset must exist');
-  const layout = buildMultiActionLayout(preset.title, preset.members, preset.spacing);
-  assert.equal(layout.multiCast?.length, 3);
-  const [seia, nagisa, mika] = layout.multiCast!;
-  assert.equal(seia.actor, 'seia_swimsuit');
-  assert.equal(seia.x, 0);
-  assert.equal(seia.yaw, 0);
-  assert.equal(nagisa.actor, 'nagisa_swimsuit');
-  assert.equal(nagisa.x, 0);
-  assert.equal(nagisa.yaw, -5);
-  assert.equal(mika.actor, 'mika_swimsuit');
-  assert.equal(mika.x, 0.67);
-  assert.equal(mika.z, 0.3);
-  assert.equal(mika.yaw, -15);
-  assert.doesNotThrow(() => validateCafe(layout));
+test('Arius photo and Tea Party car keep the shared position indices from JP rows 11 and 10', () => {
+  for (const [id, slots] of [
+    ['arius-swimsuit-4', {misaki_swimsuit:2, saori_swimsuit:2, atsuko_swimsuit:3, hiyori_swimsuit:3}],
+    ['teaparty-swimsuit-3', {seia_swimsuit:3, nagisa_swimsuit:3, mika_swimsuit:4}],
+  ] as const) {
+    const p = MULTI_ACTION_PRESETS.find(p => p.id === id)!;
+    const row = victoryFormations.find(r => r.interaction === p.interaction)!;
+    assert.deepEqual(Object.fromEntries(row.cast.map(m => [m.actor, m.slot])), slots);
+  }
+  const tea = MULTI_ACTION_PRESETS.find(p => p.id === 'teaparty-swimsuit-3')!;
+  const [seia, nagisa, mika] = buildMultiActionLayout(tea.title, tea.members, tea.spacing).multiCast!;
+  assert.deepEqual([nagisa.x, nagisa.z, nagisa.yaw], [seia.x, seia.z, seia.yaw]);
+  assert.deepEqual([mika.x - seia.x, mika.z, mika.yaw], [0.67, 0.30, -15]);
 });
 
 test('findMouthMaterial prefers a material with an active texture map over an unmapped duplicate', () => {

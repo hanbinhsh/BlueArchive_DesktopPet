@@ -48,7 +48,11 @@ def adapt_prop_material(material):
         return
     name = material['name']
     factors = material['pbrMetallicRoughness']
-    if name == 'CH0100_Table_02':
+    if name == 'CH0280_Hair_Alpha':
+        material['alphaMode'] = 'BLEND'
+        material.setdefault('extras', {})['BA_sourceShader'] = 'MX/C-Hair-Transparent'
+        return
+    elif name == 'CH0100_Table_02':
         # The glass samples an opaque patch of the shared tray atlas. Keep
         # the opaque liquid submesh, but approximate the glass shader's
         # transparency independently of the atlas alpha.

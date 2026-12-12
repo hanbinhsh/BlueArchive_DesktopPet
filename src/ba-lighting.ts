@@ -299,7 +299,9 @@ export function isEligibleForBaToon(material: THREE.Material): material is THREE
   ) {
     return false;
   }
-  if (material.transparent && !material.alphaTest) return false;
+  // The original transparent hair pass shades the blended fringe. Leaving
+  // it unlit makes the edge of the overlay visible against the opaque hair.
+  if (material.transparent && !material.alphaTest && ud.BA_sourceShader !== 'MX/C-Hair-Transparent') return false;
   return true;
 }
 

@@ -1,3 +1,4 @@
+import victoryFormations from './victory-formations.json';
 import type {CafeHoverPreview} from './cafe-preview';
 import type {CafeLayout,MultiCastMember} from './cafe-layout';
 import type {Character,PanelState} from './shared';
@@ -8,6 +9,7 @@ export interface MultiActionPreset {
  title:string;
  subtitle:string;
  category:'duo'|'squad';
+ interaction?:number;
  spacing:number;
  members:Array<{
   actor:string;
@@ -20,225 +22,56 @@ export interface MultiActionPreset {
  }>;
 }
 
-// Verified left-to-right order & official Blue Archive Victory Formation spacing:
-// - 0.75m standard slot-separated pairs/squads (end_bip.x & face.x same sign -> +X left, -X right)
-// - 0.92m 4-piece band stage (sweets-band-4)
-// - 0.00m shared-origin pairs (end_bip.x & face.x opposite sign -> -X left, +X right: erika-kirara,
-//   iroha-ibuki-swimsuit, racing-duo) and shared-vehicle Tea Party car (teaparty-swimsuit-3).
+// JP r98 patch 24, CharacterVictoryInteractionDBSchema. Actors with the same
+// PositionIndex share an origin. Their authored clips supply local movement.
+// The desktop stage defaults to 0.75 m between distinct positions.
+function victoryPreset(
+ id:string, title:string, subtitle:string, interaction:number, spacing=0.75,
+ placement:Record<string,{dz:number;yaw:number}>={},
+):MultiActionPreset {
+ const row = victoryFormations.find(row => row.interaction === interaction);
+ if (!row) throw Error('Missing victory interaction '+interaction);
+ const positions = row.cast.map(actor => actor.slot);
+ const center = (Math.min(...positions) + Math.max(...positions)) / 2;
+ const actionId = (path:string) => 'original_' + path.slice(path.toLowerCase().lastIndexOf('_victory_') + 1).toLowerCase();
+ return {
+  id, title, subtitle, interaction, spacing, category: row.cast.length === 2 ? 'duo' : 'squad',
+  members: row.cast.map(member => ({
+   actor: member.actor, slot: member.slot - center,
+   action: actionId(member.start), endAction: actionId(member.end),
+   ...placement[member.actor],
+  })),
+ };
+}
+
 export const MULTI_ACTION_PRESETS:MultiActionPreset[]=[
+ victoryPreset('maid-twins','小绿 · 女仆 & 小桃 · 女仆','游戏开发部双子女仆胜利联动',4),
+ victoryPreset('highlander-twins','光 & 望（海兰德双子）','铁道学院双子胜利联动',8),
+ victoryPreset('aris-kei-01','爱丽丝 · 原版 & 凯伊（联动 ①）','原版爱丽丝与凯伊双人胜利联动',14),
+ victoryPreset('aris-battle-kei-02','爱丽丝 · 临战 & 凯伊（联动 ②）','临战爱丽丝抱起凯伊双人胜利联动',13),
+ victoryPreset('double-shiroko','白子 · 原版 & 白子 · Terror','双白子同步胜利联动',5),
+ victoryPreset('gehenna-dress','日奈 · 礼服 & 亚子 · 礼服','风纪委员会晚宴礼服双人胜利联动',1),
+ victoryPreset('racing-duo','梓 · 赛车服 & 日富美 · 赛车服','补习部赛车服双人胜利联动',20),
+ victoryPreset('iroha-ibuki-swimsuit','伊吹 · 泳装 & 伊吕波 · 泳装','万魔殿泳装双人分冰棍胜利联动',18),
+ victoryPreset('magical-duo','玲纱 · 魔法少女 & 铃美 · 魔法少女','圣三一自警团魔法少女双人胜利联动',12),
+ victoryPreset('magical-trio','志美子、铃美与玲纱 · 魔法少女','魔法少女与反派干部的三人胜利动作',21),
+ victoryPreset('erika-kirara','绮良 & 绘梨香（回家部）','格黑娜回家部双人挽手胜利联动',17),
+ victoryPreset('neru-seia','妮露 · 制服 & 圣娅 · 原版','千禧年博览会双人胜利联动',7),
+ victoryPreset('toki-rio-battle','时 · 临战 & 莉音 · 临战','千禧年临战双人胜利联动',15),
+ victoryPreset('himari-eimi-battle','日鞠 · 临战 & 艾米 · 临战','超现象特务部浮空摩托双人胜利联动',16),
+ victoryPreset('sweets-band-3','放学后甜点部 · 乐队 3 人','和纱、爱理与好美的乐队胜利联动',3),
+ // Center Natsu behind Airi at the drums, as in the four-student recording.
+ victoryPreset('sweets-band-4','放学后甜点部 · 乐队 4 人','夏 · 和纱 · 爱理 · 好美 乐队同步胜利联动',9,0.81),
+ victoryPreset('arius-swimsuit-4','阿里乌斯小队 · 泳装 4 人','美咲 · 纱织 · 亚津子 · 日和 泳装同步胜利联动',11),
+ // The slot-4 clip uses a different origin and heading. Align its entire
+ // trajectory to the car; the two slot-3 clips already track the front seats.
+ victoryPreset('teaparty-swimsuit-3','茶话会 · 泳装 3 人','圣娅 · 渚 · 未花 同乘沙滩车胜利联动',10,0.67,{
+  mika_swimsuit:{dz:0.30,yaw:-15},
+ }),
+ victoryPreset('trinity-idol-3','圣三一偶像 · 3 人组','美祢 · 玛丽 · 樱子 偶像舞台同步胜利联动',6),
  {
-  id:'maid-twins',
-  title:'小绿 · 女仆 & 小桃 · 女仆',
-  subtitle:'游戏开发部双子女仆胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'midori_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'momoi_maid',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-  ],
- },
- {
-  id:'highlander-twins',
-  title:'光 & 望（海兰德双子）',
-  subtitle:'铁道学院双子胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'hikari',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'nozomi',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-  ],
- },
- {
-  id:'aris-kei-01',
-  title:'爱丽丝 · 原版 & 凯伊（联动 ①）',
-  subtitle:'原版爱丽丝与凯伊双人胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'aris',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'kei',action:'original_victory_start_interaction_02',endAction:'original_victory_end_interaction_02'},
-  ],
- },
- {
-  id:'aris-battle-kei-02',
-  title:'爱丽丝 · 临战 & 凯伊（联动 ②）',
-  subtitle:'临战爱丽丝抱起凯伊双人胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'aris_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'kei',action:'original_victory_start_interaction_01',endAction:'original_victory_end_interaction_01'},
-  ],
- },
- {
-  id:'double-shiroko',
-  title:'白子 · 原版 & 白子 · Terror',
-  subtitle:'双白子同步胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'shiroko',action:'original_victory_start_interaction_01',endAction:'original_victory_end_interaction_01'},
-   {actor:'shiroko_terror',action:'original_victory_start_interaction_01',endAction:'original_victory_end_interaction_01'},
-  ],
- },
- {
-  id:'gehenna-dress',
-  title:'日奈 · 礼服 & 亚子 · 礼服',
-  subtitle:'风纪委员会晚宴礼服双人胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'hina_dress',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'ako_dress',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-  ],
- },
- {
-  id:'racing-duo',
-  title:'梓 · 赛车服 & 日富美 · 赛车服',
-  subtitle:'补习部赛车服双人胜利联动',
-  category:'duo',
-  spacing:0.0,
-  members:[
-   {actor:'azusa_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
-   {actor:'hifumi_racing',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
-  ],
- },
- {
-  id:'iroha-ibuki-swimsuit',
-  title:'伊吹 · 泳装 & 伊吕波 · 泳装',
-  subtitle:'万魔殿泳装双人分冰棍胜利联动',
-  category:'duo',
-  spacing:0.0,
-  members:[
-   {actor:'ibuki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
-   {actor:'iroha_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
-  ],
- },
- {
-  id:'magical-duo',
-  title:'玲纱 · 魔法少女 & 铃美 · 魔法少女',
-  subtitle:'圣三一自警团魔法少女双人胜利联动',
-  category:'duo',
-  spacing:0.0,
-  members:[
-   {actor:'reisa_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
-   {actor:'suzumi_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
-  ],
- },
- {
-  id:'magical-trio',
-  title:'志美子、铃美与玲纱 · 魔法少女',
-  subtitle:'魔法少女与反派干部的三人胜利动作',
-  category:'squad',
-  spacing:0.75,
-  // JP CharacterVictoryInteraction 21: Suzumi and Reisa share position 2.
-  // Reisa's forward motion is already in the clip. Shimiko uses position 3.
-  members:[
-   {actor:'suzumi_magical',action:'original_victory_start_interaction_02',endAction:'original_victory_end_interaction_02',slot:-0.5},
-   {actor:'reisa_magical',action:'original_victory_start_interaction_02',endAction:'original_victory_end_interaction_02',slot:-0.5},
-   {actor:'shimiko_magical',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
-  ],
- },
- {
-  id:'erika-kirara',
-  title:'绮良 & 绘梨香（回家部）',
-  subtitle:'格黑娜回家部双人挽手胜利联动',
-  category:'duo',
-  spacing:0.0,
-  members:[
-   {actor:'kirara',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.5},
-   {actor:'erika',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.5},
-  ],
- },
- {
-  id:'neru-seia',
-  title:'妮露 · 制服 & 圣娅 · 原版',
-  subtitle:'千禧年博览会双人胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'neru_uniform',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'seia',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-  ],
- },
- {
-  id:'toki-rio-battle',
-  title:'时 · 临战 & 莉音 · 临战',
-  subtitle:'千禧年临战双人胜利联动',
-  category:'duo',
-  spacing:0.75,
-  members:[
-   {actor:'toki_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'rio_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-  ],
- },
- {
-  id:'himari-eimi-battle',
-  title:'日鞠 · 临战 & 艾米 · 临战',
-  subtitle:'超现象特务部浮空摩托双人胜利联动',
-  category:'duo',
-  spacing:0.0,
-  members:[
-   {actor:'himari_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-   {actor:'eimi_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-  ],
- },
- {
-  id:'sweets-band-4',
-  title:'放学后甜点部 · 乐队 4 人',
-  subtitle:'夏 · 和纱 · 爱理 · 好美 乐队同步胜利联动',
-  category:'squad',
-  spacing:0.92,
-  members:[
-   {actor:'natsu_band',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'kazusa_band',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'airi_band',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'yoshimi_band',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-  ],
- },
- {
-  id:'arius-swimsuit-4',
-  title:'阿里乌斯小队 · 泳装 4 人',
-  subtitle:'美咲 · 纱织 · 亚津子 · 日和 泳装同步胜利联动',
-  category:'squad',
-  spacing:0.75,
-  members:[
-   {actor:'misaki_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.56},
-   {actor:'saori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-0.48},
-   {actor:'atsuko_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.27},
-   {actor:'hiyori_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0.52},
-  ],
- },
- {
-  id:'teaparty-swimsuit-3',
-  title:'茶话会 · 泳装 3 人',
-  subtitle:'圣娅 · 渚 · 未花 同乘沙滩车胜利联动',
-  category:'squad',
-  spacing:0.67,
-  members:[
-   {actor:'seia_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
-   {actor:'nagisa_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0,yaw:-5},
-   {actor:'mika_swimsuit',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:1,dz:0.30,yaw:-15},
-  ],
- },
- {
-  id:'trinity-idol-3',
-  title:'圣三一偶像 · 3 人组',
-  subtitle:'美祢 · 玛丽 · 樱子 偶像舞台同步胜利联动',
-  category:'squad',
-  spacing:0.75,
-  members:[
-   {actor:'mine_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'mari_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-   {actor:'sakurako_idol',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction'},
-  ],
- },
- {
-  id:'millennium-battle-4',
-  title:'千禧年武装小队 · 4 人',
-  subtitle:'时 · 日鞠 & 艾米 · 莉音 临战武装同步胜利联动',
-  category:'squad',
-  spacing:0.75,
+  id:'millennium-battle-4', title:'千禧年武装小队 · 4 人',
+  subtitle:'时与莉音、日鞠与艾米的两组胜利动作同屏播放', category:'squad', spacing:0.75,
   members:[
    {actor:'toki_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:-1},
    {actor:'himari_battle',action:'original_victory_start_interaction',endAction:'original_victory_end_interaction',slot:0},
@@ -317,7 +150,7 @@ function playPresetOnDesktop(preset:MultiActionPreset){
 }
 
 function updatePresetSelection(){
- const grid=document.getElementById('multiPresetGrid');
+ const grid=document.getElementById('page-multi-actions');
  if(!grid)return;
  grid.querySelectorAll<HTMLElement>('[data-multi-preset]').forEach(card=>{
   card.setAttribute('aria-pressed',String(card.dataset.multiPreset===activePresetId));
@@ -377,6 +210,7 @@ function renderPresets(){
  presetsKey=key;
  const root=el('multiPresetGrid');
  const frag=document.createDocumentFragment();
+ const custom=document.createDocumentFragment();
  for(const preset of filtered){
   const card=document.createElement('div');
   card.className='multi-card';
@@ -404,7 +238,7 @@ function renderPresets(){
   title.textContent=preset.title;
   const badge=document.createElement('span');
   badge.className='furn-badge multi';
-  badge.textContent=`${preset.members.length}人联动`;
+  badge.textContent=preset.interaction ? `${preset.members.length}人联动` : '组合展示';
   head.append(title,badge);
 
   const sub=document.createElement('div');
@@ -422,15 +256,16 @@ function renderPresets(){
 
   card.onclick=()=>playPresetOnDesktop(preset);
   card.append(thumbs,head,sub,actions);
-  frag.append(card);
+  (preset.interaction ? frag : custom).append(card);
  }
- if(!filtered.length){
+ if(!frag.childElementCount){
   const empty=document.createElement('div');
   empty.className='furn-empty';
   empty.textContent='没有匹配的官方多人联动动作，请调整搜索关键字。';
   frag.append(empty);
  }
  root.replaceChildren(frag);
+ el('multiCustomPresets').replaceChildren(custom);
 }
 
 function renderMultiFurniture(){
@@ -631,7 +466,7 @@ export function setupMultiActions(command:typeof send,preview:CafeHoverPreview){
 export function renderMultiActions(value:PanelState){
  state=value;
  const installed=new Set(value.characters.map(c=>c.id));
- const presetCount=MULTI_ACTION_PRESETS.filter(p=>p.members.every(m=>installed.has(m.actor))).length;
+ const presetCount=MULTI_ACTION_PRESETS.filter(p=>p.interaction && p.members.every(m=>installed.has(m.actor))).length;
  const furnCount=value.furnitureCatalog.reduce((n,item)=>n+item.variants.filter(v=>v.multi||v.participants.length>=2).length,0);
  el('multiActionsCount').textContent=`${presetCount} 组联动动作 · ${furnCount} 组多人家具`;
  if(pageVisible()){

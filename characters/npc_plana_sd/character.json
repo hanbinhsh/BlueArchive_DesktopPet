@@ -4,7 +4,7 @@
   "model": "model.glb",
   "source": {
     "url": "https://prod-clientpatch.bluearchiveyostar.com/r96_nvji95owgkbcxlmkb8mi/Windows_PatchPack/BundlePackingInfo.json",
-    "description": "Custom Blue Archive SD chibi Plana sculpted in 3D bind pose from Plana_Original with official BA SD proportions, warm porcelain-peach skin & rosy cheek blush, retargeted Cafe_Idle/Reaction/Walk/Pickup, and chibi-proportioned Shittim Gacha animations."
+    "description": "Custom SD adaptation of the local Plana NPC model with Miyako idle and walk, Mari reaction, Aris pickup, secondary hair and garment motion, and Shittim clips."
   },
   "scale": 1,
   "yaw": 0,
@@ -95,10 +95,6 @@
       "category": "战斗"
     }
   ],
-  "idleBlink": {
-    "action": "cafe_blink",
-    "interval": 6
-  },
   "aliases": [
     "Plana SD",
     "プラナ",

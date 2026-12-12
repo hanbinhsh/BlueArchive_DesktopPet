@@ -449,7 +449,7 @@ function changeSize(size: number) {
   refreshMenu();
 }
 function applyHit(force=false) {
-  const ignore = !(hit || failed || dragOrigin);
+  const ignore = settings.emptyAreaClickThrough && !(hit || failed || dragOrigin);
   if (!win.isDestroyed() && (force||ignoringMouse !== ignore)) {
     win.setIgnoreMouseEvents(ignore, { forward: true });
     ignoringMouse = ignore;
@@ -775,7 +775,7 @@ else {
         const name=characterGroup(costumes.find(c=>c.directory===value)!.name);settings.favoriteCharacters=settings.favoriteCharacters.includes(name)?settings.favoriteCharacters.filter(n=>n!==name):[...settings.favoriteCharacters,name];persist();
       } else if (command === 'settings' && value && typeof value === 'object') {
         pauseAutomatic();
-        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','cafeAutoExpandView','cafeShowRawStage','theme','wheelPassThrough','outline','outlineStyle','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeLightColor','cafeTimeMode','cafeCycleMinutes','lightAzimuth','lightElevation','shadowOpacity','cafeUnlimitedVisitors','furnitureClickMode','rememberLastScene','soundEnabled','clickSfx','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','muteWhenOtherAudio','voiceMinInterval','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','smoothTransition','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
+        const patch:Record<string,unknown>={};for(const key of ['yaw','pitch','roll','contextMenu','actionSort','eyeFollow','randomIdle','randomInterval','roaming','roamRadius','roamSpeed','cafeWalkSpeed','cafeAutoExpandView','cafeShowRawStage','theme','emptyAreaClickThrough','wheelPassThrough','outline','outlineStyle','outlineWidth','furnitureOutline','furnitureOutlineWidth','lighting','shadows','cafeLightColor','cafeTimeMode','cafeCycleMinutes','lightAzimuth','lightElevation','shadowOpacity','cafeUnlimitedVisitors','furnitureClickMode','rememberLastScene','soundEnabled','clickSfx','soundVolume','voiceVolume','bgmVolume','pickupAudioRepeat','muteWhenOtherAudio','voiceMinInterval','fpsLimit','allowOffscreen','playbackSpeed','transitionSpeed','smoothTransition','speedOverrides','size','viewportManual','viewportSize','modelScale','alwaysOnTop'])if(Object.hasOwn(value,key))patch[key]=value[key];
         const oldWin=sizeOf(),oldOffscreen=settings.allowOffscreen;settings=normalizeSettings({...settings,...patch});
         if(inCafeMode()&&!settings.viewportManual&&Object.hasOwn(patch,'size')){
           cafes.size=Math.min(1000,Math.max(180,Math.round(settings.size*1.45)));
@@ -785,6 +785,7 @@ else {
           if(windowAlive()){const b=win.getBounds();windowPrefs().position={x:Math.round(b.x+(oldWin.width-newWin.width)/2),y:Math.round(b.y+(oldWin.height-newWin.height)/2)};}
           recover();
         }else if(oldOffscreen!==settings.allowOffscreen)recover();
+        if (Object.hasOwn(patch, 'emptyAreaClickThrough')) applyHit();
         syncAudioMonitor();
         applyExternalAudioMute(false);
         if (Object.hasOwn(patch, 'alwaysOnTop')) win.setAlwaysOnTop(settings.alwaysOnTop,'screen-saver');

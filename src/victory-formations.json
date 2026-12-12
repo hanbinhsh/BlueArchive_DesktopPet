@@ -1,0 +1,94 @@
+[
+  {"interaction": 1, "cast": [
+    {"actor": "hina_dress", "costume": 1008601, "slot": 2, "start": "CH0230/CH0230_Victory_Start_Interaction", "end": "CH0230/CH0230_Victory_End_Interaction"},
+    {"actor": "ako_dress", "costume": 1008701, "slot": 3, "start": "CH0231/CH0231_Victory_Start_Interaction", "end": "CH0231/CH0231_Victory_End_Interaction"}
+  ]},
+  {"interaction": 2, "cast": [
+    {"actor": "hina_dress", "costume": 833005301, "slot": 2, "start": "CH0230/CH0230_Victory_Start_Interaction", "end": "CH0230/CH0230_Victory_End_Interaction"},
+    {"actor": "ako_dress", "costume": 1008701, "slot": 3, "start": "CH0231/CH0231_Victory_Start_Interaction", "end": "CH0231/CH0231_Victory_End_Interaction"}
+  ]},
+  {"interaction": 3, "cast": [
+    {"actor": "kazusa_band", "costume": 1009101, "slot": 2, "start": "CH0250/CH0250_Victory_Start_Interaction", "end": "CH0250/CH0250_Victory_End_Interaction"},
+    {"actor": "airi_band", "costume": 1601501, "slot": 3, "start": "CH0251/CH0251_Victory_Start_Interaction", "end": "CH0251/CH0251_Victory_End_Interaction"},
+    {"actor": "yoshimi_band", "costume": 1009201, "slot": 4, "start": "CH0220/CH0220_Victory_Start_Interaction", "end": "CH0220/CH0220_Victory_End_Interaction"}
+  ]},
+  {"interaction": 4, "cast": [
+    {"actor": "midori_maid", "costume": 1009501, "slot": 2, "start": "CH0202/CH0202_Victory_Start_Interaction", "end": "CH0202/CH0202_Victory_End_Interaction"},
+    {"actor": "momoi_maid", "costume": 1009401, "slot": 3, "start": "CH0201/CH0201_Victory_Start_Interaction", "end": "CH0201/CH0201_Victory_End_Interaction"}
+  ]},
+  {"interaction": 5, "cast": [
+    {"actor": "shiroko", "costume": 1001001, "slot": 2, "start": "Shiroko_Original/Shiroko_Original_Victory_Start_Interaction_01", "end": "Shiroko_Original/Shiroko_Original_Victory_End_Interaction_01"},
+    {"actor": "shiroko_terror", "costume": 1010001, "slot": 3, "start": "CH0263/CH0263_Victory_Start_Interaction_01", "end": "CH0263/CH0263_Victory_End_Interaction_01"}
+  ]},
+  {"interaction": 6, "cast": [
+    {"actor": "mine_idol", "costume": 1601601, "slot": 1, "start": "CH0275/CH0275_Victory_Start_Interaction", "end": "CH0275/CH0275_Victory_End_Interaction"},
+    {"actor": "mari_idol", "costume": 1010501, "slot": 2, "start": "CH0273/CH0273_Victory_Start_Interaction", "end": "CH0273/CH0273_Victory_End_Interaction"},
+    {"actor": "sakurako_idol", "costume": 1010601, "slot": 3, "start": "CH0274/CH0274_Victory_Start_Interaction", "end": "CH0274/CH0274_Victory_End_Interaction"}
+  ]},
+  {"interaction": 7, "cast": [
+    {"actor": "neru_uniform", "costume": 1011101, "slot": 2, "start": "CH0280/CH0280_Victory_Start_Interaction", "end": "CH0280/CH0280_Victory_End_Interaction"},
+    {"actor": "seia", "costume": 1011001, "slot": 3, "start": "CH0070/CH0070_Victory_Start_Interaction", "end": "CH0070/CH0070_Victory_End_Interaction"}
+  ]},
+  {"interaction": 8, "cast": [
+    {"actor": "hikari", "costume": 1011701, "slot": 2, "start": "CH0242/CH0242_Victory_Start_Interaction", "end": "CH0242/CH0242_Victory_End_Interaction"},
+    {"actor": "nozomi", "costume": 1011801, "slot": 3, "start": "CH0243/CH0243_Victory_Start_Interaction", "end": "CH0243/CH0243_Victory_End_Interaction"}
+  ]},
+  {"interaction": 9, "cast": [
+    {"actor": "natsu_band", "costume": 1012001, "slot": 1, "start": "CH0221/CH0221_Victory_Start_Interaction", "end": "CH0221/CH0221_Victory_End_Interaction"},
+    {"actor": "kazusa_band", "costume": 1009101, "slot": 2, "start": "CH0250/CH0250_Victory_Start_Interaction", "end": "CH0250/CH0250_Victory_End_Interaction"},
+    {"actor": "airi_band", "costume": 1601501, "slot": 3, "start": "CH0251/CH0251_Victory_Start_Interaction", "end": "CH0251/CH0251_Victory_End_Interaction"},
+    {"actor": "yoshimi_band", "costume": 1009201, "slot": 4, "start": "CH0220/CH0220_Victory_Start_Interaction", "end": "CH0220/CH0220_Victory_End_Interaction"}
+  ]},
+  {"interaction": 10, "cast": [
+    {"actor": "seia_swimsuit", "costume": 1012301, "slot": 3, "start": "CH0295/CH0295_Victory_Start_Interaction", "end": "CH0295/CH0295_Victory_End_Interaction"},
+    {"actor": "nagisa_swimsuit", "costume": 2004801, "slot": 3, "start": "CH0293/CH0293_Victory_Start_Interaction", "end": "CH0293/CH0293_Victory_End_Interaction"},
+    {"actor": "mika_swimsuit", "costume": 1012201, "slot": 4, "start": "CH0294/CH0294_Victory_Start_Interaction", "end": "CH0294/CH0294_Victory_End_Interaction"}
+  ]},
+  {"interaction": 11, "cast": [
+    {"actor": "saori_swimsuit", "costume": 1010101, "slot": 2, "start": "CH0266/CH0266_Victory_Start_Interaction", "end": "CH0266/CH0266_Victory_End_Interaction"},
+    {"actor": "hiyori_swimsuit", "costume": 1010201, "slot": 3, "start": "CH0269/CH0269_Victory_Start_Interaction", "end": "CH0269/CH0269_Victory_End_Interaction"},
+    {"actor": "misaki_swimsuit", "costume": 2004901, "slot": 2, "start": "CH0268/CH0268_Victory_Start_Interaction", "end": "CH0268/CH0268_Victory_End_Interaction"},
+    {"actor": "atsuko_swimsuit", "costume": 2601301, "slot": 3, "start": "CH0267/CH0267_Victory_Start_Interaction", "end": "CH0267/CH0267_Victory_End_Interaction"}
+  ]},
+  {"interaction": 12, "cast": [
+    {"actor": "suzumi_magical", "costume": 1012901, "slot": 3, "start": "CH0325/CH0325_Victory_Start_Interaction", "end": "CH0325/CH0325_Victory_End_Interaction"},
+    {"actor": "reisa_magical", "costume": 2005101, "slot": 3, "start": "CH0326/CH0326_Victory_Start_Interaction", "end": "CH0326/CH0326_Victory_End_Interaction"}
+  ]},
+  {"interaction": 13, "cast": [
+    {"actor": "aris_battle", "costume": 1013401, "slot": 2, "start": "CH0334/CH0334_Victory_Start_Interaction", "end": "CH0334/CH0334_Victory_End_Interaction"},
+    {"actor": "kei", "costume": 1013501, "slot": 3, "start": "CH0335/CH0335_Victory_Start_interaction_01", "end": "CH0335/CH0335_Victory_End_interaction_01"}
+  ]},
+  {"interaction": 14, "cast": [
+    {"actor": "aris", "costume": 1001501, "slot": 2, "start": "Aris_Original/Aris_Original_Victory_Start_Interaction", "end": "Aris_Original/Aris_Original_Victory_End_Interaction"},
+    {"actor": "kei", "costume": 1013501, "slot": 3, "start": "CH0335/CH0335_Victory_Start_Interaction_02", "end": "CH0335/CH0335_Victory_End_Interaction_02"}
+  ]},
+  {"interaction": 15, "cast": [
+    {"actor": "toki_battle", "costume": 1601901, "slot": 2, "start": "CH0333/CH0333_Victory_Start_Interaction", "end": "CH0333/CH0333_Victory_End_Interaction"},
+    {"actor": "rio_battle", "costume": 1013301, "slot": 3, "start": "CH0331/CH0331_Victory_Start_interaction", "end": "CH0331/CH0331_Victory_End_Interaction"}
+  ]},
+  {"interaction": 16, "cast": [
+    {"actor": "himari_battle", "costume": 2005401, "slot": 2, "start": "CH0332/CH0332_Victory_Start_Interaction", "end": "CH0332/CH0332_Victory_End_Interaction"},
+    {"actor": "eimi_battle", "costume": 1013601, "slot": 2, "start": "CH0337/CH0337_Victory_Start_Interaction", "end": "CH0337/CH0337_Victory_End_Interaction"}
+  ]},
+  {"interaction": 17, "cast": [
+    {"actor": "kirara", "costume": 1009301, "slot": 2, "start": "Kirara_Original/Kirara_Original_Victory_Start_Interaction", "end": "Kirara_Original/Kirara_Original_Victory_End_Interaction"},
+    {"actor": "erika", "costume": 2005801, "slot": 2, "start": "CH0076/CH0076_Victory_Start_Interaction", "end": "CH0076/CH0076_Victory_End_Interaction"}
+  ]},
+  {"interaction": 18, "cast": [
+    {"actor": "iroha_swimsuit", "costume": 1014801, "slot": 4, "start": "CH0346/CH0346_Victory_Start_Interaction", "end": "CH0346/CH0346_Victory_End_Interaction"},
+    {"actor": "ibuki_swimsuit", "costume": 2006001, "slot": 4, "start": "CH0347/CH0347_Victory_Start_Interaction", "end": "CH0347/CH0347_Victory_End_Interaction"}
+  ]},
+  {"interaction": 19, "cast": [
+    {"actor": "iroha_swimsuit", "costume": 1014801, "slot": 6, "start": "CH0346/CH0346_Victory_Start_Interaction", "end": "CH0346/CH0346_Victory_End_Interaction"},
+    {"actor": "ibuki_swimsuit", "costume": 2006001, "slot": 6, "start": "CH0347/CH0347_Victory_Start_Interaction", "end": "CH0347/CH0347_Victory_End_Interaction"}
+  ]},
+  {"interaction": 20, "cast": [
+    {"actor": "hifumi_racing", "costume": 1015301, "slot": 2, "start": "CH0379/CH0379_Victory_Start_Interaction", "end": "CH0379/CH0379_Victory_End_Interaction"},
+    {"actor": "azusa_racing", "costume": 2006301, "slot": 2, "start": "CH0380/CH0380_Victory_Start_Interaction", "end": "CH0380/CH0380_Victory_End_Interaction"}
+  ]},
+  {"interaction": 21, "cast": [
+    {"actor": "suzumi_magical", "costume": 1012901, "slot": 2, "start": "CH0325/CH0325_Victory_Start_Interaction_02", "end": "CH0325/CH0325_Victory_End_Interaction_02"},
+    {"actor": "reisa_magical", "costume": 2005101, "slot": 2, "start": "CH0326/CH0326_Victory_Start_Interaction_02", "end": "CH0326/CH0326_Victory_End_Interaction_02"},
+    {"actor": "shimiko_magical", "costume": 1015501, "slot": 3, "start": "CH0327/CH0327_Victory_Start_Interaction", "end": "CH0327/CH0327_Victory_End_Interaction"}
+  ]}
+]

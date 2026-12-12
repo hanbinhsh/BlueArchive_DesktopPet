@@ -108,6 +108,7 @@ export class CafeScene {
  private multiGroup=new T.Group();
  private multiCast:Array<{member:MultiCastMember;object:T.Group;view?:SceneView;bip?:T.Object3D;phase:'start'|'end'}>=[];
  private multiRosterKey='';
+ private multiUsesGlobalSpeed=false;
  private multiGen=0;
  private multiBounds?:{minX:number;maxX:number;minY:number;maxY:number;minZ:number;maxZ:number};
  private charAssetCache=new Map<string,Promise<CafePayload>>();
@@ -450,6 +451,11 @@ export class CafeScene {
   }
   this.clearMultiCast();
   this.multiRosterKey=rosterKey;
+  // These three clips implement one vehicle trajectory. Costume speed
+  // overrides would make the riders drift out of their seats.
+  this.multiUsesGlobalSpeed=cast.length===3&&['seia_swimsuit','nagisa_swimsuit','mika_swimsuit'].every(actor =>
+   cast.some(member => member.actor===actor&&member.action==='original_victory_start_interaction'&&
+    member.endAction==='original_victory_end_interaction'));
   const gen=++this.multiGen;
   const entries=cast.map(member=>{
    const object=new T.Group();
@@ -482,7 +488,16 @@ export class CafeScene {
     for(const item of loaded)item.view.dispose();
     return;
    }
+   const isSweetsBand = ['kazusa_band','airi_band','yoshimi_band'].every(actor =>
+    cast.some(member => member.actor === actor && member.action === 'original_victory_start_interaction'));
    for(const {entry,payload,view} of loaded){
+    if(isSweetsBand && entry.member.actor === 'yoshimi_band'){
+     // Yoshimi's standalone clip carries a drum FX. The trio stage has no
+     // drums, and Natsu brings her own animated instrument to the quartet.
+     view.root.traverse(node => {
+      if(/^action_fx_\d+_FX_CH0220_Motion_Victory_Interaction_Drum$/.test(node.name))node.visible=false;
+     });
+    }
     view.root.removeFromParent();
     view.root.position.set(0,0,0);
     view.root.rotation.set(0,payload.character.yaw||0,0);
@@ -508,7 +523,7 @@ export class CafeScene {
    mc.phase='start';
    const action=mc.view.actions.has(mc.member.action)?mc.member.action:'idle';
    const hasEnd=Boolean(mc.member.endAction&&mc.view.actions.has(mc.member.endAction));
-   const us=this.unitSettings(mc.member.actor);
+   const us=this.multiUnitSettings(mc.member.actor);
    mc.view.play(action,us,!hasEnd,1,true);
    mc.view.update(0,us,zero,0,false);
   }
@@ -717,6 +732,11 @@ export class CafeScene {
   }
  }
  private unitSettings(actor:string){return {...this.settings,character:actor,soundEnabled:!this.editor&&this.settings.soundEnabled};}
+ private multiUnitSettings(actor:string){
+  const settings=this.unitSettings(actor);
+  if(this.multiUsesGlobalSpeed)settings.speedOverrides={};
+  return settings;
+ }
  private setupPortal(p:Part,item?:CafeItem){
   const holes:{mesh:T.Mesh;bias:number}[]=[];
   const holeAncestors=new Set<T.Object3D>();
@@ -995,11 +1015,10 @@ export class CafeScene {
   }
   for(const mc of this.multiCast){
    if(!mc.view)continue;
-   mc.view.syncBaLight(this.settings);
-   mc.view.update(dt,this.unitSettings(mc.member.actor),zero,0,false);
+   const us=this.multiUnitSettings(mc.member.actor);
+   mc.view.update(dt,us,zero,0,false);
    if(mc.phase==='start'&&mc.member.endAction&&mc.view.finished&&mc.view.actions.has(mc.member.endAction)){
     mc.phase='end';
-    const us=this.unitSettings(mc.member.actor);
     mc.view.play(mc.member.endAction,us,true,1,true);
     mc.view.update(0,us,zero,0,false);
    }
@@ -1186,16 +1205,10 @@ export class CafeScene {
   const vis=this.visitors.pick(this.ray);
   if(vis&&vis.distance<nearest){id='@visitor:'+vis.actor;nearest=vis.distance;}
   if(this.multiCast.length){
-   const hitPt=new T.Vector3(),box=new T.Box3();
    for(let idx=0;idx<this.multiCast.length;idx++){
     const mc=this.multiCast[idx];
     if(!mc.view)continue;
-    let d=mc.view.roomHit(this.ray);
-    if(!Number.isFinite(d)){
-     box.min.set(mc.member.x-.42,0,(mc.member.z??0)-.42);
-     box.max.set(mc.member.x+.42,1.35,(mc.member.z??0)+.42);
-     d=this.ray.ray.intersectBox(box,hitPt)?hitPt.distanceTo(this.ray.ray.origin):Infinity;
-    }
+    const d=mc.view.roomHit(this.ray);
     if(d<nearest){id='@multi:'+idx;nearest=d;}
    }
   }
