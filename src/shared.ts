@@ -227,4 +227,14 @@ export interface PetApi extends importCafeApi {
 }
 
 export interface PanelState { cafes?:import('./cafe-layout').CafeStore; ready: boolean; settings: Settings; otherAudioMuted?: boolean; characters: CharacterSummary[]; furnitureCatalog: FurnitureCatalogItem[]; character: Character | null; voices?: VoiceEntry[]; furniture?: Furniture; error?: string; playback?:PlaybackStatus; durations:Record<string,number>; startup:{enabled:boolean;registered:boolean;available:boolean}; range?:{radius:number;actual:number}; }
-export interface PanelApi extends importCafeApi { dirty:(value:boolean)=>void; state(): Promise<PanelState>; voice(clip:string):Promise<ArrayBuffer|null>; characterActions(actor:string):Promise<NonNullable<Character['actions']>>; command(command: string, value?: unknown): Promise<PanelState>; onState(cb: (value: PanelState) => void): void; }
+export type PanelCatalog = Pick<PanelState, 'characters' | 'furnitureCatalog'>;
+export type PanelUpdate = Omit<PanelState, keyof PanelCatalog>;
+export interface PanelApi<State = PanelState> extends importCafeApi {
+  dirty(value:boolean):void;
+  state(): Promise<State>;
+  voice(clip:string):Promise<ArrayBuffer|null>;
+  characterActions(actor:string):Promise<NonNullable<Character['actions']>>;
+  command(command:string, value?:unknown):Promise<State>;
+  onState(cb:(value:State)=>void):void;
+}
+export interface PanelBridge extends PanelApi<PanelUpdate> { catalog():Promise<PanelCatalog>; }

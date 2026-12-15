@@ -9,15 +9,28 @@ import {filterCharacters,groupCharacterRoster} from './catalog';
 import {setupFurnitureOverview,renderFurnitureOverview} from './furniture-overview';
 import {setupFilterDisclosure} from './filter-disclosure';
 import {renderCharacterDetails,setupCharacterDetails} from './character-detail-tabs';
-import type { ModelKind, PanelApi, PanelState } from './shared';
+import type { ModelKind, PanelApi, PanelBridge, PanelState, PanelUpdate } from './shared';
 import {setupSettings,renderSettings,leaveEditor} from './settings-panel';
-declare global { interface Window { panel: PanelApi; } }
+declare global { interface Window { panel: PanelApi; panelBridge: PanelBridge; } }
 let state: PanelState;
 let rosterKey = '';
+let selectedCharacter = '';
+let furnitureKey = '';
 let rosterFilterOptionsKey = '';
 let actionsKey = '';
 let onlyFavoriteCharacters=false;
-const api = window.panel;
+// The installed catalog is fixed for the lifetime of the app. Keep it on
+// the page side of the context bridge so slider events only clone changes.
+const bridge = window.panelBridge;
+const catalog = bridge.catalog();
+const complete = async (update: PanelUpdate): Promise<PanelState> => ({...await catalog, ...update});
+const api: PanelApi = {
+  ...bridge,
+  state: () => bridge.state().then(complete),
+  command: (name, value) => bridge.command(name, value).then(complete),
+  onState: cb => bridge.onState(update => { void complete(update).then(cb); }),
+};
+Object.defineProperty(window, 'panel', {value: Object.freeze(api)});
 const el = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 function missingPreview() {
   const element = document.createElement('span');
@@ -96,11 +109,15 @@ function renderRoster() {
   const recruitment = el<HTMLSelectElement>('filterRecruitment').value;
   el('resetCharacterFilters').hidden = !(query || school || club || tag || modelKind || recruitment || onlyFavoriteCharacters);
   el('toggleCharacterFilters').classList.toggle('filtered', !el('resetCharacterFilters').hidden);
-  const key = JSON.stringify([query, school, club, tag, modelKind, recruitment, state.characters, state.settings.favoriteCharacters,onlyFavoriteCharacters]);
+  const key = JSON.stringify([query, school, club, tag, modelKind, recruitment, state.settings.favoriteCharacters,onlyFavoriteCharacters]);
   if (key === rosterKey) {
-    root.querySelectorAll<HTMLButtonElement>('[data-character]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.character === state.settings.character)));
+    if (selectedCharacter === state.settings.character) return;
+    root.querySelector('[data-character][aria-pressed="true"]')?.setAttribute('aria-pressed','false');
+    selectedCharacter = state.settings.character;
+    root.querySelector(`[data-character="${CSS.escape(selectedCharacter)}"]`)?.setAttribute('aria-pressed','true');
     return;
   }
+  selectedCharacter = state.settings.character;
   rosterKey = key; root.replaceChildren();
   el('allCharacters').setAttribute('aria-pressed',String(!onlyFavoriteCharacters));el('favoriteCharacters').setAttribute('aria-pressed',String(onlyFavoriteCharacters));
   el('favoriteCharacters').textContent=`角色收藏夹 · ${state.settings.favoriteCharacters.length}`;
@@ -186,6 +203,10 @@ function renderActions() {
   if (!root.children.length) root.textContent = '没有匹配的动作，请调整分类、搜索或收藏筛选。';
 }
 function renderFurniture() {
+  const key = JSON.stringify([state.settings.character, state.settings.actionSort, state.ready, state.error,
+    state.furniture?.id, state.furniture?.name, state.character?.furniture?.map(item=>[item.id,item.name,item.note])]);
+  if (key === furnitureKey) return;
+  furnitureKey = key;
   const root = el('furniture');
   const content = document.createDocumentFragment();
   el('furnitureHint').textContent = state.furniture ? `正在播放：${state.furniture.name}。拖动移动整组场景，单击从头播放。自动活动暂停。` : state.character?.furniture?.length ? '选择家具，循环播放对应的原版互动动作。' : '当前服装暂无已适配的家具互动。';

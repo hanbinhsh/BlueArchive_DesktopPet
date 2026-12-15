@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { SkinnedPicker } from './skinned-picking';
 import { mouthTransform,type Character,type Furniture,type Settings } from './shared';
 import { effectiveSpeed } from './activities';
 import { EyeFollower } from './eyes';
 import { HaloFollower } from './halo';
-import { PropTransitions } from './prop-transitions';
+import { propBones } from './prop-transitions';
 import { PoseTransition } from './pose-transition';
 import { attachWaterFx } from './furniture-fx';
 import { attachCafeSmoke,type CafeDepth } from './cafe-smoke';
@@ -21,7 +22,16 @@ import { attachHarborWater,attachPoolWater } from './pool-water';
 import { PlanarMirror } from './mirror-surface';
 import { AudioPlayer } from './audio-player';
 import { attachBaToonLighting,createBaLightUniforms,isHaloObject,lightDirectionFromAngles,resolveCafeDaylight,type BaLightOverride,type BaLightUniforms } from './ba-lighting';
-type Tracks = {node:number;keys:[number,boolean][]}[];
+type VisibilityTrack = {node:number;keys:[number,boolean][]};
+type BoundTracks = {object:THREE.Object3D;keys:VisibilityTrack['keys']}[];
+// A furniture interaction can return many times in a playlist. Retain only
+// the measured box, keyed by the actual GLB and animation set, never a scene.
+const furnitureBounds = new Map<string, THREE.Box3>();
+async function framingKey(model:ArrayBuffer, initial:string, clips:string[]) {
+ if(!globalThis.crypto?.subtle)return;
+ const digest=await crypto.subtle.digest('SHA-256',model);
+ return JSON.stringify([Array.from(new Uint32Array(digest)),initial,clips]);
+}
 const npcFrames=npcFraming as unknown as Record<string,Record<string,ClipFraming>>;
 const isCameraPath=(frame:ClipFraming):frame is CameraFrame[]=>Array.isArray(frame[0]);
 export function shouldCarryParticles(prevClipName:string,nextClipName:string):boolean{
@@ -74,12 +84,17 @@ async function decodeEmbeddedTexture(model:ArrayBuffer,json:any,textureIndex:num
 }
 export class SceneView {
  readonly scene=new THREE.Scene();readonly camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,120);readonly root=new THREE.Group();
- readonly actions=new Map<string,THREE.AnimationAction>();
+ readonly actions=new Map<string,THREE.AnimationClip>();
  readonly audio:AudioPlayer;
- mixer!:THREE.AnimationMixer;active!:THREE.AnimationAction;idle!:THREE.AnimationAction;eye!:EyeFollower;props!:PropTransitions;poseTransition!:PoseTransition;
+ mixer!:THREE.AnimationMixer;active!:THREE.AnimationAction;idle!:THREE.AnimationAction;eye!:EyeFollower;poseTransition!:PoseTransition;
+ private propMeshes:string[]=[];
  character!:Character;furniture?:Furniture;finished=false;actionId='idle';mouthTile:number|null=null;mouthFlipped=false;
  private mouths:{spec:NonNullable<Character['mouth']>;map:THREE.Texture}[]=[];
- private halos:HaloFollower[]=[];private vis=new Map<number,THREE.Object3D>();private defaults:Record<string,boolean>={};private tracks:Record<string,Tracks>={};private idleTracks:Tracks=[];
+ private halos:HaloFollower[]=[];
+ private vis=new Map<number,THREE.Object3D>();
+ private defaults:{object:THREE.Object3D;visible:boolean}[]=[];
+ private tracks=new Map<string,BoundTracks>();
+ private idleTracks?:BoundTracks;
  private fxUpdates:((time:number,clipTime?:number)=>void)[]=[];private mouthLooped=false;private ambientLoopOffset=0;
  private particles:CafeParticle[]=[];private outline?:ModelOutline;
  private baLight:BaLightUniforms=createBaLightUniforms(true);
@@ -91,6 +106,7 @@ export class SceneView {
  private hitMeshes:THREE.Mesh[]=[];
  private hitResults:THREE.Intersection[]=[];
  private lastHit?:THREE.Mesh;
+ private pickers=new WeakMap<THREE.SkinnedMesh,SkinnedPicker>();
  private boundsRevision=new WeakMap<THREE.Mesh,number>();
  private poseRevision=0;
  private compiled=false;
@@ -127,9 +143,14 @@ export class SceneView {
  }
  private async load({character,furniture,model}:{character:Character;furniture?:Furniture;model:ArrayBuffer},settings:Settings,activeClips?:Set<string>){
   this.character=character;this.furniture=furniture;
-  const bytes=new Uint8Array(model),length=new DataView(model).getUint32(12,true),json=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+length)));
-  if([...(json.images||[]),...(json.buffers||[])].some(i=>i.uri))throw Error('角色资源必须内嵌贴图');
-  const gltf=await new GLTFLoader().parseAsync(model,'');this.root.add(gltf.scene);this.scene.add(this.root);
+  // Plugin registration runs after JSON decoding, before the parser starts
+  // resolving external resources. Validate the same document we will use.
+  const loader=new GLTFLoader().register(({json})=>{
+   if([...(json.images||[]),...(json.buffers||[])].some(i=>i.uri))throw Error('角色资源必须内嵌贴图');
+   return {name:'BA_embedded_only'};
+  });
+  const gltf=await loader.parseAsync(model,''),json=gltf.parser.json;
+  this.root.add(gltf.scene);this.scene.add(this.root);
   this.scene.matrixWorldAutoUpdate=false;this.camera.position.set(0,1,24);this.camera.lookAt(0,1,0);
   let particleTransforms:ParticleTransforms|undefined;
   const pendingParticles:{mesh:THREE.Mesh;material:THREE.MeshBasicMaterial}[]=[];
@@ -282,7 +303,17 @@ export class SceneView {
    }
   }
   const extras=json.scenes?.[0]?.extras||{},visibility=extras.BA_pet_visibility;
-  if(visibility){this.defaults=visibility.defaults;this.tracks=visibility.clips;const indices=new Set<number>(Object.keys(this.defaults).map(Number));for(const t of Object.values(this.tracks))for(const tr of t)indices.add(tr.node);for(const i of indices)this.vis.set(i,await gltf.parser.getDependency('node',i));}
+  if(visibility){
+   const defaults=Object.entries<boolean>(visibility.defaults);
+   const clips=Object.entries<VisibilityTrack[]>(visibility.clips);
+   const indices=new Set(defaults.map(([i])=>Number(i)));
+   for(const [,tracks] of clips)for(const tr of tracks)indices.add(tr.node);
+   for(const i of indices)this.vis.set(i,await gltf.parser.getDependency('node',i));
+   this.defaults=defaults.map(([i,visible])=>({object:this.vis.get(Number(i))!,visible}));
+   for(const [name,tracks] of clips){
+    this.tracks.set(name,tracks.map(tr=>({object:this.vis.get(tr.node)!,keys:tr.keys})));
+   }
+  }
   for(const h of [extras.BA_halo_follow,...(extras.BA_halo_follow_extra||[])].filter(Boolean))this.halos.push(new HaloFollower(await gltf.parser.getDependency('node',h.node),await gltf.parser.getDependency('node',h.target),h,this.root));
   const specs:NonNullable<Character['mouth']>[]=[...(extras.BA_furniture_mouths||[]),...(extras.BA_mouths||[])];
   if(character.mouth&&!furniture?.standalone){const spec=structuredClone(character.mouth);if(furniture)spec.events=Object.fromEntries((character.furniture||[]).filter(f=>f.model===furniture.model).map(f=>[f.clip,f.mouthEvents]));specs.push(spec);}
@@ -323,20 +354,41 @@ export class SceneView {
    this.scene.add(group);this.reactionBubble={group,anchor,clip:spec.clip,start:spec.start,end:spec.end};
   }
   const entries=furniture?(furniture.standalone?[{id:furniture.id,clip:furniture.clip}]:(character.furniture||[]).filter(f=>f.model===furniture.model).map(f=>({id:f.id,clip:f.clip}))):(character.actions||[]);
-  for(const e of entries){const clip=THREE.AnimationClip.findByName(gltf.animations,e.clip);if(!clip)throw Error('缺少动画：'+e.id);this.actions.set(e.id,this.mixer.clipAction(clip));this.durations[`${furniture?'furniture':'action'}:${e.id}`]=clip.duration;this.actionDurations[e.id]=clip.duration;this.animationNames.push(clip.name);}
-  if(!furniture&&!this.actions.has('interact')){
-   const interaction=THREE.AnimationClip.findByName(gltf.animations,character.animations.interact);
-   if(interaction)this.actions.set('interact',this.mixer.clipAction(interaction));
+  // Keep every clip available, but only bind tracks for actions we play.
+  const clips=new Map(gltf.animations.map(clip=>[clip.name,clip]));
+  for(const e of entries){
+   const clip=clips.get(e.clip);if(!clip)throw Error('缺少动画：'+e.id);
+   this.actions.set(e.id,clip);
+   this.durations[`${furniture?'furniture':'action'}:${e.id}`]=clip.duration;
+   this.actionDurations[e.id]=clip.duration;this.animationNames.push(clip.name);
   }
-  const initialName=furniture?.clip||character.animations.idle,initial=THREE.AnimationClip.findByName(gltf.animations,initialName);if(!initial)throw Error('缺少待机动画');
-  this.idle=this.mixer.clipAction(initial);this.active=this.idle;this.active.play();this.idleTracks=this.tracks[initialName]||[];this.mixer.update(0);this.visibility();gltf.scene.updateMatrixWorld(true);
+  if(!furniture&&!this.actions.has('interact')){
+   const interaction=clips.get(character.animations.interact);
+   if(interaction)this.actions.set('interact',interaction);
+  }
+  const initialName=furniture?.clip||character.animations.idle,initial=clips.get(initialName);if(!initial)throw Error('缺少待机动画');
+  this.idle=this.mixer.clipAction(initial);this.active=this.idle;this.active.play();this.idleTracks=this.tracks.get(initialName);this.mixer.update(0);this.visibility();gltf.scene.updateMatrixWorld(true);
   if(!this.roomCamera){
-  const box=visiblePoseBounds(gltf.scene,furniture?.003:(character.framing?.minExtent||0));
-  if(furniture){for(const a of this.actions.values()){this.mixer.stopAllAction();this.active=a.reset().play();for(let i=0;i<=120;i++){this.mixer.setTime(a.getClip().duration*i/120);this.visibility();gltf.scene.updateMatrixWorld(true);box.union(visiblePoseBounds(gltf.scene,.003));}}}
+  const key=furniture&&!activeClips?await framingKey(model,initialName,this.animationNames):undefined;
+  const cached=key?furnitureBounds.get(key):undefined;
+  const box=cached??visiblePoseBounds(gltf.scene,furniture?.003:(character.framing?.minExtent||0),false);
+  if(furniture&&!cached){
+   for(const clip of new Set(this.actions.values())){
+    this.mixer.stopAllAction();this.active=this.mixer.clipAction(clip).reset().play();
+    for(let i=0;i<=120;i++){
+     this.mixer.setTime(clip.duration*i/120);this.visibility();
+     box.union(visiblePoseBounds(gltf.scene,.003));
+    }
+   }
+  }
   this.mixer.stopAllAction();this.active=this.idle.reset().play();this.mixer.update(0);this.visibility();
   const size=box.getSize(new THREE.Vector3());
   const fit=furniture?Math.min(2/size.y,2.45/Math.hypot(size.x,size.z)):2/size.y;
   if(!Number.isFinite(fit)||fit<=0)throw Error('模型没有可显示的几何体');
+  if(key&&!cached){
+   if(furnitureBounds.size>=64)furnitureBounds.delete(furnitureBounds.keys().next().value!);
+   furnitureBounds.set(key,box);
+  }
   const scale=fit*(furniture?.standalone?1:character.scale),center=box.getCenter(new THREE.Vector3());
   if(!furniture)this.walkStrideWorld=0.48*scale;
   gltf.scene.scale.multiplyScalar(scale);gltf.scene.position.set(-center.x*scale,furniture?-center.y*scale:-box.min.y*scale-1,-center.z*scale);this.root.position.y=1;
@@ -345,7 +397,9 @@ export class SceneView {
   if(furniture){this.camera.position.set(0,4.2,8);this.camera.lookAt(0,1,0);}
   this.scene.add(new THREE.HemisphereLight(0xffffff,0xcbd5e1,2.3));const light=new THREE.DirectionalLight(0xffffff,2);light.position.set(-3,6,6);this.scene.add(light);
   const furnitureRoots=new Set(gltf.scene.children.filter(o=>o.name.startsWith('furniture_')));
-  this.eye=new EyeFollower(gltf.scene);this.props=new PropTransitions(gltf.scene);
+  // PoseTransition already blends the props. Only their names are needed
+  // for diagnostics; avoid a second scene tree and a zero-duration mixer.
+  this.eye=new EyeFollower(gltf.scene);this.propMeshes=propBones(gltf.scene).meshes;
   this.outline=new ModelOutline(gltf.scene,mesh=>{
    if(furniture?.standalone)return true;
    if(!furniture)return false;
@@ -392,9 +446,14 @@ export class SceneView {
   this.scene.traverse(o=>{if(!o.visible){saved.push([o,false]);o.visible=true;}});
   try{renderer.compile(this.scene,this.camera);}finally{for(const [o,v] of saved)o.visible=v;}
  }
- private meshHitDistance(mesh:THREE.Mesh,raycaster:THREE.Raycaster){
+ private meshHitDistance(mesh:THREE.Mesh,raycaster:THREE.Raycaster,anyHit=false){
   for(let parent:THREE.Object3D|null=mesh;parent;parent=parent.parent)if(!parent.visible)return Infinity;
   const skinned=mesh as THREE.SkinnedMesh;
+  if(skinned.isSkinnedMesh&&!Array.isArray(mesh.material)&&mesh.raycast===THREE.SkinnedMesh.prototype.raycast){
+   let picker=this.pickers.get(skinned);
+   if(!picker){picker=new SkinnedPicker(skinned);this.pickers.set(skinned,picker);}
+   return picker.distance(raycaster,this.poseRevision,anyHit);
+  }
   if(skinned.isSkinnedMesh&&this.boundsRevision.get(mesh)!==this.poseRevision){
    skinned.computeBoundingSphere();
    // The box used for initial framing belongs to an earlier animation pose.
@@ -407,9 +466,9 @@ export class SceneView {
   return hit;
  }
  intersects(raycaster:THREE.Raycaster){
-  if(this.lastHit&&Number.isFinite(this.meshHitDistance(this.lastHit,raycaster)))return true;
+  if(this.lastHit&&Number.isFinite(this.meshHitDistance(this.lastHit,raycaster,true)))return true;
   for(const mesh of this.hitMeshes){
-   if(mesh!==this.lastHit&&Number.isFinite(this.meshHitDistance(mesh,raycaster))){this.lastHit=mesh;return true;}
+   if(mesh!==this.lastHit&&Number.isFinite(this.meshHitDistance(mesh,raycaster,true))){this.lastHit=mesh;return true;}
   }
   this.lastHit=undefined;
   return false;
@@ -444,8 +503,12 @@ export class SceneView {
   renderer.render(this.scene,this.camera);
  }
  orientation(s:Settings,roaming:number,smooth:boolean){const yaw=(roaming?roaming*Math.PI/2:s.yaw)+(this.furniture?.standalone?0:this.character.yaw)+(this.furniture?(this.furniture.yaw??Math.PI*.75):0);if(smooth)this.turnTarget=yaw;else{this.root.rotation.set(roaming?0:s.pitch,yaw,roaming?0:s.roll,'YXZ');this.turnTarget=null;}}
+ action(id:string){
+  const clip=this.actions.get(id);
+  return clip?this.mixer.clipAction(clip):id==='idle'?this.idle:undefined;
+ }
  play(id:string,s:Settings,loop=false,count=1,instant=false){
-  const next=this.actions.get(id)||(id==='idle'?this.idle:undefined);if(!next)return;
+  const next=this.action(id);if(!next)return;
   if(this.furniture&&!this.furniture.standalone&&this.furniture.id!==id){
    const selected=this.character.furniture?.find(f=>f.id===id&&f.model===this.furniture!.model);
    if(selected){this.furniture=selected;if(!this.roomCamera)this.orientation(s,0,false);}
@@ -471,7 +534,6 @@ export class SceneView {
     this.poseTransition.cancel();
    }
    previous.stop();
-   this.props.begin(next.getClip(),0);
   }else{
    this.poseTransition.cancel();
   }
@@ -528,17 +590,32 @@ export class SceneView {
    }
   }
   this.eye.update(!this.furniture&&s.eyeFollow&&!roaming&&allowBlink&&this.active===this.idle&&Math.cos(this.root.rotation.y)>.3&&Math.cos(s.pitch)>Math.cos(.7)&&Math.cos(s.roll)>Math.cos(.7),cursor,innerWidth,innerHeight,this.camera,dt);
-  for(const b of this.eye.bones)b.updateMatrixWorld(true);this.props.update(this.active.time,dt);
+  for(const b of this.eye.bones)b.updateMatrixWorld(true);
   this.poseRevision++;
  }
- private visibility(){for(const [i,value] of Object.entries(this.defaults))this.vis.get(Number(i))!.visible=value;for(const tracks of [this.furniture?[]:this.idleTracks,this.tracks[this.active.getClip().name]||[]])for(const tr of tracks){let v=tr.keys[0]?.[1];for(const [t,state]of tr.keys){if(t>this.active.time+1e-6)break;v=state;}if(v!==undefined)this.vis.get(tr.node)!.visible=v;}}
+ private applyVisibility(tracks:BoundTracks){
+  const time=this.active.time+1e-6;
+  for(const {object,keys} of tracks){
+   if(!keys.length)continue;
+   let i=0;
+   while(i+1<keys.length&&keys[i+1][0]<=time)++i;
+   object.visible=keys[i][1];
+  }
+ }
+ private visibility(){
+  if(!this.vis.size)return;
+  for(const {object,visible} of this.defaults)object.visible=visible;
+  const active=this.tracks.get(this.active.getClip().name);
+  if(!this.furniture&&this.idleTracks&&this.idleTracks!==active)this.applyVisibility(this.idleTracks);
+  if(active)this.applyVisibility(active);
+ }
  private mouth(){for(const {spec,map}of this.mouths){const events=spec.events[this.active.getClip().name]||[];const state=mouthTransform(spec,events,this.active.time,this.mouthLooped);map.repeat.x=state.flipped?-1:1;map.offset.set(state.x,state.y);this.mouthTile=state.tile;this.mouthFlipped=state.flipped;}}
  diagnostics(measureFace=false,measurePose=false){
   const face:Record<string,number[]>={};if(measureFace){this.root.traverse(o=>{if((o as THREE.Bone).isBone&&/eye|brow|blow|mouth|bone_prop/i.test(o.name))face[o.name]=[...o.position.toArray(),...o.quaternion.toArray(),...o.scale.toArray()];});for(const [i,o]of this.vis)face[`visible-${i}`]=[Number(o.visible)];}
   const size=measurePose?visiblePoseBounds(this.root,.003,false).getSize(new THREE.Vector3()).toArray():undefined;
   const halo=this.halos[0],bubble=this.reactionBubble;
   const screen=(object:THREE.Object3D)=>object.getWorldPosition(new THREE.Vector3()).project(this.camera).toArray();
-  return {action:this.furniture?'idle':this.actionId,actionTime:this.active.time,shaderTime:this.active.time+this.ambientLoopOffset,mouthTile:this.mouthTile,mouthFlipped:this.mouthFlipped,audio:this.audio.diagnostics(),particleStates:measurePose?this.particles.map(p=>p.diagnostics(this.camera)):undefined,mirrors:this.mirrors.map(m=>({name:m.mesh.name,visible:m.mesh.visible,side:m.material.side,hasMap:!!m.material.uniforms.uReflectionMap.value,diag:m.lastDiag})),outlineMeshes:this.outline?.meshes.length||0,mouthMaps:this.mouths.map(({spec,map})=>({material:spec.material,texture:map.uuid,offset:map.offset.toArray()})),orientation:[this.root.rotation.x,this.root.rotation.y,this.root.rotation.z],meshes:this.meshes,bones:this.bones,durations:this.actionDurations,animations:this.animationNames,gaze:this.eye.diagnostics(),face,transition:{remaining:Math.max(0,this.fadeLeft,this.poseTransition.remaining),smooth:this.poseTransition.active,incoming:this.active.getEffectiveWeight(),outgoing:this.fading?.getEffectiveWeight()||0,props:this.props.meshes},...(size?{pose:{
+  return {action:this.furniture?'idle':this.actionId,actionTime:this.active.time,shaderTime:this.active.time+this.ambientLoopOffset,mouthTile:this.mouthTile,mouthFlipped:this.mouthFlipped,audio:this.audio.diagnostics(),particleStates:measurePose?this.particles.map(p=>p.diagnostics(this.camera)):undefined,mirrors:this.mirrors.map(m=>({name:m.mesh.name,visible:m.mesh.visible,side:m.material.side,hasMap:!!m.material.uniforms.uReflectionMap.value,diag:m.lastDiag})),outlineMeshes:this.outline?.meshes.length||0,mouthMaps:this.mouths.map(({spec,map})=>({material:spec.material,texture:map.uuid,offset:map.offset.toArray()})),orientation:[this.root.rotation.x,this.root.rotation.y,this.root.rotation.z],meshes:this.meshes,bones:this.bones,durations:this.actionDurations,animations:this.animationNames,gaze:this.eye.diagnostics(),face,transition:{remaining:Math.max(0,this.fadeLeft,this.poseTransition.remaining),smooth:this.poseTransition.active,incoming:this.active.getEffectiveWeight(),outgoing:this.fading?.getEffectiveWeight()||0,props:this.propMeshes},...(size?{pose:{
    size,halo:halo?.node.getWorldPosition(new THREE.Vector3()).toArray()||[],
    haloRotation:halo?.node.getWorldQuaternion(new THREE.Quaternion()).toArray(),
    haloTargetRotation:halo?.target.getWorldQuaternion(new THREE.Quaternion()).toArray(),

@@ -1,6 +1,7 @@
 import { contextBridge, ipcRenderer } from 'electron';
-import type { PanelApi } from './shared';
-const api: PanelApi = {
+import type { PanelBridge } from './shared';
+const api: PanelBridge = {
+  catalog: () => ipcRenderer.invoke('panel:catalog'),
   cafeAsset:ref=>ipcRenderer.invoke('cafe:asset',ref),
   cafePat:actor=>ipcRenderer.invoke('cafe:pat',actor),
   dirty:value=>ipcRenderer.send('panel:dirty',value),
@@ -10,4 +11,4 @@ const api: PanelApi = {
   command: (command, value) => ipcRenderer.invoke('panel:command', command, value),
   onState: cb => { ipcRenderer.on('panel:state', (_e, state) => cb(state)); }
 };
-contextBridge.exposeInMainWorld('panel', api);
+contextBridge.exposeInMainWorld('panelBridge', api);

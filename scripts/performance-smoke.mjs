@@ -35,7 +35,21 @@ try {
   const panelStarted = performance.now();
   const panel = await openTestPanel(app, pet);
   report.panelReadyMs = performance.now() - panelStarted;
-  report.panelStateBytes = await panel.evaluate(async () => new TextEncoder().encode(JSON.stringify(await window.panel.state())).length);
+  const panelSizes = await panel.evaluate(async () => {
+    const bytes = value => new TextEncoder().encode(JSON.stringify(value)).length;
+    const full = await window.panel.state();
+    const update = await window.panelBridge.state();
+    return {
+      panelStateBytes: bytes(full),
+      panelUpdateBytes: bytes(update),
+      hasCatalog: full.characters.length > 0 && full.furnitureCatalog.length > 0,
+      repeatsCatalog: 'characters' in update || 'furnitureCatalog' in update,
+    };
+  });
+  assert.equal(panelSizes.hasCatalog, true);
+  assert.equal(panelSizes.repeatsCatalog, false);
+  report.panelStateBytes = panelSizes.panelStateBytes;
+  report.panelUpdateBytes = panelSizes.panelUpdateBytes;
   report.thumbnailLoaded = await panel.locator('#roster img').first().evaluate(async img => {
     await img.decode();
     return img.naturalWidth > 0;

@@ -1,4 +1,5 @@
 import { Box3, BufferGeometry, Mesh, Object3D, SkinnedMesh, Vector3 } from 'three';
+import { sampleSkin } from './skinned-picking';
 
 export type CameraFrame = [zoom: number, centerX: number, centerY: number];
 export type ClipFraming = CameraFrame | CameraFrame[];
@@ -69,8 +70,7 @@ export function visiblePoseBounds(root: Object3D, minExtent = 0, updateMatrices 
     }
     let local: Box3 | null;
     if ((mesh as SkinnedMesh).isSkinnedMesh) {
-      (mesh as SkinnedMesh).computeBoundingBox();
-      local = (mesh as SkinnedMesh).boundingBox;
+      local = sampleSkin(mesh as SkinnedMesh, new Box3());
     } else {
       mesh.geometry.computeBoundingBox();
       local = mesh.geometry.boundingBox;

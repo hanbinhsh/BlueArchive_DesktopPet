@@ -10,6 +10,7 @@ let send: (name: string, value?: unknown) => Promise<boolean>;
 let hoverPreview: CafeHoverPreview | undefined;
 let occupancy: NonNullable<FurnitureFilters['occupancy']> = 'all';
 let lastKey = '';
+let lastSelection = '';
 let optionsKey = '';
 const setExpansion = new Map<string, boolean>();
 
@@ -102,10 +103,13 @@ export function renderFurnitureOverview(value: PanelState) {
   }
 
   const key = JSON.stringify([catalog.length, query, occupancy, subCategory, school, club]);
+  const selection = JSON.stringify([state.ready, state.settings.character, state.furniture?.id, state.furniture?.standalone]);
   if (key === lastKey) {
-    updateActiveStates();
+    if (lastSelection !== selection) updateActiveStates();
+    lastSelection = selection;
     return;
   }
+  lastSelection = selection;
   lastKey = key;
 
   const filtered = filterFurnitureCatalog(catalog, { query, occupancy, subCategory, school, club });

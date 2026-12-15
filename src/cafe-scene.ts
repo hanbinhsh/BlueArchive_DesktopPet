@@ -370,8 +370,8 @@ export class CafeScene {
    if(!mc.view)continue;
    const carBone=mc.view.root.getObjectByName('bone_car')||undefined;
    if(carBone)hasCar=true;
-   const startAct=mc.view.actions.get(mc.member.action)||mc.view.idle;
-   const endAct=mc.member.endAction?mc.view.actions.get(mc.member.endAction):undefined;
+   const startAct=mc.view.action(mc.member.action)||mc.view.idle;
+   const endAct=mc.member.endAction?mc.view.action(mc.member.endAction):undefined;
    const acts=endAct&&endAct!==startAct?[startAct,endAct]:[startAct];
    const savedAction=mc.view.active;
    const savedTime=savedAction?.time??0;
@@ -1007,11 +1007,10 @@ export class CafeScene {
   for(const [id,p] of this.parts.entries()){
    if(!p.view)continue;
    const lo=id==='@fieldStage'?undefined:fieldLightOverride;
-   p.view.syncBaLight(this.settings,lo);
    if(p.view.root.parent){
     p.view.update(dt,this.unitSettings(p.view.character.id),zero,0,false,lo);
     views.push(p.view);
-   }
+   }else p.view.syncBaLight(this.settings,lo);
   }
   for(const mc of this.multiCast){
    if(!mc.view)continue;
@@ -1188,7 +1187,16 @@ export class CafeScene {
    this.rendering=false;
   }
  }
- pause(paused:boolean){this.running=!paused;this.last=0;this.clock.reset();if(paused){for(const p of this.parts.values())p.view?.audio.stop();for(const mc of this.multiCast)mc.view?.audio.stop();this.visitors.pause();}}
+ pause(paused:boolean){
+  if(this.disposed||this.running===!paused)return;
+  this.running=!paused;this.last=0;this.clock.reset();
+  if(paused){
+   cancelAnimationFrame(this.frame);
+   for(const p of this.parts.values())p.view?.audio.stop();
+   for(const mc of this.multiCast)mc.view?.audio.stop();
+   this.visitors.pause();
+  }else this.frame=requestAnimationFrame(this.draw);
+ }
  private point(x:number,y:number){const r=this.canvas.getBoundingClientRect();this.ray.setFromCamera(new T.Vector2((x-r.left)/r.width*2-1,1-(y-r.top)/r.height*2),this.camera);}
  plane(x:number,y:number,i:CafeItem){this.point(x,y);const normal=i.mount==='left'?new T.Vector3(1,0,0):i.mount==='right'?new T.Vector3(0,0,1):new T.Vector3(0,1,0);
   const offset=i.mount==='left'?this.layout.width*cell/2-i.x*cell:i.mount==='right'?this.layout.depth*cell/2-i.z*cell:-i.height;

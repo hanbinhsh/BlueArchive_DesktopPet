@@ -260,7 +260,9 @@ test('npc_plana_sd uses true bind-pose 3D chibi sculpt (~0.95m), uniform bone sc
   assert.equal(manifest.yaw, 0);
   assert.equal(manifest.animations.idle, 'Plana_SD_Cafe_Idle');
   assert.equal(manifest.animations.interact, 'Plana_SD_Cafe_Reaction');
-  assert.equal(manifest.idleBlink?.action, 'cafe_blink');
+  // The two blinks are part of the idle timeline. A separate timer would
+  // interrupt the loop and restart the breathing and hair animation.
+  assert.equal(manifest.idleBlink, undefined);
 
   const actionIds = new Set((manifest.actions || []).map((a) => a.id));
   for (const required of ['idle', 'interact', 'walk', 'pickup', 'cafe_blink', 'shittim_idle', 'shittim_interact', 'smile']) {
@@ -269,6 +271,9 @@ test('npc_plana_sd uses true bind-pose 3D chibi sculpt (~0.95m), uniform bone sc
 
   const doc = loadGlbJson('characters/npc_plana_sd/model.glb');
   assert.equal(doc.animations.length, 13);
+  const idle = doc.scenes[0].extras.BA_pet_visibility.clips[manifest.animations.idle];
+  const lids = idle.find((track: {node:number}) => doc.nodes[track.node].name === 'Plana_Original_FaceEmo02');
+  assert.deepEqual(lids.keys.map(([,visible]:[number,boolean]) => visible), [false,true,false,true,false]);
 
   // Every skeleton bone must have clean unit rest scale (no lazy non-uniform bone-scale shear hacks!)
   const headNode = doc.nodes.find((n: any) => n.name === 'Bip001 Head');

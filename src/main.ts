@@ -15,7 +15,7 @@ import {startupStatus,setStartup,relocateStartup,startupAppId} from './startup';
 import {RangeEditor} from './range-editor';
 import {installWheelForwarding} from './wheel-forwarder';
 import {OtherAudioMonitor} from './audio-monitor';
-import { defaults, normalizeSettings, clampSize, viewportBounds, cafeWindowSize, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelState, type Furniture, type FurnitureCatalogItem } from './shared';
+import { defaults, normalizeSettings, clampSize, viewportBounds, cafeWindowSize, fitWindow, roamLimits, validateCharacter, type Settings, type Character, type Point, type PanelCatalog, type PanelUpdate, type Furniture, type FurnitureCatalogItem } from './shared';
 
 const isolatedData=process.env.BA_TEST_DATA?path.resolve(process.env.BA_TEST_DATA):!app.isPackaged?path.join(app.getAppPath(),'.dev-profile'):undefined;
 if(isolatedData){mkdirSync(isolatedData,{recursive:true});app.setPath('userData',isolatedData);}
@@ -298,8 +298,11 @@ function stopWalk() {
   win.webContents.send('pet:roam', 0);
 }
 function pauseAutomatic() { stopWalk(); deferAutomatic(); }
-function panelState(): PanelState {
-  return { cafes, ready: activity !== 'loading' && !failed, settings, otherAudioMuted: isOtherAudioMuting(), character, voices: currentVoices(), furniture, error: loadError,playback,durations,startup:startupStatus(),range:rangeEditor?.active?{radius:rangeEditor.radius,actual:rangeEditor.actual}:undefined, furnitureCatalog: furnitureCatalogCache, characters: costumes.map(c => {
+function panelState(): PanelUpdate {
+  return { cafes, ready: activity !== 'loading' && !failed, settings, otherAudioMuted: isOtherAudioMuting(), character, voices: currentVoices(), furniture, error: loadError,playback,durations,startup:startupStatus(),range:rangeEditor?.active?{radius:rangeEditor.radius,actual:rangeEditor.actual}:undefined };
+}
+function panelCatalog(): PanelCatalog {
+  return { furnitureCatalog: furnitureCatalogCache, characters: costumes.map(c => {
     const thumbnail = `ba-thumbnail://character/${encodeURIComponent(c.directory)}`;
     const meta = characterMeta(c.directory);
     return { id: c.directory, name: c.name, ...(c.aliases?.length ? { aliases: c.aliases } : {}), modelKind: c.modelKind, school: meta.school, club: meta.club, tags: meta.tags, thumbnail };
@@ -673,6 +676,7 @@ else {
     ipcMain.handle('cafe:init',e=>{if(!trusted(e)||!activeCafe())throw Error('布局未启用');return {layout:activeCafe(),view:cafeView(),catalog:furnitureCatalogCache,settings,otherAudioMuted:isOtherAudioMuting()};});
     ipcMain.handle('cafe:audio',(e,actor,clip)=>{if(!trusted(e)||!costumeDirectories.has(actor))return null;const cur=activeCafe();if(!cur)return null;if(cur.mode!=='visit'&&!cur.items.some(i=>i.actor===actor)&&!cur.multiCast?.some(m=>m.actor===actor))return null;return audioAsset(clip,actor);});
     ipcMain.on('panel:dirty',(e,value)=>{if(panelTrusted(e)&&typeof value==='boolean')editorDirty=value;});
+    ipcMain.handle('panel:catalog', e => { if (!panelTrusted(e)) throw new Error('Invalid sender'); return panelCatalog(); });
     ipcMain.handle('panel:state', e => { if (!panelTrusted(e)) throw new Error('Invalid sender'); return panelState(); });
     ipcMain.handle('panel:voice', (e, clip: unknown) => {
       if (!panelTrusted(e) || typeof clip !== 'string' || !currentVoices().some(voice=>voice.clip===clip)) throw new Error('语音不可用');
@@ -843,7 +847,14 @@ else {
       if (action) playEntry({id:'furniture-click',name:action.name,steps:[{kind:'furniture',id:action.id,mode:'count',value:1,gap:0}]}, furniture.id);
     });
     ipcMain.handle('pet:init', e => { if (!trusted(e)) throw new Error('Invalid sender'); return { settings, character, furniture, error: loadError, otherAudioMuted: isOtherAudioMuting() }; });
-    ipcMain.on('pet:hit', (e, value) => { if (trusted(e) && typeof value === 'boolean') { hit = value; if (hit) pauseAutomatic(); applyHit(); } });
+    let sentCursor: Point | undefined;
+    ipcMain.on('pet:hit', (e, value) => {
+      if (!trusted(e) || typeof value !== 'boolean') return;
+      hit = value;
+      if (hit) pauseAutomatic();
+      else sentCursor = undefined; // Restore the last point after a native mouseleave.
+      applyHit();
+    });
     ipcMain.on('pet:drag', (e, active) => {
       if (!trusted(e) || typeof active !== 'boolean') return;
       pauseAutomatic(); anchor = null;
@@ -857,6 +868,11 @@ else {
     ipcMain.on('pet:menu',e=>{if(trusted(e)&&!quitting)popupMenu.open(win,refreshMenu(),activeCafe()?.name||character?.name||'桌宠菜单',settings.theme,settings.contextMenu);});
     ipcMain.on('pet:error', (e, value) => { if (trusted(e) && typeof value === 'string') { failed = true; loadError = value.slice(0, 3000); pauseAutomatic(); applyHit(); updatePanel(); refreshMenu(); console.error(loadError); } });
     let cursorWasInside = false;
+    // The renderer normalizes points against the current window dimensions.
+    const resendCursor = () => { sentCursor = undefined; };
+    win.webContents.on('did-finish-load', resendCursor);
+    win.on('show', resendCursor);
+    win.on('resize', resendCursor);
     let tick = 0;
     const checkAutoVisitShift = () => {
       if (!inCafeMode() || liveCafe) return;
@@ -898,6 +914,7 @@ else {
       automaticTick();
       if (tick % 3750 === 0) checkAutoVisitShift();
       if (dragOrigin) {
+        sentCursor = undefined;
         const cursor = screen.getCursorScreenPoint();
         const x = Math.round(dragOrigin.window.x + cursor.x - dragOrigin.mouse.x);
         const y = Math.round(dragOrigin.window.y + cursor.y - dragOrigin.mouse.y);
@@ -914,7 +931,15 @@ else {
         const bounds = win.getBounds();
         const x = cursor.x - bounds.x, y = cursor.y - bounds.y;
         const inside = x >= 0 && y >= 0 && x < bounds.width && y < bounds.height;
-        if (inside || cursorWasInside || settings.eyeFollow) win.webContents.send('pet:cursor', { x, y });
+        // The pet retests its last pointer on each presented pose. The cafe
+        // relies on polling while inside, even when only the visitors move.
+        const cafe = inCafeMode();
+        if (inside || cursorWasInside || (!cafe && settings.eyeFollow)) {
+          if (cafe || inside !== cursorWasInside || sentCursor?.x !== x || sentCursor.y !== y) {
+            sentCursor = { x, y };
+            win.webContents.send('pet:cursor', sentCursor);
+          }
+        } else sentCursor = undefined;
         cursorWasInside = inside;
       }
     }, 16);
